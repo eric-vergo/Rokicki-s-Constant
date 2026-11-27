@@ -131,3 +131,22 @@ example : Tendsto (fun n : ℕ ↦ (∑ k ∈ Finset.range n, (rokickiDigit k : 
 #print axioms Real.isNormal_rokickiConstant_iff_consecutivePrimesEquidistributed
 #print axioms tendsto_binaryTail_div_two_pow_rpow_inv
 #print axioms eventually_one_div_two_rpow_lt_binaryTail_div_two_pow
+
+namespace RokickiConstant.IndependentCheck
+
+/-- The primitive of the product of the first two Rademacher functions, at rational arguments. -/
+private def grayPrimitive (t : ℚ) : ℚ :=
+  let s := Int.fract t
+  if s ≤ 1 / 4 then s else if s ≤ 3 / 4 then 1 / 2 - s else s - 1
+
+/-- The first four terms before the factor `-1/2` in the cumulative bias coefficient. -/
+private def grayBlock (t : ℚ) : ℚ :=
+  grayPrimitive t + grayPrimitive (2 * t) / 2 + grayPrimitive (4 * t) / 4 +
+    grayPrimitive (8 * t) / 8
+
+example : ∀ j : Fin 33, |grayBlock ((j.val : ℚ) / 32)| ≤ 1 / 4 := by decide +kernel
+
+example : grayBlock (2 / 15) = 1 / 4 ∧ Int.fract (16 * (2 / 15 : ℚ)) = 2 / 15 := by
+  decide +kernel
+
+end RokickiConstant.IndependentCheck
