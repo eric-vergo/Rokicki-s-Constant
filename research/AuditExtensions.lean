@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant
 import RokickiConstantPNT.Automatic
+import RokickiConstantPNT.CoordinateSize
 import RokickiConstantPNT.Errors
 import RokickiConstantPNT.OddPeriodApproximation
 import Lean.Util.CollectAxioms
@@ -175,3 +176,21 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.ErdosPrimeSeries.irrational_bitSection_two
 #audit_research RokickiConstant.ErdosPrimeSeries.irrational_bitSection
 #audit_research Real.linearIndependent_primeBitMonomial
+
+#audit_research RokickiConstant.primeBit_eq_zero_of_add_one_lt
+#audit_research RokickiConstant.primeBit_eq_one_of_le_of_lt
+#audit_research Real.one_sub_zpow_lt_zpow_mul_primeBitCoordinate
+#audit_research Real.zpow_mul_primeBitCoordinate_lt_one
+#audit_research Real.zpow_neg_lt_primeBitCoordinate
+#audit_research Real.primeBitCoordinate_lt_zpow
+#audit_research Real.log_primeBitCoordinate
+#audit_research Real.clog_primeBitCoordinate
+#audit_research Real.floor_neg_logb_primeBitCoordinate_add_one
+#audit_research Real.strictAnti_primeBitCoordinate
+#audit_research Real.tendsto_primeBitCoordinate_atTop
+#audit_research RokickiConstant.ErdosPrimeSeries.primeSeries_sub_bitSection
+#audit_research RokickiConstant.PNT.tendsto_primeCounting_two_pow_gap_mul_div
+#audit_research RokickiConstant.PNT.tendsto_primeCounting_two_pow_gap_atTop
+#audit_research RokickiConstant.PNT.tendsto_zpow_mul_primeBitCoordinate
+#audit_research RokickiConstant.PNT.tendsto_neg_mul_log_primeBitCoordinate_div
+#audit_research RokickiConstant.PNT.tendsto_primeSeries_sub_bitSection_div

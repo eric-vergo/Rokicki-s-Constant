@@ -15,6 +15,7 @@ import RokickiConstant.General.DecimalCertification
 import RokickiConstant.General.CharacterBias
 import RokickiConstant.General.ContinuedFractionBounds
 import RokickiConstant.General.CoordinateIndependence
+import RokickiConstant.General.CoordinateSize
 import RokickiConstant.General.Decoding
 import RokickiConstant.General.Dilation
 import RokickiConstant.General.Diophantine
