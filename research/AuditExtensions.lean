@@ -244,3 +244,6 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.PNT.eventually_lt_modulusDisagreement
 #audit_research RokickiConstant.PNT.classification_modulusDisagreement
 #audit_research RokickiConstant.PNT.exists_tendsto_modulusDisagreement
+
+#audit_research RokickiConstant.ErdosPrimeSeries.linearIndependent_bitSection
+#audit_research RokickiConstant.ErdosPrimeSeries.eq_zero_of_add_sum_mul_bitSection_eq_zero

@@ -21,6 +21,7 @@ import RokickiConstant.General.Dilation
 import RokickiConstant.General.Diophantine
 import RokickiConstant.General.DiscreteLawTransfer
 import RokickiConstant.General.ErdosPrimeSeries
+import RokickiConstant.General.ErdosSectionIndependence
 import RokickiConstant.General.ErdosMultiscaleCountermodel
 import RokickiConstant.General.ErdosResidueCountermodel
 import RokickiConstant.General.ErdosTailOrbit
