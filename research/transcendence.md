@@ -120,6 +120,8 @@ Reduce the resulting equation modulo p. At least one scalar survives since the v
 For polynomial relations over the integers, one can choose p after seeing the coefficients. Select any prime that fails to divide one nonzero coefficient of the proposed polynomial. The reduced polynomial stays nonzero, contradicting finite-field transcendence. For Mahler equations in a prescribed prime-power base, p is fixed in advance and primitive normalization ensures survival. [Finite-field proof](external/Christol.lean)
 
 
+For a direct check of the specialization issue, form G(X) = (1−2X)F(X). The two series generate the same extension of ℚ(X), since 1−2X is invertible in ℚ(X). Thus G is transcendental as a function and G(1/2) = 0. A proof about the value of the original F needs additional arithmetic information at that point.
+
 #### Nonlinear relations between dilations
 
 Let k = pᵉ for a prime p and e ≥ 1. A polynomial relation over K(X) between U = F(X) and V = F(Xᵏ) must have degree at least k in U. The degree in V is unrestricted. Thus F(X) cannot be expressed as a rational function of X and F(X²), for example. These statements concern formal functions. Substitution of X = 1/2 leads to a separate question about the two individual numbers ρ and F(1/4).
