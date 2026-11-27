@@ -194,3 +194,7 @@ has not yet been asked to do:
 | **Elliptic curves**: see `elliptic.md` | numerics and conjectures |
 
 The cross-base boundary route now has an exact prime-word exclusion through dyadic exponent 134 and an all-pairs independence example for the increasing-run model. The prime-specific boundary hypothesis remains open in the checked sources. The pinned 4.36 proof of the logarithmic gap-tail count uses finite square-sieve correlations, CRT, and a sharp logarithmic denominator bound. [Proof index](verified-program.md) · [Gap sieve status](gap-wheel.md)
+
+For each fixed discounted-tail bound, the reciprocals of all qualifying starting primes form a convergent series. All fixed real logarithmic weights also converge and the tail decays faster than every fixed inverse logarithmic power. At each fixed quadratic block length with a positive Hardy–Littlewood lower main term, bounded terminal tails have relative frequency zero among clean blocks. A joint length and first-height bound remains unresolved. [Brun-type theorem](PrimeGapBrun.lean) · [Quadratic patterns and precise conditional route](gap-wheel.md#what-a-fixed-quadratic-block-can-establish)
+
+The higher-character target has rational rank $1+φ(h)$ for one and the coefficient readings of a character of exact order $h>1$ in any rational basis of the cyclotomic field. The local 4.33 adapter supplies the original-prime run hypotheses. [Rank proof](CharacterCoordinateRank.lean) · [Original-prime theorem](external/CharacterCoordinateRank.lean)
