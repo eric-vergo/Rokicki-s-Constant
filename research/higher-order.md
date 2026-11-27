@@ -361,6 +361,9 @@ For h = 5, powers four and three are respectively the complex conjugates of powe
 
 For the whole modulus, index the readings by cyclic subgroups of the full character group. For each subgroup sum Zχ over precisely its generators. This yields one rationally independent real number per subgroup, with integer digit weights on every unit. The trivial subgroup contributes 1/(b−1). Two subgroups of the same order contribute distinct independent readings. The closed declarations are `External.characterGeneratorRank` and `External.characterGeneratorRank_sixteen`.
 
+The converse holds for pointwise weights. Given rational coefficients cχ on the full dual, the weight ∑χ cχχ(u) is rational at every unit u exactly when cχ is constant on the generators of each cyclic subgroup. For necessity, finite Fourier inversion writes cχ times the number of units as a sum of rational weights times inverse character values. In the cyclotomic field of χ, an automorphism carries each value to the chosen coprime power and fixes the rational coefficient. Fourier inversion for the new generator therefore gives the same coefficient. Sufficiency follows from the integer generator sums. This classifies pointwise rational weights; a numerical equality among complex prime series alone does not provide the pointwise premise. See `characterRationalWeightClassification` in `research/CharacterRationalWeights.lean`.
+
+
 Modulo 16 the full dual is isomorphic to the unit group C₂ × C₄, so the eight characters split into six generator sets. To check the count using units, these are {1}, {7}, {9}, {15}, {3,11}, {5,13}. Raising members of each pair to the third power exchanges them. The two order-four subgroups contain different pairs of generators and both contain the involution 9. The identification of the dual with the units is noncanonical; the subgroup count and the six-term independence statement hold for the character group itself.
 
 
