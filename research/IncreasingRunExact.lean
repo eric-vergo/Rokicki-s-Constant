@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import research.IncreasingRunWords
+import research.RecurrentPrimeWords
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Intervals
 
@@ -234,6 +235,67 @@ theorem exactComplexity_proof : exactComplexity := by
     cases L <;> simp_all
     nlinarith
 
+/-- Seeing both switches fixes a complete internal run, hence the original starting index. -/
+theorem start_eq_of_two_switches {L n m : ℕ}
+    (h : BinarySeq.factor digit L n = BinarySeq.factor digit L m)
+    (hw : ∃ i j k : Fin L, i < j ∧ j < k ∧ digit (n + i) ≠ digit (n + j) ∧
+      digit (n + j) ≠ digit (n + k)) : n = m := by
+  obtain ⟨f, rfl⟩ := exists_frame n
+  obtain ⟨g, rfl⟩ := exists_frame m
+  obtain ⟨i, j, k, hij, hjk, h₁, h₂⟩ := hw
+  have hi := i.isLt
+  have hj := j.isLt
+  have hk := k.isLt
+  have ht : f.s + f.j + 1 < L := by
+    by_contra! hn
+    rw [f.read (by omega), f.read (by omega)] at h₁
+    rw [f.read (by omega), f.read (by omega)] at h₂
+    split_ifs at h₁ h₂ <;> omega
+  have he := key_eq_of_factor_eq (by omega : 0 < L) h
+  simp only [Frame.key, Prod.mk.injEq] at he
+  obtain ⟨hc, hs, hj⟩ := he
+  have se : f.s = g.s := by omega
+  have je : f.j = g.j := by omega
+  simp [Frame.start, hc, se, je]
+
+/-- At positive lengths exactly twice the length many words occur arbitrarily late. -/
+theorem card_recurrentFactors {L : ℕ} (hL : 0 < L) :
+    Nat.card (BinarySeq.recurrentFactors digit L) = 2 * L := by
+  classical
+  apply le_antisymm
+  · let word (p : Fin 2 × Fin L) (i : Fin L) : Fin 2 :=
+      if i.val < p.2.val + 1 then p.1 else 1 - p.1
+    have hs : BinarySeq.recurrentFactors digit L ⊆ Set.range word := by
+      intro w hw
+      obtain ⟨n, hn, he⟩ := Filter.frequently_atTop.1 hw (L * L)
+      obtain ⟨c, b, hb⟩ := late_factor hn
+      rw [← he]
+      by_cases h : b.val = 0
+      · refine ⟨⟨1 - c, ⟨L - 1, by omega⟩⟩, funext fun i ↦ ?_⟩
+        have hi := i.isLt
+        change word _ i = digit (n + i)
+        rw [hb]
+        change (if i.val < L - 1 + 1 then 1 - c else _) = if i.val < b.val then c else 1 - c
+        split_ifs <;> first | rfl | omega
+      · refine ⟨⟨c, ⟨b.val - 1, by have := b.isLt; omega⟩⟩, funext fun i ↦ ?_⟩
+        change word _ i = digit (n + i)
+        rw [hb]
+        change (if i.val < b.val - 1 + 1 then c else 1 - c) = _
+        rw [show b.val - 1 + 1 = b.val by omega]
+    calc Nat.card (BinarySeq.recurrentFactors digit L) ≤ Nat.card (Set.range word) :=
+           Nat.card_le_card_of_injective (Set.inclusion hs) (Set.inclusion_injective hs)
+         _ ≤ Nat.card (Fin 2 × Fin L) :=
+           Nat.card_le_card_of_surjective _ (Set.rangeFactorization_surjective (f := word))
+         _ = _ := by simp
+  · apply BinarySeq.two_mul_le_card_recurrentFactors _ hL
+    intro c l
+    fin_cases c
+    · exact ⟨l * (l + 1), fun i hi ↦ digit_zero_run hi.le⟩
+    · exact ⟨l * l, fun i hi ↦ digit_one_run hi⟩
+
 end RokickiConstant.IncreasingRun
 
 #print axioms RokickiConstant.IncreasingRun.exactComplexity_proof
+
+#print axioms RokickiConstant.IncreasingRun.card_recurrentFactors
+#print axioms RokickiConstant.IncreasingRun.start_eq_of_two_switches
