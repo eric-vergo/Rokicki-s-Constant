@@ -7,14 +7,13 @@ are fetched, into the ignored build directory. No upstream sources are modified.
 # Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Eric Vergo, OpenAI Codex
 
-import hashlib
 import os
 from pathlib import Path
 import subprocess
-import urllib.request
+
+from pinned_lean import compile_modules
 
 REVISION = "fe21c6e1d73fe7cc27072bdd764d0242c99fb727"
-BASE = f"https://raw.githubusercontent.com/WolframInstitute/Rule30PrizeKit/{REVISION}"
 MODULES = (
     ("Rule30Equivalents.SzegoPolynomial", "868fdd979d6ffc45d1d50fef6103d1dbc8f85a3a3d4303095321721e27461555"),
     ("Rule30Equivalents.SzegoContour", "d5d0f358bba907ea4a9dbf5e98913a1afdbfede2ef77fc02126b051a418d63d6"),
@@ -41,23 +40,7 @@ def main():
         ["lake", "env", "printenv", "LEAN_PATH"], cwd=project, text=True
     ).strip().split(os.pathsep)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(outputs), *(str(project / p) for p in paths)]))
-    for module, digest in MODULES:
-        rel = Path(*module.split(".")).with_suffix(".lean")
-        path = source / rel
-        if path.is_file():
-            data = path.read_bytes()
-        else:
-            folder = "equivalents" if module.startswith("Rule30Equivalents.") else "lean"
-            with urllib.request.urlopen(f"{BASE}/{folder}/{rel.as_posix()}", timeout=60) as response:
-                data = response.read()
-        if hashlib.sha256(data).hexdigest() != digest:
-            raise SystemExit(f"Source digest mismatch for {module}")
-        if not path.is_file():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
-        dest = (outputs / rel).with_suffix(".olean")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([lean, "-o", dest, rel], cwd=source, env=env, check=True)
+    compile_modules(lean, env, source, outputs, REVISION, MODULES)
     subprocess.run([lean, "research/external/Szego.lean"], cwd=project, env=env, check=True)
 
 

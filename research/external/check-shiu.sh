@@ -10,8 +10,14 @@
 # project's portable modules, against the upstream `.olean` files, and writes its own `.olean`
 # files to `.lake/shiu-check/adapter/build`.
 #
-# Usage: bash research/external/check-shiu.sh
+# Pass --with-christol to build the finite-field theorem from pinned original sources.
+# Usage: bash research/external/check-shiu.sh [--with-christol]
 set -u
+
+case "${1-}" in
+  ""|--with-christol) ;;
+  *) echo "Usage: bash research/external/check-shiu.sh [--with-christol]" >&2; exit 2 ;;
+esac
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT" || exit 1
@@ -113,4 +119,11 @@ audit_adapter() {
 }
 
 audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
-  audit_adapter Nonautomatic 6
+  audit_adapter Nonautomatic 6 || exit 1
+
+if [ "${1-}" = "--with-christol" ]; then
+  LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"
+  export LEAN_PATH
+  python3 -B research/external/build-christol.py || exit 1
+  audit_adapter Christol 3 || exit 1
+fi

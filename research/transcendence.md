@@ -109,7 +109,7 @@ Write a₀ = 0 and aₙ = dₙ for n ≥ 1, so aₙ is exactly the coefficient o
 
 For a polynomial right-hand side, suppose L(z) = Σⱼ Pⱼ(z)F(z^(kʲ)) = C(z) with C nonzero and at least one Pⱼ nonzero. Then C(zᵏ)L(z) − C(z)L(zᵏ) = 0. At the smallest occupied index the coefficient is C(zᵏ)Pⱼ(z), which is nonzero. If the smallest index j is positive, separate each coefficient polynomial into residue classes of exponents modulo kʲ. In at least one component the lowest coefficient survives. Replacing z^(kʲ) by a new variable yields a homogeneous Mahler equation with nonzero coefficient of F itself. This also handles homogeneous relations originally indexed from j > 0. Polynomial degrees are unrestricted.
 
-A related formalization target arises in positive characteristic. For each prime p the two coefficients are still distinct in the field with p elements. Christol’s theorem would turn the same nonautomaticity obstruction into transcendence of the reduced formal series over the rational function field. This is a statement about a formal series over a finite field. The question about the real number ρ requires a separate argument. [Schlage-Puchta, statement of Christol’s theorem](https://cs.uwaterloo.ca/journals/JIS/VOL6/Puchta/puchta70.pdf)
+For every prime p, the reduction of F modulo p is transcendental over 𝔽ₚ(X). Christol’s theorem says that algebraicity would make the set of subsequences n ↦ a(pᵐn+r), for m ≥ 0 and 0 ≤ r < pᵐ, finite. Record the values of these finitely many subsequences at j. If two indices have identical records, all aligned blocks beginning at these indices times pᵐ agree. The density and zero-run contradiction in step 2 applies. Lean 4.33 checks the entire deduction for the prime digits, including the zero constant coefficient. The arithmetic status of the real value ρ = F(1/2) remains open. [Primary theorem](https://www.numdam.org/articles/10.24033/bsmf.1926/) · [Unconditional Lean theorem](external/Christol.lean)
 
 #### A second route for prime-power dilation bases
 
@@ -117,7 +117,8 @@ For k = pˢ with p prime and s ≥ 1, the finite-field consequence gives an inde
 
 Reduce the resulting equation modulo p. At least one scalar survives since the vector is primitive. In characteristic p, F(z^(p^(s·j))) = F(z)^(p^(s·j)). Distinct dilation indices give distinct exponents of the indeterminate Y. The resulting polynomial in z and Y is nonzero and vanishes at the reduced series Y = F(z). This contradicts the finite-field transcendence deduction above. The same descent applied directly to a polynomial in z and F(z) excludes algebraicity of the formal series over ℂ(z). Both arguments are paper deductions pending formalization.
 
-The published Rule30PrizeKit proof supplies a precise Lean target for the finite-field step: its general equivalence is stated for **any** Boolean sequence, every prime p, and algebraicity over the rational function field, with the power series embedded in the field of Laurent series. The target sequence must include the zero constant coefficient of F. [Pinned Christol theorem](https://github.com/WolframInstitute/Rule30PrizeKit/blob/fe21c6e1d73fe7cc27072bdd764d0242c99fb727/equivalents/Rule30Equivalents/Christol.lean)
+For polynomial relations over the integers, one can choose p after seeing the coefficients. Select any prime that fails to divide one nonzero coefficient of the proposed polynomial. The reduced polynomial stays nonzero, contradicting finite-field transcendence. For Mahler equations in a prescribed prime-power base, p is fixed in advance and primitive normalization ensures survival. [Finite-field proof](external/Christol.lean)
+
 
 ## 3. Formal comparison with the closest solved cases
 
