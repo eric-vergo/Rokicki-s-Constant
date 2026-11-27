@@ -148,5 +148,22 @@ theorem exceptional_card_le {X y z : ℕ} (D : Finset (Finset ℕ)) (hD : D.None
   field_simp [hc.ne']
   nlinarith only [H, hc, mul_pos hc hc, mul_self_nonneg (z : ℝ)]
 
+/-- All products of r distinct auxiliary primes give a binomial denominator. -/
+theorem exceptional_card_le_choose {X y r : ℕ} (Q : Finset ℕ)
+    (hQ : ∀ q ∈ Q, q.Prime ∧ q % 4 = 1 ∧ q ≤ y) (hr : r ≤ Q.card) :
+    ((exceptional X y).card : ℝ) ≤ X / (Q.card.choose r : ℝ) + (y : ℝ)^(2*r) := by
+  classical
+  have hD : (Q.powersetCard r).Nonempty := card_pos.mp (by
+    rw [card_powersetCard]; exact Nat.choose_pos hr)
+  have H := exceptional_card_le (X := X) (Q.powersetCard r) hD
+    (fun a ha q hq ↦ hQ q ((mem_powersetCard.mp ha).1 hq))
+    (z := y^r) (by
+      intro a ha
+      obtain ⟨hsub,hcard⟩ := mem_powersetCard.mp ha
+      calc
+        _ ≤ ∏ _q ∈ a, y := prod_le_prod fun q hq ↦ (hQ q (hsub hq)).2.2
+        _ = _ := by simp [hcard])
+  simpa [card_powersetCard, pow_mul, mul_comm 2 r] using H
+
 end RokickiConstant.LeastNonresidueSieve
 #print axioms RokickiConstant.LeastNonresidueSieve.exceptional_card_le
