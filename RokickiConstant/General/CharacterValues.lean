@@ -30,12 +30,14 @@ map on the `K`-valued functions on the unit group. Dedekind's theorem
 (`linearIndependent_monoidHom`) makes distinct monoid homomorphisms `(ZMod q)ˣ →* K` independent
 in that space, and `Z χ` is the image of the restriction of `χ` to the units.
 
-The argument uses that the `xᵤ` are real. It applies to no field of degree larger than two.
+The argument uses that the `xᵤ` are real and that `1, θ` is a `ℚ`-basis of `K` with `θ` not real.
+It does not reach real fields other than `ℚ`, nor fields of degree larger than two.
 
 ## Main definitions
 
 * `RokickiConstant.quadraticSubfield θ p r hθ him`: the subfield `ℚ + ℚθ` of `ℂ` for a nonreal
   root `θ` of `X ^ 2 - p X - r`. It equals `Subfield.closure {θ}`.
+* `RokickiConstant.unitsMonoidHom χ`: the restriction of a Dirichlet character to the units.
 
 ## Main results
 
@@ -334,7 +336,7 @@ namespace ShiuHypothesis
 
 /-- **Gaussian characters.** Under Shiu's theorem the values `∑ₙ χ(rₙ) / b ^ (n + 1)` of the
 distinct Dirichlet characters modulo `q` with values in `ℚ(i)` are linearly independent over
-`ℚ(i)`. This covers every quartic character. -/
+`ℚ(i)`. Every quartic character, read with values in `ℚ(i)`, is one of them. -/
 theorem linearIndependent_tsum_dirichletCharacter_gaussian (h : ShiuHypothesis q) (hb : 2 ≤ b) :
     LinearIndependent (Subfield.closure {I}) fun χ : DirichletCharacter (Subfield.closure {I}) q ↦
       ∑' n : ℕ, ((χ (coprimePrime q n) : Subfield.closure {I}) : ℂ) / b ^ (n + 1) :=
@@ -352,7 +354,8 @@ theorem not_exists_tsum_dirichletCharacter_eq_coe_gaussian (h : ShiuHypothesis q
 
 /-- **Eisenstein characters.** Under Shiu's theorem the values `∑ₙ χ(rₙ) / b ^ (n + 1)` of the
 distinct Dirichlet characters modulo `q` with values in `ℚ(√-3)` are linearly independent over
-`ℚ(√-3)`. This covers every cubic and every sextic character. -/
+`ℚ(√-3)`. Every cubic and every sextic character, read with values in `ℚ(√-3)`, is one of them.
+-/
 theorem linearIndependent_tsum_dirichletCharacter_sqrt_neg_three (h : ShiuHypothesis q)
     (hb : 2 ≤ b) :
     LinearIndependent (Subfield.closure {(√3 : ℂ) * I})

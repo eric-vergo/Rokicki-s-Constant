@@ -3,7 +3,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude (Anthropic)
 -/
 import research.external.Shiu
-import RokickiConstant.General.Automatic
 import RokickiConstant.General.CharacterSeries
 
 /-! # Dirichlet characters along the primes, unconditionally
