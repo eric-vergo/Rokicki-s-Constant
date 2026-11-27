@@ -134,7 +134,7 @@ To check the residue by hand, write B = 2ᵘb and C = 2ᵛc with b and c odd. Pi
 
 The main declarations are `runStartResidueLaw_proof`, `ne_of_distinct_recurrentRunStart`, `primeRunStartIndependence_proof` and `irrational_three_mul_add_sub_digitSeries_fourth_of_odd_runStart` in `CrossBaseRunBoundary.lean`. The sparse-grid assertion is `sparse_dyadic_exponent_dvd_int` in `CrossBaseSparseValuation.lean`.
 
-A further question concerns readings in bases 2ᵃ and 2ᵇ with 1 ≤ a < b. The expected run-start condition is b ∣ am − v₂(B) + v₂(C). For the first reading its all-ones tail equals 1/(2ᵃ−1). Multiplication by this odd denominator should preserve the last-digit parity in the argument. A separate formalization is needed when a does not divide b.
+For readings in bases 2ᵃ and 2ᵇ, with a ≥ 1 and b ≥ 2, a run-start class s of the first stream must satisfy **as + v₂(C) ≡ v₂(B) modulo b**. The streams may be different. Repeat each digit of the first word a times, so its binary value is (2ᵃ−1) times its base-2ᵃ value and the run starts move from m to am. The multiplier is odd, which preserves both valuations. The two-stream binary residue theorem then gives the congruence. In particular, two classes whose multiples by a differ modulo b exclude every rational affine relation with nonzero coefficients. This covers all 1 ≤ a < b, including a = 2 and b = 3. The declarations `runStartResidueLaw_power_readings` and `ne_digitSeries_power_readings_of_distinct_recurrentRunStart` are in `CrossBasePowerReadings.lean`.
 
 ## Reproduce the Lean checks locally
 
@@ -158,7 +158,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
     CrossBaseFifteenths CrossBaseFifteenthsWord CrossBasePrimeWord CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
     CrossBaseSubsumPeriod CrossBaseSubsumExample CrossBaseRunBoundaryTargets \
-    CrossBaseSparseValuation CrossBaseRunBoundary; do
+    CrossBaseSparseValuation CrossBaseRunBoundary CrossBasePowerReadings; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done

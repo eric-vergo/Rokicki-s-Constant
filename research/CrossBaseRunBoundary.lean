@@ -12,23 +12,23 @@ open Filter Topology
 
 namespace RokickiConstant.CrossBase
 
-private theorem aligned_integer {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {k : ℕ} (hk : 2 ≤ k)
+private theorem aligned_integer {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (he : ∀ j, e j ≤ 1) {k : ℕ} (hk : 2 ≤ k)
     {b c : ℤ} {r : ℚ}
-    (hr : (b : ℝ) * binaryTail d 0 = r + c * expansionTail (2 ^ k) d 0)
+    (hr : (b : ℝ) * binaryTail d 0 = r + c * expansionTail (2 ^ k) e 0)
     {t Q : ℕ} (hQ : r.den = 2 ^ t * Q) {a : ℕ} (ht : t ≤ k * a) :
-    ∃ z : ℤ, (Q : ℝ) * (b * binaryTail d (k * a) - c * expansionTail (2 ^ k) d a) = z := by
+    ∃ z : ℤ, (Q : ℝ) * (b * binaryTail d (k * a) - c * expansionTail (2 ^ k) e a) = z := by
   have hb : 2 ≤ 2 ^ k := Nat.le_self_pow (by omega) _
-  let P (base L : ℕ) : ℤ := ∑ j ∈ Finset.range L, (d j : ℤ) * base ^ (L - 1 - j)
-  have hx : (2 : ℝ) ^ (k * a) * binaryTail d 0 - binaryTail d (k * a) = P 2 (k * a) := by
+  let P (w : ℕ → ℕ) (base L : ℕ) : ℤ := ∑ j ∈ Finset.range L, (w j : ℤ) * base ^ (L - 1 - j)
+  have hx : (2 : ℝ) ^ (k * a) * binaryTail d 0 - binaryTail d (k * a) = P d 2 (k * a) := by
     simpa [P, binaryTail_zero] using two_pow_mul_tsum_sub_binaryTail hd (k * a)
-  have hy : (2 : ℝ) ^ (k * a) * expansionTail (2 ^ k) d 0 - expansionTail (2 ^ k) d a = P (2 ^ k) a := by
+  have hy : (2 : ℝ) ^ (k * a) * expansionTail (2 ^ k) e 0 - expansionTail (2 ^ k) e a = P e (2 ^ k) a := by
     simpa [P, expansionTail_zero, pow_mul] using
-      pow_mul_tsum_sub_expansionTail hb (fun j ↦ (hd j).trans_lt hb) a
+      pow_mul_tsum_sub_expansionTail hb (fun j ↦ (he j).trans_lt hb) a
   obtain ⟨l, hl⟩ := Nat.exists_eq_add_of_le ht
   have hden : (r.den : ℝ) = 2 ^ t * Q := by exact_mod_cast hQ
   have hnum : (r : ℝ) * r.den = r.num := by exact_mod_cast Rat.mul_den_eq_num r
   rw [hden] at hnum
-  refine ⟨2 ^ l * r.num - (Q : ℤ) * b * P 2 (k * a) + Q * c * P (2 ^ k) a, ?_⟩
+  refine ⟨2 ^ l * r.num - (Q : ℤ) * b * P d 2 (k * a) + Q * c * P e (2 ^ k) a, ?_⟩
   push_cast
   have he : (2 : ℝ) ^ (k * a) = 2 ^ t * 2 ^ l := by rw [hl, pow_add]
   linear_combination (Q : ℝ) * c * hy - (Q : ℝ) * b * hx + (2 : ℝ) ^ (k * a) * Q * hr +
@@ -57,14 +57,14 @@ private theorem run_error {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {m L : ℕ}
     rw [Nat.cast_one, abs_of_nonpos (by linarith [h.2])]
     linarith
 
-private theorem near_odd {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {k : ℕ} (hk : 2 ≤ k)
+private theorem near_odd {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (he : ∀ j, e j ≤ 1) {k : ℕ} (hk : 2 ≤ k)
     {u v t Q a l δ : ℕ} (hQ : Odd Q) (hδ : 0 < δ) (hcut : u + δ = l + 1)
     (ht : t ≤ k * a) {B C : ℤ} (hB : Odd B) {r : ℚ} (hden : r.den = 2 ^ t * Q)
-    (hr : (2 : ℝ) ^ u * B * binaryTail d 0 = r + (2 : ℝ) ^ v * C * expansionTail (2 ^ k) d 0)
+    (hr : (2 : ℝ) ^ u * B * binaryTail d 0 = r + (2 : ℝ) ^ v * C * expansionTail (2 ^ k) e 0)
     (hne : d (k * a + l) ≠ d (k * a + l + 1)) :
-    ∃ z : ℤ, Odd z ∧ (2 : ℝ) ^ (δ + v) * ((Q : ℤ) * C : ℤ) * expansionTail (2 ^ k) d a -
+    ∃ z : ℤ, Odd z ∧ (2 : ℝ) ^ (δ + v) * ((Q : ℤ) * C : ℤ) * expansionTail (2 ^ k) e a -
       (Q : ℝ) * B * (binaryTail d (k * a + l + 1) - d (k * a + l + 1)) = z := by
-  obtain ⟨z, hz⟩ := aligned_integer hd hk (b := 2 ^ u * B) (c := 2 ^ v * C)
+  obtain ⟨z, hz⟩ := aligned_integer hd he hk (b := 2 ^ u * B) (c := 2 ^ v * C)
     (r := r) (by simpa using hr) hden ht
   obtain ⟨p, hp⟩ := last_bit_prefix hd (k * a) l hne
   let z' := (Q : ℤ) * B * (2 * p + 1) - 2 ^ δ * z
@@ -80,10 +80,10 @@ private theorem near_odd {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {k : ℕ} (hk
 
 /-- Long runs starting at a fixed residue produce a rational sparse word
 whose denominator has the exact dyadic exponent specified by that residue. -/
-theorem exists_sparse_odd_grid_of_runStart {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1)
+theorem exists_sparse_odd_grid_of_runStart {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (he : ∀ j, e j ≤ 1)
     {k s u v : ℕ} (hk : 2 ≤ k) (hstart : recurrentRunStart d k s) {B C : ℤ}
     (hB : Odd B) (hC : Odd C) {r : ℚ}
-    (hr : (2 : ℝ) ^ u * B * binaryTail d 0 = r + (2 : ℝ) ^ v * C * expansionTail (2 ^ k) d 0) :
+    (hr : (2 : ℝ) ^ u * B * binaryTail d 0 = r + (2 : ℝ) ^ v * C * expansionTail (2 ^ k) e 0) :
     ∃ δ : ℕ, (u + δ) % k = s ∧ ∃ w : ℕ → ℕ, (∀ j, w j ≤ 1) ∧ ∃ Q A : ℤ,
       Odd Q ∧ Odd A ∧ ((2 : ℝ) ^ (δ + v) * Q) * expansionTail (2 ^ k) w 0 = A := by
   obtain ⟨t, Q, hQ, hden⟩ := Nat.exists_eq_two_pow_mul_odd r.den_nz
@@ -107,7 +107,7 @@ theorem exists_sparse_odd_grid_of_runStart {d : ℕ → ℕ} (hd : ∀ j, d j �
     have := hm L
     omega
   let ε (L : ℕ) := binaryTail d (m L) - d (m L)
-  let Y (L : ℕ) := expansionTail (2 ^ k) d (a L)
+  let Y (L : ℕ) := expansionTail (2 ^ k) e (a L)
   have hzero : Tendsto ε atTop (𝓝 0) := by
     apply tendsto_zero_iff_norm_tendsto_zero.mpr
     apply squeeze_zero (fun _ ↦ abs_nonneg _) (fun L ↦ run_error hd (hrun L))
@@ -115,11 +115,11 @@ theorem exists_sparse_odd_grid_of_runStart {d : ℕ → ℕ} (hd : ∀ j, d j �
       (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : 0 ≤ (2 : ℝ)⁻¹) (by norm_num))
   have hb : 2 ≤ 2 ^ k := Nat.le_self_pow (by omega) _
   obtain ⟨y, _, φ, hφ, hy⟩ := isCompact_Icc.tendsto_subseq
-    (fun L ↦ expansionTail_mem_Icc hb (fun j ↦ (hd j).trans_lt hb) (a L))
+    (fun L ↦ expansionTail_mem_Icc hb (fun j ↦ (he j).trans_lt hb) (a L))
   have hy' : Tendsto (Y ∘ φ) atTop (𝓝 y) := hy
-  have hclosure : y ∈ closure (expansionTail (2 ^ k) d '' Set.univ) :=
+  have hclosure : y ∈ closure (expansionTail (2 ^ k) e '' Set.univ) :=
     mem_closure_of_tendsto hy' (Filter.Eventually.of_forall (fun L ↦ ⟨a (φ L), Set.mem_univ _, rfl⟩))
-  obtain ⟨w, hw, hwy⟩ := exists_sparseWord_of_mem_closure hb hd hclosure
+  obtain ⟨w, hw, hwy⟩ := exists_sparseWord_of_mem_closure hb he hclosure
   let M : ℤ := (Q : ℤ) * C
   let K : ℝ := 2 ^ (δ + v) * (M : ℝ)
   let G (L : ℕ) := (K * Y L - (Q : ℝ) * B * ε L - 1) / 2
@@ -128,7 +128,7 @@ theorem exists_sparse_odd_grid_of_runStart {d : ℕ → ℕ} (hd : ∀ j, d j �
     have hh : d (k * a L + l) ≠ d (k * a L + l + 1) := by
       rw [hi, show k * a L + l = m L - 1 by omega]
       exact hne L
-    obtain ⟨z, ⟨q, hq⟩, hz⟩ := near_odd hd hk hQ hδ hcut
+    obtain ⟨z, ⟨q, hq⟩, hz⟩ := near_odd hd he hk hQ hδ hcut
       (show t ≤ k * a L by have := hm L; omega) hB hden hr hh
     refine ⟨q, ?_⟩
     rw [hi, hq] at hz
@@ -150,16 +150,24 @@ theorem exists_sparse_odd_grid_of_runStart {d : ℕ → ℕ} (hd : ∀ j, d j �
   linarith
 
 /-- Every recurrent run start has the residue prescribed by the two coefficients. -/
-theorem runStartResidueLaw_proof : runStartResidueLaw := by
-  intro d k s u v B C r hd hk hB hC hs hr
-  obtain ⟨δ, hδ, w, hw, Q, A, hQ, hA, hy⟩ := exists_sparse_odd_grid_of_runStart hd hk hs hB hC hr
+theorem runStartResidueLaw_of_two_streams {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1)
+    (he : ∀ j, e j ≤ 1) {k s u v : ℕ} (hk : 2 ≤ k) {B C : ℤ}
+    (hB : Odd B) (hC : Odd C) (hs : recurrentRunStart d k s) {r : ℚ}
+    (hr : (2 : ℝ) ^ u * B * binaryTail d 0 = r + (2 : ℝ) ^ v * C * expansionTail (2 ^ k) e 0) :
+    (s + v) % k = u % k := by
+  obtain ⟨δ, hδ, w, hw, Q, A, hQ, hA, hy⟩ := exists_sparse_odd_grid_of_runStart hd he hk hs hB hC hr
   have hz := Nat.modEq_zero_iff_dvd.mpr (sparse_dyadic_exponent_dvd_int hk hQ hA hw hy)
   obtain ⟨m, _, hm, _, _⟩ := hs 0 0
   have hslt : s < k := hm ▸ Nat.mod_lt _ (by omega)
   have hh : s ≡ u + δ [MOD k] := by simpa [Nat.ModEq, Nat.mod_eq_of_lt hslt] using hδ.symm
   exact (hh.add_right v).trans (by simpa [Nat.add_assoc] using hz.add_left u)
 
-private theorem int_eq_two_pow_mul_odd {B : ℤ} (hB : B ≠ 0) :
+/-- The residue criterion for the binary and sparse readings of one word. -/
+theorem runStartResidueLaw_proof : runStartResidueLaw :=
+  fun _ _ _ _ _ _ _ _ hd hk hB hC hs hr ↦ runStartResidueLaw_of_two_streams hd hd hk hB hC hs hr
+
+/-- Separate the odd part of a nonzero signed coefficient. -/
+theorem int_eq_two_pow_mul_odd {B : ℤ} (hB : B ≠ 0) :
     ∃ u : ℕ, ∃ b : ℤ, Odd b ∧ B = 2 ^ u * b := by
   obtain ⟨u, b, hb, he⟩ := Nat.exists_eq_two_pow_mul_odd (Int.natAbs_ne_zero.mpr hB)
   have hb' : Odd (b : ℤ) := by exact_mod_cast hb
