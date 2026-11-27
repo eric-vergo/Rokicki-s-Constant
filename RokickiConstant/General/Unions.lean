@@ -673,10 +673,8 @@ theorem sum_unionCoeff_mul_analyticOrderNatAt_eq_of_eventuallyPeriodic (hA : ∀
   sum_unionCoeff_mul_analyticOrderNatAt_eq hA hC
 
 variable (q) in
-/-- **Chowla's hypothesis at level `q`**: `L(1 / 2, χ) ≠ 0` for every nonprincipal Dirichlet
-character `χ` modulo `q`. Chowla (1965) conjectured that `L(1 / 2, χ) ≠ 0` for every Dirichlet
-character `χ`; this is expected to hold for every `q`, and is known for many small moduli by
-computation, but is open in general. -/
+/-- Central nonvanishing for all nonprincipal complex Dirichlet characters modulo `q`.
+The union theorem assumes this statement for the specified modulus. -/
 def ChowlaHypothesis : Prop :=
   ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 → LFunction χ (1 / 2) ≠ 0
 

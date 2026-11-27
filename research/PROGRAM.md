@@ -39,9 +39,8 @@ The link to problem 251 is an exact identity. If S₂ keeps the initial term 2/2
 Where things stand. Rokicki's constant `ρ` is irrational (formalized), because the partial
 sums `S(n) = Σ_{k<n} χ₄(p_k)` are neither bounded nor `c·n + O(1)`; the same holds for every
 nonprincipal quadratic character (formalized); the digits read in any base, the Legendre
-constants and the residue constants of every modulus `q ≥ 3` are irrational (formalized); `ρ` is
-normal in base `2` if consecutive-prime residue patterns are equidistributed (formalized
-implication); transcendence is open and no known method applies (`transcendence.md`).
+constants and the residue constants of every modulus `q ≥ 3` in integer bases `b > q` are irrational (formalized); `ρ` is
+normal in base `2` if and only if all consecutive odd-prime residue words modulo four are equidistributed (formalized equivalence); transcendence is open and no known method applies (`transcendence.md`).
 
 The question "is `ρ` transcendental" has four independent axes along which the framework can
 still be pushed. Each is a separate line of work with its own deliverable.

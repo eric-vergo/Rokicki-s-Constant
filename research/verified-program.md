@@ -11,8 +11,7 @@ are formal versions of classical facts.
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
   the declarations were built locally with Lean 4.34.1 and again after the port to 4.36.0. Both runs of `#print axioms` reported exactly `propext`,
   `Classical.choice` and `Quot.sound`.
-* **L**: a Lean declaration with this name is present in the source. The project records it as
-  sorry-free with standard axioms; its axioms were not printed in the audit.
+* **L**: an additional inherited declaration audited on Lean 4.36 by the same failure-on-unexpected-axioms check used for the extensions. The declarations in §§1–2 with this label have only the three standard axioms. [Inherited declaration checks](AuditExtensions.lean)
 * **S**: the statement was compared with the primary source linked in the row.
 * **C**: a classical theorem, cited from the inherited notes; the primary source was not
   compared.
@@ -96,17 +95,17 @@ The inherited quadratic theorem covers every nonprincipal quadratic character, i
 |---|---|---|---|
 | 1.1 | `ρ` is irrational; `S` is not bounded and not `c·n + O(1)` for any quadratic nonprincipal `χ` | A | `rho_irrational` (`Comparator/Solution.lean`); `IsQuadratic.not_exists_norm_sum_le`, `IsQuadratic.not_exists_norm_sum_sub_mul_le` (`CharacterSums.lean`) |
 | 1.2 | Same digits, any base `b ≥ 2`; quadratic digit encodings; Legendre constants | A | `irrational_rokickiConstantBase`, `IsQuadratic.irrational_tsum`, `irrational_legendreConstant` (`Irrational.lean`) |
-| 1.2′ | Residue constants for `q ≥ 3` | L | `irrational_residueConstant` (`ResidueConstant.lean`) |
+| 1.2′ | Residue constants for `q ≥ 3` and integer base `b > q` | L | `irrational_residueConstant` (`ResidueConstant.lean`) |
 | 1.3 | Linear case excluded for every nonprincipal `χ` (complex slope) | L | `not_exists_norm_sum_sub_mul_le` (`HigherOrder.lean`) |
 | 1.4 | Order 3: `S ≠ O(n^{1/3-ε})`; cubic digit constants irrational | A | `not_isBigO_rpow_one_third_sub_of_pow_three`, `irrational_tsum_of_pow_three` (`HigherOrder.lean`) |
-| 1.4′ | Order 3: `S` unbounded; cubic residue constants irrational | L | `not_exists_norm_sum_le_of_pow_three`, `irrational_cubicResidueConstant` (`HigherOrder.lean`) |
+| 1.4′ | Order 3: `S` unbounded; cubic residue constants irrational for prime ℓ ≡ 1 mod 3, base b ≥ 2 | L | `not_exists_norm_sum_le_of_pow_three`, `irrational_cubicResidueConstant` (`HigherOrder.lean`) |
 | 1.5 | Quadratic `χ`: `|S| ≠ O(n^{1/2-ε})`; `S* ≠ O(√x/(log x)^A)` for `A > 1`; digit imbalance of `ρ` likewise | L | `not_isBigO_rpow_one_half_sub`, `not_isBigO_primesBelow_rpow_div_log_rpow`, `not_isBigO_card_rokickiDigit_rpow_div_log_rpow` (`Oscillation.lean`) |
 | 1.6 | Landau's theorem (Laplace/Mellin form); one-sided `S* < -C√x/(log x)^A` infinitely often, `A > 1`; ones of `ρ` outnumber zeros by `> C√n/(log n)^A` infinitely often, `A > 1/2` | L | `exists_lt_integrable_exp_neg_mul`, `frequently_re_sum_primesBelow_lt_rpow_div_log_rpow`, `frequently_card_rokickiDigit_one_sub_card_zero_gt` (`Landau.lean`) |
-| 1.7 | A single class `[p_k ≡ a (mod q)]`, `q ≥ 3`: its constants are irrational | A | `irrational_classConstant` (`SingleClass.lean`) |
+| 1.7 | A single reduced class `[p_k ≡ a (mod q)]`, q ≥ 3 and base b ≥ 2: its constants are irrational | A | `irrational_classConstant` (`SingleClass.lean`) |
 | 1.7′ | The same digit sequence is not eventually periodic | L | `Nat.not_eventuallyPeriodic_nthPrime_modEq` (`SingleClass.lean`) |
 | 1.8 | Unions of unit classes with odd size `|A|`: constants irrational | A | `irrational_unionConstant_of_odd` (`Unions.lean`) |
-| 1.8′ | Odd unions not eventually periodic; pairs `{1, a}` with `a` a square | L | `Nat.not_eventuallyPeriodic_nthPrime_mem_of_odd`, `Nat.not_eventuallyPeriodic_nthPrime_mem_one_pair_of_isSquare` (`Unions.lean`) |
-| 1.9 | Rates: `π(x; q, a) − π(x)/φ(q) ≠ O(√x/(log x)^β)`, `β > 1`, every class and every odd union | L | `Nat.not_isBigO_card_primesBelow_modEq_sub_rpow_div_log_rpow` (`SingleClassRate.lean`) |
+| 1.8′ | Odd unions not eventually periodic; pairs `{1, a}` for q ≥ 3 and a square unit a ≠ 1 | L | `Nat.not_eventuallyPeriodic_nthPrime_mem_of_odd`, `Nat.not_eventuallyPeriodic_nthPrime_mem_one_pair_of_isSquare` (`Unions.lean`) |
+| 1.9 | Rates: `π(x; q, a) − π(x)/φ(q) ≠ O(√x/(log x)^β)`, `β > 1`, every reduced class and every odd union of reduced classes, q ≥ 3 | L | `Nat.not_isBigO_card_primesBelow_modEq_sub_rpow_div_log_rpow` (`SingleClassRate.lean`) |
 | 1.10 | A periodic stretch of digits gives a rational approximation | A | `exists_abs_tsum_sub_div_le_of_periodic` (`Diophantine.lean`) |
 | 1.10′ | `π(2x) ≤ 28 π(x)` for `x ≥ 6`; digits versus dyadic approximation | L | `Nat.primeCounting_two_mul_le`, `one_div_two_pow_le_abs_tsum_sub_div_two_pow` (`Diophantine.lean`) |
 | 1.11 | Rokicki digits at factorial positions give a Liouville, hence transcendental, number | L | `liouville_rokickiLacunary`, `transcendental_rokickiLacunary` (`Lacunary.lean`) |
@@ -126,8 +125,7 @@ of `L(s, χ)` (`landau.md` §5).
 | 2.3′ | The same digit sequences not eventually periodic | as 2.3 | as 2.3 | L | `Nat.not_eventuallyPeriodic_nthPrime_mem_of_chowla` |
 | 2.4 | Two-squares parity digit not eventually periodic; its constant irrational | `B(n)√(log n)/n → K > 0` | theorem (Landau 1908), C; not in Mathlib | L | `irrational_sumTwoSqParityConstant_of_landau` |
 
-The `ChowlaHypothesis` docstring attributes the all-characters statement to Chowla; whether
-Chowla's conjecture was stated for real characters only has not been compared with a source.
+The Lean premise quantifies over every nonprincipal complex character at the specified modulus. A result for a positive proportion of quadratic characters does not supply this premise. Soundararajan discusses the historical quadratic conjecture in the introduction. [Nonvanishing of quadratic Dirichlet L-functions at the central point](https://www.maths.tcd.ie/EMIS/journals/Annals/152_2/soundar.pdf)
 
 ## 3. Literature inputs about the digits
 
