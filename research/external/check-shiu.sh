@@ -64,6 +64,7 @@ RokickiConstant/PartialSums.lean
 RokickiConstant/Chi4.lean
 RokickiConstantPNT/CharacterSums.lean
 RokickiConstantPNT/DigitDensity.lean
+RokickiConstant/General/Automatic.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -111,4 +112,5 @@ audit_adapter() {
   echo "OK: $reports axiom reports, all [propext, Classical.choice, Quot.sound]."
 }
 
-audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1
+audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
+  audit_adapter Nonautomatic 6

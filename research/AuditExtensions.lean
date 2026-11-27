@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant
+import RokickiConstantPNT.Automatic
 import RokickiConstantPNT.Errors
 import Lean.Util.CollectAxioms
 
@@ -71,3 +72,10 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.ShiuHypothesis.not_exists_norm_sum_le
 #audit_research DirichletCharacter.exists_re_mul_apply_ne_iff
 #audit_research RokickiConstant.ShiuHypothesis.not_exists_abs_sum_re_mul_sub_le_of_sq_ne_one
+
+#audit_research RokickiConstant.not_hasBlockTransport
+#audit_research RokickiConstant.PNT.digitSeriesCoeff_eq_rokickiCoeff
+#audit_research RokickiConstant.PNT.not_isAutomatic_digitSeriesCoeff
+#audit_research RokickiConstant.PNT.not_isAutomaticReverse_digitSeriesCoeff
+#audit_research RokickiConstant.PNT.not_isAutomatic_rokickiDigit
+#audit_research RokickiConstant.PNT.not_isAutomaticReverse_rokickiDigit
