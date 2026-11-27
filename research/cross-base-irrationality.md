@@ -40,6 +40,23 @@ Choose a zero run in the realized phase long enough that L₀ > C/(k−1)+1, sta
 
 For m < b−1 the rational-offset conclusion also follows on paper from arbitrarily long runs of *both* digits alone. Use the same finite grid and phase cycle. Regard zero as a point of the circle, approached both from 0 above and from 1 below. Long zero and one runs supply both approaches in the same phase. At a nonintegral rational grid point use both ordinary sides of its unique binary expansion.
 
-For such a two-sided target, all preceding sparse limits y solve the same congruence εm y modulo one. The allowed interval for m y has length m/(b−1) < 1, so the congruence has at most one solution there. Both approaches to the target require that solution, and give approaches to y from opposite sides. In particular y is neither zero nor the upper endpoint. Its compressed binary word is a nonconstant H-periodic state approached on both sides. Shifting by whole H-periods achieves the required predecessor phase while preserving the two approaches. Let S be the finite set of realized grid points with both approaches, marked by phase. Every member has a predecessor in the subset of nonconstant points in S. At nonconstant points the forward operation is single valued on the circle, including when the result is zero. Its image from this strict subset would have to contain all of S. This contradicts finite cardinality because S contains a zero point. This treats m = 1 and k = 2 with only the two prime-run inputs. The density argument above also handles m ≥ b−1.
+For such a two-sided target, all preceding sparse limits y solve the same congruence εm y modulo one. The allowed interval for m y has length m/(b−1) < 1, so the congruence has at most one solution there. Both approaches to the target require that solution, and give approaches to y from opposite sides. In particular y is neither zero nor the upper endpoint. Its compressed binary word is a nonconstant H-periodic state approached on both sides. When m = 1 the congruence puts y directly on the grid with denominator M, so (bᴴ−1)y is integral without any period-lifting argument. Shifting by whole H-periods achieves the required predecessor phase while preserving the two approaches. Let S be the finite set of realized grid points with both approaches, marked by phase. Every member has a predecessor in the subset of nonconstant points in S. At nonconstant points the forward operation is single valued on the circle, including when the result is zero. Its image from this strict subset would have to contain all of S. This contradicts finite cardinality because S contains a zero point. This treats m = 1 and k = 2 with only the two prime-run inputs. The density argument above also handles m ≥ b−1.
 
 For full rational linear independence of 1, ρ and F(1/b), the remaining slopes in ρ = r + cF(1/b) have an odd prime in the reduced denominator of c. Division by that odd factor can give several forward states for a given sparse word. The deterministic-cycle step above needs a further argument in that case.
+
+## Reproduce the checked parts locally
+
+From the worktree root, use the pinned 4.36 build and a temporary object directory for the research modules.
+
+```sh
+lake build
+out="$PWD/.lake/scratch/cross-base-state-check"
+mkdir -p "$out/research"
+export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
+for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod CrossBaseFiniteStates; do
+  lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
+  "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
+done
+```
+
+The two supporting theorems report only propext, Classical.choice and Quot.sound. The declarations for irrationality in the targets file specify propositions. Closing them requires the connection between periodic states and the actual prime tails. In the prepared 4.33 environment, `bash research/external/check-shiu.sh` checks the earlier signed and two-scale obstructions with their prime-run hypotheses discharged.
