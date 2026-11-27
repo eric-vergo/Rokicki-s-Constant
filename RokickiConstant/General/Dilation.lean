@@ -33,8 +33,8 @@ theorem frequently_rokickiDigit_one_one :
       have hb' : (rokickiDigit n : ℝ) + rokickiDigit (n + 1) ≤ 1 := by exact_mod_cast hb
       simp only [S, sum_range_succ]
       linarith
-  have hlim := ((isLittleO_log_rpow_atTop (show (0 : ℝ) < 1 / 2 by norm_num)).tendsto_div_nhds_zero).comp
-    (tendsto_natCast_atTop_atTop (R := ℝ))
+  have hsmall := isLittleO_log_rpow_atTop (show (0 : ℝ) < 1 / 2 by norm_num)
+  have hlim := hsmall.tendsto_div_nhds_zero.comp (tendsto_natCast_atTop_atTop (R := ℝ))
   have hlarge : ∀ᶠ n : ℕ in atTop,
       log n / (n : ℝ) ^ (1 / 2 : ℝ) < 1 / (|S N - rokickiDigit N| + 1) :=
     hlim.eventually (gt_mem_nhds (by positivity))

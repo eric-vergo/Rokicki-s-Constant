@@ -1,7 +1,7 @@
 name = "RokickiConstant"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["RokickiConstant", "Comparator"]
+defaultTargets = ["RokickiConstant", "Comparator", "RokickiConstantPNT"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -70,7 +70,7 @@ weak.linter.style.longLine = false
 
 [[lean_lib]]
 name = "RokickiConstantPNT"
-roots = ["RokickiConstantPNT.DigitDensity"]
+roots = ["RokickiConstantPNT.Errors"]
 
 # The Verso blueprint document (not a default target: `lake build` does not build it).
 # Build the site with `lake exe vbp build`; see `blueprint/README.md`.

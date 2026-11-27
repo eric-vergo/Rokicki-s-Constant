@@ -17,9 +17,9 @@ canonical one).
 The digits of Rokicki's constant are the residues of the consecutive odd primes modulo `4`.
 So `ρ` is normal in base `2` as soon as the residue patterns of consecutive primes modulo `4` are
 equidistributed: for every word `a` of reduced residues, the proportion of `m` with
-`pₘ₊ᵢ ≡ aᵢ (mod 4)` for all `i` tends to `2 ^ (-L)`. This equidistribution is the conjectural leading term
-in the consecutive-prime pattern asymptotic of Lemke Oliver and Soundararajan (2016). Their heuristic
-uses a uniform form of the Hardy–Littlewood prime tuples conjecture.
+`pₘ₊ᵢ ≡ aᵢ (mod 4)` for all `i` tends to `2 ^ (-L)`. This equidistribution is the
+conjectural leading term in the consecutive-prime pattern asymptotic of Lemke Oliver and
+Soundararajan (2016). Their heuristic uses a uniform form of the Hardy–Littlewood conjecture.
 
 ## Main definitions
 
