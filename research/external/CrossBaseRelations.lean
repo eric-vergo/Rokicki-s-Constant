@@ -15,6 +15,24 @@ theorem crossBase_coefficientBound : CrossBase.coefficientBound :=
   CrossBase.coefficientBound_of_runs (consecutivePrimesRuns_four (.inl rfl))
     (consecutivePrimesRuns_four (.inr rfl))
 
+/-- Every integer relation between the two values supplies a nonzero residue orbit
+inside the permitted range. -/
+theorem crossBase_gridObstruction : CrossBase.gridObstruction :=
+  CrossBase.gridObstruction_of_runs (consecutivePrimesRuns_four (.inl rfl))
+    (consecutivePrimesRuns_four (.inr rfl))
+
+/-- The spacing of the sparse digits divides every doubling period of the odd coefficient. -/
+theorem crossBase_periodObstruction : CrossBase.periodObstruction :=
+  CrossBase.periodObstruction_of_grid crossBase_gridObstruction
+
+/-- Base four excludes every coefficient with odd part five. -/
+theorem not_crossBase_relation_four_five (v : ℕ) (A B : ℤ) (hB : B ≠ 0) :
+    ¬CrossBase.relation 2 v 5 A B :=
+  CrossBase.not_relation_four_five crossBase_gridObstruction v A B hB
+
 #print axioms crossBase_coefficientBound
+#print axioms crossBase_gridObstruction
+#print axioms crossBase_periodObstruction
+#print axioms not_crossBase_relation_four_five
 
 end RokickiConstant.External

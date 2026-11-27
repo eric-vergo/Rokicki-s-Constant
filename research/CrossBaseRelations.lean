@@ -74,68 +74,231 @@ private theorem lattice_identity {k v m i l : ℕ} {A B : ℤ} (hk : 2 ≤ k)
   push_cast
   have hh := congrArg (fun x : ℝ ↦ 2 ^ i * x) h
   rw [mul_sub, mul_div_cancel₀ _ (by positivity)] at hx
-  have hshift : (2 : ℝ)^i * (m * 2^v * rokickiConstantBase b) =
-      m * ((b : ℝ)^l * rokickiConstantBase b) := by rw [← hpw]; ring
+  have hshift : (2 : ℝ) ^ i * (m * 2 ^ v * rokickiConstantBase b) =
+      m * ((b : ℝ) ^ l * rokickiConstantBase b) := by rw [← hpw]; ring
   rw [hshift] at hh
   linear_combination hh - (B : ℝ) * hx + (m : ℝ) * hp
 
-/-- Both constant prime-residue runs imply the coefficient obstruction for values in two bases. -/
-theorem coefficientBound_of_runs (h₀ : ConsecutivePrimesRuns 4 1)
-    (h₁ : ConsecutivePrimesRuns 4 3) : coefficientBound := by
-  intro k v m hk hm A B hB hrel
-  by_contra! hsmall
-  let b : ℕ := 2 ^ k
-  have hb : 2 ≤ b := Nat.le_self_pow (by omega) _
-  have hb₁ : 1 < (b : ℝ) := by exact_mod_cast (show 1 < b by omega)
-  have hm' : (m : ℝ) < b - 1 := by
-    change m < b - 1 at hsmall
-    have h : (m : ℝ) + 1 < b := by exact_mod_cast (show m + 1 < b by omega)
-    linarith
-  let g : ℝ := 1 - m / (b - 1 : ℝ)
-  have hg : 0 < g := sub_pos.mpr ((div_lt_one (by linarith)).mpr hm')
-  obtain ⟨L, hL⟩ := pow_unbounded_of_one_lt (|(B : ℝ)| / g) (by norm_num : (1 : ℝ) < 2)
-  have hband : |(B : ℝ)| * (1 / 2 ^ L) < g := by
+/-- A putative relation forces sparse tails to approach the positive integer grid from below
+after multiplication by the coefficient. -/
+private theorem near_grid {k v m : ℕ} {A B : ℤ} (hk : 2 ≤ k) (hB : B ≠ 0)
+    (h : relation k v m A B) (h₀ : ConsecutivePrimesRuns 4 1) (h₁ : ConsecutivePrimesRuns 4 3)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ l a : ℕ, 0 < a ∧ (a : ℝ) - m * expansionTail (2 ^ k) rokickiDigit l ∈ Set.Ioo 0 ε := by
+  obtain ⟨L, hL⟩ := pow_unbounded_of_one_lt (|(B : ℝ)| / ε) (by norm_num : (1 : ℝ) < 2)
+  have hband : |(B : ℝ)| * (1 / 2 ^ L) < ε := by
     rw [mul_one_div, div_lt_iff₀ (by positivity)]
-    linarith [(div_lt_iff₀ hg).mp hL]
+    linarith [(div_lt_iff₀ hε).mp hL]
   let c : ℕ := if 0 < B then 1 else 0
   have hr : ∀ M, ∃ n, ∀ j < M, rokickiDigit (n + j) = c := by
     by_cases hpos : 0 < B
     · simpa [c, hpos] using h₁.exists_forall_lt_rokickiDigit_eq (fun _ ↦ rokickiDigit_eq_one_iff)
     · simpa [c, hpos] using h₀.exists_forall_lt_rokickiDigit_eq (fun _ ↦ rokickiDigit_eq_zero_iff)
   obtain ⟨i, l, hil, hr⟩ := aligned_run hr (by omega : 0 < k) v L
-  obtain ⟨z, hz⟩ := lattice_identity hk hil hrel
+  obtain ⟨z, hz⟩ := lattice_identity hk hil h
   let x := binaryTail rokickiDigit i
-  let y := expansionTail b rokickiDigit l
+  let y := expansionTail (2 ^ k) rokickiDigit l
   change (B : ℝ) * x - m * y = z at hz
-  have hxy : x ∈ Set.Ioo (0 : ℝ) 1 := binaryTail_rokickiDigit_mem_Ioo _
-  have hy := tail_bounds hb l
-  have hy₀ : 0 ≤ (m : ℝ) * y := mul_nonneg (Nat.cast_nonneg _) hy.1
-  have hy₁ : (m : ℝ) * y ≤ 1 - g := by
-    simpa [g, y, div_eq_mul_inv] using
-      mul_le_mul_of_nonneg_left hy.2 (Nat.cast_nonneg m : (0 : ℝ) ≤ m)
+  have hx : x ∈ Set.Ioo (0 : ℝ) 1 := binaryTail_rokickiDigit_mem_Ioo _
+  have hy : 0 ≤ (m : ℝ) * y := mul_nonneg (Nat.cast_nonneg _) (tsum_nonneg fun _ ↦ by positivity)
+  suffices ∃ a : ℤ, (a : ℝ) - m * y ∈ Set.Ioo 0 ε by
+    obtain ⟨a, ha, ha'⟩ := this
+    have hpos : (0 : ℤ) < a := by exact_mod_cast (show (0 : ℝ) < a by linarith)
+    refine ⟨l, a.toNat, by omega, ?_⟩
+    exact_mod_cast (show ((a.toNat : ℤ) : ℝ) - m * y ∈ Set.Ioo 0 ε by
+      simpa [hpos.le] using And.intro ha ha')
   by_cases hpos : 0 < B
-  · have hpos' : (0 : ℝ) < B := by exact_mod_cast hpos
-    have hx := one_sub_one_div_two_pow_le_binaryTail rokickiDigit_le_one
+  · have hb : (0 : ℝ) < B := by exact_mod_cast hpos
+    have hr' := one_sub_one_div_two_pow_le_binaryTail rokickiDigit_le_one
       (by simpa [c, hpos] using hr : ∀ j < L, rokickiDigit (i + j) = 1)
-    have hh : (B : ℝ) * (1 - x) < g := by
-      rw [abs_of_pos hpos'] at hband
-      exact (mul_le_mul_of_nonneg_left (by change 1 - binaryTail _ _ ≤ _; linarith)
-        hpos'.le).trans_lt hband
-    have h₁ : B - 1 < z := by exact_mod_cast (show (B : ℝ) - 1 < z by linarith)
-    have h₂ : z < B := by
-      exact_mod_cast (show (z : ℝ) < B by linarith [mul_pos hpos' (sub_pos.mpr hxy.2)])
-    omega
-  · have hneg : (B : ℝ) < 0 := by exact_mod_cast (show B < 0 by omega)
-    have hx := binaryTail_le_one_div_two_pow rokickiDigit_le_one
+    rw [abs_of_pos hb] at hband
+    have hh : (B : ℝ) * (1 - x) < ε :=
+      (mul_le_mul_of_nonneg_left (by change 1 - binaryTail _ _ ≤ _; linarith) hb.le).trans_lt hband
+    refine ⟨B - z, ?_⟩
+    rw [Int.cast_sub]
+    exact ⟨by linarith [mul_pos hb (sub_pos.mpr hx.2)], by linarith⟩
+  · have hb : (B : ℝ) < 0 := by exact_mod_cast (show B < 0 by omega)
+    have hr' := binaryTail_le_one_div_two_pow rokickiDigit_le_one
       (by simpa [c, hpos] using hr : ∀ j < L, rokickiDigit (i + j) = 0)
-    rw [abs_of_neg hneg] at hband
-    have hh : -(B : ℝ) * x < g :=
-      (mul_le_mul_of_nonneg_left hx (neg_nonneg.mpr hneg.le)).trans_lt hband
-    have h₁ : -1 < z := by exact_mod_cast (show (-1 : ℝ) < z by linarith)
-    have h₂ : z < 0 := by
-      exact_mod_cast (show (z : ℝ) < 0 by linarith [mul_neg_of_neg_of_pos hneg hxy.1])
+    rw [abs_of_neg hb] at hband
+    have hh : -(B : ℝ) * x < ε :=
+      (mul_le_mul_of_nonneg_left hr' (neg_nonneg.mpr hb.le)).trans_lt hband
+    refine ⟨-z, ?_⟩
+    rw [Int.cast_neg]
+    exact ⟨by linarith [mul_neg_of_neg_of_pos hb hx.1], by linarith⟩
+
+/-- The base-b prefix between two aligned sparse tails is an ordinary integer. -/
+private theorem tail_prefix {b : ℕ} (hb : 2 ≤ b) (l j : ℕ) :
+    ∃ P : ℕ, (b : ℝ) ^ j * expansionTail b rokickiDigit l =
+      P + expansionTail b rokickiDigit (l + j) := by
+  induction j with
+  | zero => exact ⟨0, by simp⟩
+  | succ j ih =>
+    obtain ⟨P, hP⟩ := ih
+    refine ⟨b * P + rokickiDigit (l + j), ?_⟩
+    rw [show l + (j + 1) = l + j + 1 by omega,
+      expansionTail_succ hb (fun n ↦ (rokickiDigit_le_one n).trans_lt hb) _, pow_succ]
+    push_cast
+    linear_combination (b : ℝ) * hP
+
+/-- One nonzero numerator survives all low-digit restrictions imposed by the sparse base. -/
+def gridObstruction : Prop := ∀ k v m : ℕ, 2 ≤ k → 0 < m → ∀ A B : ℤ, B ≠ 0 →
+  relation k v m A B → ∃ a : ℕ, 0 < a ∧ a < m ∧
+    ∀ j : ℕ, ((2 ^ k) ^ j * a % m) * (2 ^ k - 1) ≤ m
+
+/-- If a sparse tail is sufficiently close to the grid then the next J remainders all lie in
+the permissible subinterval. The finite integer margin is one unit after multiplication by b−1. -/
+private theorem grid_prefix {b m J l a : ℕ} (hb : 3 ≤ b) (hm : 0 < m)
+    (h : (a : ℝ) - m * expansionTail b rokickiDigit l ∈
+      Set.Ioo 0 (1 / ((b : ℝ) ^ J * (b - 1)))) {j : ℕ} (hj : j ≤ J) :
+    (b ^ j * a % m) * (b - 1) ≤ m ∧ (j = 0 → a < m) := by
+  obtain ⟨P, hP⟩ := tail_prefix (by omega : 2 ≤ b) l j
+  let y := expansionTail b rokickiDigit (l + j)
+  let e := (a : ℝ) - m * expansionTail b rokickiDigit l
+  let r : ℤ := (b : ℤ) ^ j * a - m * P
+  have hb' : 1 < (b : ℝ) := by exact_mod_cast (show 1 < b by omega)
+  have he : (b : ℝ) ^ j * e * (b - 1) < 1 := by
+    have hupper := (lt_div_iff₀ (by positivity : 0 < (b : ℝ) ^ J * (b - 1))).mp h.2
+    have hp : (b : ℝ) ^ j ≤ (b : ℝ) ^ J := pow_le_pow_right₀ hb'.le hj
+    have := mul_le_mul_of_nonneg_right hp (mul_nonneg h.1.le (sub_nonneg.mpr hb'.le))
+    dsimp only [e]
+    linarith
+  have hy := tail_bounds (by omega : 2 ≤ b) (l + j)
+  have hry : (r : ℝ) = (b : ℝ) ^ j * e + m * y := by
+    dsimp [r, e, y]
+    push_cast
+    linear_combination (m : ℝ) * hP
+  have hpos : 0 < (r : ℝ) := by
+    rw [hry]
+    exact add_pos_of_pos_of_nonneg (mul_pos (by positivity) h.1) (mul_nonneg (by positivity) hy.1)
+  have htop : (r : ℝ) * (b - 1) < (m : ℝ) + 1 := by
+    have hy' := (le_div_iff₀ (sub_pos.mpr hb')).mp hy.2
+    have hh := mul_le_mul_of_nonneg_left hy' (Nat.cast_nonneg m)
+    rw [hry]
+    dsimp only [y] at *
+    linarith
+  have hr₀ : 0 < r := by exact_mod_cast hpos
+  have hr : r * (b - 1 : ℤ) ≤ m := by
+    have hh : r * (b - 1 : ℤ) < m + 1 := by exact_mod_cast htop
     omega
+  have hnat : r.toNat * (b - 1) ≤ m := by
+    have heq : (r.toNat : ℤ) = r := Int.toNat_of_nonneg hr₀.le
+    exact_mod_cast (show (r.toNat : ℤ) * ((b - 1 : ℕ) : ℤ) ≤ m by
+      rw [heq, Nat.cast_sub (by omega : 1 ≤ b)]; exact hr)
+  have hlt : r.toNat < m := by
+    have htwo : 2 ≤ b - 1 := by omega
+    have := Nat.mul_le_mul_left r.toNat htwo
+    omega
+  have hsplit : b ^ j * a = r.toNat + m * P := by
+    exact_mod_cast (show (b : ℤ) ^ j * a = (r.toNat : ℤ) + m * P by
+      rw [Int.toNat_of_nonneg hr₀.le]; dsimp [r]; ring)
+  constructor
+  · rwa [hsplit, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hlt]
+  · rintro rfl
+    have hzero : P = 0 := by
+      simp only [pow_zero, one_mul, add_zero] at hP
+      exact_mod_cast (show (P : ℝ) = 0 by linarith)
+    simpa [hzero] using hsplit.trans_lt (by simpa [hzero] using hlt)
+
+/-- Every actual relation has a positive rational grid point in the base-b missing-digit set. -/
+theorem gridObstruction_of_runs (h₀ : ConsecutivePrimesRuns 4 1)
+    (h₁ : ConsecutivePrimesRuns 4 3) : gridObstruction := by
+  classical
+  intro k v m hk hm A B hB hrel
+  let b : ℕ := 2 ^ k
+  have hb : 3 ≤ b := by
+    have := Nat.pow_le_pow_right (by decide : 0 < 2) hk
+    change 3 ≤ 2 ^ k
+    omega
+  have hb' : 1 < (b : ℝ) := by exact_mod_cast (show 1 < b by omega)
+  by_contra! hfail
+  have hf (a : Fin m) : ∃ j : ℕ, 0 < a.val → m < (b ^ j * a.val % m) * (b - 1) := by
+    by_cases ha : 0 < a.val
+    · obtain ⟨j, hj⟩ := hfail a.val ha a.isLt
+      exact ⟨j, fun _ ↦ hj⟩
+    · exact ⟨0, fun hh ↦ (ha hh).elim⟩
+  choose j hj using hf
+  let J := Finset.univ.sup j
+  obtain ⟨l, a, ha, he⟩ := near_grid hk hB hrel h₀ h₁
+    (show (0 : ℝ) < 1 / ((b : ℝ) ^ J * (b - 1)) by positivity)
+  have ham := (grid_prefix hb hm he (Nat.zero_le _)).2 rfl
+  let i : Fin m := ⟨a, ham⟩
+  exact (hj i ha).not_ge (grid_prefix hb hm he (Finset.le_sup (Finset.mem_univ i) : j i ≤ J)).1
+
+/-- The orbit in the permitted interval forces the sparse spacing to divide every doubling
+period. A nonzero remainder of the period would contract a positive integer orbit. -/
+theorem periodObstruction_of_grid (hgrid : gridObstruction) : periodObstruction := by
+  classical
+  intro k v m hk hm hodd A B hB hrel t ht hd
+  obtain ⟨a, ha, ham, hlow⟩ := hgrid k v m hk hm A B hB hrel
+  let b : ℕ := 2 ^ k
+  let r (j : ℕ) := b ^ j * a % m
+  have hr (j : ℕ) : 0 < r j := by
+    apply Nat.pos_of_ne_zero
+    intro hzero
+    have hdvd := Nat.dvd_of_mod_eq_zero (show b ^ j * a % m = 0 from hzero)
+    have hcop : (b ^ j).Coprime m := ((Nat.coprime_two_left.mpr hodd).pow_left k).pow_left j
+    exact (not_le_of_gt ham) (Nat.le_of_dvd ha (hcop.symm.dvd_of_dvd_mul_left hdvd))
+  let q := t / k
+  let s := t % k
+  have hst : s + k * q = t := Nat.mod_add_div _ _
+  have hs : s < k := Nat.mod_lt _ (by omega)
+  by_contra hbad
+  have hs₀ : 0 < s := Nat.pos_of_ne_zero fun hz ↦ hbad (Nat.dvd_of_mod_eq_zero hz)
+  have hs₂ : 2 ≤ 2 ^ s := Nat.le_self_pow hs₀.ne' _
+  have hpow : 2 ^ s < b - 1 := by
+    have hh := Nat.pow_le_pow_right (by decide : 0 < 2) (show s + 1 ≤ k by omega)
+    rw [pow_succ] at hh
+    change 2 ^ s < 2 ^ k - 1
+    omega
+  have hmEq : 2 ^ t ≡ 1 [MOD m] :=
+    ((Nat.modEq_iff_dvd' (Nat.one_le_pow t 2 (by decide))).2 hd).symm
+  have hdesc (j : ℕ) : r (j + q) < r j := by
+    have hlo := hlow (j + q)
+    change r (j + q) * (b - 1) ≤ m at hlo
+    have hsmall : 2 ^ s * r (j + q) < m := by
+      rw [mul_comm]
+      exact (Nat.mul_lt_mul_of_pos_left hpow (hr _)).trans_le hlo
+    have hEq : 2 ^ s * r (j + q) ≡ r j [MOD m] := calc
+      _ ≡ 2 ^ s * (b ^ (j + q) * a) [MOD m] := (Nat.mod_modEq _ _).mul_left _
+      _ = 2 ^ t * (b ^ j * a) := by
+        rw [← hst, pow_add 2, pow_mul, pow_add]; dsimp only [b]; ring
+      _ ≡ 1 * (b ^ j * a) [MOD m] := hmEq.mul_right _
+      _ ≡ r j [MOD m] := by simpa only [one_mul] using (Nat.mod_modEq _ _).symm
+    have he := hEq.eq_of_lt_of_lt hsmall (Nat.mod_lt _ hm)
+    have := Nat.mul_le_mul_right (r (j + q)) hs₂
+    have := hr (j + q)
+    omega
+  have hne : ∃ n, ∃ j, r j = n := ⟨r 0, 0, rfl⟩
+  obtain ⟨j, hj⟩ := Nat.find_spec hne
+  have hmin := Nat.find_min' hne (show ∃ i, r i = r (j + q) from ⟨_, rfl⟩)
+  have := hdesc j
+  omega
+
+/-- Both constant prime-residue runs imply the size bound for relations between the two values. -/
+theorem coefficientBound_of_runs (h₀ : ConsecutivePrimesRuns 4 1)
+    (h₁ : ConsecutivePrimesRuns 4 3) : coefficientBound := by
+  intro k v m hk hm A B hB hrel
+  obtain ⟨a, ha, ham, horbit⟩ := gridObstruction_of_runs h₀ h₁ k v m hk hm A B hB hrel
+  have hh := horbit 0
+  simp only [pow_zero, one_mul, Nat.mod_eq_of_lt ham] at hh
+  exact (Nat.le_mul_of_pos_left _ ha).trans hh
+
+/-- Already at the first iterate, odd part five is impossible in base four. -/
+theorem not_relation_four_five (hgrid : gridObstruction) (v : ℕ) (A B : ℤ) (hB : B ≠ 0) :
+    ¬relation 2 v 5 A B := by
+  intro h
+  obtain ⟨a, ha, ham, horbit⟩ := hgrid 2 v 5 (by decide) (by decide) A B hB h
+  have h₀ := horbit 0
+  simp only [pow_zero, one_mul, Nat.mod_eq_of_lt ham] at h₀
+  have he : a = 1 := by norm_num at h₀; omega
+  subst a
+  have hh := horbit 1
+  norm_num at hh
 
 end RokickiConstant.CrossBase
 
 #print axioms RokickiConstant.CrossBase.coefficientBound_of_runs
+
+#print axioms RokickiConstant.CrossBase.gridObstruction_of_runs
+#print axioms RokickiConstant.CrossBase.periodObstruction_of_grid

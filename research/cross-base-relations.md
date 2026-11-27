@@ -18,7 +18,7 @@ Suppose m < b−1. If B is positive, choose an aligned run of ones long enough t
 
 ## A stronger test using residues of the coefficient
 
-On paper, a relation also forces a positive a < m for which **every** least nonnegative residue
+Lean proves that a relation also forces a positive a < m for which **every** least nonnegative residue
 
 $$
  r_j=(b^j a\bmod m)\quad\text{satisfies}\quad (b-1)r_j\le m.
@@ -26,7 +26,7 @@ $$
 
 To derive this, take a sequence of aligned runs with lengths tending to infinity. Use ones for B > 0 and zeros for B < 0. In either case mYℓ approaches a positive integer from below, because the positive quantity B(1−Xᵢ) or −BXᵢ tends to zero and adding it to mYℓ gives an integer. The candidate integers lie in a bounded finite set, so one occurs along a subsequence. Its limit a satisfies 1 ≤ a ≤ m/(b−1) < m. For any fixed j, the first j sparse digits along a further subsequence give a single base-b prefix P. Then bʲYℓ = P+Yℓ₊ⱼ, and passing to the limit gives 0 ≤ bʲa−mP ≤ m/(b−1). This interval lies in [0,m), which identifies the integer as rⱼ. The further subsequence may depend on j; the value of a was fixed first. Since m is odd, b is invertible modulo m and all these residues are positive.
 
-Consequently, if m divides 2ᵗ−1 then k divides t. Indeed, write t = kq+s with 0 ≤ s < k. For each j we have 2ˢrⱼ₊q ≡ rⱼ modulo m. If s > 0 then 2ˢrⱼ₊q ≤ 2ˢm/(b−1) < m. The congruence is therefore an equality of positive integers. It makes rⱼ₊q strictly smaller than rⱼ for every j, which is impossible. For k = 2 this excludes every odd m dividing a Mersenne number 2ᵗ−1 with odd t, however large m is. The full residue test can be stronger: for m = 5 the only possible a is 1, and the next residue is 4, exceeding 5/3. For m = 3 the orbit 1,1,… passes the test. Passing gives a necessary condition only. The analytic transfer to the residue test and the resulting period obstruction are formalization targets.
+Consequently, if m divides 2ᵗ−1 then k divides t. Indeed, write t = kq+s with 0 ≤ s < k. For each j we have 2ˢrⱼ₊q ≡ rⱼ modulo m. If s > 0 then 2ˢrⱼ₊q ≤ 2ˢm/(b−1) < m. The congruence is therefore an equality of positive integers. It makes rⱼ₊q strictly smaller than rⱼ for every j, which is impossible. For k = 2 this excludes every odd m dividing a Mersenne number 2ᵗ−1 with odd t, however large m is. The full residue test excludes more coefficients. For m = 5 the only possible a is 1, and the next residue is 4, exceeding 5/3. For m = 3 the orbit 1,1,… passes the test. Passing gives a necessary condition only. The Lean proof uses the integer gap between successive candidates to check a finite prefix of the orbit to any requested precision. Since the same finite set of numerators is available at each precision, a single numerator works at every depth. The separately compiled 4.33 theorem proves the entire criterion for the actual prime digits. For the strongest test, first clear denominators and divide the coefficients of the relation by their common divisor. [Residue test, period obstruction and base-four example](external/CrossBaseRelations.lean)
 
 ## A complexity test for rational independence
 
