@@ -22,7 +22,8 @@ theorem Bilateral.mem_closure {s : Set ℝ} {x : ℝ} (h : Bilateral s x) : x �
   obtain ⟨y, hy, hxy, hyx⟩ := (h e he).1
   exact ⟨y, hy, by rw [Real.dist_eq, abs_of_pos (sub_pos.mpr hyx)]; linarith⟩
 
-private theorem signed_tail_eq {d : ℕ → ℕ} {k : ℕ} {r : ℚ} {s : ℤ}
+/-- A signed relation gives an exact circle congruence after removing aligned prefixes. -/
+theorem signed_tail_eq {d : ℕ → ℕ} {k : ℕ} {r : ℚ} {s : ℤ}
     (hd : ∀ j, d j ≤ 1) (hb : 2 ≤ 2 ^ k)
     (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0) (n : ℕ) :
     IntCongr (binaryTail d (k * n))

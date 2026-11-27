@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
+import research.CrossBaseOddSlopes
 import research.CrossBaseBoundarySlopes
 import research.external.CrossBaseRunGrowth
 import research.CrossBaseIrrationality
@@ -81,6 +82,30 @@ theorem irrational_three_mul_digitSeries_fourth :
   simpa only [show (2 : ℂ) ^ 2 = 4 by norm_num, show (2 : ℝ) ^ 2 - 1 = 3 by norm_num]
     using irrational_fullWidth_mul_digitSeries_inv_pow (k := 2) (by decide)
 
+/-- For the original odd primes, both signs of every odd integer multiplier yield
+irrational combinations with the sparse generating series. -/
+theorem irrational_odd_mul_digitSeries_inv_pow {k m : ℕ} (hk : 2 ≤ k) (hm : Odd m) :
+    Irrational (Real.rokickiConstant + m * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) ∧
+      Irrational (Real.rokickiConstant - m * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) := by
+  have he := digitSeries_inv_natCast (2 ^ k)
+  push_cast at he
+  rw [he, Complex.ofReal_re]
+  have h := CrossBase.oddSlopeIrrationality_proof Real.rokickiDigit k m hk hm Real.rokickiDigit_le_one
+    rokickiDigit_mean_and_zero_runs.2
+    (1 / 2) (by norm_num) rokickiDigit_mean_and_zero_runs.1
+  simpa only [binaryTail_zero, expansionTail_zero, Real.rokickiConstant, Real.rokickiConstantBase]
+    using h
+
+/-- The positive and negative combinations at multiplier five both exceed one full
+turn of the signed sparse reading interval. -/
+theorem irrational_five_mul_digitSeries_fourth :
+    Irrational (Real.rokickiConstant + 5 * (digitSeries (4 : ℂ)⁻¹).re) ∧
+      Irrational (Real.rokickiConstant - 5 * (digitSeries (4 : ℂ)⁻¹).re) := by
+  simpa only [show (2 : ℂ) ^ 2 = 4 by norm_num, Nat.cast_ofNat]
+    using irrational_odd_mul_digitSeries_inv_pow (k := 2) (m := 5) (by decide) (by decide)
+
+#print axioms irrational_odd_mul_digitSeries_inv_pow
+#print axioms irrational_five_mul_digitSeries_fourth
 #print axioms irrational_fullWidth_mul_digitSeries_inv_pow
 #print axioms irrational_three_mul_digitSeries_fourth
 #print axioms irrational_signed_power_mul_digitSeries_inv_pow

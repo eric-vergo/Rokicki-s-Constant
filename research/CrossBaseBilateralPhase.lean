@@ -88,7 +88,8 @@ theorem bilateral_phase_refinement {d : ℕ → ℕ} {H N k : ℕ} {x : ℝ}
 theorem bilateralPhaseRefinement_proof : bilateralPhaseRefinement :=
   fun _ _ _ _ hd hx hb ↦ bilateral_phase_refinement (by decide) hd hx hb
 
-private theorem exists_aligned_run {d : ℕ → ℕ} {c H : ℕ}
+/-- Long constant runs can start on any prescribed grid of multiples after any cutoff. -/
+theorem exists_aligned_run {d : ℕ → ℕ} {c H : ℕ}
     (hr : ∀ L, ∃ i, ∀ j < L, d (i + j) = c) (hH : 0 < H) (N L : ℕ) :
     ∃ i ≥ N, H ∣ i ∧ ∀ j < L, d (i + j) = c := by
   obtain ⟨i, hi, h⟩ := (frequently_forall_lt_of_forall_exists

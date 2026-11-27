@@ -20,7 +20,17 @@ Put b = 2ᵏ and m = b−1. The interval of possible signed sparse readings has 
 
 Let N be the least positive common grid period of the state set, so multiplication by 2ᴺ−1 makes every state integral. For an interior edge the normalized sparse value (b−1)Y is on this same grid. Its binary expansion repeats each original digit k times. A nonconstant periodic stretched word has a transition, and every transition in it occurs at a block boundary. Hence k divides N and the original word has period N/k. If c were nonintegral, the edge into zero would be interior, forcing k to divide N. Surjectivity would put every predecessor on the grid of period N/k, including the exceptional predecessor zero. This contradicts minimality of N. Thus the phase is integral and the intercept is dyadic. The prime-digit mean and long zero runs then rule out each sign of this dyadic intercept. [Digit repetition and period descent](CrossBaseRepeatedDigits.lean) · [Prime obstructions](CrossBaseBoundaryPrimes.lean)
 
-Other odd multipliers remain open in general, including the combinations ρ ± 5F(1/4). Multiples of 2ᵏ−1 by powers of two can be studied by shifting or padding. For positive residual exponent r < k−1, the first k repeated digits place (b−1)Y in [0,1/b] or [1−1/b,1]. Translating the upper interval after multiplication by 2ʳ gives a single interval of width 2ʳ⁺¹/b < 1 around zero. A proof along these lines would also need period descent for a stretched word with its first r digits removed.
+Multiples of 2ᵏ−1 by powers of two can be studied by shifting or padding. For positive residual exponent r < k−1, the first k repeated digits place (b−1)Y in [0,1/b] or [1−1/b,1]. Translating the upper interval after multiplication by 2ʳ gives a single interval of width 2ʳ⁺¹/b < 1 around zero. A proof along these lines would also need period descent for a stretched word with its first r digits removed.
+
+## Odd coefficients of arbitrary size
+
+For every k ≥ 2 and positive odd integer m, both ρ + mF(2⁻ᵏ) and ρ − mF(2⁻ᵏ) are irrational. At base four this includes ρ ± 5F(1/4). More generally the digits may be any zero-one sequence with arbitrarily long zero runs and a positive limiting mean. The mean ensures a one occurs after every cutoff. No run of consecutive ones is required. [Generic odd slopes](CrossBaseOddSlopes.lean) · [Prime statements](external/CrossBaseIrrationality.lean)
+
+Choose a phase period H so that m divides M = 2ᴴ−1. States record a point on the M-grid and one side from which actual binary tails approach it, on indices divisible by Hkʲ at every depth j. Each side of a point in a bounded affine interval, translated modulo one, has a single lift that works at every depth: the possible integer translates form a finite set, so one translate recurs along arbitrarily deep and close approximations. Uniqueness of the lift is unnecessary. The sparse predecessor lies on the grid of denominator mM. The modular orbit bound below proves that its digits have period H. Reading that word in binary supplies a predecessor on the original M-grid. At the endpoints genuine one-sided approach distinguishes zero from one. [Common one-sided lift](CrossBaseOneSidedLift.lean) · [Enlarged grid coding](CrossBaseWideCoding.lean) · [Wide predecessors](CrossBaseWidePredecessor.lean)
+
+Each predecessor determines its target, including its side. Finite surjectivity gives a cycle that returns to the zero word. A sufficiently long actual zero run at an H-aligned start follows the cycle with prefix agreement increasing from C+kᵗ to C+kᵗ⁺¹ as the start index is multiplied by k. Indeed sparse readings of words with L equal initial digits differ by at most b⁻ᴸ. Away from the endpoints the binary M-grid supplies the necessary separation from each binary digit boundary. At zero or one the prescribed side determines the correct representative. On every return to zero, all digits in a block of length at least kᵗ are zero. Positive limiting mean forces a one in such blocks for large t. [Finite return](CrossBaseWideCycle.lean) · [Quantitative transport and density contradiction](CrossBaseCycleGrowth.lean)
+
+The remaining signed dyadic cases have multiplier m·2ᵛ with m odd and v an arbitrary integer. Removing or prepending finite prefixes changes v by a multiple of k−1. For 0 ≤ u < k−1, use a grid of denominator 2M. Removing one sparse digit clears 2ᵘ⁺¹ from its enlarged denominator. This suggests a one-digit transient before a periodic word, with the additional interior binary boundary at one half. At that boundary the two sides give .1000… or .0111…, respectively.
 
 ## General dyadic coefficients on paper
 
@@ -86,7 +96,9 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseSparseCoding CrossBaseIrrationality CrossBaseShiftedSlopes \
     CrossBaseDeepPredecessor CrossBaseTransientCoding CrossBasePowerSlopes \
     CrossBaseRunGrowthTargets CrossBaseBoundaryPrimes CrossBaseFullWidth \
-    CrossBaseRepeatedDigits CrossBaseBoundarySlopes; do
+    CrossBaseRepeatedDigits CrossBaseBoundarySlopes CrossBaseRunGrowth \
+    CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
+    CrossBaseCycleGrowth CrossBaseWideCycle CrossBaseOddSlopes; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done

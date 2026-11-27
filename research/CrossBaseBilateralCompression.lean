@@ -76,7 +76,8 @@ theorem binaryTail_lt_of_sparseTail_lt {b : ℕ} (hb : 3 ≤ b) {f g : ℕ → �
   · exact False.elim (h.asymm (tail_order_of_first_diff hb hg hf hint.symm
       (fun i hi ↦ (heq i hi).symm) hgf).1)
 
-private theorem binaryTail_close_of_sparseTail_close {b : ℕ} (hb : 3 ≤ b) {f g : ℕ → ℕ}
+/-- Sparse tails close at scale `b ^ (-L)` have binary readings within `2 ^ (-L)`. -/
+theorem binaryTail_close_of_sparseTail_close {b : ℕ} (hb : 3 ≤ b) {f g : ℕ → ℕ}
     (hf : ∀ j, f j ≤ 1) (hg : ∀ j, g j ≤ 1) (L n : ℕ)
     (h : |expansionTail b f n - expansionTail b g n| < (2 * (b : ℝ) ^ L)⁻¹) :
     |binaryTail f n - binaryTail g n| ≤ ((2 : ℝ) ^ L)⁻¹ := by
