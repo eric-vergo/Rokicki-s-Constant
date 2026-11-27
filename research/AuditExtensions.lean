@@ -6,6 +6,7 @@ import RokickiConstant
 import RokickiConstantPNT.Automatic
 import RokickiConstantPNT.CoordinateSize
 import RokickiConstantPNT.Errors
+import RokickiConstantPNT.LeastNonresidue
 import RokickiConstantPNT.OddPeriodApproximation
 import Lean.Util.CollectAxioms
 
@@ -201,3 +202,11 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.isSquare_prime_iff
 #audit_research RokickiConstant.card_filter_isSquare_iff
 #audit_research RokickiConstant.tendsto_card_filter_div_card_of_atoms
+
+#audit_research RokickiConstant.PNT.hasPrimeDensity_signs
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidueIndex
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidue
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidue_threshold
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidue_binaryTail
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidue_mod_four
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidue_testBit

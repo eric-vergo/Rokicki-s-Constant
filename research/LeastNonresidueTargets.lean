@@ -2,15 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import RokickiConstantPNT.DigitDensity
-import RokickiConstant.General.BitCoordinates
-import RokickiConstant.General.LeastNonresidue
-import Mathlib.Data.ZMod.QuotientRing
+import RokickiConstantPNT.LeastNonresidue
 
 /-! # Target statements for the distribution of the least quadratic nonresidue
 
 The prime ranks in `atomLaw` start at zero, so the weight of rank `t` is `2⁻⁽ᵗ⁺¹⁾`.
-These propositions specify what the density proofs must establish. -/
+The proofs below check the density theorems against these propositions. -/
 
 open Filter Finset
 open scoped Topology
@@ -59,5 +56,64 @@ def tailDensity : Prop := ∀ N : ℕ,
   let cutoff := if N = 0 then 2 else oddPrime (N - 1)
   Tendsto (fun X ↦ (count (fun r ↦ cutoff < r ∧ r % 4 = 3) X : ℝ) / count (cutoff < ·) X)
     atTop (𝓝 (binaryTail Real.rokickiDigit N))
+
+open PNT
+
+private theorem count_eq_primeCount (A : ℕ → Prop) (X : ℕ) :
+    count A X = primeCount (fun p ↦ 2 < p ∧ A (leastNonresidue p)) X := by
+  classical
+  apply congrArg Finset.card
+  ext p
+  simp [leastNonresidue]
+
+/-- The fixed-rank density concerns the value of the actual least nonsquare. -/
+theorem atomLaw_proof : atomLaw := by
+  intro t
+  refine (tendsto_leastNonresidueIndex t).congr fun X ↦ ?_
+  simp only [count_eq_primeCount, and_true]
+  congr 2
+  apply primeCount_congr
+  intro p hp
+  refine and_congr_right fun h₂ ↦ ?_
+  let : Fact p.Prime := ⟨hp⟩
+  exact (leastNonresidueIndex_eq_iff (by omega) t).trans
+    (leastNonresidue_eq_nth_iff (by omega) t).symm
+
+/-- The eligible-prime law for any fixed set of odd-prime values. -/
+theorem conditionalLaw_proof (A : ℕ → Prop) [DecidablePred A] : conditionalLaw A := by
+  have h := tendsto_leastNonresidue_threshold 0 A
+  unfold conditionalLaw
+  simp only [count_eq_primeCount, Nat.nth_prime_zero_eq_two, Nat.add_zero] at h ⊢
+  convert h using 2
+  apply tsum_congr
+  intro k
+  change (if A (oddPrime k) then 1 else 0 : ℝ) / 2 ^ (k + 1) =
+    (if A (oddPrime k) then (1 / 2 : ℝ) ^ (k + 1) else 0)
+  split_ifs <;> simp
+
+/-- The proportion in the original staged statement tends to Rokicki's constant. -/
+theorem originalDensity_proof : originalDensity := by
+  refine tendsto_leastNonresidue_mod_four.congr fun X ↦ ?_
+  simp only [count_eq_primeCount]
+  congr 2
+  apply primeCount_congr
+  intro p _
+  refine and_congr_right fun _ ↦ ⟨And.right, fun h ↦ ⟨?_, h⟩⟩
+  change RokickiConstant.leastNonresidue p % 4 = 3 at h
+  omega
+
+/-- All prime-bit coordinates, including the units bit, are conditional densities. -/
+theorem bitDensity_proof : bitDensity := by
+  intro j
+  simpa only [count_eq_primeCount] using tendsto_leastNonresidue_testBit j
+
+/-- At cutoff zero the excluded prime is two, and each later cutoff is the specified odd prime. -/
+theorem tailDensity_proof : tailDensity := by
+  intro N
+  cases N with
+  | zero => simpa only [ite_true, Nat.nth_prime_zero_eq_two, count_eq_primeCount] using
+      tendsto_leastNonresidue_binaryTail 0
+  | succ n => simpa only [Nat.succ_ne_zero, ite_false, Nat.add_one_sub_one, count_eq_primeCount,
+      oddPrime] using tendsto_leastNonresidue_binaryTail (n + 1)
 
 end RokickiConstant.LeastNonresidueTargets
