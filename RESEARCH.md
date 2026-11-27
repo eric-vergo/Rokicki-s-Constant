@@ -32,3 +32,5 @@ The [magnitude and phase plot](research/figures/digit-series.png) samples the op
 4. For the quartic character modulo five with χ(2) = i, the consecutive primes 181 and 191 both have value 1, while 337 and 347 both have value i. The partial sum increases by 2 over the first pair and by 2i over the second. For runs of length L these increments become L and Li. A single slope cannot agree with both to bounded error as L grows.
 
 5. All eight three-bit words occur. In lexicographic order their first primes are 89, 13, 29, 5, 11, 3, 7 and 199. For example, 89, 97 and 101 give 000, while 199, 211 and 223 give 111. This checks p(3) = 8 by hand.
+
+6. Start at 1/7 and repeatedly double, keeping the fractional part. The three values 1/7, 2/7 and 4/7 have mean 1/3. The cycle starting at 3/7 has mean 2/3. Neither cycle can shadow the binary tail of ρ for a window proportional to N arbitrarily far out, since the mean of those tails tends to 1/2. [Odd-period proof](RokickiConstantPNT/OddPeriodApproximation.lean)

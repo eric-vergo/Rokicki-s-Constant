@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI Codex
 import RokickiConstant
 import RokickiConstantPNT.Automatic
 import RokickiConstantPNT.Errors
+import RokickiConstantPNT.OddPeriodApproximation
 import Lean.Util.CollectAxioms
 
 /-! # Axiom checks for research results on Lean 4.36 -/
@@ -85,3 +86,8 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.ShiuHypothesis.primeBlockComplexity_add_two_le
 #audit_research RokickiConstant.ShiuHypothesis.two_mul_le_primeBlockComplexity
 #audit_research RokickiConstant.ShiuHypothesis.tendsto_primeBlockComplexity_sub_two_mul
+
+#audit_research RokickiConstant.PNT.tendsto_fract_two_pow_mul_rokickiConstant_mean
+#audit_research RokickiConstant.PNT.eventually_lt_abs_rokickiConstant_sub_div_mul_two_pow
+#audit_research RokickiConstant.PNT.tendsto_abs_rokickiConstant_sub_round_div_mul_two_pow_rpow_inv
+#audit_research RokickiConstant.PNT.eventually_lt_abs_rokickiConstant_sub_div_seven_mul_two_pow
