@@ -359,6 +359,11 @@ The digit of each orbit sum at a unit is an integer. First sum over the subgroup
 
 For h = 5, powers four and three are respectively the complex conjugates of powers one and two. Thus 2 Re(Zχ + Zχ²) is irrational. For the character modulo 11 above its orbit digit is 4 at ±1 and −1 at every other unit. The first twelve coprime primes give the base-two partial sum −4015/4096. The order-five character induced modulo 22 takes zero at 2, so the prime enumeration now skips 2 as well as 11. The corresponding twelve-term sum is −1965/2048. The unconditional declarations are `External.characterOrbitRank`, `External.irrational_re_characterOrbitReading`, and `External.irrational_two_mul_re_character_add_square` in `research/external/CharacterOrbitRank.lean`.
 
+For the whole modulus, index the readings by cyclic subgroups of the full character group. For each subgroup sum Zχ over precisely its generators. This yields one rationally independent real number per subgroup, with integer digit weights on every unit. The trivial subgroup contributes 1/(b−1). Two subgroups of the same order contribute distinct independent readings. The closed declarations are `External.characterGeneratorRank` and `External.characterGeneratorRank_sixteen`.
+
+Modulo 16 the full dual is isomorphic to the unit group C₂ × C₄, so the eight characters split into six generator sets. To check the count using units, these are {1}, {7}, {9}, {15}, {3,11}, {5,13}. Raising members of each pair to the third power exchanges them. The two order-four subgroups contain different pairs of generators and both contain the involution 9. The identification of the dual with the units is noncanonical; the subgroup count and the six-term independence statement hold for the character group itself.
+
+
 
 
 For a hand check at b = 2, take the character modulo five sending 2 to i. The first eight primes coprime to five are 2, 3, 7, 11, 13, 17, 19 and 23. Their partial sum is 7/128 + (91/256)i. For modulus seven, let ζ = (1+i√3)/2 and send 3 to ζ. Now the first eight primes are 2, 3, 5, 11, 13, 17, 19 and 23. Their partial sum is (−103 + 147ζ)/256, using ζ² = ζ−1. In each case the omitted terms have total magnitude at most 1/256.

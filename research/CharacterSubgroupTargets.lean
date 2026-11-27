@@ -10,7 +10,8 @@ import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 namespace RokickiConstant
 
 /-- The cyclic subgroups of the group of all complex Dirichlet characters of a fixed modulus. -/
-noncomputable abbrev CharacterCyclicSubgroup (q : ℕ) := Set.range (@Subgroup.zpowers (DirichletCharacter ℂ q) _)
+noncomputable abbrev CharacterCyclicSubgroup (q : ℕ) :=
+  Set.range (@Subgroup.zpowers (DirichletCharacter ℂ q) _)
 
 /-- The sum of the prime readings of precisely the generators of a cyclic character subgroup. -/
 noncomputable def characterGeneratorReading {q : ℕ} [NeZero q] (b : ℕ)
