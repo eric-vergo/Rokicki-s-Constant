@@ -177,6 +177,14 @@ Consequently Dₙ(q)^(1/n) → 1/2. Any fixed even factor reduces to this case b
 
 **Converting a word to a rational-approximation bound.** Choose L with 2⁻ᴸ ≤ 1/(2q). If q does not divide a, the fractional part of 2ˢa/q lies between 1/q and 1−1/q because q is odd. At the start of the zero word the fractional part of 2ⁿ⁺ˢρ lies between 0 and 2⁻ᴸ. Their distance modulo one is at least 1/(2q). Dividing by 2ⁿ⁺ˢ gives the lower bound. If q divides a, the candidate is dyadic. A zero and a one among the next n^(7/12+ε) bits bound the distances to both dyadic endpoints from below; choose a smaller exponent slack to absorb the fixed bit offsets. The upper bound comes from rounding to the nearest lattice point. The formal targets are the elementary rational-grid implication and the short-interval prime-word input. The latter is stronger than existence of arbitrarily long runs somewhere in the sequence.
 
+#### An infinite family accessible from digit density alone
+
+If q divides 2ᵐ−1 for an odd positive m, the limit Dₙ(q)^(1/n) → 1/2 has an elementary proof from the established density 1/2 alone. This includes q = 7, 31 and 127. The oddness is a condition on the period m. For instance, 1/3 has repeating word 01 of even length, whose density is exactly 1/2.
+
+Fix 0 < c < ε and take M = ⌊cn⌋. If |ρ − a/(q·2ⁿ)| < 2^(−(1+ε)n), then |2ⁿρ − a/q| < 1/(q·2ᴹ) for all sufficiently large n. For q not dividing a, the rational a/q is at distance at least 1/(q·2ᴹ) from every point of the lattice 2⁻ᴹℤ. Thus the next M binary digits of ρ agree with the first M fractional digits of a/q. The fractional part of a/q is an integer multiple of 1/(2ᵐ−1), so its expansion repeats an m-bit word, including leading zeros. If the word has h ones, |h/m − 1/2| ≥ 1/(2m). The M digits have hM/m + O(m) ones, uniformly in a. Meanwhile the number of ones from position n+1 through n+M is M/2 + o(n) by subtracting the two prefix counts. Since M/n → c, these estimates contradict each other. For q dividing a, the checked dyadic theorem already gives the lower bound. Nearest-integer rounding gives the matching exponential upper bound for every n.
+
+The same argument applies separately to any rational whose reduced repeating binary word has mean different from 1/2. The uniform grid statement requires control of every numerator. The current Lean theorem covers q = 1. A next formal target is the grid statement for q dividing 2ᵐ−1 with m odd, using only digit density and the existing digit decoder.
+
 ## 5. Where progress is possible
 
 Ranked by plausibility.
