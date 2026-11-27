@@ -1,5 +1,5 @@
 # Released under Apache 2.0 license as described in the file LICENSE.
-# Authors: Eric Vergo, Claude (Anthropic)
+# Authors: Eric Vergo, Claude (Anthropic), OpenAI Codex
 #
 # Check this project's prime-run classification in the same Lean kernel as the public
 # bounded-span theorem `MaynardBFT.consecutive_primes` (plby/lean-proofs, Lean v4.33.0).
@@ -10,7 +10,8 @@
 # project's portable modules, against the upstream `.olean` files, and writes its own `.olean`
 # files to `.lake/shiu-check/adapter/build`.
 #
-# Pass --with-christol to build the finite-field theorem from pinned original sources.
+# Pass --with-christol to check the finite-field and characteristic-zero theorems.
+# The optional Christol source helper retrieves the 16 pinned files if absent from its cache.
 # Usage: bash research/external/check-shiu.sh [--with-christol]
 set -u
 
@@ -128,4 +129,6 @@ if [ "${1-}" = "--with-christol" ]; then
   export LEAN_PATH
   python3 -B research/external/build-christol.py || exit 1
   audit_adapter Christol 3 || exit 1
+  compile RokickiConstant/General/ReductionModP.lean || exit 1
+  audit_adapter CharacteristicZero 5 || exit 1
 fi

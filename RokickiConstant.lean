@@ -31,6 +31,7 @@ import RokickiConstant.General.Oscillation
 import RokickiConstant.General.PrimeRuns
 import RokickiConstant.General.PrimeWords
 import RokickiConstant.General.Quartic
+import RokickiConstant.General.ReductionModP
 import RokickiConstant.General.ResidueConstant
 import RokickiConstant.General.ResidueRuns
 import RokickiConstant.General.RunDiscrepancy

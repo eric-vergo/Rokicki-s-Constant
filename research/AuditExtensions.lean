@@ -103,3 +103,10 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.grid_bound_of_word
 #audit_research RokickiConstant.grid_bound_of_nearby_word
 #audit_research RokickiConstant.tendsto_grid_error_rpow_of_nearby_words
+
+#audit_research RokickiConstant.linearIndependent_map_of_zmod
+#audit_research RokickiConstant.linearIndependent_ratFunc_of_zmod
+#audit_research RokickiConstant.transcendental_ratFunc_of_zmod
+#audit_research RokickiConstant.expand_prime_pow_eq_pow
+#audit_research RokickiConstant.linearIndependent_expand_of_zmod
+#audit_research RokickiConstant.eq_zero_of_mahler_of_zmod
