@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import research.external.Shiu
-import research.CharacterCoordinateRank
+import research.CharacterCyclotomicRestriction
 
 /-! # Unconditional rational coordinate rank of a prime character series -/
 
@@ -34,8 +34,18 @@ theorem exists_characterCoordinateRank_five_mod_eleven [Finite ι]
     (IsCyclotomicExtension.zeta_spec 5 ℚ K)
   exact ⟨χ, hχ, characterCoordinateRank χ (by decide : 1 < 5) hχ e hb⟩
 
+/-- The coordinate theorem for a complex character of any conductor, in the embedded
+cyclotomic field. The restricted character agrees at every residue, including nonunits. -/
+theorem exists_complexCharacterCoordinateRank (χ : DirichletCharacter ℂ q)
+    (hh : 1 < h) (hχ : orderOf χ = h) (hb : 2 ≤ b) [Finite ι]
+    (e : Module.Basis ι ℚ (complexCharacterField h)) :
+    ∃ ψ : DirichletCharacter (complexCharacterField h) q,
+      (∀ x, (ψ x : ℂ) = χ x) ∧ orderOf ψ = h ∧ CharacterCoordinateRank e ψ b :=
+  (shiuHypothesis (Nat.pos_of_neZero q)).exists_complexCharacterCoordinateRank χ hh hχ hb e
+
 end RokickiConstant.External
 
 #print axioms RokickiConstant.External.characterCoordinateRank
 #print axioms RokickiConstant.External.character_range_coprimePrime_eq_roots
 #print axioms RokickiConstant.External.exists_characterCoordinateRank_five_mod_eleven
+#print axioms RokickiConstant.External.exists_complexCharacterCoordinateRank
