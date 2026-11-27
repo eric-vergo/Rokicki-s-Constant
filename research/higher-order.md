@@ -351,6 +351,15 @@ The Lean declarations are `External.characterCoordinateRank`, `card_characterCoo
 
 For a hand check beyond the quartic case, 2 generates the units modulo 11. Send 2 to a primitive fifth root ζ and take the basis 1, ζ, ζ², ζ³. The first eight coprime primes are 2, 3, 5, 7, 13, 17, 19, 23. Their exponents of ζ are 1, 3, 4, 2, 1, 4, 3, 0. Stream i for 0 ≤ i ≤ 3 places +1 at exponents i, −1 at exponent 4, and zero elsewhere. Substituting ζ⁴ = −1−ζ−ζ²−ζ³ gives the four base-two partial sums (−35, 100, −20, 30)/256. Each omitted coordinate tail has absolute value at most 1/256. The exact-order existence and rank statement is `External.exists_characterCoordinateRank_five_mod_eleven`.
 
+#### Sums of actual complex character readings
+
+Write Zψ for the complex series with digit ψ(pₙ) and weight b⁻⁽ⁿ⁺¹⁾. For a complex character χ of order h and each divisor e of h, sum Zχʲ over 0 ≤ j < h with χʲ of exact order e. These τ(h) orbit sums are real and linearly independent over ℚ. The e = 1 sum is 1/(b−1), so it can be replaced by 1. Every other sum is irrational. For h = 8 the orders are 1, 2, 4, 8 and the corresponding exponent sets are {0}, {4}, {2,6}, {1,3,5,7}.
+
+The digit of each orbit sum at a unit is an integer. First sum over the subgroup of powers killed by exponent e. A nontrivial evaluation character sums to zero there and a trivial one sums to the subgroup size. Subtract the sums for proper divisors to recover the exact-order contribution. A rational relation among readings then gives a vanishing rational coefficient on each unit class. Distinct characters are independent as functions on the units, forcing every orbit coefficient to vanish.
+
+For h = 5, powers four and three are respectively the complex conjugates of powers one and two. Thus 2 Re(Zχ + Zχ²) is irrational. For the character modulo 11 above its orbit digit is 4 at ±1 and −1 at every other unit. The first twelve coprime primes give the base-two partial sum −4015/4096. The order-five character induced modulo 22 takes zero at 2, so the prime enumeration now skips 2 as well as 11. The corresponding twelve-term sum is −1965/2048. The unconditional declarations are `External.characterOrbitRank`, `External.irrational_re_characterOrbitReading`, and `External.irrational_two_mul_re_character_add_square` in `research/external/CharacterOrbitRank.lean`.
+
+
 
 For a hand check at b = 2, take the character modulo five sending 2 to i. The first eight primes coprime to five are 2, 3, 7, 11, 13, 17, 19 and 23. Their partial sum is 7/128 + (91/256)i. For modulus seven, let ζ = (1+i√3)/2 and send 3 to ζ. Now the first eight primes are 2, 3, 5, 11, 13, 17, 19 and 23. Their partial sum is (−103 + 147ζ)/256, using ζ² = ζ−1. In each case the omitted terms have total magnitude at most 1/256.
 
