@@ -289,3 +289,23 @@ Let K be any field. Write Fₐ(X) = ∑ₙ₌₁^∞ [sₙ ≡ a (mod q)]Xⁿ fo
 To see this, suppose H = ∑ₐ≠ᵤ Pₐ(X)Fₐ(X) is rational for a nonzero polynomial coefficient family, after clearing denominators. Divide all the Pₐ by the largest common power of X−1. The resulting H is still rational and Pᵥ(1) ≠ 0 for some class v. Put D = max deg Pₐ over the nonzero entries. Within a run of class c, after skipping the first D indices, the coefficient of H is 0 for c = u and equals P𝚌(1) for c ≠ u. Hence H has arbitrarily long zero runs arbitrarily far out and nonzero coefficients arbitrarily far out. A rational power series with denominator nonzero at zero satisfies a fixed linear recurrence after the numerator ends. A zero block of length at least the denominator degree (and at least one) then forces every subsequent coefficient to vanish. This contradicts the nonzero blocks from v. A rational power series always admits such a denominator by canceling any common power of X. Finally, eliminating Fᵤ using the displayed geometric sum gives the assertion for the full family.
 
 Over ℂ the same statement for character series follows by the invertible character table of the finite group of units. The series of the principal character is X/(1−X). The constant 1 together with all the nonprincipal character series is linearly independent over ℂ(X). In particular, for the quartic character modulo five, the series of the real and imaginary parts of its coefficients and the constant 1 are linearly independent over ℂ(X). The argument concerns formal series; evaluation at a specified real argument needs its own proof.
+
+## Bias coefficients for even characters of prime modulus
+
+Let p be prime, φ = p−1 and λ = log(2π/p). For a Dirichlet character with χ(−1) = 1, every fiber A of χ on the reduced classes satisfies −A = A. Consider the coefficients c₁ and c₂ in the conjectural Lemke Oliver–Soundararajan expansion for two consecutive prime residues. For any two such fibers A and B,
+
+    ∑_{a ∈ A, b ∈ B} c₂(a,b) = λ (|A||B| − φ |A ∩ B|)/2
+                              = λ ∑_{a ∈ A, b ∈ B} c₁(a,b).
+
+The paper gives c₂(a,a) = (1−φ)λ/2 for prime modulus and c₂(a,b)+c₂(b,a) = λ for distinct residues. Its reversal symmetry gives c₂(−a,−b) = c₂(b,a). Replacing both indices by their negatives on A × B therefore preserves the sum and interchanges the arguments. Averaging the two versions gives the formula. Lean checks the finite sum and the sign invariance of even character fibers, with the three identities on c₂ as explicit premises. The asymptotic prediction for observed primes is conjectural. [Lemke Oliver and Soundararajan, Main Conjecture and equations (1.1)–(1.2)](https://arxiv.org/pdf/1603.03720) · [Lean coefficient identity](../RokickiConstant/General/CharacterBias.lean)
+
+For the quadratic character modulo five, both fibers have two elements. Dividing by φ² = 16 gives a c₂ coefficient of −λ/8 for each repeat cell and +λ/8 for each switch cell. The quartic character with χ(2) = i has χ(−1) = −1, so its individual fibers distinguish signs.
+
+### Longer character words
+
+There is a further deduction on paper from the same Main Conjecture. Let the image of the even character have t elements. Each value in the image has exactly φ/t preimages. Fix a word of r ≥ 2 values in the image and let Eⱼ count the pairs of equal entries exactly j positions apart. Relative to the uniform word share t^(−r), the conjectured coefficients are
+
+    C₁ = ((r−1) − t E₁)/2,
+    C₂ = λ C₁ + (1/2) ∑_{j=2}^{r−1} ((r−j) − t Eⱼ)/(j−1).
+
+To see this, average the formula in the paper over all residue words lifting the character word with equal weight. For each adjacent pair, the calculation above gives λ times its first-order coefficient. At a larger lag, two residues coincide with conditional probability t/φ if their labels agree, and zero if the labels differ. Summing over starts and lags gives the second term. For the quadratic character modulo five the two length-three words with alternating and constant labels both have E₂ = 1. Their lag-two correction is −1/2 in each case, despite their opposite adjacent biases. The formalization target is the finite lift-count identity for every word length.

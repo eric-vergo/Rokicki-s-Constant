@@ -112,3 +112,6 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.eq_zero_of_mahler_of_zmod
 #audit_research RokickiConstant.linearIndependent_dilation_monomials_of_zmod
 #audit_research RokickiConstant.linearIndependent_mixed_powers_of_zmod
+
+#audit_research RokickiConstant.sum_bias_of_invariant_classes
+#audit_research RokickiConstant.sum_even_character_bias
