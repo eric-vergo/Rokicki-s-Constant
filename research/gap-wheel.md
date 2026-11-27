@@ -126,3 +126,5 @@ done
 python3 -I -B research/check-gap-tails.py --primorial
 python3 -I -B research/check-gap-tails.py --full
 ```
+
+For every fixed real B, the proportion of prime starts with Gₙ ≤ B tends to zero. The proof uses the fixed-progression prime number theorem and Euler’s divergence of prime reciprocals. It still permits infinitely many approaches to six from above. [Unconditional prime-start density](PrimeGapDensity.lean)
