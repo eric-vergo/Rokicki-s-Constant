@@ -12,7 +12,9 @@ open Filter Topology
 
 namespace RokickiConstant.CrossBase
 
-private theorem aligned_integer {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (he : ∀ j, e j ≤ 1) {k : ℕ} (hk : 2 ≤ k)
+/-- Clearing the dyadic denominator of an offset leaves an integral relation
+between the weighted binary and sparse tails. -/
+theorem aligned_integer {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (he : ∀ j, e j ≤ 1) {k : ℕ} (hk : 2 ≤ k)
     {b c : ℤ} {r : ℚ}
     (hr : (b : ℝ) * binaryTail d 0 = r + c * expansionTail (2 ^ k) e 0)
     {t Q : ℕ} (hQ : r.den = 2 ^ t * Q) {a : ℕ} (ht : t ≤ k * a) :
@@ -78,6 +80,36 @@ private theorem near_odd {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (he : ∀ j
   rw [pow_add]
   linear_combination (Q : ℝ) * B * hp - (2 : ℝ) ^ δ * hz
 
+/-- A vanishing perturbation of an odd grid along sparse tails gives an actual
+sparse word on that grid. The subsequence may approach from either side. -/
+theorem exists_sparse_of_near_odd {b : ℕ} (hb : 2 ≤ b) {e : ℕ → ℕ} (he : ∀ j, e j ≤ 1)
+    (a : ℕ → ℕ) {K : ℝ} {ε : ℕ → ℝ} (hzero : Tendsto ε atTop (𝓝 0))
+    (hnear : ∀ᶠ L in atTop, ∃ z : ℤ, Odd z ∧ K * expansionTail b e (a L) - ε L = z) :
+    ∃ w : ℕ → ℕ, (∀ j, w j ≤ 1) ∧ ∃ A : ℤ, Odd A ∧ K * expansionTail b w 0 = A := by
+  let Y (L : ℕ) := expansionTail b e (a L)
+  obtain ⟨y, _, φ, hφ, hy⟩ := isCompact_Icc.tendsto_subseq
+    (fun L ↦ expansionTail_mem_Icc hb (fun j ↦ (he j).trans_lt hb) (a L))
+  have hy' : Tendsto (Y ∘ φ) atTop (𝓝 y) := hy
+  have hclosure : y ∈ closure (expansionTail b e '' Set.univ) :=
+    mem_closure_of_tendsto hy' (Eventually.of_forall fun L ↦ ⟨a (φ L), Set.mem_univ _, rfl⟩)
+  obtain ⟨w, hw, hwy⟩ := exists_sparseWord_of_mem_closure hb he hclosure
+  let G (L : ℕ) := (K * Y L - ε L - 1) / 2
+  have hG : ∀ᶠ L in atTop, G L ∈ Set.range ((↑) : ℤ → ℝ) := by
+    filter_upwards [hnear] with L hL
+    obtain ⟨z, ⟨q, rfl⟩, hz⟩ := hL
+    refine ⟨q, ?_⟩
+    dsimp [G, Y]
+    push_cast at hz
+    linarith
+  have hlim : Tendsto (G ∘ φ) atTop (𝓝 ((K * y - 1) / 2)) := by
+    simpa [G, Function.comp_def] using
+      (((hy'.const_mul K).sub (hzero.comp hφ.tendsto_atTop)).sub_const 1).div_const 2
+  obtain ⟨q, hq⟩ := Real.isClosed_range_intCast.mem_of_tendsto hlim (hφ.tendsto_atTop hG)
+  refine ⟨w, hw, 2 * q + 1, ⟨q, rfl⟩, ?_⟩
+  rw [hwy]
+  push_cast
+  linarith
+
 /-- Long runs starting at a fixed residue produce a rational sparse word
 whose denominator has the exact dyadic exponent specified by that residue. -/
 theorem exists_sparse_odd_grid_of_runStart {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (he : ∀ j, e j ≤ 1)
@@ -107,47 +139,26 @@ theorem exists_sparse_odd_grid_of_runStart {d e : ℕ → ℕ} (hd : ∀ j, d j 
     have := hm L
     omega
   let ε (L : ℕ) := binaryTail d (m L) - d (m L)
-  let Y (L : ℕ) := expansionTail (2 ^ k) e (a L)
   have hzero : Tendsto ε atTop (𝓝 0) := by
     apply tendsto_zero_iff_norm_tendsto_zero.mpr
     apply squeeze_zero (fun _ ↦ abs_nonneg _) (fun L ↦ run_error hd (hrun L))
     simpa only [one_div, inv_pow] using
       (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : 0 ≤ (2 : ℝ)⁻¹) (by norm_num))
   have hb : 2 ≤ 2 ^ k := Nat.le_self_pow (by omega) _
-  obtain ⟨y, _, φ, hφ, hy⟩ := isCompact_Icc.tendsto_subseq
-    (fun L ↦ expansionTail_mem_Icc hb (fun j ↦ (he j).trans_lt hb) (a L))
-  have hy' : Tendsto (Y ∘ φ) atTop (𝓝 y) := hy
-  have hclosure : y ∈ closure (expansionTail (2 ^ k) e '' Set.univ) :=
-    mem_closure_of_tendsto hy' (Filter.Eventually.of_forall (fun L ↦ ⟨a (φ L), Set.mem_univ _, rfl⟩))
-  obtain ⟨w, hw, hwy⟩ := exists_sparseWord_of_mem_closure hb he hclosure
   let M : ℤ := (Q : ℤ) * C
   let K : ℝ := 2 ^ (δ + v) * (M : ℝ)
-  let G (L : ℕ) := (K * Y L - (Q : ℝ) * B * ε L - 1) / 2
-  have hG (L : ℕ) : G L ∈ Set.range ((↑) : ℤ→ℝ) := by
-    have hi := halign L
-    have hh : d (k * a L + l) ≠ d (k * a L + l + 1) := by
-      rw [hi, show k * a L + l = m L - 1 by omega]
-      exact hne L
-    obtain ⟨z, ⟨q, hq⟩, hz⟩ := near_odd hd he hk hQ hδ hcut
-      (show t ≤ k * a L by have := hm L; omega) hB hden hr hh
-    refine ⟨q, ?_⟩
-    rw [hi, hq] at hz
-    push_cast at hz
-    dsimp [G, K, M, Y, ε]
-    push_cast
-    linarith
-  have hlim : Tendsto (G ∘ φ) atTop (𝓝 ((K * y - 1) / 2)) := by
-    have hε := hzero.comp hφ.tendsto_atTop
-    simpa [G, Function.comp_def] using
-      (((hy'.const_mul K).sub (hε.const_mul ((Q : ℝ) * B))).sub_const 1).div_const 2
-  obtain ⟨q, hq⟩ := Real.isClosed_range_intCast.mem_of_tendsto hlim
-    (Filter.Eventually.of_forall fun L ↦ hG (φ L))
-  refine ⟨δ, hcut ▸ hlmod, w, hw, M, 2 * q + 1,
-    (show Odd (Q : ℤ) by exact_mod_cast hQ).mul hC, ⟨q, rfl⟩, ?_⟩
-  rw [hwy]
-  change K * y = _
-  push_cast
-  linarith
+  have hzero' : Tendsto (fun L ↦ (Q : ℝ) * B * ε L) atTop (𝓝 0) := by
+    simpa using hzero.const_mul ((Q : ℝ) * B)
+  obtain ⟨w, hw, A, hA, hgrid⟩ := exists_sparse_of_near_odd hb he a (K := K) hzero'
+    (Eventually.of_forall fun L ↦ by
+      have hi := halign L
+      have hh : d (k * a L + l) ≠ d (k * a L + l + 1) := by
+        rw [hi, show k * a L + l = m L - 1 by omega]
+        exact hne L
+      simpa only [hi, K, M, ε] using near_odd hd he hk hQ hδ hcut
+        (show t ≤ k * a L by have := hm L; omega) hB hden hr hh)
+  exact ⟨δ, hcut ▸ hlmod, w, hw, M, A, (show Odd (Q : ℤ) by exact_mod_cast hQ).mul hC,
+    hA, hgrid⟩
 
 /-- Every recurrent run start has the residue prescribed by the two coefficients. -/
 theorem runStartResidueLaw_of_two_streams {d e : ℕ → ℕ} (hd : ∀ j, d j ≤ 1)

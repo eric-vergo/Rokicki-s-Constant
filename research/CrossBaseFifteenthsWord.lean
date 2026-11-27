@@ -53,13 +53,13 @@ private theorem phase_at {A s : ℤ} {t n : ℕ} (ht : t ≤ 2 * n)
   field_simp at hb ⊢
   linear_combination (2 : ℝ) ^ u * hz' + hb
 
-/-- An aligned occurrence of 0010 forces the dyadic denominator exponent above
-its starting index if the numerator has one of the two surviving residues. -/
-theorem lt_of_fifteenths_word {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {A s : ℤ} {t n : ℕ}
+/-- At an aligned index beyond dyadic clearance, the fractional part of three
+times the binary tail avoids the open interval from 4/15 to 11/15. -/
+theorem lt_of_fifteenths_gap {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {A s : ℤ} {t n : ℕ}
     (hs : s = 1 ∨ s = -1)
     (hr : 3 * binaryTail d 0 = A / (2 ^ t * 15) + s * expansionTail 4 d 0)
     (hc : (15 : ℤ) ∣ A + s * 2 ^ t ∨ (15 : ℤ) ∣ A + s * 2 ^ t * 4)
-    (hw : has0010 d (2 * n)) : 2 * n < t := by
+    (j : ℤ) (hx : 3 * binaryTail d (2 * n) - j ∈ Set.Ioo (4 / 15) (11 / 15)) : 2 * n < t := by
   by_contra! ht
   let r : ℚ := A / (2 ^ t * 15)
   have hr' : (r : ℝ) = A / (2 ^ t * 15) := by simp [r]
@@ -67,15 +67,44 @@ theorem lt_of_fifteenths_word {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {A s : �
     hd (by decide) (by simpa [hr'] using hr) n
   obtain ⟨a, e, he, ha⟩ := phase_at ht hc
   rw [hr', ha] at hz
-  have hx := prefix_bounds hd hw
   have hy := expansionTail_binary_mem_Icc (by decide : 2 ≤ 4) hd n
   norm_num at hy hz
-  have bad : (0 : ℝ) < z + (a : ℝ) ∧ z + (a : ℝ) < 1 := by
+  have bad : (0 : ℝ) < z + (a : ℝ) - j ∧ z + (a : ℝ) - j < 1 := by
     rcases hs with rfl | rfl <;> rcases he with rfl | rfl <;>
       norm_num at hz <;> constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
-  have b1 : (0 : ℤ) < z + a := by exact_mod_cast bad.1
-  have b2 : z + a < (1 : ℤ) := by exact_mod_cast bad.2
+  have b1 : (0 : ℤ) < z + a - j := by exact_mod_cast bad.1
+  have b2 : z + a - j < (1 : ℤ) := by exact_mod_cast bad.2
   omega
+
+/-- An aligned occurrence of 0010 forces the dyadic denominator exponent above
+its starting index if the numerator has one of the two surviving residues. -/
+theorem lt_of_fifteenths_word {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {A s : ℤ} {t n : ℕ}
+    (hs : s = 1 ∨ s = -1)
+    (hr : 3 * binaryTail d 0 = A / (2 ^ t * 15) + s * expansionTail 4 d 0)
+    (hc : (15 : ℤ) ∣ A + s * 2 ^ t ∨ (15 : ℤ) ∣ A + s * 2 ^ t * 4)
+    (hw : has0010 d (2 * n)) : 2 * n < t := by
+  apply lt_of_fifteenths_gap hd hs hr hc 0
+  have hx := prefix_bounds hd hw
+  constructor <;> push_cast <;> linarith [hx.1, hx.2]
+
+/-- An odd-indexed run of length three following an opposite digit supplies
+the same obstruction, for either value of the run digit. -/
+theorem lt_of_fifteenths_run_three {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {A s : ℤ} {t n : ℕ}
+    (hs : s = 1 ∨ s = -1)
+    (hr : 3 * binaryTail d 0 = A / (2 ^ t * 15) + s * expansionTail 4 d 0)
+    (hc : (15 : ℤ) ∣ A + s * 2 ^ t ∨ (15 : ℤ) ∣ A + s * 2 ^ t * 4)
+    (hswitch : d (2 * n) ≠ d (2 * n + 1))
+    (h2 : d (2 * n + 2) = d (2 * n + 1)) (h3 : d (2 * n + 3) = d (2 * n + 1)) :
+    2 * n < t := by
+  apply lt_of_fifteenths_gap hd hs hr hc 1
+  have hx := two_pow_mul_binaryTail hd (2 * n) 4
+  have hy := binaryTail_mem_Icc hd (2 * n + 4)
+  norm_num [Finset.sum_range_succ, h2, h3] at hx
+  have hsum : (d (2 * n) : ℝ) + d (2 * n + 1) = 1 := by
+    exact_mod_cast (show d (2 * n) + d (2 * n + 1) = 1 by
+      have := hd (2 * n); have := hd (2 * n + 1); omega)
+  have hD : (d (2 * n) : ℝ) ≤ 1 := by exact_mod_cast hd (2 * n)
+  constructor <;> push_cast <;> linarith [hy.1, hy.2, Nat.cast_nonneg (α := ℝ) (d (2 * n))]
 
 /-- Either parity of the seven-digit word detects a denominator obstruction. -/
 theorem lt_of_fifteenths_double_word {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) {A s : ℤ} {t j : ℕ}

@@ -118,10 +118,10 @@ theorem three_mul_add_sub_digitSeries_fourth_fifteenths_numerator (t : ℕ) (A :
     have hh := lift 1 (.inl rfl) (by push_cast; linarith)
     simpa [mul_comm] using hh
 
-/-- An occurrence of 0010010 at any odd-prime digit index excludes both signs
-at every fifteenths denominator with dyadic exponent at most that index. -/
-theorem three_mul_add_sub_digitSeries_fourth_ne_of_word {j t : ℕ}
-    (hj : CrossBase.has0010010 Real.rokickiDigit j) (ht : t ≤ j) (A : ℤ) :
+private theorem three_mul_add_sub_digitSeries_fourth_ne_of_test {t : ℕ} (A : ℤ)
+    (htest : ∀ s : ℤ, s = 1 ∨ s = -1 →
+      3 * binaryTail Real.rokickiDigit 0 = A / (2 ^ t * 15) + s * expansionTail 4 Real.rokickiDigit 0 →
+      ((15 : ℤ) ∣ A + s * 2 ^ t ∨ (15 : ℤ) ∣ A + s * 2 ^ t * 4) → False) :
     3 * Real.rokickiConstant + (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) ∧
     3 * Real.rokickiConstant - (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) := by
   rw [← show ((4 : ℕ) : ℂ) = 4 by norm_num, digitSeries_inv_natCast, Complex.ofReal_re]
@@ -138,13 +138,34 @@ theorem three_mul_add_sub_digitSeries_fourth_ne_of_word {j t : ℕ}
       ((consecutivePrimesRuns_four (.inr rfl)).exists_forall_lt_rokickiDigit_eq
         fun _ ↦ Real.rokickiDigit_eq_one_iff)
       (q := 3) (t := t) (by decide) hs (by simpa using h')
-    exact (Nat.not_lt_of_ge ht) (CrossBase.lt_of_fifteenths_double_word
-      Real.rokickiDigit_le_one hs h' hc hj)
+    exact htest s hs h' hc
   constructor
   · intro hh
     exact exclude (-1) (.inr rfl) (by push_cast; linarith)
   · intro hh
     exact exclude 1 (.inl rfl) (by push_cast; linarith)
+
+/-- An occurrence of 0010010 at any odd-prime digit index excludes both signs
+at every fifteenths denominator with dyadic exponent at most that index. -/
+theorem three_mul_add_sub_digitSeries_fourth_ne_of_word {j t : ℕ}
+    (hj : CrossBase.has0010010 Real.rokickiDigit j) (ht : t ≤ j) (A : ℤ) :
+    3 * Real.rokickiConstant + (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) ∧
+    3 * Real.rokickiConstant - (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) :=
+  three_mul_add_sub_digitSeries_fourth_ne_of_test A fun _ hs hr hc ↦
+    (Nat.not_lt_of_ge ht) (CrossBase.lt_of_fifteenths_double_word
+      Real.rokickiDigit_le_one hs hr hc hj)
+
+/-- A genuine run of three at an odd prime-digit index excludes all fifteenths
+offsets whose dyadic factor clears by the preceding index. -/
+theorem three_mul_add_sub_digitSeries_fourth_ne_of_odd_run_three {n t : ℕ} (ht : t ≤ 2 * n)
+    (h₁ : Real.rokickiDigit (2 * n) ≠ Real.rokickiDigit (2 * n + 1))
+    (h₂ : Real.rokickiDigit (2 * n + 2) = Real.rokickiDigit (2 * n + 1))
+    (h₃ : Real.rokickiDigit (2 * n + 3) = Real.rokickiDigit (2 * n + 1)) (A : ℤ) :
+    3 * Real.rokickiConstant + (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) ∧
+    3 * Real.rokickiConstant - (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) :=
+  three_mul_add_sub_digitSeries_fourth_ne_of_test A fun _ hs hr hc ↦
+    (Nat.not_lt_of_ge ht) (CrossBase.lt_of_fifteenths_run_three
+      Real.rokickiDigit_le_one hs hr hc h₁ h₂ h₃)
 
 /-- The explicitly verified prime block excludes the entire grid through exponent 134. -/
 theorem three_mul_add_sub_digitSeries_fourth_ne_small_fifteenths {t : ℕ} (ht : t ≤ 134) (A : ℤ) :
@@ -163,3 +184,5 @@ end RokickiConstant.External
 #print axioms RokickiConstant.External.three_mul_add_sub_digitSeries_fourth_fifteenths_numerator
 
 #print axioms RokickiConstant.External.three_mul_add_sub_digitSeries_fourth_ne_small_fifteenths
+
+#print axioms RokickiConstant.External.three_mul_add_sub_digitSeries_fourth_ne_of_odd_run_three
