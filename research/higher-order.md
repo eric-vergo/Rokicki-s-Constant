@@ -342,3 +342,16 @@ There is a further target for the numerical values at 1/b, b ≥ 2. Let K be an 
 Consequently any family of distinct K-valued Dirichlet characters gives K-linearly independent complex numbers Zχ = ∑ₐ χ(a) Cₐ at the same inverse base. Dedekind's independence of distinct characters on the unit group supplies the last step. The principal character gives 1/(b−1) and can be replaced by 1. For any K-valued weight w, the value ∑w(a) Cₐ belongs to K exactly when w is constant, by subtracting the appropriate multiple of the principal character. This covers every quartic character in ℚ(i), and every cubic or sextic character in ℚ(√−3), including imprimitive characters. The proof uses that the Cₐ are real. A cyclotomic field with real subfield larger than ℚ requires further input. These claims about values await their Lean proofs. For the formal functions one can instead apply Mathlib's `linearIndependent_monoidHom` over K(X) to the characters of the unit group and compose with the injective linear map taking the indicators to the class series.
 
 For a hand check at b = 2, take the character modulo five sending 2 to i. The first eight primes coprime to five are 2, 3, 7, 11, 13, 17, 19 and 23. Their partial sum is 7/128 + (91/256)i. For modulus seven, let ζ = (1+i√3)/2 and send 3 to ζ. Now the first eight primes are 2, 3, 5, 11, 13, 17, 19 and 23. Their partial sum is (−103 + 147ζ)/256, using ζ² = ζ−1. In each case the omitted terms have total magnitude at most 1/256.
+
+### Reading a quartic character one prime at a time
+
+At b = 2 a single complex quartic-character value Z determines the entire stream χ(sₙ). Set U = (1+Re Z+Im Z)/2 and V = (1+Re Z−Im Z)/2. The nth binary digits of U and V are the two entries in the following table. This follows by applying the two real linear functionals term by term and using ∑2⁻ⁿ = 1. Each column contains both digits arbitrarily late for a character of order four, since each value is attained on a reduced residue class containing infinitely many primes. This gives the canonical binary expansions. For the quartic character modulo five the value identifies the residue itself.
+
+| χ(sₙ) | nth bit of U | nth bit of V | residue modulo five when χ(2)=i |
+|---|---:|---:|---:|
+| 1 | 1 | 1 | 1 |
+| i | 1 | 0 | 2 |
+| −1 | 0 | 0 | 4 |
+| −i | 0 | 1 | 3 |
+
+For example, the primes 2, 3, 7, 11 and 13 give digit pairs 10, 01, 10, 11 and 01. For a character of order three there is also a direct decoder at b = 2. The binary expansion of (1+2 Re(conj(v)Z))/3 indicates exactly the positions with χ(sₙ) = v, for each cube root of unity v. Indeed the real part of conj(v)χ is one on a match and −1/2 otherwise. For higher orders a sufficient condition for decoding at base b is sin(π/m) ≥ 1/(b−1), where m is the order. After multiplying the tail by b, its distance to the first character value is strictly less than 1/(b−1) because the remaining values do not all point in one direction. The distinct mth roots are separated by at least 2 sin(π/m), so the first value is uniquely nearest. Subtract it and repeat. These decoding statements are on paper. The immediate formal target is the two-bit identity for the original quartic character modulo five.
