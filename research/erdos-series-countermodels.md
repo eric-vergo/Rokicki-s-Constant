@@ -65,3 +65,37 @@ Fix K and a prefix of N+1 primes. There is a closed interval of positive length 
 To see the independence, successive prime sections differ by a nonzero rational multiple of the next bit coordinate. This gives a triangular change of basis from 1 and the independent prime-bit coordinates to 1 and the prime sections. For the replacement sequence, eventual residue agreement changes each section by a dyadic rational. Such translations preserve independence in the presence of 1. At depths k ≤ K, the residue agreement holds at every term and the translation is zero. Choosing the modulus before constructing the interval ensures the same interval works for all v.
 
 For example, prescribe the first eight sections. Both rational and transcendental sums occur even though the low eight bits of every replacement term are exactly the prime's low eight bits. Different v use different sequences. The statement leaves the actual prime sum's irrationality open. The 4.36 theorem states its independence input explicitly. The separately pinned 4.33 theorem discharges it. Run `bash research/external/check-shiu.sh` to reproduce the unconditional statement. [Prime-section independence](../RokickiConstant/General/ErdosSectionIndependence.lean) · [Interval theorem](PrescribedSections.lean) · [Closed theorem](external/PrescribedSections.lean)
+
+## How large can the change in the sum be?
+
+Assume pₙ ≤ xₙ ≤ pₙ+n and xₙ ≡ pₙ modulo D at every index, with D ≥ 1. At n < D the terms must agree. At any n, their greatest possible difference is uₙ = D⌊n/D⌋. Consequently the increase in the full sum is at most D/(2ᴰ−1). To calculate it, write uₙ as a sum of D over all positive j with jD ≤ n. Reversing two nonnegative sums gives D∑ⱼ≥₁ 2⁻ʲᴰ. For D = 2ᴷ this is a doubly exponential bound in the number of bits preserved at every term. For eight preserved bits it is 256/(2²⁵⁶−1).
+
+Lean proves that this upper endpoint is the exact supremum even when eventual agreement modulo **every** fixed modulus is imposed. Given any number T of initial terms, start with the maximal displacements uₙ up to T, then hold the displacement constant at u_T. At a later prime gap strictly greater than u_T, drop the displacement to zero permanently. This preserves strict increase, every pointwise constraint and eventual equality to the primes. Such a gap always exists: for arbitrarily large L the integers L!+2 through L!+L are composite. The resulting sums approach the calculated upper bound as T increases. Equality would require every displacement to equal uₙ. Infinitely many blocks have ⌊n/D⌋ odd, contradicting eventual equality modulo 2D. The same constant-displacement extension works for a finite prefix of any admissible sequence. These arguments determine the supremum and its exclusion. Whether the attainable values fill an interval beginning at S remains open here. [Endpoint and extension proofs](SectionDisplacementTargets.lean)
+
+## Which count controls the section error?
+
+For a replacement x subject to the same bounds pₙ ≤ xₙ ≤ pₙ+n, let m(t) count its terms below t and let π(t) count primes strictly below t. A quantitative prime number theorem gives a sharper conclusion on paper. If (xₙ−pₙ)/n tends to c, then
+
+$$
+  \frac{(\pi(t)-m(t))\log^2 t}{t}\longrightarrow c .
+$$
+
+In particular this holds at t = 2ᵏ. The input is the unconditional bound on |π(t)−li(t)| in Trudgian’s Theorem 2 for t ≥ 229. It implies an error o(t/log²t). Changing the convention at an integer prime costs at most one. For each fixed a ≥ 0, integration over [t−at/log t,t] gives π(t)−π(t−at/log t) = (a+o(1))t/log²t. Both counts are asymptotic to t/log t. Fix ε > 0. At the last prime index before t−(c+ε)t/log t, the displacement is (c+o(1))t/log t, so that term of x is below t. At the first prime index at or above t−(c−ε)t/log t it is at least t if c > ε. The upper bound m(t) ≤ π(t) suffices when c ≤ ε. Squeeze and let ε decrease to zero. [Trudgian, Theorem 2](https://arxiv.org/pdf/1401.2689)
+
+Each c in [0,1] can be realized on paper even with a rational full sum, any prescribed finite prime prefix and termwise agreement modulo any fixed M ≥ 1. To see this, apply the checked interval construction to base sequences y with 0 ≤ yₙ−pₙ ≤ ⌊√n⌋. Add the same nondecreasing offset fₙ to each such sequence. For all n after the prescribed prefix put tₙ = ⌊c(n−⌊√n⌋)⌋. Set Lⱼ = Mj! for j ≥ 2. When Lⱼ² ≤ tₙ < Lⱼ₊₁² put fₙ = Lⱼ⌊tₙ/Lⱼ⌋. Set fₙ = 0 on the prefix and before the first threshold. This offset is nondecreasing even across a threshold, which is a multiple of both successive Lⱼ. We have fₙ ≤ n−⌊√n⌋ and fₙ/n → c since the rounding loss is at most √tₙ after the first threshold. Every fixed modulus eventually divides fₙ, also when c = 0. The translated sums still fill an interval, so one is rational. For c > 0 the difference π(2ᵏ)−m(2ᵏ) tends to infinity, although the two counts have ratio tending to one. Thus using the prime count in place of the replacement count can change the leading approximation by an unbounded factor. The prime-count transfer and the simultaneous rational witness remain Lean targets. [Target statements](SectionDisplacementTargets.lean)
+
+
+### Reproduce the section and endpoint checks
+
+For the unconditional section-independence result run `bash research/external/check-shiu.sh` in the prepared 4.33 environment. From the root of this checkout, the following commands reproduce the project-toolchain results, including the sharp displacement endpoint.
+
+```sh
+lake build
+out="$PWD/.lake/scratch/section-check"
+mkdir -p "$out/research"
+export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
+for m in ErdosResidueTargets ReplacementSectionFamily ReplacementSectionThresholds PrescribedSections SectionDisplacementTargets; do
+  lean -o "$out/research/$m.olean" "research/$m.lean" || exit 1
+  "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
+done
+```
