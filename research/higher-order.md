@@ -372,6 +372,11 @@ Fix a base b ≥ 2 and choose any common multiple Q of the native moduli. For a 
 
 For an explicit example take b = 2, Q = 20, the original digit modulo four, and the nonsquare digit modulo five (residues 2 and 3). The common primes through 20 are 3, 7, 11, 13, 17, 19. The native modulus-four sequence inserts 5 in second position, while the native modulus-five sequence inserts 2 in first position. Both common readings therefore acquire a factor of 1/2. The native and common prefixes are 89/128 and 57/64 for the original digit, and 59/64 and 27/32 for the nonsquare digit. Subtracting half the common prefix gives offsets 1/4 and 1/2. On the common units 1, 11 and 17 the two weights give (0,0), (1,0) and (0,1), respectively. Their linear combination can be constant only if both coefficients vanish. Thus 1, ρ, and the modulo-five nonsquare reading are rationally linearly independent. The checked fixture is `fourFive_commonOffsets`, and the prime theorem is `External.linearIndependent_rokickiConstant_fiveNonsquare`.
 
+The joint classification also holds for actual complex generator sums with different native moduli. Lift each cyclic character subgroup to the full dual at a common multiple Q. For each nontrivial lifted subgroup S, add the scaled coefficient cᵢ/b^(eᵢ) over precisely those native subgroups lifting to S. A finite rational combination of their native generator readings is rational exactly when all these totals vanish. Lifting preserves the generators bijectively and the integer digit weights on the common units. The rational prefix shifts and the trivial subgroup contribute only to the resulting rational value. The exact theorem is `External.exists_sum_nativeGeneratorReading_eq_ratCast_iff` in `research/external/CommonModulusGenerators.lean`.
+
+In the order-five modulo-eleven example, passing to modulus 22 removes the first prime 2, at which the orbit weight is −1. Thus the base-two readings satisfy S₁₁ = −1/2 + S₂₂/2. Multiplying by two and subtracting the induced reading gives the integer −1. This relation uses the same lifted cyclic subgroup and exhibits the required cancellation of scaled coefficients.
+
+
 
 
 
