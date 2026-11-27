@@ -128,6 +128,8 @@ Let k = pᵉ for a prime p and e ≥ 1. A polynomial relation over K(X) between 
 
 The reason for the degree threshold is visible in base k. Modulo p a monomial UⁱVʲ becomes F(X)^(i+kj). The exponents i+kj are all distinct for 0 ≤ i < k and j ≥ 0. Transcendence of the reduced F makes these powers linearly independent over 𝔽ₚ(X), and the finite-matrix argument transfers independence to K(X). More generally, a family of products ∏ⱼF(X^(p^eⱼ))^aⱼ is independent when the integers ∑ⱼaⱼp^eⱼ are distinct across the family. The first collision at i = k is between Uᵏ and V. It marks the limit of this test. Whether any higher-degree relation holds for this pair remains open here. [Mixed-monomial proof](../RokickiConstant/General/ReductionModP.lean) · [Actual prime series](external/CharacteristicZero.lean)
 
+For the actual values ρ and F(1/4), the odd part of the coefficient of F(1/4) in any integer linear relation must be at least three. The bound generalizes to 2ᵏ−1 for F(2⁻ᵏ). A stronger residue restriction and a conditional independence test from word complexity are under investigation. [Cross-base value relations](cross-base-relations.md)
+
 ## 3. Formal comparison with the closest solved cases
 
 | Number | Digits | Transcendental? | Mechanism |

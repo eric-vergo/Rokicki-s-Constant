@@ -1,0 +1,33 @@
+# Relations between the original value and the same digits in a sparse base
+
+Let F be the odd-prime digit series, ρ = F(1/2), k ≥ 2, b = 2ᵏ and y = F(1/b). We ask about relations between the individual **values**. Normalize a putative integer relation by writing
+
+$$
+ A+B\rho=2^v m y,\qquad A,B\in\mathbb Z,\quad B\ne0,\quad v\ge0,\quad m\text{ positive and odd}.
+$$
+
+Both values are already known to be irrational. Changing the sign of a relation allows the coefficient of y to be positive.
+
+## A coefficient bound for actual prime digits
+
+**Lean proves m ≥ 2ᵏ−1.** In particular, F(1/4) cannot equal A+Bρ with A and B both dyadic rationals. Clearing their power-of-two denominators would give m = 1. The same holds for every k ≥ 2. Rational linear independence of 1, ρ and F(1/4) remains open here. [Exact theorem](CrossBaseRelations.lean) · [Unconditional 4.33 proof](external/CrossBaseRelations.lean)
+
+Here is the reason the size bound is independent of B. Pick an index i with i+v = kℓ. Write Xᵢ for the binary tail of ρ after i digits and Yℓ for the base-b tail of y after ℓ digits. Removing the integer prefixes from the proposed relation gives BXᵢ−mYℓ ∈ ℤ. Binary digits used in base b satisfy 0 ≤ Yℓ ≤ 1/(b−1). Both constant digits have arbitrarily long runs by the prime-run theorem. Any such run can be shortened by at most k digits to align its start with i+v divisible by k.
+
+Suppose m < b−1. If B is positive, choose an aligned run of ones long enough that 0 < B(1−Xᵢ) < 1−m/(b−1). Then B(1−Xᵢ)+mYℓ is an integer strictly between zero and one. If B is negative use a run of zeros and the integer −BXᵢ+mYℓ. The strict binary endpoint bounds hold because both digits recur. Lean 4.36 checks this argument with the two prime-run hypotheses. The separate 4.33 adapter supplies them unconditionally from the locally checked bounded-span theorem. Run `bash research/external/check-shiu.sh` in the prepared environment.
+
+## A stronger test using residues of the coefficient
+
+On paper, a relation also forces a positive a < m for which **every** least nonnegative residue
+
+$$
+ r_j=(b^j a\bmod m)\quad\text{satisfies}\quad (b-1)r_j\le m.
+$$
+
+To derive this, take a sequence of aligned runs with lengths tending to infinity. Use ones for B > 0 and zeros for B < 0. In either case mYℓ approaches a positive integer from below, because the positive quantity B(1−Xᵢ) or −BXᵢ tends to zero and adding it to mYℓ gives an integer. The candidate integers lie in a bounded finite set, so one occurs along a subsequence. Its limit a satisfies 1 ≤ a ≤ m/(b−1) < m. For any fixed j, the first j sparse digits along a further subsequence give a single base-b prefix P. Then bʲYℓ = P+Yℓ₊ⱼ, and passing to the limit gives 0 ≤ bʲa−mP ≤ m/(b−1). This interval lies in [0,m), which identifies the integer as rⱼ. The further subsequence may depend on j; the value of a was fixed first. Since m is odd, b is invertible modulo m and all these residues are positive.
+
+Consequently, if m divides 2ᵗ−1 then k divides t. Indeed, write t = kq+s with 0 ≤ s < k. For each j we have 2ˢrⱼ₊q ≡ rⱼ modulo m. If s > 0 then 2ˢrⱼ₊q ≤ 2ˢm/(b−1) < m. The congruence is therefore an equality of positive integers. It makes rⱼ₊q strictly smaller than rⱼ for every j, which is impossible. For k = 2 this excludes every odd m dividing a Mersenne number 2ᵗ−1 with odd t, however large m is. The full residue test can be stronger: for m = 5 the only possible a is 1, and the next residue is 4, exceeding 5/3. For m = 3 the orbit 1,1,… passes the test. Passing gives a necessary condition only. The analytic transfer to the residue test and the resulting period obstruction are formalization targets.
+
+## A complexity test for rational independence
+
+Let P(L) be the number of distinct binary words of length L occurring in the digits of ρ. On paper a rational relation would force **polynomial** growth of P(L). For any two reals x,z in (0,1) with qx = az+c, q,a,c integers and qa ≠ 0, their shifted binary tails satisfy qXᵢ−aZᵢ ∈ ℤ. There are at most |q|+|a|+1 possible integers. Given a length-L block of z, the possible Zᵢ lie in a dyadic interval of length 2⁻ᴸ. For each integer the corresponding interval for Xᵢ has length |a/q|2⁻ᴸ and meets at most ⌈|a/q|⌉+2 dyadic cells of that length. Thus Pₓ(L) ≤ C P_z(L) with C independent of L. Apply this to x = ρ and z = y. The binary expansion of y inserts k−1 zeros before each digit of ρ. A block is determined by its starting position modulo k and at most ⌈L/k⌉ successive digits of ρ. Hence P(L) ≤ Ck P(⌈L/k⌉). Iterating at powers of k and using monotonicity gives a polynomial upper bound. Superpolynomial word complexity would therefore imply rational independence of the three values, in particular under binary normality. The current unconditional lower bound P(L)−2L → ∞ allows polynomial growth. The conditional complexity argument awaits Lean verification. [Proved lower bound](external/BlockComplexity.lean)
