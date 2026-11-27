@@ -104,6 +104,18 @@ Consider the sum phase c=1/15 at an even predecessor index n. All three targets 
 
 No cycle through zero follows from this graph. Its forward images at the sum's even phase, starting from the all-zero word, are exactly 1/45, 16/45 and 31/45, all outside the compressed grid. The local prime-run theorem can exclude a forced macroscopic block with a fixed forbidden word; the finite graph does not place the forward trajectory in such a family. [Exact edges, zero images and periodic example](CrossBaseFifteenths.lean)
 
+### What the escaping branches imply
+
+Write a periodic source in an even number P of binary digits and let J = 4ᴾ − 1. The three lifts of its signed sparse image have numerators N + jJ modulo 3J, with j = 0, 1, 2. Multiplying by 4ᴾ = 1 + J sends the label j to j + N modulo 3 because 3 divides J. Whenever 3 does not divide N, the three lifts are rotations through 2P binary places. This gives a period of 6P for a lifted word. Minimality of that period requires a separate argument. The exact integer congruence and the counts at the thresholds 1/3, 1/2 and 2/3 are in `CrossBaseFifteenthsRotation.lean`.
+
+For the fifteenths phases 1/15 and 4/15, the sparse representation of the phase alternates 0 and 1 in base four. Consequently its numerator on the J-grid is P/2 modulo 3, while the source numerator is its number of one digits modulo 3. Up to sign, their difference N is the imbalance between that count and P/2. The outstanding induction would show that the next 6P-digit word again has imbalance of absolute value one. It needs a count of the borrows in periodic subtraction across the three rotations. For the zero seed at positive phase 1/15, exact finite computations give longest zero/one runs of 5/2, 7/11, 25/15 and 33/51 at displayed lengths 12, 72, 432 and 2592. These observations leave open whether some fixed constant word is absent throughout any forced macroscopic interval in the prime stream.
+
+### A rational offset can determine the whole word
+
+For arbitrary binary digits write X and Y for their values in bases two and four. Every x in [0, 8/3] occurs as 3X − Y. A digit can be chosen greedily because the two intervals allowed by the next digit overlap. In the residual scaled by 2ⁿ, the available interval is [0, 3 − 2⁻ⁿ/3]. Choose zero when the residual is at most 3/2 − 2⁻ⁿ/4 and one otherwise. The recursion keeps every residual bounded, so the unscaled remainder tends to zero. This construction places no restriction on the digit density or the occurrence of long constant words.
+
+One surviving fifteenths offset admits an exact test. At 14/15 the only word for 3X − Y is 0101… . More generally, for either sign, equality with the value of either alternating word forces equality of every digit. After n matching digits the binary tails differ by at most 1/(9·2ⁿ), since sparse tails lie between zero and 1/3. A first disagreement with an alternating binary tail of 1/3 or 2/3 would give a difference of at least 1/6. Thus the greedy realization at 14/15 cannot give a counterexample with long constant runs. The declarations are `fullDifferenceInterval_proof`, `eq_alternating_of_signed_eq` and `difference_eq_fourteen_fifteenths_iff` in `CrossBaseSubsum.lean`.
+
 ## Reproduce the Lean checks locally
 
 From the repository root, build the 4.36 project and then compile and kernel-replay the research modules in dependency order.
@@ -124,7 +136,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
-    CrossBaseFifteenths; do
+    CrossBaseFifteenths CrossBaseFifteenthsRotation CrossBaseSubsum; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
