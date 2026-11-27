@@ -88,6 +88,22 @@ For general m < b−1 the same uniqueness of the sparse lift works on paper beca
 
 For full rational linear independence of 1, ρ and F(1/b), the remaining slopes in ρ = r + cF(1/b) have an odd prime in the reduced denominator of c. Division by that odd factor can give several forward states for a given sparse word. The deterministic-cycle step above needs a further argument in that case.
 
+## A coprime-grid obstruction for rational slopes
+
+For k ≥ 2 put b = 2ᵏ. If L is positive and gcd(q,2ᴸ−1) = 1, both qρ + F(1/b) and qρ − F(1/b) differ from every A/(2ᵗQ) with t ≥ 0 and Q dividing bᴸ−1. This holds for every binary word with arbitrarily long runs of both digits. The sparse limit word lies on the grid of denominator bᴸ−1 and therefore has period L. Its binary reading belongs to the smaller grid of denominator 2ᴸ−1. Bézout's identity makes multiplication by q injective modulo one on this smaller grid. Thus a strictly interior predecessor uniquely determines its target; the finite set of targets also contains zero and cannot be covered by those predecessors. The index period can be a larger multiple of kL to clear the power of two in the intercept. [Finite-grid proof](CrossBaseCoprimeGrid.lean) · [Prime statements](external/CrossBaseCoprimeGrid.lean)
+
+For q=3 and b=4 the condition holds whenever Q divides 4ᴸ−1 for some odd L. For odd Q>1 this says that the multiplicative order of four modulo Q is odd. For instance 9 divides 4³−1, so neither 3ρ + F(1/4) nor 3ρ − F(1/4) equals A/(9·2ᵗ), for every integer A and t ≥ 0. Irrationality of these two combinations with an arbitrary rational offset remains open. The dyadic coefficient theorem concerns ρ ± 3F(1/4); moving the three to the binary term changes the slope to ±1/3.
+
+### Denominators five and fifteen
+
+For Q=5, four has order two modulo five. The coprime-grid argument does not apply, but the sparse-coefficient orbit obstruction excludes every A/(5·2ᵗ), with arbitrary t ≥ 0, for both 3ρ + F(1/4) and 3ρ − F(1/4). On clearing denominators, the sparse coefficient has odd part five. [Denominator-five corollary](external/CrossBaseCoprimeGrid.lean)
+
+At denominator 15·2ᵗ the sum can equal A/(15·2ᵗ) only if A is congruent to 2ᵗ or 4·2ᵗ modulo 15; the difference requires the negatives of these two classes. A two-sided zero limit in the aligned prime tails forces the sparse predecessor to be strictly interior and periodic with period two. Its only possible words are 01 and 10 repeated: their binary values are 1/3 and 2/3 and their base-four values are 1/15 and 4/15. [Signed numerator test](CrossBaseFifteenths.lean) · [Prime corollary](external/CrossBaseCoprimeGrid.lean)
+
+Consider the sum phase c=1/15 at an even predecessor index n. All three targets 0, 1/3 and 2/3 have the same value of 3x modulo one. The alternating source 1/3 therefore has an arithmetic edge to each of them. At odd n the phase is 4/15 and the source is 2/3. The target index 2n is always even. Both side choices survive: the sum reverses the side and the difference at the negative phase preserves it. At zero the below-side real representative is one. These arithmetic edges describe admissible periodic limits, not a single digit stream realizing every edge. The alternating word itself gives 16/15 for the sum and 14/15 for the difference, but contains no two consecutive zeros.
+
+No cycle through zero follows from this graph. Its forward images at the sum's even phase, starting from the all-zero word, are exactly 1/45, 16/45 and 31/45, all outside the compressed grid. The local prime-run theorem can exclude a forced macroscopic block with a fixed forbidden word; the finite graph does not place the forward trajectory in such a family. [Exact edges, zero images and periodic example](CrossBaseFifteenths.lean)
+
 ## Reproduce the Lean checks locally
 
 From the repository root, build the 4.36 project and then compile and kernel-replay the research modules in dependency order.
@@ -107,7 +123,8 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseRepeatedDigits CrossBaseBoundarySlopes CrossBaseRunGrowth \
     CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
-    CrossBaseMeanShifts CrossBaseSignedDyadic; do
+    CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
+    CrossBaseFifteenths; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
