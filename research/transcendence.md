@@ -187,6 +187,16 @@ The same argument applies separately to any rational whose reduced repeating bin
 
 The normalized errors give a second proof that avoids extracting the rational’s binary digits. Their prefix means tend to 1/2. If q does not divide a, the fractional parts {2ʲa/q} all lie in [1/q,1−1/q]. For q dividing 2ᵐ−1 this orbit repeats every m steps. Its mean over m steps is B/(qm) for an integer B, at distance at least 1/(2qm) from 1/2 when q and m are odd. A putative approximation of exponent 1+ε would make the errors Eₙ₊ⱼ track these fractional parts within 2^(−εn/2) for j ≤ εn/2. Taking a block length divisible by m and proportional to n contradicts the proved mean of the errors. This method also permits any fixed rational orbit whose mean differs from 1/2. [Mean of the normalized errors](../RokickiConstantPNT/Errors.lean)
 
+#### Which denominator grids can digit density alone control?
+
+For odd q > 1 let m be the multiplicative order of 2 modulo q. This is the least positive m with 2ᵐ ≡ 1 mod q. The Lean result above applies exactly when m is odd. The following converse and its strengthening are deductions on paper.
+
+Suppose m = 2h. Take the least nonnegative residue a of 2ʰ−1 modulo q. Then a ≠ 0 by minimality, and (2ʰ+1)a ≡ 0 mod q. For y = a/q, the fractional part of 2ʲ · y is consequently paired with its complement h steps later. All these fractional parts are nonzero because q is odd. During a full period of length 2h they have mean 1/2. The binary digits are paired complements too: doubling an orbit value gives digit 1 exactly when it exceeds 1/2, and the orbit avoids 1/2. Thus y has the same limiting one-digit frequencies as ρ and lies on every grid of denominator q·2ᴺ.
+
+Even requiring irrationality permits an opposite approximation rate. Choose a zero position r, 1 ≤ r ≤ m, in the purely periodic binary expansion of y. For k ≥ 2 replace the zero at nₖ = m·k! + r by a one. The resulting x has the same digit density, since the edited positions have density zero. Its rational approximation after the kth edit, y + ∑ⱼ₌₂ᵏ 2^(−nⱼ), belongs to the grid with denominator q·2ⁿᵏ. The positive error is at most 2^(1−nₖ₊₁). Since nₖ₊₁/nₖ tends to infinity, these errors are smaller than (q·2ⁿᵏ)^(−t) infinitely often for every fixed positive integer t. The strict positivity excludes exact equality. A rational u/v would have error at least 1/(v·q·2ⁿᵏ), so x is irrational and indeed Liouville. The construction is about the sufficiency of digit density. A theorem covering the remaining grids for the actual prime bits can use the additional prime information in the short-interval argument above.
+
+A hand example is q = 3. Starting from 1/3 = 0.010101…₂, insert ones at positions 2k!+1. The limiting digit density stays 1/2 while the grid with denominator 3·2ᴺ admits the exceptional approximations. Formal targets are the half-period complement identity and the sparse-edit construction with a strict error bound. An independent enumeration of all numerator cycles for odd q from 3 through 299 agrees with the parity criterion.
+
 ## 5. Where progress is possible
 
 Ranked by plausibility.
