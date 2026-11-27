@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstantPNT.DigitDensity
 import RokickiConstant.General.BitCoordinates
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import RokickiConstant.General.LeastNonresidue
 import Mathlib.Data.ZMod.QuotientRing
 
 /-! # Target statements for the distribution of the least quadratic nonresidue
@@ -18,8 +18,7 @@ open scoped Topology
 namespace RokickiConstant.LeastNonresidueTargets
 
 /-- For the odd prime moduli occurring in the counts, the least positive quadratic nonresidue. -/
-noncomputable def leastNonresidue (p : ℕ) : ℕ :=
-  sInf {n : ℕ | 0 < n ∧ ¬ IsSquare (n : ZMod p)}
+noncomputable abbrev leastNonresidue := RokickiConstant.leastNonresidue
 
 /-- Odd prime moduli below the strict cutoff for which the least nonresidue satisfies P. -/
 noncomputable def count (P : ℕ → Prop) (X : ℕ) : ℕ := by
@@ -30,6 +29,14 @@ def primeAndLeast : Prop :=
   ∀ p : ℕ, p.Prime → 2 < p → (leastNonresidue p).Prime ∧
     ¬ IsSquare ((leastNonresidue p : ℕ) : ZMod p) ∧
     ∀ a : ℕ, 0 < a → a < leastNonresidue p → IsSquare (a : ZMod p)
+
+/-- The actual least-nonresidue construction satisfies the staged primality and minimality target. -/
+theorem primeAndLeast_proof : primeAndLeast := by
+  intro p hp hp₂
+  let : Fact p.Prime := ⟨hp⟩
+  have h : p ≠ 2 := by omega
+  exact ⟨prime_leastNonresidue h, not_isSquare_leastNonresidue h,
+    fun _ ha hlt ↦ isSquare_of_lt_leastNonresidue ha hlt⟩
 
 def atomLaw : Prop := ∀ t : ℕ,
   Tendsto (fun X ↦ (count (· = Nat.nth Nat.Prime t) X : ℝ) / count (fun _ ↦ True) X)

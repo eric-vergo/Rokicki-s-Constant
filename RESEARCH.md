@@ -14,6 +14,7 @@ lake env lean research/AuditInherited.lean
 lake env lean research/AuditExtensions.lean
 lake env lean research/independent-check.lean
 lake env lean -j1 -M 4200 research/FirstMeanCrossing.lean
+lake env lean research/PrimeSeriesCertificate.lean
 python3 -B -m unittest discover -s tests
 ```
 

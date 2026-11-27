@@ -78,7 +78,8 @@ theorem irrational_bitSection {k : ℕ} (hk : 2 ≤ k) (hrun : ShiuHypothesis (2
     (fun j hj ↦ mem_range.mp hj) hsum (j := 1) (mem_range.mpr (by omega))
   norm_num [c] at hh
 
-private theorem oddPrime_le_sq (n : ℕ) : (oddPrime n : ℝ) ≤ 16 * ((n : ℝ) + 4) ^ 2 := by
+/-- A quadratic majorant for the zero-based odd primes, from Chebyshev’s lower bound. -/
+theorem oddPrime_le_sq (n : ℕ) : (oddPrime n : ℝ) ≤ 16 * ((n : ℝ) + 4) ^ 2 := by
   rcases n with _ | n
   · rw [oddPrime_zero]
     norm_num

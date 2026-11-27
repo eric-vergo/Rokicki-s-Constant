@@ -183,8 +183,8 @@ elab "#audit_research " id:ident : command => do
 #audit_research Real.zpow_mul_primeBitCoordinate_lt_one
 #audit_research Real.zpow_neg_lt_primeBitCoordinate
 #audit_research Real.primeBitCoordinate_lt_zpow
-#audit_research Real.log_primeBitCoordinate
-#audit_research Real.clog_primeBitCoordinate
+#audit_research Int.log_primeBitCoordinate
+#audit_research Int.clog_primeBitCoordinate
 #audit_research Real.floor_neg_logb_primeBitCoordinate_add_one
 #audit_research Real.strictAnti_primeBitCoordinate
 #audit_research Real.tendsto_primeBitCoordinate_atTop
@@ -194,3 +194,9 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.PNT.tendsto_zpow_mul_primeBitCoordinate
 #audit_research RokickiConstant.PNT.tendsto_neg_mul_log_primeBitCoordinate_div
 #audit_research RokickiConstant.PNT.tendsto_primeSeries_sub_bitSection_div
+
+#audit_research RokickiConstant.prime_leastNonresidue
+#audit_research RokickiConstant.leastNonresidue_lt
+#audit_research RokickiConstant.leastNonresidue_eq_nth_iff
+#audit_research RokickiConstant.isSquare_prime_iff
+#audit_research RokickiConstant.card_filter_isSquare_iff

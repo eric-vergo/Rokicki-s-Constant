@@ -31,6 +31,7 @@ import RokickiConstant.General.HigherOrder
 import RokickiConstant.General.Irrational
 import RokickiConstant.General.Lacunary
 import RokickiConstant.General.Landau
+import RokickiConstant.General.LeastNonresidue
 import RokickiConstant.General.MahlerTest
 import RokickiConstant.General.NaturalBoundary
 import RokickiConstant.General.Normal

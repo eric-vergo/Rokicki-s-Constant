@@ -1,0 +1,135 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI Codex
+-/
+import RokickiConstant.General.ErdosPrimeSeries
+
+/-! # A finite denominator certificate for the prime series
+
+The 101 primes below 548 give a rational interval for the actual series in Erdős problem 251.
+Its Farey neighbors give a lower bound for the denominator of any rational in the interval.
+The mediant witnesses that this interval alone permits the stated minimum denominator.
+Run `lake env lean research/PrimeSeriesCertificate.lean` to verify the prime prefix, infinite tail
+and integer inequalities together.
+-/
+
+open Finset Real
+
+namespace RokickiConstant.ErdosPrimeSeries
+
+/-- The interval after retaining the initial prime and the first N odd primes. -/
+theorem primeSeries_sub_prefix (N : ℕ) :
+    primeSeries -
+      (∑ n ∈ range (N + 1), (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1)) ∈
+      Set.Ioc 0 (16 * (((N : ℝ) + 4) ^ 2 + 2 * (N + 4) + 3) / 2 ^ (N + 1)) := by
+  let f (n : ℕ) : ℝ := (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1)
+  let C : ℝ := N + 4
+  let r : ℝ := 1 / 2
+  have hr : ‖r‖ < 1 := by norm_num [r]
+  have h₀ : HasSum (fun i : ℕ ↦ r ^ i) 2 := by
+    convert hasSum_geometric_of_lt_one (r := r) (by norm_num [r]) (by norm_num [r]) using 1
+    norm_num [r]
+  have h₁ : HasSum (fun i : ℕ ↦ (i : ℝ) * r ^ i) 2 := by
+    convert hasSum_coe_mul_geometric_of_norm_lt_one hr using 1
+    norm_num [r]
+  have h₂ : HasSum (fun i : ℕ ↦ (i : ℝ) ^ 2 * r ^ i) 6 := by
+    convert hasSum_sq_mul_geometric_of_norm_lt_one hr using 1
+    norm_num [r]
+  let g (i : ℕ) : ℝ := (16 / 2 ^ (N + 2)) * ((i : ℝ) + C) ^ 2 * r ^ i
+  have hg : HasSum g (16 * (C ^ 2 + 2 * C + 3) / 2 ^ (N + 1)) := by
+    convert ((h₂.add (h₁.mul_left (2 * C))).add (h₀.mul_left (C ^ 2))).mul_left
+      (16 / 2 ^ (N + 2)) using 1
+    · funext i
+      dsimp [g]
+      ring
+    · rw [pow_succ (2 : ℝ) (N + 1)]
+      ring
+  have hle (i : ℕ) : f (i + (N + 1)) ≤ g i := by
+    have h := oddPrime_le_sq (i + N)
+    push_cast at h
+    have hp : Nat.nth Nat.Prime (i + (N + 1)) = oddPrime (i + N) := by
+      simp [oddPrime, Nat.add_assoc]
+    simp only [f, hp, g, C, r, one_div_pow]
+    rw [show i + (N + 1) + 1 = (N + 2) + i by omega, pow_add]
+    field_simp
+    linarith
+  have ht : Summable fun i : ℕ ↦ f (i + (N + 1)) :=
+    Summable.of_nonneg_of_le (fun i ↦ by dsimp [f]; positivity) hle hg.summable
+  have hpos := ht.tsum_pos (fun i ↦ by dsimp [f]; positivity) 0
+    (by
+      dsimp [f]
+      positivity [Nat.Prime.pos (Nat.prime_nth_prime (0 + (N + 1)))])
+  have hhi := ht.tsum_le_tsum hle hg.summable
+  rw [hg.tsum_eq] at hhi
+  have hs := ((summable_nat_add_iff (N + 1)).1 ht).sum_add_tsum_nat_add (N + 1)
+  change (∑' n, f n) - (∑ n ∈ range (N + 1), f n) ∈ _
+  rw [← hs, add_sub_cancel_left]
+  exact ⟨hpos, hhi⟩
+
+/-- Numerator of the dyadic partial sum over the primes below the given cutoff. -/
+def prefixNumerator : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => if n.Prime then 2 * prefixNumerator n + n else prefixNumerator n
+
+/-- The integer recurrence computes the exact partial prime series below a strict cutoff. -/
+theorem sum_range_nth_prime_div_pow (m : ℕ) :
+    (∑ n ∈ range (Nat.count Nat.Prime m), (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1)) =
+      (prefixNumerator m : ℝ) / 2 ^ Nat.count Nat.Prime m := by
+  induction m with
+  | zero => simp [prefixNumerator]
+  | succ m ih =>
+    by_cases h : m.Prime
+    · simp only [Nat.count_succ, h, ite_true, sum_range_succ, Nat.nth_count h, ih, prefixNumerator]
+      push_cast
+      rw [pow_succ]
+      field_simp
+    · simpa [Nat.count_succ, h, prefixNumerator] using ih
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+/-- The first 101 primes give the following exact numerator. -/
+private theorem prefix_548 : Nat.count Nat.Prime 548 = 101 ∧
+    prefixNumerator 548 = 9316329258278604653134747666625 := by decide +kernel
+
+/-- The Farey neighbors of the enclosure bound all positive denominators. -/
+private theorem denominator_of_mem_interval {p q : ℤ} (hq : 0 < q)
+    (hlo : 9316329258278604653134747666625 * q < 2535301200456458802993406410752 * p)
+    (hhi : 2535301200456458802993406410752 * p ≤ 9316329258278604653134747843057 * q) :
+    4817608739903 ≤ q := by
+  have hl : 0 < 211819382558 * p - 778360816001 * q := by omega
+  have hr : 0 < 16924636070687 * q - 4605789357345 * p := by omega
+  omega
+
+/-- The mediant attaining the denominator bound lies strictly inside the enclosure. -/
+example :
+    9316329258278604653134747666625 * (4817608739903 : ℤ) <
+      2535301200456458802993406410752 * 17702996886688 ∧
+    2535301200456458802993406410752 * (17702996886688 : ℤ) <
+      9316329258278604653134747843057 * 4817608739903 := by decide
+
+set_option maxRecDepth 8192 in
+/-- Every representation of the Erdős prime series as an integer ratio with a positive
+denominator has denominator at least 4,817,608,739,903. -/
+theorem primeSeries_denominator_ge {p q : ℤ} (hq : 0 < q) (h : primeSeries = (p : ℝ) / q) :
+    4817608739903 ≤ q := by
+  obtain ⟨hc, ha⟩ := prefix_548
+  have hp := sum_range_nth_prime_div_pow 548
+  rw [hc, ha] at hp
+  have htail := primeSeries_sub_prefix 100
+  rw [show 100 + 1 = 101 by decide, hp, h] at htail
+  obtain ⟨hl, hu⟩ := htail
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
+  norm_num at hl hu
+  apply denominator_of_mem_interval hq
+  · exact_mod_cast (show (9316329258278604653134747666625 : ℝ) * q <
+        2535301200456458802993406410752 * p by
+      field_simp [hq'.ne'] at hl
+      linarith)
+  · exact_mod_cast (show (2535301200456458802993406410752 : ℝ) * p ≤
+        9316329258278604653134747843057 * q by
+      field_simp [hq'.ne'] at hu
+      linarith)
+
+end RokickiConstant.ErdosPrimeSeries
+
+#print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_denominator_ge
