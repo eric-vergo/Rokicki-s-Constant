@@ -123,6 +123,15 @@ for module in FixedWheelSurplus WheelDenominator PrimorialWheelTargets Primorial
   lean -o "$out/research/$module.olean" "research/$module.lean"
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$module"
 done
+for module in PrimeGapDensity PrimeGapSieveRate PrimeTupleSelberg PrimeTupleLocalCounts \
+  PrimeTupleHarmonic PrimeTupleColoring PrimeTupleCollisions PrimeTupleDenominator \
+  PrimeTupleKernel PrimeTupleKernelCRT PrimeTupleGoodKernel PrimeTupleSieveAsymptotic \
+  PrimeTupleUpperBound PrimeGapBrun PrimeTupleCleanup QuadraticGapPatterns QuadraticGapHeight; do
+  lean -o "$out/research/$module.olean" "research/$module.lean"
+done
+for module in PrimeTupleUpperBound PrimeGapBrun PrimeTupleCleanup QuadraticGapPatterns QuadraticGapHeight; do
+  "$(lean --print-prefix)/bin/leanchecker" -v "research.$module"
+done
 python3 -I -B research/check-gap-tails.py --primorial
 python3 -I -B research/check-gap-tails.py --full
 ```
