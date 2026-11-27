@@ -646,7 +646,7 @@ theorem not_exists_le_re_sum_succ_nthPrime_rpow_div_log_rpow (hχ : χ.IsQuadrat
   have hEL : ∀ s : ℂ, σc < s.re → exp (E s) = L s := by
     have hfg : (fun s ↦ exp (E s)) =ᶠ[𝓝 2] L := by
       filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
-        (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s (hs : 1 < s.re)
+        (show (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} by norm_num)] with s (hs : 1 < s.re)
       simp only [hE]
       rw [hFid s hs, add_sub_cancel_right]
       exact χ.exp_primePart_add_primePowerPart hs

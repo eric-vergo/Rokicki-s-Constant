@@ -6,6 +6,7 @@ Authors: Eric Vergo
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import RokickiConstant.BinaryExpansion
 
 /-!

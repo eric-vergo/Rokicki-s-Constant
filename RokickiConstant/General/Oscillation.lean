@@ -512,14 +512,15 @@ theorem exp_abelSeries_add_primePowerPart_of_le_rpow (hχ₁ : χ ≠ 1) {C θ :
       (fun s ↦ exp (abelSeries (fun k ↦ χ (nthPrime k)) nthPrime s + χ.primePowerPart s))
       {s : ℂ | 1 / 2 < s.re} :=
     (((differentiableOn_abelSeries_of_le_rpow hθ₀ hC (Nat.prime_nth_prime 0).pos
-      nthPrime_strictMono).mono fun s (hs : 1 / 2 < s.re) ↦
-        show θ < s.re by linarith).add χ.differentiableOn_primePowerPart).cexp.analyticOnNhd hU
+      nthPrime_strictMono).mono (s := {s : ℂ | 1 / 2 < s.re}) fun s hs ↦
+        show θ < s.re by have h : (1 : ℝ) / 2 < s.re := hs; linarith).add
+          χ.differentiableOn_primePowerPart).cexp.analyticOnNhd hU
   have hg : AnalyticOnNhd ℂ (LFunction χ) {s : ℂ | 1 / 2 < s.re} :=
     (differentiable_LFunction hχ₁).differentiableOn.analyticOnNhd hU
   have hfg : (fun s ↦ exp (abelSeries (fun k ↦ χ (nthPrime k)) nthPrime s +
       χ.primePowerPart s)) =ᶠ[𝓝 2] LFunction χ := by
     filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-      (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s (hs : 1 < s.re)
+      (show (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} by norm_num)] with s (hs : 1 < s.re)
     rw [abelSeries_eq_tsum_of_le_rpow hθ₀ hC (fun _ ↦ χ.norm_le_one _)
       (Nat.prime_nth_prime 0).pos nthPrime_strictMono hs (by linarith)]
     exact χ.exp_primePart_add_primePowerPart hs

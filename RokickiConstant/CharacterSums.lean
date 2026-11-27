@@ -102,7 +102,8 @@ theorem not_exists_abs_sum_chi4_sub_mul_le :
   rintro ⟨c, hc, C, h⟩
   obtain ⟨M, hM⟩ := exists_norm_primePowerPart_le
   -- `re (primePart σ + primePowerPart σ) = log ‖L(σ, χ₄)‖` converges as `σ → 1⁺` ...
-  have hlim := (tendsto_exp_re_of_exp_eq_LFunction (F := fun σ ↦ primePart σ + primePowerPart σ)
+  have hlim := (tendsto_exp_re_of_exp_eq_LFunction (x := 1)
+    (F := fun σ ↦ primePart σ + primePowerPart σ)
     (eventually_nhdsWithin_of_forall fun σ (hσ : 1 < σ) ↦
       exp_primePart_add_primePowerPart (by simpa using hσ))).log
     (by simpa using DirichletCharacter.LFunction_apply_one_ne_zero chi4_ne_one)
@@ -151,13 +152,14 @@ theorem exp_abelSeries_add_primePowerPart {s : ℂ} (hs : 1 / 2 < s.re) :
   have hf : AnalyticOnNhd ℂ
       (fun s ↦ exp (abelSeries (fun k ↦ chi4 (oddPrime k)) oddPrime s + primePowerPart s))
       {s : ℂ | 1 / 2 < s.re} :=
-    (((differentiableOn_abelSeries_chi4 hC).mono fun s (hs : 1 / 2 < s.re) ↦
-      show 0 < s.re by linarith).add differentiableOn_primePowerPart).cexp.analyticOnNhd hU
+    (((differentiableOn_abelSeries_chi4 hC).mono (s := {s : ℂ | 1 / 2 < s.re}) fun s hs ↦
+      show 0 < s.re by have h : (1 : ℝ) / 2 < s.re := hs; linarith).add
+        differentiableOn_primePowerPart).cexp.analyticOnNhd hU
   have hg : AnalyticOnNhd ℂ (DirichletCharacter.LFunction chi4) {s : ℂ | 1 / 2 < s.re} :=
     (DirichletCharacter.differentiable_LFunction chi4_ne_one).differentiableOn.analyticOnNhd hU
   have hfg : (fun s ↦ exp (abelSeries (fun k ↦ chi4 (oddPrime k)) oddPrime s +
       primePowerPart s)) =ᶠ[𝓝 2] DirichletCharacter.LFunction chi4 := by
-    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+    filter_upwards [(isOpen_lt (continuous_const (y := (1 : ℝ))) Complex.continuous_re).mem_nhds
       (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
     rw [abelSeries_eq_tsum (norm_sum_chi4_le hC) (oddPrime_pos 0) oddPrime_strictMono hs]
     exact exp_primePart_add_primePowerPart hs
@@ -177,7 +179,7 @@ theorem not_exists_abs_sum_chi4_le :
       |>.continuousAt ((isOpen_lt continuous_const continuous_re).mem_nhds
         (show 0 < ((1 / 2 : ℝ) : ℂ).re by norm_num))).comp continuous_ofReal.continuousAt)
   exact not_tendsto_atTop_of_tendsto_nhds (tendsto_exp_re_of_exp_eq_LFunction
-    (F := fun σ ↦ A σ + primePowerPart σ) (eventually_nhdsWithin_of_forall
+    (x := 1 / 2) (F := fun σ ↦ A σ + primePowerPart σ) (eventually_nhdsWithin_of_forall
       fun σ (hσ : 1 / 2 < σ) ↦ exp_abelSeries_add_primePowerPart hC (by simpa using hσ)))
     (Real.tendsto_exp_atTop.comp
       ((hA.tendsto.mono_left nhdsWithin_le_nhds).add_atTop tendsto_re_primePowerPart))

@@ -186,7 +186,8 @@ theorem exists_norm_primePart_le (hχ : χ ≠ 1) :
   set F := fun s ↦ χ.primePart s + χ.primePowerPart s
   set g : ℝ → ℂ := fun t ↦ deriv (LFunction χ) t / LFunction χ t
   have hg : ContinuousOn g (Set.Icc 1 2) := by
-    refine ContinuousOn.div ?_ ?_ fun t ht ↦
+    refine ContinuousOn.div (f := fun t : ℝ ↦ deriv (LFunction χ) t)
+      (g := fun t : ℝ ↦ LFunction χ t) ?_ ?_ fun t ht ↦
       LFunction_ne_zero_of_one_le_re χ (.inl hχ) (by simpa using ht.1)
     · exact ((((differentiable_LFunction hχ).contDiff (n := 1)).continuous_deriv le_rfl).comp
         continuous_ofReal).continuousOn
@@ -572,7 +573,7 @@ theorem not_forall_exists_differentiableOn_primePart_of_lt {X : Finset (Dirichle
     refine (hΦ.cexp.analyticOnNhd hUo).eqOn_of_preconnected_of_eventuallyEq
       (hLp.differentiableOn.analyticOnNhd hUo) (convex_halfSpace_re_gt _).isPreconnected hU2 ?_
     filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
-      (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
+      (show (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} by norm_num)] with s hs
     exact hEuler s hs
   -- `exp (re Φ σ) = ‖∏ L(σ, ψ)‖` converges as `σ → 1 / m⁺` ...
   have hlim : Tendsto (fun σ : ℝ ↦ Real.exp (Φ σ).re) (𝓝[>] (1 / m)) (𝓝 ‖Lp (1 / m : ℝ)‖) :=

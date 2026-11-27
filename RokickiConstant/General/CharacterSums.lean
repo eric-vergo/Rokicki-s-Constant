@@ -159,14 +159,15 @@ theorem exp_abelSeries_add_primePowerPart (hχ₁ : χ ≠ 1) {C : ℝ}
   have hf : AnalyticOnNhd ℂ
       (fun s ↦ exp (abelSeries (fun k ↦ χ (nthPrime k)) nthPrime s + χ.primePowerPart s))
       {s : ℂ | 1 / 2 < s.re} :=
-    (((IsQuadratic.differentiableOn_abelSeries hC).mono fun s (hs : 1 / 2 < s.re) ↦
-      show 0 < s.re by linarith).add χ.differentiableOn_primePowerPart).cexp.analyticOnNhd hU
+    (((IsQuadratic.differentiableOn_abelSeries hC).mono (s := {s : ℂ | 1 / 2 < s.re})
+      fun s hs ↦ show 0 < s.re by have h : (1 : ℝ) / 2 < s.re := hs; linarith).add
+        χ.differentiableOn_primePowerPart).cexp.analyticOnNhd hU
   have hg : AnalyticOnNhd ℂ (LFunction χ) {s : ℂ | 1 / 2 < s.re} :=
     (differentiable_LFunction hχ₁).differentiableOn.analyticOnNhd hU
   have hfg : (fun s ↦ exp (abelSeries (fun k ↦ χ (nthPrime k)) nthPrime s +
       χ.primePowerPart s)) =ᶠ[𝓝 2] LFunction χ := by
     filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-      (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
+      (show (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} by norm_num)] with s hs
     rw [abelSeries_eq_tsum hC (Nat.prime_nth_prime 0).pos nthPrime_strictMono hs]
     exact χ.exp_primePart_add_primePowerPart hs
   exact hf.eqOn_of_preconnected_of_eventuallyEq hg (convex_halfSpace_re_gt (1 / 2)).isPreconnected

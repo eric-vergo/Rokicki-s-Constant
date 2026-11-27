@@ -17,10 +17,9 @@ canonical one).
 The digits of Rokicki's constant are the residues of the consecutive odd primes modulo `4`.
 So `ρ` is normal in base `2` as soon as the residue patterns of consecutive primes modulo `4` are
 equidistributed: for every word `a` of reduced residues, the proportion of `m` with
-`pₘ₊ᵢ ≡ aᵢ (mod 4)` for all `i` tends to `2 ^ (-L)`. This equidistribution
-(`ConsecutivePrimesEquidistributed 4`) is a consequence of the Hardy–Littlewood prime tuples
-conjecture (Lemke Oliver–Soundararajan, 2016), and is open. The theorem here is the
-unconditional implication.
+`pₘ₊ᵢ ≡ aᵢ (mod 4)` for all `i` tends to `2 ^ (-L)`. This equidistribution is the conjectural leading term
+in the consecutive-prime pattern asymptotic of Lemke Oliver and Soundararajan (2016). Their heuristic
+uses a uniform form of the Hardy–Littlewood prime tuples conjecture.
 
 ## Main definitions
 
@@ -64,8 +63,8 @@ def Real.IsNormal (x : ℝ) (b : ℕ) : Prop :=
 
 /-- **Equidistribution of residue patterns of consecutive primes modulo `q`**: for every word
 `a` of units of `ZMod q`, the proportion of `m < n` with `pₘ₊ᵢ ≡ aᵢ (mod q)` for all `i` tends to
-`φ(q) ^ (-L)`, where `p₀ = 2 < p₁ < ⋯` are the primes. This is predicted by the Hardy–Littlewood
-prime tuples conjecture (Lemke Oliver–Soundararajan, 2016) and is open for every `q ≥ 3`. -/
+`φ(q) ^ (-L)`, where `p₀ = 2 < p₁ < ⋯` are the primes. The consecutive-prime pattern
+conjecture of Lemke Oliver and Soundararajan (2016) predicts this limit. -/
 def ConsecutivePrimesEquidistributed (q : ℕ) : Prop :=
   ∀ (L : ℕ) (a : Fin L → ZMod q), (∀ i, IsUnit (a i)) →
     Tendsto

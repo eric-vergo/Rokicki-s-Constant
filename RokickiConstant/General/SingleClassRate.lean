@@ -151,7 +151,7 @@ theorem prod_mul_deriv_unionLogOf (hB : DifferentiableOn ℂ B {s : ℂ | 1 / 2 
   refine hlhs.eqOn_of_preconnected_of_eventuallyEq hrhs (convex_halfSpace_re_gt _).isPreconnected
     h2 ?_ hs
   filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
-    (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
+    (show (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} by norm_num)] with s hs
   have hne : ∀ χ ∈ nonprincipal q, LFunction χ s ≠ 0 := fun χ hχ ↦
     LFunction_ne_zero_of_one_le_re χ (.inl (mem_nonprincipal.1 hχ)) hs.le
   rw [(hasDerivAt_unionLogOf hB1 hs).deriv, mul_sum]

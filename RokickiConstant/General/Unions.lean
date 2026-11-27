@@ -66,7 +66,7 @@ theorem Complex.exists_norm_sub_mul_analyticOrderNatAt_log_le {ι : Type*} [Deci
       ‖Φ σ - (∑ i ∈ X, c i * analyticOrderNatAt (f i) (s₀ : ℂ)) * Real.log (σ - s₀)‖ ≤ C := by
   have hfac : ∀ i ∈ X, ∃ m : ℕ, ∃ g : ℂ → ℂ, AnalyticAt ℂ g s₀ ∧ g s₀ ≠ 0 ∧
       ∀ᶠ z in 𝓝 (s₀ : ℂ), f i z = (z - s₀) ^ m • g z :=
-    fun i hi ↦ (hf i hi).exists_eventuallyEq_pow_smul_nonzero_iff.2 (hf0 i hi)
+    fun i hi ↦ (hf i hi).exists_eventuallyEq_pow_smul_ne_zero_iff.2 (hf0 i hi)
   choose! m g hg hg0 hfg using hfac
   have hm : ∀ i ∈ X, analyticOrderNatAt (f i) (s₀ : ℂ) = m i := fun i hi ↦
     ((hf i hi).analyticOrderNatAt_eq_iff (analyticOrderAt_eq_top.not.2 (hf0 i hi))).2
@@ -334,8 +334,8 @@ theorem unionLog_eq (hA : ∀ a ∈ A, IsUnit a) {s : ℂ} (hs : 1 < s.re) :
 omit [NeZero q] in
 /-- Under bounded partial sums, `Φ` is holomorphic on `re s > 1 / 2`. -/
 theorem differentiableOn_unionLog : DifferentiableOn ℂ (unionLog A) {s : ℂ | 1 / 2 < s.re} :=
-  (((differentiableOn_unionAbel hC).mono fun s (hs : 1 / 2 < s.re) ↦
-    show 0 < s.re by linarith).const_mul _).add
+  (((differentiableOn_unionAbel hC).mono (s := {s : ℂ | 1 / 2 < s.re})
+    fun s (hs : 1 / 2 < s.re) ↦ show 0 < s.re by linarith).const_mul _).add
     (DifferentiableOn.fun_sum fun χ _ ↦ χ.differentiableOn_primePowerPart.const_mul _)
 
 /-- Under bounded partial sums, `Φ' = ∑_{χ ≠ 1} c_χ(A) L'(s, χ) / L(s, χ)` on `re s > 1`. -/
@@ -383,7 +383,7 @@ theorem prod_mul_deriv_unionLog (hA : ∀ a ∈ A, IsUnit a) {s : ℂ} (hs : 1 /
   refine hlhs.eqOn_of_preconnected_of_eventuallyEq hrhs (convex_halfSpace_re_gt _).isPreconnected
     h2 ?_ hs
   filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
-    (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
+    (show (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} by norm_num)] with s hs
   have hne : ∀ χ ∈ nonprincipal q, LFunction χ s ≠ 0 := fun χ hχ ↦
     LFunction_ne_zero_of_one_le_re χ (.inl (mem_nonprincipal.1 hχ)) hs.le
   rw [(hasDerivAt_unionLog hC hA hs).deriv, mul_sum]

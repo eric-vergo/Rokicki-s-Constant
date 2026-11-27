@@ -383,7 +383,7 @@ theorem Complex.exists_norm_sub_mul_log_le_of_prod_mul_deriv_eq {ι : Type*} [De
       ‖Φ σ - (∑ i ∈ X, c i * m i) * Real.log (σ - s₀)‖ ≤ C := by
   have hfac : ∀ i ∈ X, ∃ m : ℕ, ∃ g : ℂ → ℂ, AnalyticAt ℂ g s₀ ∧ g s₀ ≠ 0 ∧
       ∀ᶠ z in 𝓝 (s₀ : ℂ), f i z = (z - s₀) ^ m • g z :=
-    fun i hi ↦ (hf i hi).exists_eventuallyEq_pow_smul_nonzero_iff.2 (hf0 i hi)
+    fun i hi ↦ (hf i hi).exists_eventuallyEq_pow_smul_ne_zero_iff.2 (hf0 i hi)
   choose! m g hg hg0 hfg using hfac
   refine ⟨m, ?_⟩
   set x : ℂ := ∑ i ∈ X, c i * m i
@@ -553,8 +553,8 @@ theorem classLog_eq {s : ℂ} (hs : 1 < s.re) :
 omit [NeZero q] in
 /-- Under bounded partial sums, `Φ` is holomorphic on `re s > 1 / 2`. -/
 theorem differentiableOn_classLog : DifferentiableOn ℂ (classLog u) {s : ℂ | 1 / 2 < s.re} :=
-  (((differentiableOn_classAbel hC).mono fun s (hs : 1 / 2 < s.re) ↦
-    show 0 < s.re by linarith).const_mul _).add
+  (((differentiableOn_classAbel hC).mono (s := {s : ℂ | 1 / 2 < s.re})
+    fun s (hs : 1 / 2 < s.re) ↦ show 0 < s.re by linarith).const_mul _).add
     (DifferentiableOn.fun_sum fun χ _ ↦ χ.differentiableOn_primePowerPart.const_mul _)
 
 /-- Under bounded partial sums, `Φ' = ∑_{χ ≠ 1} χ(u⁻¹) L'(s, χ) / L(s, χ)` on `re s > 1`. -/
@@ -603,7 +603,7 @@ theorem prod_mul_deriv_classLog {s : ℂ} (hs : 1 / 2 < s.re) :
   refine hlhs.eqOn_of_preconnected_of_eventuallyEq hrhs (convex_halfSpace_re_gt _).isPreconnected
     h2 ?_ hs
   filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
-    (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
+    (show (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} by norm_num)] with s hs
   have hne : ∀ χ ∈ nonprincipal q, LFunction χ s ≠ 0 := fun χ hχ ↦
     LFunction_ne_zero_of_one_le_re χ (.inl (mem_nonprincipal.1 hχ)) hs.le
   rw [(hasDerivAt_classLog hC hs).deriv, mul_sum]
@@ -629,7 +629,7 @@ theorem exists_norm_classLog_add_mul_log_le :
   have hR : ContinuousAt R ((1 / 2 : ℝ) : ℂ) := by
     have hA := (differentiableOn_classAbel hC).differentiableAt
       ((isOpen_lt continuous_const continuous_re).mem_nhds
-        (show (0 : ℝ) < ((1 / 2 : ℝ) : ℂ).re by norm_num))
+        (show ((1 / 2 : ℝ) : ℂ) ∈ {s : ℂ | (0 : ℝ) < s.re} by norm_num))
     have hT : ∀ χ : DirichletCharacter ℂ q, DifferentiableAt ℂ (χ.tailPart 3) ((1 / 2 : ℝ) : ℂ) :=
       fun χ ↦ (χ.differentiableOn_tailPart (m := 3) (by norm_num)).differentiableAt
         ((isOpen_lt continuous_const continuous_re).mem_nhds
