@@ -101,5 +101,30 @@ theorem irrational_of_cramer_of_moderateCleanHeights {C D : ℝ} {b : ℕ} (hC :
     _ ≤ 6*C*(D*m^b)^2 := by gcongr
     _ = _ := by rw [pow_mul]; ring
 
+/-- A positive exponential allowance on the logarithm of the matching prime
+height still suffices: its square must grow more slowly than the binary discount. -/
+theorem irrational_of_cramer_of_exponential_logHeight {C D a : ℝ} (hC : 0 ≤ C)
+    (ha : a ^ 2 < 2) (hg : cramerGapBound C)
+    (hocc : ∀ k : ℕ, ∃ m ≥ k, ∃ q : ℕ, q.Prime ∧ cleanPattern (offsets m) (unwanted m) q ∧
+      1 + log (q+2*m^2 : ℕ) ≤ D*a^m) : Irrational primeSeries := by
+  apply irrational_of_terminal_envelope (fun m ↦ (6*C*D^2) * (a^2)^m)
+  · have hb : a^2/2 < 1 := by linarith
+    have hz := tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity : 0 ≤ a^2/2) hb
+    simpa [mul_div_assoc, div_pow] using hz.const_mul (6*C*D^2)
+  · intro k
+    obtain ⟨m,hm,q,hq,hclean,hh⟩ := hocc k
+    refine ⟨m,hm,q,hq,hclean,?_⟩
+    have ht := gapTail_le_log_sq hC hg (Nat.count Nat.Prime q + m)
+    rw [(clean_geometry hq hclean).1 m le_rfl] at ht
+    apply ht.trans
+    have hp : (1:ℝ) ≤ (q+2*m^2 : ℕ) := by
+      exact_mod_cast (show 1 ≤ q+2*m^2 by have := hq.pos; omega)
+    calc
+      _ ≤ 6*C*(D*a^m)^2 := mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ (by linarith [log_nonneg hp]) hh _) (by positivity)
+      _ = _ := by rw [mul_pow, ← pow_mul, Nat.mul_comm m 2, pow_mul]; ring
+
 end RokickiConstant.QuadraticGapPatterns
 #print axioms RokickiConstant.QuadraticGapPatterns.irrational_of_cramer_of_moderateCleanHeights
+
+#print axioms RokickiConstant.QuadraticGapPatterns.irrational_of_cramer_of_exponential_logHeight
