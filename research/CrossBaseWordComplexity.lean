@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant.General.BlockComplexity
+import research.RecurrentPrimeWords
 import Mathlib.RingTheory.Localization.Module
 
 /-! # Cross-base relations impose polynomial growth on binary factor complexity -/
@@ -100,12 +101,14 @@ private theorem bounded_carry {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
   dsimp [b] at hh
   exact_mod_cast hh
 
-/-- The short word, the index phase, and the two bounded integer carries determine
-the whole binary word of length kL. -/
-theorem primeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
-    (hB : B ≠ 0) (hr : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k)) (L : ℕ) :
+/-- The carry transfer restricted to two families of actual factors. Each long word must
+have a start whose compressed short word belongs to the designated short family. -/
+private theorem card_mul_le_of_starts {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
+    (hB : B ≠ 0) (hr : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k)) (L : ℕ)
+    (S : Set (Fin (k * L) → Fin 2)) (T : Set (Fin L → Fin 2))
+    (starts : ∀ w : S, ∃ n, primeBlock (k * L) n = w.val ∧ primeBlock L (n / k) ∈ T) :
     let K := |B| + |C| * (2 : ℤ) ^ k
-    primeBlockComplexity (k * L) ≤ k * (2 * K + 1).toNat ^ 2 * primeBlockComplexity L := by
+    Nat.card S ≤ k * (2 * K + 1).toNat ^ 2 * Nat.card T := by
   classical
   let K : ℤ := |B| + |C| * 2 ^ k
   let I := Finset.Icc (-K) K
@@ -126,11 +129,10 @@ theorem primeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k) {A B C 
     rw [hp] at h₄
     change (B : ℝ) * _ - C * 2 ^ (n % k) * expansionTail b rokickiDigit _ = _ at h₁ h₂
     linear_combination (2 : ℝ) ^ (k * L) * h₁ - h₂ - B * h₃ + C * 2 ^ (n % k) * h₄
-  let start (w : Set.range (primeBlock (k * L))) : ℕ := w.property.choose
-  let tag (w : Set.range (primeBlock (k * L))) :
-      Fin k × Set.range (primeBlock L) × I × I :=
+  let start (w : S) : ℕ := (starts w).choose
+  let tag (w : S) : Fin k × T × I × I :=
     let n := start w
-    (phase n, ⟨primeBlock L (n / k), n / k, rfl⟩, c n, c (n + k * L))
+    (phase n, ⟨primeBlock L (n / k), (starts w).choose_spec.2⟩, c n, c (n + k * L))
   have hinj : Function.Injective tag := by
     intro u v huv
     let n := start u
@@ -148,15 +150,49 @@ theorem primeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k) {A B C 
     rw [hphase, hs, hc, hc', ← hid m] at h
     have heq : code 2 n (k * L) = code 2 m (k * L) := by
       exact_mod_cast (mul_left_cancel₀ (by exact_mod_cast hB : (B : ℝ) ≠ 0) h)
-    exact Subtype.ext <| u.property.choose_spec.symm.trans ((block_eq_of_code heq).trans v.property.choose_spec)
+    exact Subtype.ext <| (starts u).choose_spec.1.symm.trans ((block_eq_of_code heq).trans (starts v).choose_spec.1)
   have hcard := Fintype.card_le_of_injective tag hinj
   have hI : I.card = (2 * K + 1).toNat := by
     dsimp [I]
     rw [Int.card_Icc]
     congr 1
     ring
-  simpa [primeBlockComplexity, Nat.card_eq_fintype_card, hI, K, pow_two, mul_comm, mul_left_comm,
+  simpa [Nat.card_eq_fintype_card, hI, K, pow_two, mul_comm, mul_left_comm,
     mul_assoc] using hcard
+
+/-- The short word, the index phase, and the two bounded integer carries determine
+the whole binary word of length kL. -/
+theorem primeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
+    (hB : B ≠ 0) (hr : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k)) (L : ℕ) :
+    let K := |B| + |C| * (2 : ℤ) ^ k
+    primeBlockComplexity (k * L) ≤ k * (2 * K + 1).toNat ^ 2 * primeBlockComplexity L := by
+  apply card_mul_le_of_starts hk hB hr L (Set.range _) (Set.range _)
+  rintro ⟨_, n, rfl⟩
+  exact ⟨n, rfl, n / k, rfl⟩
+
+/-- Number of length-L words recurring at arbitrarily late odd-prime starts. -/
+noncomputable def recurrentPrimeBlockComplexity (L : ℕ) : ℕ :=
+  Nat.card {w : Fin L → Fin 2 | ∃ᶠ n in atTop, primeBlock L n = w}
+
+/-- The same finite transfer applies to recurrent words with the same constant. -/
+theorem recurrentPrimeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
+    (hB : B ≠ 0) (hr : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k)) (L : ℕ) :
+    let K := |B| + |C| * (2 : ℤ) ^ k
+    recurrentPrimeBlockComplexity (k * L) ≤
+      k * (2 * K + 1).toNat ^ 2 * recurrentPrimeBlockComplexity L := by
+  apply card_mul_le_of_starts hk hB hr L _ _
+  intro w
+  obtain ⟨N, hN⟩ := BinarySeq.exists_range_suffix_eq_recurrentFactors
+    (fun n ↦ primeBlock 1 n 0) L
+  obtain ⟨n, hn, he⟩ := frequently_atTop.1 w.property (k * N)
+  refine ⟨n, he, ?_⟩
+  change primeBlock L (n / k) ∈ BinarySeq.recurrentFactors (fun j ↦ primeBlock 1 j 0) L
+  rw [← hN]
+  have hn' : N ≤ n / k := (Nat.le_div_iff_mul_le (by omega)).mpr (by simpa [Nat.mul_comm] using hn)
+  refine ⟨n / k - N, funext fun i ↦ ?_⟩
+  change primeBlock 1 (N + (n / k - N + i.val)) 0 = primeBlock 1 (n / k + i.val) 0
+  congr 1
+  omega
 
 /-- The finite transfer factor is independent of the length and of the constant term. -/
 theorem wordComplexityTransfer_proof : wordComplexityTransfer := by
@@ -198,9 +234,9 @@ theorem polynomial_primeBlockComplexity_of_relation {k : ℕ} (hk : 2 ≤ k) {A 
   exact ⟨_, _, polynomial_bound_of_dilation (monotone_nat_of_le_succ fun n ↦
     (primeBlockComplexity_lt_succ n).le) hk hM⟩
 
-/-- Unbounded doubling ratios alone give independence at every fixed dilation k ≥ 2. -/
-theorem linearIndependent_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
-    (hc : ∀ M : ℕ, ∃ L : ℕ, M * primeBlockComplexity L < primeBlockComplexity (2 * L)) :
+private theorem linearIndependent_of_no_relation {k : ℕ} (hk : 2 ≤ k)
+    (hnr : ∀ A B C : ℤ, B ≠ 0 →
+      (A : ℝ) + B * rokickiConstant ≠ C * rokickiConstantBase (2 ^ k)) :
     LinearIndependent ℚ ![(1 : ℝ), rokickiConstant, rokickiConstantBase (2 ^ k)] := by
   rw [← LinearIndependent.iff_fractionRing ℤ ℚ, Fintype.linearIndependent_iff]
   intro g hg
@@ -210,10 +246,7 @@ theorem linearIndependent_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
     by_contra hn
     have hh : (g 0 : ℝ) + g 1 * rokickiConstant = (-(g 2) : ℤ) * rokickiConstantBase (2 ^ k) := by
       push_cast; linarith
-    obtain ⟨M,hM⟩ := wordComplexityTransfer_proof _ hk _ _ _ hn hh
-    obtain ⟨L,hl⟩ := hc M
-    have hmono := monotone_nat_of_le_succ fun n ↦ (primeBlockComplexity_lt_succ n).le
-    exact (hM L).not_gt (hl.trans_le (hmono (Nat.mul_le_mul_right L hk)))
+    exact hnr _ _ _ hn hh
   rw [h1, Int.cast_zero, zero_mul, add_zero] at hg
   have h2 : g 2 = 0 := by
     by_contra hn
@@ -225,6 +258,57 @@ theorem linearIndependent_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
   have h0 : g 0 = 0 := by simpa [h2] using hg
   intro i
   fin_cases i <;> assumption
+
+/-- Unbounded doubling ratios alone give independence at every fixed dilation k ≥ 2. -/
+theorem linearIndependent_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
+    (hc : ∀ M : ℕ, ∃ L : ℕ, M * primeBlockComplexity L < primeBlockComplexity (2 * L)) :
+    LinearIndependent ℚ ![(1 : ℝ), rokickiConstant, rokickiConstantBase (2 ^ k)] := by
+  apply linearIndependent_of_no_relation hk
+  intro A B C hB hr
+  obtain ⟨M, hM⟩ := wordComplexityTransfer_proof _ hk _ _ _ hB hr
+  obtain ⟨L, hl⟩ := hc M
+  have hmono := monotone_nat_of_le_succ fun n ↦ (primeBlockComplexity_lt_succ n).le
+  exact (hM L).not_gt (hl.trans_le (hmono (Nat.mul_le_mul_right L hk)))
+
+/-- Restricting a recurrent longer factor to its prefix covers all recurrent shorter factors. -/
+theorem monotone_recurrentPrimeBlockComplexity : Monotone recurrentPrimeBlockComplexity := by
+  intro L H hLH
+  let R (l : ℕ) := {w : Fin l → Fin 2 | ∃ᶠ n in atTop, primeBlock l n = w}
+  let restrict (w : Fin H → Fin 2) (i : Fin L) := w (Fin.castLE hLH i)
+  let f (w : R H) : R L := ⟨restrict w.val, w.property.mono fun n he ↦
+    show primeBlock L n = restrict w.val from congrArg restrict he⟩
+  apply Nat.card_le_card_of_surjective f
+  intro w
+  obtain ⟨N, hN⟩ := BinarySeq.exists_range_suffix_eq_recurrentFactors
+    (fun n ↦ primeBlock 1 n 0) H
+  obtain ⟨n, hn, he⟩ := frequently_atTop.1 w.property N
+  have hr : primeBlock H n ∈ BinarySeq.recurrentFactors (fun j ↦ primeBlock 1 j 0) H := by
+    rw [← hN]
+    refine ⟨n - N, funext fun i ↦ ?_⟩
+    change primeBlock 1 (N + (n - N + i.val)) 0 = primeBlock 1 (n + i.val) 0
+    congr 1
+    omega
+  exact ⟨⟨primeBlock H n, hr⟩, Subtype.ext he⟩
+
+/-- An affine relation forces polynomial growth even for the recurrent-word counts. -/
+theorem polynomial_bound_recurrentPrimeBlockComplexity_of_relation {k : ℕ} (hk : 2 ≤ k)
+    {A B C : ℤ} (hB : B ≠ 0)
+    (hr : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k)) :
+    ∃ D e : ℕ, ∀ L : ℕ, 0 < L → recurrentPrimeBlockComplexity L ≤ D * L ^ e :=
+  ⟨_, _, polynomial_bound_of_dilation monotone_recurrentPrimeBlockComplexity hk
+    (recurrentPrimeBlockComplexity_mul_le_of_relation hk hB hr)⟩
+
+/-- Unbounded doubling of the recurrent prime words suffices for every k ≥ 2. -/
+theorem linearIndependent_of_unbounded_recurrent_doubling {k : ℕ} (hk : 2 ≤ k)
+    (hc : ∀ M : ℕ, ∃ L : ℕ,
+      M * recurrentPrimeBlockComplexity L < recurrentPrimeBlockComplexity (2 * L)) :
+    LinearIndependent ℚ ![(1 : ℝ), rokickiConstant, rokickiConstantBase (2 ^ k)] := by
+  apply linearIndependent_of_no_relation hk
+  intro A B C hB hr
+  let K := |B| + |C| * (2 : ℤ) ^ k
+  obtain ⟨L, hl⟩ := hc (k * (2 * K + 1).toNat ^ 2)
+  have hM := recurrentPrimeBlockComplexity_mul_le_of_relation hk hB hr L
+  exact hM.not_gt (hl.trans_le (monotone_recurrentPrimeBlockComplexity (Nat.mul_le_mul_right L hk)))
 
 /-- Superpolynomial complexity forces unbounded doubling ratios. -/
 theorem unbounded_doubling_of_superpolynomialPrimeWords (hc : SuperpolynomialPrimeWords) :
@@ -254,11 +338,9 @@ theorem primeBlockComplexity_of_isNormal (h : rokickiConstant.IsNormal 2) (L : �
     exact ⟨n, funext fun j ↦ Fin.ext (hn j)⟩
   simp [primeBlockComplexity, Set.range_eq_univ.mpr hs, Nat.card_eq_fintype_card]
 
-/-- An exact statement about the complex generating function values F(1/2) and F(2⁻ᵏ). -/
-theorem linearIndependent_digitSeries_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
-    (hc : ∀ M : ℕ, ∃ L : ℕ, M * primeBlockComplexity L < primeBlockComplexity (2 * L)) :
+private theorem linearIndependent_digitSeries_of_real {k : ℕ}
+    (hl : LinearIndependent ℚ ![(1 : ℝ), rokickiConstant, rokickiConstantBase (2 ^ k)]) :
     LinearIndependent ℚ ![(1 : ℂ), digitSeries (1 / 2), digitSeries ((2 ^ k : ℂ)⁻¹)] := by
-  have hl := linearIndependent_of_unbounded_doubling hk hc
   let f : ℝ →ₗ[ℚ] ℂ := Complex.ofRealAm.toLinearMap.restrictScalars ℚ
   have hf : Function.Injective f := Complex.ofReal_injective
   have hm := hl.map' f (LinearMap.ker_eq_bot.mpr hf)
@@ -269,6 +351,19 @@ theorem linearIndependent_digitSeries_of_unbounded_doubling {k : ℕ} (hk : 2 �
   · simpa [f, one_div, digitSeries_inv_natCast, rokickiConstantBase, rokickiConstant] using
       digitSeries_inv_natCast 2
   · simpa [f] using digitSeries_inv_natCast (2 ^ k)
+
+/-- An exact statement about the complex generating function values F(1/2) and F(2⁻ᵏ). -/
+theorem linearIndependent_digitSeries_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
+    (hc : ∀ M : ℕ, ∃ L : ℕ, M * primeBlockComplexity L < primeBlockComplexity (2 * L)) :
+    LinearIndependent ℚ ![(1 : ℂ), digitSeries (1 / 2), digitSeries ((2 ^ k : ℂ)⁻¹)] := by
+  exact linearIndependent_digitSeries_of_real (linearIndependent_of_unbounded_doubling hk hc)
+
+/-- Independence of the two series values and one from unbounded recurrent-word doubling. -/
+theorem linearIndependent_digitSeries_of_unbounded_recurrent_doubling {k : ℕ} (hk : 2 ≤ k)
+    (hc : ∀ M : ℕ, ∃ L : ℕ,
+      M * recurrentPrimeBlockComplexity L < recurrentPrimeBlockComplexity (2 * L)) :
+    LinearIndependent ℚ ![(1 : ℂ), digitSeries (1 / 2), digitSeries ((2 ^ k : ℂ)⁻¹)] :=
+  linearIndependent_digitSeries_of_real (linearIndependent_of_unbounded_recurrent_doubling hk hc)
 
 /-- The superpolynomial criterion for the actual complex series evaluations. -/
 theorem linearIndependent_digitSeries_of_superpolynomialPrimeWords {k : ℕ} (hk : 2 ≤ k)
@@ -298,3 +393,5 @@ end RokickiConstant.CrossBase
 #print axioms RokickiConstant.CrossBase.linearIndependent_digitSeries_of_isNormal
 #print axioms RokickiConstant.CrossBase.wordComplexityTransfer_proof
 #print axioms RokickiConstant.CrossBase.linearIndependent_of_superpolynomialPrimeWords
+
+#print axioms RokickiConstant.CrossBase.linearIndependent_digitSeries_of_unbounded_recurrent_doubling
