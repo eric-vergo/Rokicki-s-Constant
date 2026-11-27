@@ -227,6 +227,33 @@ Even requiring irrationality permits an opposite approximation rate. Choose a ze
 
 A hand example is q = 3. Starting from 1/3 = 0.010101…₂, insert ones at positions 2k!+1. The limiting digit density stays 1/2 while the grid with denominator 3·2ᴺ admits the exceptional approximations. Formal targets are the half-period complement identity and the sparse-edit construction with a strict error bound. An independent enumeration of all numerator cycles for odd q from 3 through 299 agrees with the parity criterion.
 
+#### Which continued-fraction denominators escape the fixed grids?
+
+Write a reduced denominator as d = q·2ᴺ with q odd. For fixed q and ε > 0, the root limit gives |ρ−a/d| > d⁻⁽¹⁺ᵋ⁾ for every numerator once N is sufficiently large. Taking finitely many q ≤ B bounds d. Approximants satisfying the opposite weak inequality lie in a bounded interval, so these bounded denominators also bound their numerators. Thus only finitely many reduced rationals satisfy both constraints. In particular q tends to infinity along distinct superlinear approximants. For the continued-fraction convergents, the error is at most d⁻² and convergence to the irrational ρ eventually avoids every finite set of rationals. Both results are checked in Lean with the short-interval cluster statement explicit. [Denominator finiteness](GridDenominators.lean) · [Convergents](ConvergentOddParts.lean)
+
+At ε = 0 the conclusion fails even for ρ. Truncation just after a one digit gives an odd numerator over 2ᴺ with error strictly below 1/2ᴺ. There are infinitely many such digits. Nor do all fixed-grid root limits give a finite upper bound for the unrestricted irrationality exponent. For a binary-normal number, every word 0ᴸ1 has positive limiting frequency. The difference of the prefix counts at N and ⌊(1+η)N⌋ is asymptotic to ηN/2ᴸ⁺¹ for each fixed η > 0. Hence the next such word starts within o(N), giving all fixed-grid rates by the argument above. Becher, Heiber and Slaman construct an absolutely normal Liouville number, whose unrestricted exponent is infinite. These sharpness arguments are on paper. [A computable absolutely normal Liouville number](https://doi.org/10.1090/mcom/2964)
+
+#### A two-adic test at the ordinary convergents
+
+Let pₙ/dₙ denote the nth reduced convergent with n = 0 for the integer part. A sufficient condition for transcendence of ρ is that, for some fixed ε > 0, infinitely many n with pₙ ≠ 0 and dₙ > 1 satisfy 2^v₂(pₙdₙ) ≥ dₙ^ε. The valuation v₂ counts factors of two. Reducedness puts all of them on one side. Ridout's theorem applied to the numerator alone or to the denominator alone gives two finite exceptional sets for each real algebraic number. Its normalized absolute value is |a|₂ = 2^(−v₂(a)) for nonzero integers. The ordinary convergent error is at most dₙ⁻². Multiplying by the two-adic norm bounds the weighted error by dₙ⁻⁽²⁺ᵋ⁾, strictly below the Ridout threshold with exponent 2+ε/2. The convergents tend to irrational ρ, so infinitely many qualifying indices escape the two finite sets. Lean checks this deduction from the explicit one-place Ridout theorem and the infinite-occurrence premise. The latter is open for ρ. [Formal criterion](RidoutConvergents.lean) · [Ridout's original paper](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C) · [Product formulation, §3](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf)
+
+For a finite test, take ε = 1/t and compare the integers 2^(t·v₂) and dₙ. The interval from the first 400,000 odd-prime digits certifies 116,441 partial quotients and hence 116,441 convergents, indexed 0 through 116,440. The first two convergents 0/1 and 1/1 have denominator one and are excluded, leaving 116,439 tested. A qualifying nonzero numerator and denominator cannot both be even. Run the producer and checker from the repository root.
+
+```sh
+python3 scripts/transcendence_evidence.py cf --N 400000 --jobs 1 --cache .lake/cf-400000-rerun
+python3 -I -B research/check-cf.py 400000 .lake/cf-400000-rerun/rho_cf_N400000.txt --two-adic
+```
+
+| t | Numerator hits | Last index | Denominator hits | Last index |
+|---:|---:|---:|---:|---:|
+| 2 | 1 | 2 | 0 | — |
+| 4 | 1 | 2 | 1 | 4 |
+| 10 | 4 | 17 | 1 | 4 |
+| 20 | 8 | 56 | 8 | 33 |
+| 100 | 28 | 180 | 37 | 343 |
+
+At n = 2 the convergent is 2/3, so t = 2 gives 4 ≥ 3 on the numerator side. At n = 343 the denominator has 560 bits and exactly seven factors of two, giving 2⁷⁰⁰ ≥ d₃₄₃. The finite window leaves the infinite-occurrence premise undecided.
+
 ## 5. Where progress is possible
 
 Ranked by plausibility.
