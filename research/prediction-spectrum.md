@@ -58,6 +58,24 @@ The first canonical modulus can exceed the smallest unrestricted modulus. For ex
 
 The eventual realization proof awaits Lean verification. [Staged Lean statement](CanonicalAttainmentTargets.lean) A further question is the *first* canonical modulus attaining a specified a+bρ. The integrality of the displayed k,j together with the two count bounds gives an exact test for each N.
 
+## How closely can a fixed modulus approximate an arbitrary target rate?
+
+For the canonical modulus of level N, let δ = min(E_N,1−E_N) and θ = 1−2δ. With H eligible classes, U unresolved and R = H−U, the set of rates, multiplied by H, is precisely
+
+$$
+ Uδ+\{j+kθ: 0≤j≤R,\ 0≤k≤U,\ j,k\in\mathbb Z\}.
+$$
+
+Indeed one can start with the best prediction on each class, then reverse any j resolved and k unresolved predictions. The largest distance from a point in [0,1] to the nearest attainable rate is therefore
+
+$$
+ \frac{1}{H}\max\bigl(Uδ,\tfrac12-δ\bigr).
+$$
+
+The two endpoints have distance Uδ/H. For R > 0 each row in the displayed sum has spacing θ. If Uθ < 1 the gaps between successive rows have length 1−Uθ. If Uθ ≥ 1 the row intervals overlap and all gaps have length at most θ. The first positive step is θ, so the largest internal gap is max(θ,1−Uθ) before division by H. Its half contributes to the covering distance. The term (1−Uθ)/2 never exceeds Uδ since U ≥ 1. At level zero R = 0, and its single row gives the same formula.
+
+For all sufficiently large N the endpoints are farthest and the distance is the optimal prediction error 2⁻ᴺδ. The checked two-sided dyadic approximation bound with ε = 1 gives δ > 2⁻ᴺ eventually, and U = 2∏ᵢ₌₁ᴺ((rᵢ−1)/2) ≥ 2ᴺ for N ≥ 1. Every target between the optimal rate and its complement is within 1/(2H) of some attainable rate. In particular this holds on every fixed closed interval inside (0,1) for large N. These geometric consequences of the checked multiplicity formula are on paper. [Two-sided dyadic theorem](../RokickiConstantPNT/Errors.lean) · [Finite-class theorem](SpectrumTransferMultiplicity.lean)
+
 ## Reproducing the Lean checks
 
 From the project root, use the pinned toolchain and compile the research modules in dependency order.
