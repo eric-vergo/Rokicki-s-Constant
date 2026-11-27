@@ -19,6 +19,7 @@ import RokickiConstant.General.CoordinateSize
 import RokickiConstant.General.Decoding
 import RokickiConstant.General.Dilation
 import RokickiConstant.General.Diophantine
+import RokickiConstant.General.DiscreteLawTransfer
 import RokickiConstant.General.ErdosPrimeSeries
 import RokickiConstant.General.ErrorDistribution
 import RokickiConstant.General.ErrorRate

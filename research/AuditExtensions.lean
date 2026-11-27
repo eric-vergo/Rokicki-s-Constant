@@ -200,3 +200,4 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.leastNonresidue_eq_nth_iff
 #audit_research RokickiConstant.isSquare_prime_iff
 #audit_research RokickiConstant.card_filter_isSquare_iff
+#audit_research RokickiConstant.tendsto_card_filter_div_card_of_atoms

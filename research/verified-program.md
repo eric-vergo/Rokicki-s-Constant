@@ -273,7 +273,17 @@ For an odd prime P let ℓ(P) be the least positive integer that is a quadratic 
 
 Below one million, 39,221 of the 78,497 odd prime moduli have 2 as a square, and 27,493 of these have ℓ(P) ≡ 3 (mod 4). Their ratio is 0.7009765, compared with the predicted limit 0.7004001. The count uses Euler's criterion at successive primes; direct enumeration of the nonzero squares gives the same least nonresidues for all odd moduli below 1,000 that are prime. As a hand check, the six eligible primes below 50 are 7, 17, 23, 31, 41 and 47. Their least nonresidues are respectively 3, 3, 5, 3, 3 and 5.
 
-The Lean targets are a bounded-statistic transfer lemma from pointwise prime densities, the specific residue and bit formulas, and a proof of the fixed-prime density by quadratic reciprocity, the Chinese remainder theorem and the prime number theorem for arithmetic progressions. A direct test of the historical input is that the class ℓ(P) = 3 has density 1/4 among all primes and 1/2 among the eligible primes.
+Lean 4.36 proves the transfer for every indicator of a set of natural-number values, assuming nonnegative atom weights of total mass one, convergence at each fixed atom, and eventual nonemptiness of the finite populations. It also verifies the arithmetic characterization of the least nonsquare. The remaining targets include the prime atom law, its specialization to ρ and the prime-bit coordinates, and the restriction to residue progressions. A direct test of the historical input is that the class ℓ(P) = 3 has density 1/4 among all primes and 1/2 among the eligible primes. [Discrete-law transfer](../RokickiConstant/General/DiscreteLawTransfer.lean)
+
+One numerical quantity measures the approximation for *every* set of odd-prime values simultaneously. At cutoff X write uₙ for the observed fraction of eligible moduli with ℓ(P) = rₙ and vₙ = 2⁻ⁿ. Their total variation distance is δ_X = ∑ₙ max(uₙ−vₙ,0). This is the largest absolute difference between the empirical and geometric proportions over all sets of odd primes. The finite set where uₙ > vₙ attains it. In particular δ_X bounds the error in every prime-bit proportion at once. Exact enumeration gives the following values.
+
+| Strict cutoff X | Eligible primes | Exact δ_X | Odd primes with excess empirical mass |
+|---|---:|---:|---|
+| 100,000 | 4,783 | 1167/153056 | 3, 5, 7, 11, 13 |
+| 1,000,000 | 39,221 | 1381/627536 | 3, 5, 7, 11 |
+| 10,000,000 | 332,213 | 6011/6074752 | 3, 5, 7, 13, 17, 19 |
+
+For fixed K the distance is at most ∑ₙ₌₁ᴷ |uₙ−vₙ| + 2⁻ᴷ. To see this, sum the deficits max(vₙ−uₙ,0), whose total equals the sum of the excesses. The atom law makes each of the first K discrepancies tend to zero. Sending K to infinity gives uniform convergence across sets, even when the set changes with the cutoff. This is an on-paper strengthening of the checked fixed-set transfer. Convergence of the mean of the unbounded statistic ℓ(P) also requires control of its large values.
 
 ### Prime counts at evenly spaced thresholds
 
