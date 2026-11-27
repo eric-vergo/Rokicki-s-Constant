@@ -204,7 +204,7 @@ private theorem tendsto_prime_two_thirds_div :
   have hn' : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
   field_simp
 
-private theorem tendsto_window_div (W C : ℕ) :
+theorem tendsto_window_div (W C : ℕ) :
     Tendsto (fun N : ℕ ↦ ((W * ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ + C : ℕ) : ℝ) / N)
       atTop (𝓝 0) := by
   have hu := (tendsto_prime_two_thirds_div.const_mul (W : ℝ)).add
@@ -216,6 +216,25 @@ private theorem tendsto_window_div (W C : ℕ) :
   rw [← mul_div_assoc, ← add_div]
   apply div_le_div_of_nonneg_right _ (by positivity)
   nlinarith [mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg (α := ℝ) W)]
+
+/-- Locate a translated window relative to the starting prime and bound its height. -/
+theorem cluster_window_bounds {N W c H t : ℕ} (hW : 1 < W)
+    (ht : oddPrime N / W + 1 ≤ t)
+    (ht' : t ≤ (oddPrime N / W + 1) + ⌈((oddPrime N / W + 1 : ℕ) : ℝ) ^ (2 / 3 : ℝ)⌉₊) :
+    oddPrime N < W * t + c ∧ W * t + c + H ≤ oddPrime N +
+      (W * ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ + (W + c + H)) := by
+  constructor
+  · have hrem := Nat.mod_add_div (oddPrime N) W
+    have hr := Nat.mod_lt (oddPrime N) (by omega : 0 < W)
+    have hle := Nat.mul_le_mul_left W ht
+    nlinarith
+  · have hup : (oddPrime N / W + 1) ≤ oddPrime N := Nat.div_lt_self (oddPrime_pos N) hW
+    have hceil : ⌈((oddPrime N / W + 1 : ℕ) : ℝ) ^ (2 / 3 : ℝ)⌉₊ ≤ ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ :=
+      Nat.ceil_mono (Real.rpow_le_rpow (by positivity) (by exact_mod_cast hup) (by norm_num))
+    have hle := Nat.mul_le_mul_left W (ht'.trans (Nat.add_le_add_left hceil _))
+    rw [Nat.mul_add, Nat.mul_add] at hle
+    have hdiv := Nat.mul_div_le (oddPrime N) W
+    omega
 
 /-- Two distinct primes in a window of one residue class yield equal consecutive bits. -/
 private theorem equal_pair_in_window {N B H U V : ℕ} (hstart : oddPrime N < B)
@@ -255,24 +274,7 @@ theorem tendsto_third_grid_error_of_shortIntervalClusters (h : ShortIntervalClus
   obtain ⟨t, ht, ht', i, j, hij, hi, hj⟩ := hN
   have ht₂ : 2 ≤ t := hX₂.trans ht
   let B := W * t + c
-  have hstart : oddPrime N < B := by
-    have hrem := Nat.mod_add_div (oddPrime N) W
-    have hr := Nat.mod_lt (oddPrime N) (by omega : 0 < W)
-    have hle := Nat.mul_le_mul_left W ht
-    dsimp [X] at hle
-    dsimp [B]
-    nlinarith
-  have hheight : B + H ≤ oddPrime N +
-      (W * ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ + (W + c + H)) := by
-    have hup : X N ≤ oddPrime N := Nat.div_lt_self (oddPrime_pos N) hW
-    have hceil : ⌈(X N : ℝ) ^ (2 / 3 : ℝ)⌉₊ ≤ ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ :=
-      Nat.ceil_mono (Real.rpow_le_rpow (by positivity) (by exact_mod_cast hup) (by norm_num))
-    have hle := Nat.mul_le_mul_left W (ht'.trans (Nat.add_le_add_left hceil _))
-    dsimp [X] at hle
-    rw [Nat.mul_add, Nat.mul_add] at hle
-    have hdiv := Nat.mul_div_le (oddPrime N) W
-    dsimp [B]
-    omega
+  obtain ⟨hstart, hheight⟩ := cluster_window_bounds (c := c) (H := H) hW ht ht'
   have hpair (u v : Fin k) (h₁ : b u < b v) (hu : (B + b u).Prime) (hv : (B + b v).Prime) :
       ∃ s ≤ W * ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ + (W + c + H),
         rokickiDigit (N + s) = rokickiDigit (N + s + 1) := by
