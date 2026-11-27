@@ -55,6 +55,16 @@ Strictness follows at every starting prime beyond the prime divisors of W. For e
 
 For a hand check with W = 6, the alternating coprime gaps give f(5 mod 6) = 8/3 and f(1 mod 6) = 10/3. The prime gap from 23 to 29 skips exactly one surviving integer, 25. Both endpoint values are 8/3, so the surplus is 6 + 8/3 − 2(8/3) = 10/3 = f(25). The complete modulus-six evaluation remains a separate Lean target. Proving that the actual prime tails approach six from above at arbitrarily small distance remains open. [Modulus-six target](GapWheelTargets.lean)
 
+## A fixed wheel leaves a uniform positive surplus
+
+Fix W > 0 and any a > 1 coprime to W. Start at a prime p ≥ a larger than all prime factors of W. The next integer x congruent to a modulo aW has p < x ≤ p+aW and x = a(1+tW) for t ≥ 1. It is composite and coprime to W. If it lies in the jth subsequent prime gap, numbered from zero, then j+1 ≤ aW. Its single omitted wheel value is at least one, proving
+$$
+G_n-f_W(p)\geq 2^{-aW}.
+$$
+This covers every fixed W by choosing a = W+1. In any phase with f_W(p) ≥ 6 it gives Gₙ ≥ 6+2^(−aW), excluding arbitrarily small approaches above six in that phase. At p = 23 and W = 6, taking a = 5 permits x = 35 in the gap from 31 to 37, although 25 already contributes earlier. The bound applies also when W = 1. [Uniform bound and exclusion](FixedWheelSurplus.lean)
+
+For W dividing V and a start coprime to V, f_W(p) ≤ f_V(p). The finite interval identity gives twice the difference f_W−f_V at the current start at most its value at the next V-survivor. Iterating and using f_W ≤ W rules out a positive difference. For each W every phase has the same reduced rational denominator, a divisor of 2^φ(W)−1. The full-cycle recurrence proves rationality; moving forward from one phase to another multiplies the value by a power of two and subtracts an integer. As a hand check, at 7 the refinement from W = 6 to 30 increases the value from 10/3 to 866/255, a difference of 16/255. The uniform surplus constant depends on W. The varying primorials below give surpluses tending to zero, excluding a common positive lower bound across all wheels and starts. [Monotonicity](GapWheelIdentity.lean) · [Common reduced denominator](WheelDenominator.lean)
+
 ## Accuracy when the first gaps agree
 
 Write p = pₙ and take a positive modulus W whose prime divisors are smaller than p. Suppose that for each of the first L prime gaps, the very next coprime integer is the very next prime. Subtracting the two recurrences L times gives the exact residual
@@ -109,7 +119,7 @@ lean -o "$out/research/GapWheelIdentity.olean" research/GapWheelIdentity.lean
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapTailWitness
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapWheelTargets
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapWheelIdentity
-for module in PrimorialWheelTargets PrimorialWheel PrimorialWheelRate; do
+for module in FixedWheelSurplus WheelDenominator PrimorialWheelTargets PrimorialWheel PrimorialWheelRate; do
   lean -o "$out/research/$module.olean" "research/$module.lean"
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$module"
 done
