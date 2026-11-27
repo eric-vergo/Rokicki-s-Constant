@@ -20,11 +20,13 @@ private theorem infinite_coprime_after {W : ℕ} (hW : 0 < W) (p : ℕ) :
   · simp [Nat.coprime_add_mul_right_left]
   · nlinarith [Nat.le_mul_of_pos_right (a + p + 1) hW]
 
-private theorem successor_mem {W p : ℕ} (hW : 0 < W) (j : ℕ) :
+/-- Every listed wheel successor is greater than its start and survives the wheel. -/
+theorem coprimeSuccessor_mem {W p : ℕ} (hW : 0 < W) (j : ℕ) :
     p < coprimeSuccessor W p j ∧ (coprimeSuccessor W p j).Coprime W :=
   Nat.nth_mem_of_infinite (infinite_coprime_after hW p) j
 
-private theorem successor_shift {W p : ℕ} (hW : 0 < W) (j : ℕ) :
+/-- Restarting at the first wheel successor drops that survivor from the enumeration. -/
+theorem coprimeSuccessor_shift {W p : ℕ} (hW : 0 < W) (j : ℕ) :
     coprimeSuccessor W (coprimeSuccessor W p 0) j = coprimeSuccessor W p (j + 1) := by
   let q := coprimeSuccessor W p 0
   have hm : StrictMono (coprimeSuccessor W p) := Nat.nth_strictMono (infinite_coprime_after hW p)
@@ -33,13 +35,13 @@ private theorem successor_shift {W p : ℕ} (hW : 0 < W) (j : ℕ) :
   apply Nat.eq_nth_of_strictMonoOn_of_mapsTo_of_surjOn (p := fun x : ℕ ↦ q < x ∧ x.Coprime W) f
   · intro x hx
     obtain ⟨i, hi⟩ := Nat.subset_range_nth (p := fun x : ℕ ↦ p < x ∧ x.Coprime W)
-      (show p < x ∧ x.Coprime W from ⟨lt_trans (successor_mem hW 0).1 hx.1, hx.2⟩)
+      (show p < x ∧ x.Coprime W from ⟨lt_trans (coprimeSuccessor_mem hW 0).1 hx.1, hx.2⟩)
     change coprimeSuccessor W p i = x at hi
     cases i with
     | zero => exact (ne_of_lt hx.1 hi).elim
     | succ i => exact ⟨i, fun hf ↦ (infinite_coprime_after hW q hf).elim, hi⟩
   · intro i _
-    exact ⟨hm (Nat.zero_lt_succ i), (successor_mem hW (i + 1)).2⟩
+    exact ⟨hm (Nat.zero_lt_succ i), (coprimeSuccessor_mem hW (i + 1)).2⟩
   · exact (hm.comp (strictMono_nat_of_lt_succ fun i ↦ Nat.lt_succ_self (i + 1))).strictMonoOn _
   · exact fun hf ↦ (infinite_coprime_after hW q hf).elim
 
@@ -54,11 +56,11 @@ private theorem step_bounds {W p : ℕ} (hW : 0 < W) (hp : p.Coprime W) (j : ℕ
     simp only [step, ↓reduceIte]
     have hle : coprimeSuccessor W p 0 ≤ p + W :=
       (Nat.isLeast_nth_of_infinite h 0).2 ⟨⟨by omega, by simpa using hp⟩, by simp⟩
-    have := (successor_mem (p := p) hW 0).1
+    have := (coprimeSuccessor_mem (p := p) hW 0).1
     omega
   | succ j =>
     simp only [step, Nat.succ_ne_zero, ↓reduceIte, Nat.add_one_sub_one]
-    have ha := successor_mem (p := p) hW j
+    have ha := coprimeSuccessor_mem (p := p) hW j
     have hlt : coprimeSuccessor W p j < coprimeSuccessor W p (j + 1) :=
       Nat.nth_strictMono h (Nat.lt_succ_self j)
     have hle : coprimeSuccessor W p (j + 1) ≤ coprimeSuccessor W p j + W :=
@@ -104,15 +106,15 @@ theorem wheelValue_succ {W p : ℕ} (hW : 0 < W) (hp : p.Coprime W) :
     2 * wheelValue W p = (coprimeSuccessor W p 0 : ℝ) - p +
       wheelValue W (coprimeSuccessor W p 0) := by
   have ht := (hasSum_nat_add_iff' 1).mpr (wheel_hasSum hW hp)
-  have ht' := (wheel_hasSum hW (successor_mem (p := p) hW 0).2).div_const 2
+  have ht' := (wheel_hasSum hW (coprimeSuccessor_mem (p := p) hW 0).2).div_const 2
   have he := ht.unique (by
     convert ht' using 1
     funext j
     have hstep : step W p (j + 1) = step W (coprimeSuccessor W p 0) j := by
-      cases j <;> simp [step, successor_shift hW]
+      cases j <;> simp [step, coprimeSuccessor_shift hW]
     rw [hstep, pow_succ]
     ring)
-  simp [step, Nat.cast_sub (successor_mem (p := p) hW 0).1.le] at he
+  simp [step, Nat.cast_sub (coprimeSuccessor_mem (p := p) hW 0).1.le] at he
   linarith
 
 /-- Across a finite interval with coprime endpoints, the surplus is the sum of the
@@ -122,7 +124,7 @@ theorem wheelValue_interval {W p q : ℕ} (hW : 0 < W) (hp : p.Coprime W)
     (∑ x ∈ Finset.Ioo p q with x.Coprime W, wheelValue W x) =
       (q : ℝ) - p + wheelValue W q - 2 * wheelValue W p := by
   let r := coprimeSuccessor W p 0
-  have hr := successor_mem (p := p) hW 0
+  have hr := coprimeSuccessor_mem (p := p) hW 0
   have hmin (x : ℕ) (hx : p < x) (hc : x.Coprime W) : r ≤ x :=
     (Nat.isLeast_nth_of_infinite (infinite_coprime_after hW p) 0).2 ⟨⟨hx, hc⟩, by simp⟩
   have hpr : p < r := hr.1
@@ -262,6 +264,50 @@ theorem surplus_bounds_of_agree {W n L : ℕ} (hW : 0 < W) (hb : beyondFactors W
   rw [surplus_eq_of_agree hW hb ha]
   exact div_lt_div_of_pos_right (sub_lt_self _ (wheelValue_bounds hW (prime_coprime hb L)).1)
     (by positivity)
+
+/-- Shifting a starting point by the modulus translates every wheel successor. -/
+theorem coprimeSuccessor_add_period {W p : ℕ} (hW : 0 < W) (j : ℕ) :
+    coprimeSuccessor W (p + W) j = coprimeSuccessor W p j + W := by
+  have h := Nat.nth_add (p := fun x : ℕ ↦ p + W < x ∧ x.Coprime W) (m := W) (n := j)
+    (fun k hk hk' ↦ by omega) (Nat.ne_of_gt ((Nat.zero_le _).trans_lt (coprimeSuccessor_mem
+      (p := p + W) hW j).1))
+  simpa [coprimeSuccessor] using h.symm
+
+/-- A full spatial period leaves the discounted wheel value unchanged. -/
+theorem wheelValue_add_period {W p : ℕ} (hW : 0 < W) :
+    wheelValue W (p + W) = wheelValue W p := by
+  unfold wheelValue
+  apply tsum_congr
+  intro j
+  cases j <;> simp [coprimeSuccessor_add_period hW] <;> omega
+
+/-- Removing more integers by passing to a multiple of the wheel modulus can
+only increase the discounted wheel value at a shared surviving start. -/
+theorem wheelValue_le_of_dvd {W V p : ℕ} (hW : 0 < W) (hV : 0 < V) (hd : W ∣ V)
+    (hp : p.Coprime V) : wheelValue W p ≤ wheelValue V p := by
+  have hb (m : ℕ) (a : ℕ) (ha : a.Coprime V) :
+      2 ^ m * (wheelValue W a - wheelValue V a) ≤ W := by
+    induction m generalizing a with
+    | zero =>
+      simp only [pow_zero, one_mul]
+      linarith [(wheelValue_bounds hW (ha.coprime_dvd_right hd)).2, (wheelValue_bounds hV ha).1]
+    | succ m ih =>
+      let b := coprimeSuccessor V a 0
+      have hnext : a < b ∧ b.Coprime V := coprimeSuccessor_mem hV 0
+      have hf := wheelValue_interval hW (ha.coprime_dvd_right hd)
+        (hnext.2.coprime_dvd_right hd) hnext.1
+      have hg := wheelValue_succ hV ha
+      change 2 * wheelValue V a = (b : ℝ) - a + wheelValue V b at hg
+      have hz : 0 ≤ ∑ y ∈ Finset.Ioo a b with y.Coprime W, wheelValue W y :=
+        Finset.sum_nonneg fun y hy ↦ (wheelValue_bounds hW (Finset.mem_filter.mp hy).2).1.le
+      rw [hf] at hz
+      have he : 2 * (wheelValue W a - wheelValue V a) ≤ wheelValue W b - wheelValue V b := by linarith
+      rw [pow_succ, mul_assoc]
+      exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (ih b hnext.2)
+  by_contra! h
+  obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt ((W : ℝ) / (wheelValue W p - wheelValue V p))
+    (by norm_num : (1 : ℝ) < 2)
+  exact (not_lt_of_ge (hb m p hp)) ((div_lt_iff₀ (sub_pos.mpr h)).mp hm)
 
 end RokickiConstant.GapWheelTargets
 
