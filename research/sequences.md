@@ -464,7 +464,7 @@ progressions (row 3) need Hadamard factorization and are outside the method.
 * Liouville and Roth need a sparse placement, whereas `ρ` is dense.
 * The complexity criteria need `p(L) = O(L)`. The prime residues are expected to have
   `p(L) = 2^L`, and are proved to have unbounded complexity.
-* Mahler's method needs a functional equation. The paper argument from long runs and positive density excludes linear Mahler equations in every degree and order. The degree-eight first-order case also has an independent Lean certificate. [Proof and other tests](transcendence.md)
+* Mahler's method needs a functional equation. The kernel-checked theorem excludes linear Mahler equations in every radix, degree and order over characteristic-zero fields. The degree-eight first-order case also has an independent Lean certificate. [Proof and other tests](transcendence.md)
 
 Rows 8–9 are in the same position: squarefree residues provably have *maximal* complexity, so
 they are farther from every criterion than the primes are known to be.

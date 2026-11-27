@@ -177,6 +177,13 @@ research/MahlerKernelTargets.lean
 research/MahlerKernel.lean
 research/MahlerBeckerTargets.lean
 research/MahlerBecker.lean
+research/MahlerMonomial.lean
+research/MahlerDenominatorReduction.lean
+research/MahlerRelations.lean
+research/MahlerFiniteDenominatorTargets.lean
+research/MahlerFiniteDenominator.lean
+research/MahlerAllBasesTargets.lean
+research/MahlerAllBases.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -225,7 +232,7 @@ audit_adapter() {
 }
 
 audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
-  audit_adapter Nonautomatic 6 && audit_adapter MahlerKernel 3 && audit_adapter BlockComplexity 3 &&
+  audit_adapter Nonautomatic 6 && audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter BlockComplexity 3 &&
   audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 && audit_adapter CharacterCoordinateRank 4 &&
   audit_adapter CharacterOrbitRank 3 && audit_adapter CharacterSubgroupRank 2 &&
   audit_adapter CommonModulusRelations 6 && audit_adapter CommonModulusGenerators 2 &&

@@ -93,13 +93,13 @@ private theorem radixSection_shiftedPolynomial {b r D u : ℕ} (hb : 2 ≤ b) (h
 
 /-- Normalization at the undilated term yields a finite-dimensional space containing the
 series and stable under every single-digit section. -/
-theorem HasAffineMahlerEquation.exists_fg_section_stable {b : ℕ} (hb : 2 ≤ b)
+theorem HasAffineMahlerEquation.exists_fg_shift_section_stable {b : ℕ} (hb : 2 ≤ b) (B : ℕ)
     {F : PowerSeries K} (h : HasAffineMahlerEquation K b (by omega) F) :
-    ∃ V : Submodule K (PowerSeries K), V.FG ∧ F ∈ V ∧
+    ∃ V : Submodule K (PowerSeries K), V.FG ∧ (∀ u ≤ B, X ^ u * F ∈ V ∧ X ^ u ∈ V) ∧
       ∀ r < b, ∀ G ∈ V, radixSection b r G ∈ V := by
   classical
   obtain ⟨d, Q, P, hP⟩ := h
-  let D := Q.natDegree + ∑ i, (P i).natDegree
+  let D := B + (Q.natDegree + ∑ i, (P i).natDegree)
   let G (j : ℕ) := expand (b ^ j) (pow_ne_zero _ (by omega)) F
   let gen (i : Fin (D + 1) × Option (Fin (d + 1))) :=
     X ^ i.1.val * i.2.elim 1 (fun j ↦ G j.val)
@@ -112,7 +112,9 @@ theorem HasAffineMahlerEquation.exists_fg_section_stable {b : ℕ} (hb : 2 ≤ b
     simpa only [G, pow_succ'] using
       expand_mul b (by omega) (b ^ j) (pow_ne_zero _ (by omega)) F
   refine ⟨V, Submodule.fg_span (Set.finite_range _), ?_, ?_⟩
-  · simpa [G] using gen_mem 0 0 (Nat.zero_le _) (Nat.zero_le _)
+  · intro u hu
+    have hD : u ≤ D := hu.trans (Nat.le_add_right _ _)
+    exact ⟨by simpa [G] using gen_mem u 0 hD (Nat.zero_le _), by simpa using poly_mem u hD⟩
   intro r hr
   change V ≤ V.comap (radixSection b r)
   apply Submodule.span_le.mpr
@@ -132,13 +134,13 @@ theorem HasAffineMahlerEquation.exists_fg_section_stable {b : ℕ} (hb : 2 ≤ b
     rw [hzero, mul_add, map_add, Finset.mul_sum, map_sum]
     apply V.add_mem
     · simpa using radixSection_shiftedPolynomial (D := D) hb hr (by omega : u ≤ D) Q
-        (Nat.le_add_right _ _) (1 : PowerSeries K) V poly_mem
+        ((Nat.le_add_right _ _).trans (Nat.le_add_left _ _)) (1 : PowerSeries K) V poly_mem
     apply V.sum_mem
     intro i _
     rw [← mul_assoc, hG]
     exact radixSection_shiftedPolynomial (D := D) hb hr (by omega) (P i)
       ((Finset.single_le_sum (fun x _ ↦ Nat.zero_le (P x).natDegree) (Finset.mem_univ i)).trans
-        (Nat.le_add_left _ _)) _ V
+        ((Nat.le_add_left _ _).trans (Nat.le_add_left _ _))) _ V
       (fun v hv ↦ gen_mem v i.val hv (Nat.le_of_lt i.isLt))
   | succ j =>
     rw [hG, radixSection_X_pow_mul_expand (by omega) hr]
@@ -148,10 +150,10 @@ theorem HasAffineMahlerEquation.exists_fg_section_stable {b : ℕ} (hb : 2 ≤ b
 
 /-- Every normalized polynomial Mahler recurrence gives finite linear rank of the entire
 radix kernel of its coefficient sequence. -/
-theorem HasAffineMahlerEquation.fg_radixKernel {b : ℕ} (hb : 2 ≤ b)
-    {F : PowerSeries K} (h : HasAffineMahlerEquation K b (by omega) F) :
+theorem fg_radixKernel_of_section_stable {b : ℕ} (hb : 2 ≤ b) {F : PowerSeries K}
+    {V : Submodule K (PowerSeries K)} (hfg : V.FG) (hF : F ∈ V)
+    (hclosed : ∀ r < b, ∀ G ∈ V, radixSection b r G ∈ V) :
     (Submodule.span K (radixKernel b fun n ↦ coeff n F)).FG := by
-  obtain ⟨V, hfg, hF, hclosed⟩ := h.exists_fg_section_stable hb
   let c : PowerSeries K →ₗ[K] (ℕ → K) := LinearMap.pi fun n ↦ coeff n
   apply (hfg.map c).of_le
   apply Submodule.span_le.mpr
@@ -175,6 +177,35 @@ theorem HasAffineMahlerEquation.fg_radixKernel {b : ℕ} (hb : 2 ≤ b)
     congr 1
     rw [Nat.add_mul, Nat.mul_assoc, ← pow_succ', Nat.add_assoc,
       Nat.div_add_mod']
+
+/-- Every polynomial multiple of a solution to an affine normalized recurrence, plus any
+polynomial, has finite kernel rank. -/
+theorem HasAffineMahlerEquation.fg_radixKernel_polynomial {b : ℕ} (hb : 2 ≤ b)
+    {F : PowerSeries K} (h : HasAffineMahlerEquation K b (by omega) F) (A B : K[X]) :
+    (Submodule.span K (radixKernel b fun n ↦ coeff n
+      ((A : PowerSeries K) + (B : PowerSeries K) * F))).FG := by
+  obtain ⟨V, hfg, hmem, hclosed⟩ := h.exists_fg_shift_section_stable hb
+    (max A.natDegree B.natDegree)
+  apply fg_radixKernel_of_section_stable hb hfg _ hclosed
+  have hp (P : K[X]) (G : PowerSeries K) (hm : ∀ u ≤ P.natDegree, X ^ u * G ∈ V) :
+      (P : PowerSeries K) * G ∈ V := by
+    let f := (LinearMap.mulRight K G).comp
+      (Polynomial.coeToPowerSeries.algHom (R := K) K).toLinearMap
+    have he : (P : PowerSeries K) * G = f P := by simp [f]
+    rw [he, P.as_sum_range_C_mul_X_pow, map_sum]
+    apply V.sum_mem
+    intro u hu
+    have hval := V.smul_mem (P.coeff u) (hm u (by have := Finset.mem_range.mp hu; omega))
+    simpa [f, smul_eq_C_mul, mul_assoc] using hval
+  apply V.add_mem
+  · simpa using hp A 1 (fun u hu ↦ by simpa using (hmem u (hu.trans (le_max_left ..))).2)
+  · exact hp B F (fun u hu ↦ (hmem u (hu.trans (le_max_right ..))).1)
+
+/-- Every solution of a normalized affine recurrence has finite kernel rank. -/
+theorem HasAffineMahlerEquation.fg_radixKernel {b : ℕ} (hb : 2 ≤ b)
+    {F : PowerSeries K} (h : HasAffineMahlerEquation K b (by omega) F) :
+    (Submodule.span K (radixKernel b fun n ↦ coeff n F)).FG := by
+  simpa using h.fg_radixKernel_polynomial hb 0 1
 
 /-- A homogeneous normalized equation is the case of zero polynomial forcing. -/
 theorem HasNormalizedMahlerEquation.toAffine {b : ℕ} {hb : b ≠ 0} {F : PowerSeries K}
