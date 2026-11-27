@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI Codex.
 
 Write p₀ = 2 and let Gₙ be the average of the gaps starting at pₙ with weights 1/2, 1/4, 1/8, … . If these averages approach six arbitrarily closely from above, the series in Erdős problem 251 is irrational. The search for such prime starts has both positive examples and unconditional exclusions. [Gap criterion](../RokickiConstant/General/ErdosTailOrbit.lean)
 
-## Four certified examples
+## Certified examples
 
 | Starting prime | Strict lower bound on Gₙ−6 | Strict upper bound | Primes in certificate |
 |---:|---:|---:|---:|
@@ -12,10 +12,11 @@ Write p₀ = 2 and let Gₙ be the average of the gaps starting at pₙ with wei
 | 44,491 | 0.000326541707 | 0.000326541708 | 100 |
 | 994,559 | 0.000028541846 | 0.000028541847 | 110 |
 | 79,244,741 | 0.000016868224 | 0.000016868225 | 120 |
+| 196,447,033 | 0.000004888356 | 0.000004888357 | 130 |
 
-Here n is the number of primes strictly below the starting prime. The proof checks primality throughout a short interval beginning at that prime. For every integer x between K and (K+1)², strictly, x is prime exactly when it is coprime to K!. Every composite has a prime divisor at most K. The largest case uses K = 9,000 and the half-open interval [79,244,741, 79,246,848).
+Here n is the number of primes strictly below the starting prime. The proof checks primality throughout a short interval beginning at that prime. For every integer x between K and (K+1)², strictly, x is prime exactly when it is coprime to K!. Every composite has a prime divisor at most K. The largest case uses K = 14,017 and the half-open interval [196,447,033, 196,449,503).
 
-Reading the k local primes in order, add each prime to twice the previous numerator, starting at zero. This gives the exact numerator A for the local part of the shifted prime series Tₙ. The remainder in 2ᵏTₙ−A is another shifted prime series, bounded using the existing quadratic prime bound. The identity Gₙ = Tₙ−pₙ then gives both endpoints by integer comparison. The independent census tests primality by trial division and sums gaps directly. Minimality at the published cutoffs is a census result. The Lean theorem certifies the four individual infinite tails. Existence at arbitrarily small positive excess remains open. [Lean certificate](GapTailWitness.lean) · [Independent census](check-gap-tails.py)
+Reading the k local primes in order, add each prime to twice the previous numerator, starting at zero. This gives the exact numerator A for the local part of the shifted prime series Tₙ. The remainder in 2ᵏTₙ−A is another shifted prime series, bounded using the existing quadratic prime bound. The identity Gₙ = Tₙ−pₙ then gives both endpoints by integer comparison. The independent census tests primality by trial division and sums gaps directly. Minimality at the published cutoffs is a census result. Lean certifies the five individual infinite tails. At 196,447,033 the independent 192-gap sum further confines the excess to (0.000004888356998, 0.000004888356999). Existence at arbitrarily small positive excess remains open. [Lean certificate](GapTailWitness.lean) · [Independent census](check-gap-tails.py)
 
 ## A filter modulo 210
 

@@ -20,6 +20,10 @@ def witness (p cell : ℕ) : Prop :=
 The proposition concerns this individual witness. -/
 def censusWitness : Prop := witness 79244741 16868224
 
+/-- At the prime 196,447,033 the gap tail exceeds six by between
+0.000004888356 and 0.000004888357. -/
+def witness196447033 : Prop := witness 196447033 4888356
+
 /-- Count and weighted binary numerator of the primes in the half-open interval [s,s+d). -/
 def primeWindow (s : ℕ) : ℕ → ℕ × ℕ
   | 0 => (0, 0)
@@ -145,7 +149,7 @@ private theorem witness_of_sieve {p d K cell : ℕ} (hK : 1 ≤ K) (hs : K < p)
     (primeWindow_eq_sieved hK hs hd) bounds.1 bounds.2
 
 set_option maxRecDepth 100000 in
-/-- The four distinct starting primes in the five census rows, each with its certified
+/-- The four distinct starting primes in the five census rows through 10⁸, each with its certified
 open interval of width 10⁻¹². -/
 theorem censusWitnesses : witness 9199 5222513238 ∧ witness 44491 326541707 ∧
     witness 994559 28541846 ∧ censusWitness := by
@@ -159,7 +163,13 @@ theorem censusWitnesses : witness 9199 5222513238 ∧ witness 44491 326541707 �
 0.000016868224 and 0.000016868225. -/
 theorem censusWitness_proof : censusWitness := censusWitnesses.2.2.2
 
+set_option maxRecDepth 100000 in
+/-- Certifies the positive excess at the minimizing prime below 200,000,000. -/
+theorem witness196447033_proof : witness196447033 := by
+  apply witness_of_sieve (d := 2470) (K := 14017) <;> decide +kernel
+
 end RokickiConstant.GapTailWitness
 
 #print axioms RokickiConstant.GapTailWitness.censusWitnesses
 #print axioms RokickiConstant.GapTailWitness.censusWitness_proof
+#print axioms RokickiConstant.GapTailWitness.witness196447033_proof

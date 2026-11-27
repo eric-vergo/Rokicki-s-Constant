@@ -30,6 +30,7 @@ EXPECTED = {
     10 ** 6: (78498, 78101, 994559, 28541846, (144, 13, 1, 0)),
     10 ** 7: (664579, 78101, 994559, 28541846, (664, 29, 1, 0)),
     10 ** 8: (5761455, 4627944, 79244741, 16868224, (3289, 110, 2, 0)),
+    2 * 10 ** 8: (11078937, 10893136, 196447033, 4888356, (5411, 183, 5, 0)),
 }
 
 
@@ -141,6 +142,10 @@ def verify(cutoff, orbit=False):
     left, right, den = independent_excess(prime)
     if not (value * den < left * 10 ** 12 and right * 10 ** 12 < (value + 1) * den):
         raise ArithmeticError("independent forward sum does not certify the displayed interval")
+    if prime == 196447033:
+        fine_cell = 4888356998
+        if not (fine_cell * den < left * 10 ** 15 and right * 10 ** 15 < (fine_cell + 1) * den):
+            raise ArithmeticError("forward sum does not certify the finer witness interval")
     if hi * den < target * den + left * SCALE or (lo - target) * den > right * SCALE:
         raise ArithmeticError("independent enclosures are disjoint")
     result = (count, i, prime, value, tuple(counts))
@@ -157,7 +162,7 @@ def verify(cutoff, orbit=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     cutoffs = parser.add_mutually_exclusive_group()
-    cutoffs.add_argument("--full", action="store_true", help="verify all five cutoffs through 10^8")
+    cutoffs.add_argument("--full", action="store_true", help="verify all six cutoffs through 200000000")
     cutoffs.add_argument("--cutoff", type=int, choices=EXPECTED, default=10 ** 6,
                          help="verify one published cutoff (default: 1000000)")
     parser.add_argument("--orbit", action="store_true",
