@@ -146,3 +146,12 @@ Chowla's conjecture was stated for real characters only has not been compared wi
 5. Irrationality measure: is `μ(ρ) < ∞`? Is `μ(ρ) = 2`?
 6. Transcendence of `ρ`: no applicable criterion is known.
 7. For even unions with `ν(A) = |A|`, which prime-counting discrepancy bounds hold? The classification settles irrationality for every nonempty proper union of reduced residue classes. The parity argument for quantitative bounds covers a narrower family.
+
+### Follow-up targets
+
+| Question | Evidence that would settle the next step |
+|---|---|
+| Can long prime runs rule out bounded discrepancy for each individual higher-order character? | Check the finite interval identity for a run in a fixed reduced class and specialize it to the actual all-prime partial sums. On a run of length L with weight v, subtracting a fixed slope c gives increment L(v−c). |
+| Can the nonautomaticity argument be checked directly in Lean? | Formalize a finite output automaton reading base-k indices. A length-2kᵐ zero run contains an aligned length-kᵐ block. Its prefix state has a bounded representative, which gives a copy of that block at a position at most a fixed multiple of kᵐ. Combine this with the proved digit density and the indexed prime-run theorem. |
+| How frequently do the normalized errors approach the ends of the interval? | For fixed L, Maynard’s Theorem 3.3 gives positive lower proportion for each of the constant residual words of length L. Transfer this quantitative input to the two extreme dyadic bins of width 2⁻ᴸ. The size of each bin’s limiting frequency remains an open question. [Primary theorem](https://arxiv.org/pdf/1405.2593) |
+| What does the radial spike in the plot measure? | Deduce the precise radial limit (1−r)F(r) → 1/2 as r approaches 1 from inside the disk, using the established digit density. Check whether uniform angular versions hold on approaches inside a fixed cone. |
