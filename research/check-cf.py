@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from consecutive_primes import primes_from
 
 
-def verify(bits, coefficients, exclusion=None):
+def verify(bits, coefficients, exclusion=None, two_adic=False):
     if not coefficients or coefficients[0] != 0 or any(a < 1 for a in coefficients[1:]):
         raise ValueError("expected a nonempty simple continued fraction beginning with zero")
     if exclusion is not None:
@@ -28,6 +28,7 @@ def verify(bits, coefficients, exclusion=None):
     numerator = int(digits, 2)
     denominator = 1 << bits
     hits = {t: [] for t in (2, 4, 10, 20, 100)}
+    valuation_hits = {t: {"numerator": [], "denominator": []} for t in hits}
     prev_p, p, prev_q, q = 1, 0, 0, 1
     for k, a in enumerate(coefficients[1:], 1):
         if exclusion is not None and k - 1 == start:
@@ -39,6 +40,19 @@ def verify(bits, coefficients, exclusion=None):
                 if next_q ** t > q ** (t + 1):
                     indices.append(k - 1)
         prev_p, p, prev_q, q = p, a * p + prev_p, q, next_q
+
+        if two_adic and q > 1:
+            if not p & 1:
+                side, entry = "numerator", p
+            elif not q & 1:
+                side, entry = "denominator", q
+            else:
+                continue
+            valuation = (entry & -entry).bit_length() - 1
+            threshold = (q - 1).bit_length()
+            for t, families in valuation_hits.items():
+                if t * valuation >= threshold:
+                    families[side].append(k)
 
     # The given prefix corresponds to all irrational points strictly between these endpoints.
     lower, upper = sorted((Fraction(p, q), Fraction(p + prev_p, q + prev_q)))
@@ -62,6 +76,13 @@ def verify(bits, coefficients, exclusion=None):
             for t, ks in hits.items()
         ],
     }
+    if two_adic:
+        result["two_adic_tests"] = [
+            {"inverse_epsilon": t, **{
+                side: {"count": len(indices), "last_index": indices[-1] if indices else None}
+                for side, indices in families.items()
+            }} for t, families in valuation_hits.items()
+        ]
     if exclusion is not None:
         # For q_k <= Q < q_{k+1}, the error |Q*rho-A| is at least the
         # k-th convergent error, which is greater than 1/(q_{k+1}+q_k).
@@ -81,12 +102,14 @@ def main():
     parser.add_argument("file", type=Path, help="whitespace-separated partial quotients")
     parser.add_argument("--exclude", nargs=2, type=int, metavar=("START_INDEX", "T"),
                         help="check the bound Q^(-2-1/T) from q_START_INDEX up to the final denominator")
+    parser.add_argument("--two-adic", action="store_true",
+                        help="count convergents with 2^(t*v2(p*q)) >= q for fixed t and q > 1")
     args = parser.parse_args()
     if args.bits < 1:
         parser.error("bits must be positive")
     try:
         coefficients = [int(a) for a in args.file.read_text().split()]
-        result = verify(args.bits, coefficients, args.exclude)
+        result = verify(args.bits, coefficients, args.exclude, args.two_adic)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))

@@ -50,6 +50,36 @@ class ContinuedFractionCertificateTest(unittest.TestCase):
             gap = min(remainder, scale - remainder - q)
             self.assertGreater(gap * q ** 2, scale)
 
+    def test_two_adic_census_of_reduced_convergents(self):
+        coefficients = [0, 1, 2, 2, 1, 24, 3, 2, 3]
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "quotients.txt"
+            file.write_text(" ".join(map(str, coefficients)))
+            command = [sys.executable, "-I", "-B", str(CHECKER), "30", str(file), "--two-adic"]
+            result = json.loads(subprocess.check_output(command, text=True))
+        from fractions import Fraction
+        convergents = []
+        for k in range(len(coefficients)):
+            value = Fraction(coefficients[k])
+            for a in reversed(coefficients[:k]):
+                value = a + 1 / value
+            convergents.append(value)
+        for row in result["two_adic_tests"]:
+            for side in ("numerator", "denominator"):
+                indices = []
+                for k, r in enumerate(convergents):
+                    if r.denominator <= 1:
+                        continue
+                    entry = getattr(r, side)
+                    valuation = 0
+                    while entry % 2 == 0:
+                        entry //= 2
+                        valuation += 1
+                    if 2 ** (valuation * row["inverse_epsilon"]) >= r.denominator:
+                        indices.append(k)
+                self.assertEqual(row[side], {"count": len(indices),
+                                             "last_index": indices[-1] if indices else None})
+
     def test_independent_cylinder_and_wrong_digit(self):
         # The first five odd primes encode 10110. The interval (22/32, 23/32)
         # lies in the cylinder (2/3, 3/4) of [0; 1, 2].
