@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import research.PrimeTupleEulerRatio
+import research.PrimeTupleEulerConvergence
 import research.QuadraticGapHeight
 import Mathlib.Analysis.Complex.ExponentialBounds
 
@@ -177,5 +177,20 @@ theorem moderateCleanHeights_of_diagonal {σ : Finset ℕ → ℝ}
   have h6 : (2:ℝ) ≤ m^6 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 100) hmR 6]
   linarith
 
+/-- The sole prime-counting premise is the dyadic estimate for the quadratic
+base and its admissible one-point extensions at the specified sparse heights. -/
+theorem moderateCleanHeights_of_diagonalCounts (h : diagonalCounts singularSeries) :
+    moderateCleanHeights 4 6 :=
+  moderateCleanHeights_of_diagonal tendsto_singularPartial (fun T ↦ (singularSeries_pos_iff T).2) h
+
+/-- A Cramér-type upper bound and the sparse diagonal prime-tuple count
+together imply irrationality of the actual Erdős prime series. -/
+theorem irrational_of_cramer_of_diagonalCounts {C : ℝ} (hC : 0 ≤ C)
+    (hg : cramerGapBound C) (h : diagonalCounts singularSeries) :
+    Irrational ErdosPrimeSeries.primeSeries :=
+  irrational_of_cramer_of_moderateCleanHeights hC hg (moderateCleanHeights_of_diagonalCounts h)
+
 end RokickiConstant.QuadraticGapPatterns
 #print axioms RokickiConstant.QuadraticGapPatterns.moderateCleanHeights_of_diagonal
+
+#print axioms RokickiConstant.QuadraticGapPatterns.irrational_of_cramer_of_diagonalCounts

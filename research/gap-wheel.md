@@ -126,10 +126,11 @@ done
 for module in PrimeGapDensity PrimeGapSieveRate PrimeTupleSelberg PrimeTupleLocalCounts \
   PrimeTupleHarmonic PrimeTupleColoring PrimeTupleCollisions PrimeTupleDenominator \
   PrimeTupleKernel PrimeTupleKernelCRT PrimeTupleGoodKernel PrimeTupleSieveAsymptotic \
-  PrimeTupleUpperBound PrimeGapBrun PrimeTupleCleanup QuadraticGapPatterns QuadraticGapHeight; do
+  PrimeTupleUpperBound PrimeGapBrun PrimeTupleCleanup QuadraticGapPatterns QuadraticGapHeight \
+  PrimeTupleEulerRatio PrimeTupleEulerConvergence QuadraticGapDiagonal; do
   lean -o "$out/research/$module.olean" "research/$module.lean"
 done
-for module in PrimeTupleUpperBound PrimeGapBrun PrimeTupleCleanup QuadraticGapPatterns QuadraticGapHeight; do
+for module in PrimeTupleUpperBound PrimeGapBrun PrimeTupleCleanup QuadraticGapPatterns QuadraticGapHeight QuadraticGapDiagonal; do
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$module"
 done
 python3 -I -B research/check-gap-tails.py --primorial
@@ -160,3 +161,11 @@ Writing $q=p_n$, a clean block has the exact defect $2^m(G_n-6)=G_{n+m}-(4m+6)$.
 Two sufficient inputs for irrationality are (i) a Cramér-type bound $p_{i+1}-p_i≤C(1+\log p_i)^2$ and (ii) unbounded clean lengths $m$ for which one terminal prime obeys $1+\log p_{n+m}≤D m^b$ for fixed $D,b$. Both are hypotheses. Bertrand's postulate bounds each later logarithm by $\log p_i+j$, and the exact discounted second moment gives $G_i≤6C(1+\log p_i)^2$. Hence the terminal tail is polynomial in the matched length and the positive defect tends to zero after division by $2^m$. Even the larger allowance $1+\log p_{n+m}≤Da^m$ suffices for fixed $1<a<\sqrt{2}$, since the discounted bound is at most $6CD^2(a²/2)^m$. More generally any matched terminal-tail envelope $H(m)=o(2^m)$ suffices. [Checked conditional height criterion](QuadraticGapHeight.lean) · [Cramér's prime-gap paper](https://doi.org/10.4064/aa-2-1-23-46)
 
 Johan Land's conditional construction already uses the quadratic offsets and the same empty exit interval. His growing-pattern argument controls the remaining tail by counting later primes, using mixed moments and averaging the total tail mass. The fixed-pattern cleanup and the first-occurrence-height criterion above use different explicit hypotheses. [Land's occurrence geometry](https://github.com/beetree/math_erdos_251/blob/495dbfee3f947af3fd64b0fd723715ea566c2fb0/Erdos251/OccurrenceGeometry.lean) · [Land's conditional assembly](https://github.com/beetree/math_erdos_251/blob/495dbfee3f947af3fd64b0fd723715ea566c2fb0/Erdos251/Conditional.lean)
+
+### A diagonal Hardy–Littlewood hypothesis using only one added offset
+
+Put $X_m=2^{m^6}$, $H_m=2m^2+8m+12$. Work in the half-open interval $[X_m,2X_m)$ for each sufficiently large $m$. The counting assumption asks for at least one half of the Hardy–Littlewood main term for the base $T_m$ and at most twice the main term for each admissible extension $T_m∪\{u\}$ with $0≤u≤H_m$, $u∉T_m$. Here the main term for $A$ is $\mathfrak S(A)X_m/(\log X_m)^{|A|}$. An inadmissible extension has no occurrences in this interval, since an obstructing prime is at most the cardinality of the extension and every translate exceeds it. The starting point and the extension offsets vary with $m$, so fixed-pattern Hardy–Littlewood supplies neither of the two uniform comparisons.
+
+An elementary finite Euler-product bound gives $\mathfrak S(T_m∪\{u\})≤(H_m+1)\mathfrak S(T_m)$. At primes above the largest offset, the added residue is new and the correction factor is at most one. Smaller primes cost at most $p/(p-1)$ each. The product over all integers from 2 through $H_m+1$ telescopes to $H_m+1$. For a rational-arithmetic check, use $T=\{0,2,8\}$ and $u=6$. At primes 2, 3, 5, 7 the four correction factors are $2,3/2,5/8,7/8$. Their product is $105/64$. Using $u=4$ instead makes the factor at 3 zero. Land's general single-extension estimate in terms of the difference product is stronger. [Elementary diameter bound](PrimeTupleEulerRatio.lean) · [Land's single- and mixed-extension estimates](https://github.com/beetree/math_erdos_251/blob/495dbfee3f947af3fd64b0fd723715ea566c2fb0/Erdos251/PatternExtensionUpper.lean)
+
+The total number of contaminated starts is at most $4(H_m+1)^2/\log X_m$ times the base count. This factor is strictly below one for $m≥100$. The base lower estimate is strictly positive, so a clean block exists whenever the two counting estimates hold at such an $m$. Its terminal prime satisfies $1+\log p_{n+m}≤4m^6$. The usual prime Euler products converge for every fixed finite tuple, are nonnegative, and are strictly positive precisely for admissible tuples. Lean therefore needs two conjectural inputs for irrationality here: the stated diagonal prime counts, and the Cramér-type gap bound controlling the subsequent infinite tail. [Euler convergence and positivity](PrimeTupleEulerConvergence.lean) [Finite count comparison and explicit height](QuadraticGapDiagonal.lean) · [Conditional tail bound](QuadraticGapHeight.lean)
