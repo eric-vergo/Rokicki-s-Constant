@@ -2,6 +2,8 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
+import research.CrossBaseBoundarySlopes
+import research.external.CrossBaseRunGrowth
 import research.CrossBaseIrrationality
 import research.CrossBasePowerSlopes
 import research.external.Shiu
@@ -60,6 +62,27 @@ theorem irrational_sum_and_difference_digitSeries_fourth :
   rw [← show ((4 : ℕ) : ℂ) = 4 by norm_num, digitSeries_inv_natCast, Complex.ofReal_re]
   exact crossBase_binaryBaseFourIrrationality
 
+/-- The full alphabet width gives irrational values of either sign for the prime series. -/
+theorem irrational_fullWidth_mul_digitSeries_inv_pow {k : ℕ} (hk : 2 ≤ k) :
+    Irrational (Real.rokickiConstant + ((2 : ℝ) ^ k - 1) * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) ∧
+      Irrational (Real.rokickiConstant - ((2 : ℝ) ^ k - 1) * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) := by
+  have he := digitSeries_inv_natCast (2 ^ k)
+  push_cast at he
+  rw [he, Complex.ofReal_re]
+  exact CrossBase.primeFullWidthIrrationality_of_intercept CrossBase.fullWidthDyadicIntercept_proof
+    crossBase_positiveDyadicObstruction crossBase_negativeDyadicObstruction
+    (consecutivePrimesRuns_four (.inl rfl)) (consecutivePrimesRuns_four (.inr rfl)) hk
+
+/-- The two combinations of the original constant with three times its base-four series
+are irrational. -/
+theorem irrational_three_mul_digitSeries_fourth :
+    Irrational (Real.rokickiConstant + 3 * (digitSeries (4 : ℂ)⁻¹).re) ∧
+      Irrational (Real.rokickiConstant - 3 * (digitSeries (4 : ℂ)⁻¹).re) := by
+  simpa only [show (2 : ℂ) ^ 2 = 4 by norm_num, show (2 : ℝ) ^ 2 - 1 = 3 by norm_num]
+    using irrational_fullWidth_mul_digitSeries_inv_pow (k := 2) (by decide)
+
+#print axioms irrational_fullWidth_mul_digitSeries_inv_pow
+#print axioms irrational_three_mul_digitSeries_fourth
 #print axioms irrational_signed_power_mul_digitSeries_inv_pow
 #print axioms crossBase_shiftedSlopeIrrationality
 #print axioms crossBase_unitSlopeIrrationality

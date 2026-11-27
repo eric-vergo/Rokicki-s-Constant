@@ -12,7 +12,17 @@ For these remaining exponents, 0 ≤ r < k−1. Put s = ±2ʳ. Then |s| < 2ᵏ�
 
 Write M = 2ᴴ−1 and b = 2ᵏ. The relation x ≡ c + sy gives 2Msy integral. Since 2s divides b and M divides bᴴ−1, the sparse reading is on the period-H grid after one initial digit. Its binary reading is therefore on the grid of denominator 2M. Two-sided sparse approach also forces every binary tail of this word to lie strictly between zero and one, so there is no ambiguous binary expansion. Compression supplies a strictly interior predecessor at every depth. A deterministic map from these interior states cannot cover the finite set which also contains zero. [Transient digit coding](CrossBaseTransientCoding.lean) · [Finite contradiction](CrossBasePowerSlopes.lean)
 
-The open dyadic slopes here have an odd numerator factor greater than one after powers of two are removed. For example, the multiplier 3 at b = 4 gives width 3/(4−1) = 1. The all-zero and all-one sparse words then map to the same point modulo one. The short-interval uniqueness step does not settle either sign of ρ ± 3F(1/4).
+## The full-width multiplier
+
+For every k ≥ 2 the two combinations ρ ± (2ᵏ−1)F(2⁻ᵏ) are irrational. In particular both ρ + 3F(1/4) and ρ − 3F(1/4) are irrational. Irrationality of 3F(1/4) alone already follows by rational scaling. [Prime theorem and explicit base-four statement](external/CrossBaseIrrationality.lean)
+
+Put b = 2ᵏ and m = b−1. The interval of possible signed sparse readings has width one. Its endpoints coincide modulo one at the rational intercept phase c. At every other point the two-sided lift is unique across all index depths. At the cut assign the binary predecessor zero. Every interior predecessor determines its target because its binary digits determine its sparse reading. The zero predecessor determines the cut. A choice of predecessor for each target is therefore an injection from the finite state set into itself, hence a bijection. This also proves that c modulo one belongs to the state set. [Endpoint lift](CrossBaseFullWidth.lean) · [Finite state argument](CrossBaseBoundarySlopes.lean)
+
+Let N be the least positive common grid period of the state set, so multiplication by 2ᴺ−1 makes every state integral. For an interior edge the normalized sparse value (b−1)Y is on this same grid. Its binary expansion repeats each original digit k times. A nonconstant periodic stretched word has a transition, and every transition in it occurs at a block boundary. Hence k divides N and the original word has period N/k. If c were nonintegral, the edge into zero would be interior, forcing k to divide N. Surjectivity would put every predecessor on the grid of period N/k, including the exceptional predecessor zero. This contradicts minimality of N. Thus the phase is integral and the intercept is dyadic. The prime-digit mean and long zero runs then rule out each sign of this dyadic intercept. [Digit repetition and period descent](CrossBaseRepeatedDigits.lean) · [Prime obstructions](CrossBaseBoundaryPrimes.lean)
+
+Other odd multipliers remain open in general, including the combinations ρ ± 5F(1/4). Multiples of 2ᵏ−1 by powers of two can be studied by shifting or padding. For positive residual exponent r < k−1, the first k repeated digits place (b−1)Y in [0,1/b] or [1−1/b,1]. Translating the upper interval after multiplication by 2ʳ gives a single interval of width 2ʳ⁺¹/b < 1 around zero. A proof along these lines would also need period descent for a stretched word with its first r digits removed.
+
+## General dyadic coefficients on paper
 
 The following argument on paper treats every k ≥ 2 and every nonzero dyadic rational c in ρ − cF(2⁻ᵏ). Its general conversion from realized periodic states to growing blocks in the actual digits remains to be formalized. The shorter bilateral argument below proves both unit-slope signs for all k without a digit-mean hypothesis.
 
@@ -74,7 +84,9 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseFiniteStates CrossBaseBilateral CrossBaseBilateralPhase \
     CrossBaseRationalPhase CrossBaseBilateralPredecessor CrossBaseBilateralCompression \
     CrossBaseSparseCoding CrossBaseIrrationality CrossBaseShiftedSlopes \
-    CrossBaseDeepPredecessor CrossBaseTransientCoding CrossBasePowerSlopes; do
+    CrossBaseDeepPredecessor CrossBaseTransientCoding CrossBasePowerSlopes \
+    CrossBaseRunGrowthTargets CrossBaseBoundaryPrimes CrossBaseFullWidth \
+    CrossBaseRepeatedDigits CrossBaseBoundarySlopes; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
