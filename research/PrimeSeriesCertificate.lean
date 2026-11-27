@@ -91,6 +91,32 @@ set_option maxHeartbeats 1000000 in
 private theorem prefix_548 : Nat.count Nat.Prime 548 = 101 ∧
     prefixNumerator 548 = 9316329258278604653134747666625 := by decide +kernel
 
+set_option maxRecDepth 8192 in
+/-- The actual prime series belongs to this rational interval from the first 101 primes. -/
+theorem primeSeries_mem_Ioc :
+    primeSeries ∈ Set.Ioc (9316329258278604653134747666625 / 2 ^ 101 : ℝ)
+      (9316329258278604653134747843057 / 2 ^ 101) := by
+  obtain ⟨hc, ha⟩ := prefix_548
+  have hp := sum_range_nth_prime_div_pow 548
+  rw [hc, ha] at hp
+  obtain ⟨hl, hu⟩ := primeSeries_sub_prefix 100
+  rw [show 100 + 1 = 101 by decide, hp] at hl hu
+  constructor <;> norm_num at hl hu ⊢ <;> linarith
+
+set_option maxRecDepth 8192 in
+/-- The value four in the residue-preserving construction lies strictly above the prime sum. -/
+theorem primeSeries_mem_Ioo_three_four : primeSeries ∈ Set.Ioo (3 : ℝ) 4 := by
+  obtain ⟨hl, hu⟩ := primeSeries_mem_Ioc
+  constructor <;> norm_num at hl hu ⊢ <;> linarith
+
+set_option maxRecDepth 8192 in
+/-- The first 30 binary digits used by the explicit sum-four construction. -/
+theorem floor_residue_correction_prefix :
+    ⌊2 ^ 30 * ((4 - primeSeries) / 4)⌋ = (0b000101001101001010100010000111 : ℤ) := by
+  obtain ⟨hl, hu⟩ := primeSeries_mem_Ioc
+  rw [Int.floor_eq_iff]
+  constructor <;> norm_num at hl hu ⊢ <;> linarith
+
 /-- The Farey neighbors of the enclosure bound all positive denominators. -/
 private theorem denominator_of_mem_interval {p q : ℤ} (hq : 0 < q)
     (hlo : 9316329258278604653134747666625 * q < 2535301200456458802993406410752 * p)
@@ -112,12 +138,8 @@ set_option maxRecDepth 8192 in
 denominator has denominator at least 4,817,608,739,903. -/
 theorem primeSeries_denominator_ge {p q : ℤ} (hq : 0 < q) (h : primeSeries = (p : ℝ) / q) :
     4817608739903 ≤ q := by
-  obtain ⟨hc, ha⟩ := prefix_548
-  have hp := sum_range_nth_prime_div_pow 548
-  rw [hc, ha] at hp
-  have htail := primeSeries_sub_prefix 100
-  rw [show 100 + 1 = 101 by decide, hp, h] at htail
-  obtain ⟨hl, hu⟩ := htail
+  obtain ⟨hl, hu⟩ := primeSeries_mem_Ioc
+  rw [h] at hl hu
   have hq' : (0 : ℝ) < q := by exact_mod_cast hq
   norm_num at hl hu
   apply denominator_of_mem_interval hq
@@ -132,4 +154,8 @@ theorem primeSeries_denominator_ge {p q : ℤ} (hq : 0 < q) (h : primeSeries = (
 
 end RokickiConstant.ErdosPrimeSeries
 
+#print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_mem_Ioc
+#print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_mem_Ioo_three_four
 #print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_denominator_ge
+
+#print axioms RokickiConstant.ErdosPrimeSeries.floor_residue_correction_prefix

@@ -12,7 +12,7 @@ Every consecutive gap equals the corresponding prime gap or that gap plus four. 
 
 The bit bⱼ contributes four to every xₙ from n = j+1 onward. Its total contribution to the weighted series is 4bⱼ/2ʲ⁺¹. Interchanging nonnegative sums gives ∑ₙ xₙ/2ⁿ⁺¹ = S + 4y = 4. The construction uses the real value S to specify the bits and works for either possible arithmetic nature of S.
 
-For a hand check, the certified 101-prime enclosure gives the first 30 digits of y as `000101001101001010100010000111`. The first fourteen replacement integers are 2, 3, 5, 7, 15, 17, 25, 27, 31, 41, 47, 53, 61, 63. The 15 replacing 11 leaves the modulo-four digit unchanged. [Certified interval for S](PrimeSeriesCertificate.lean)
+For a hand check, Lean uses the certified 101-prime enclosure to prove that the first 30 digits of y are `000101001101001010100010000111` (the integer 87,337,095). The first fourteen replacement integers are 2, 3, 5, 7, 15, 17, 25, 27, 31, 41, 47, 53, 61, 63. The 15 replacing 11 leaves the modulo-four digit unchanged. [Certified interval for S](PrimeSeriesCertificate.lean)
 
 More generally, fix M ≥ 1, preserve the first N primes exactly, and use increments M bⱼ from index N onward, with an arbitrary binary digit stream. Every term agrees with its prime modulo M. The additions to the full sum range over the entire closed interval [0, 2M·2⁻ᴺ], by the same geometric calculation. These are the on-paper claims specified by `valueFour` and `intervalOfValues`.
 
@@ -25,7 +25,7 @@ Fix a modulus M ≥ 1 to preserve everywhere, a prefix length N, and any natural
 - For **each fixed modulus** m, all sufficiently late terms satisfy xₙ ≡ pₙ modulo m.
 - Its weighted sum converges to v.
 
-In particular one can choose a rational value, a quadratic irrational or a transcendental value, with the same allowed displacement and congruence requirements. Taking h(n) ≤ √n and tending to infinity also preserves the prime number theorem's leading scale. For any originally given diverging allowance one may first replace it by its minimum with ⌊√n⌋.
+In particular one can choose a rational value, a quadratic irrational or a transcendental value, with the same allowed displacement and congruence requirements. The eventual-agreement cutoff may depend on m. Consequently the prefix counts for any fixed residue word differ by a bounded amount. Its limiting frequency, when it exists, and the property of occurring infinitely often agree for both sequences. Exact agreement at every position for every modulus would determine each term uniquely. Taking h(n) ≤ √n and tending to infinity also preserves the prime number theorem's leading scale. For any originally given diverging allowance one may first replace it by its minimum with ⌊√n⌋.
 
 **Packing the residue classes.** Choose increasing moduli Mₖ = M·k! for k ≥ 1. For each k choose a multiple Qₖ of Mₖ with 2Mₖ φ(Qₖ) ≤ Qₖ and Qₖ ≥ Qₖ₋₁. Such multiples exist since the product of (1−1/p) over primes tends to zero. For an elementary justification, the reciprocal product over primes up to t expands as a sum containing every term 1/j for 1 ≤ j ≤ t. The harmonic sums diverge. Taking a common multiple with Mₖ can only decrease the totient ratio, and multiplying by further powers of an existing prime increases the period without increasing the ratio.
 
