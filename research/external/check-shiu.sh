@@ -146,6 +146,11 @@ research/CrossBaseSparseValuation.lean
 research/CrossBaseRunBoundary.lean
 research/CrossBasePowerReadings.lean
 research/CrossBaseRationalCluster.lean
+research/CrossBasePeriodicStarts.lean
+research/IncreasingRunWords.lean
+research/RecurrentPrimeWords.lean
+research/IncreasingRunExact.lean
+research/IncreasingRunStammering.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a

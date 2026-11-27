@@ -448,3 +448,27 @@ missing blocks of length 15: 000000000000011, 000000000001001, 001100000000000, 
 
 (0.9 s)
 
+
+## Bounded-preperiod repetitions
+
+The first 65,536 odd primes, from 3 through 821,647, supply the digits. For every period P from 1 through 65,535, compare suffixes starting at U and U+P for all observable starts 0 ≤ U ≤ 4P. Count a repetition when at least ceil(P/4) extra digits agree, corresponding to w=5/4 after the first period. A disagreement fixes the exact common-prefix length L. If the second suffix runs out, the observed L is a lower bound. This classification concerns finite prefixes; Theorem 5 additionally requires non-eventual-periodicity and an infinite family with increasing P.
+
+| Quantity | Exact count |
+|---|---:|
+| Observable starting-index and period pairs | 1,718,000,025 |
+| Reached the 5/4 threshold | 133 |
+| Reached it starting at U=0 | 5 |
+| Reached it with the endpoint censored | 0 |
+| Mismatched before the threshold | 1,717,940,566 |
+| Ran out of observed digits below the threshold | 59,326 |
+
+The largest observed exponent was **7/3** at U=3, P=6, L=8. The largest qualifying period was **47**, at U=44 with L=14 (exponent 61/47). Qualifying periods were 1 through 20, then 22, 23, 24, 26, 32, 42 and 47. At U=0 the five (P,L) pairs were (2,1), (3,2), (7,3), (15,5) and (18,6). Every permitted U for P≤12,483 has enough observed digits to decide the threshold. Hence no period between 48 and 12,483 can supply a 5/4 prefix at U≤4P for the true word. Beyond this fully covered range, some allowed starts or comparisons extend past the data. Growing periods remain open.
+
+To reproduce the summary, run:
+
+```sh
+python3 scripts/transcendence_evidence.py stammer --N 65536 --max-period 65535 \
+  --preperiod-factor 4 --overlap-denominator 4 --summary
+```
+
+Omitting `--summary` emits every period, with matches grouped by consecutive starts having the same comparison endpoint. The implementation ranks exact substrings of lengths 1,2,4,… by their two half-word ranks. For period P let H=ceil(P/D). Each matching span of H or more comparisons contains a multiple of H. Extending each such probe in both directions recovers all qualifying starts, and comparing the two suffix ends accounts for censored starts below the threshold. For fixed C,D there are O(1+CD) probes per period. No probabilistic hash enters the calculation. The CLI test compares its sieve and every match against trial division and direct digit comparisons on small prefixes. A separate integer-bitset implementation, using its own prime sieve, reproduced all 65,535 period records and their censored counts for this census. [Census implementation](../scripts/prime_stammering.py) · [Independent CLI tests](../tests/test_prime_stammering.py)

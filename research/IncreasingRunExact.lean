@@ -150,7 +150,7 @@ private theorem codeOf_frameOf (L : ℕ) (d : Code L) : codeOf L (frameOf L d) =
   · have hi := i.isLt
     have hk := k.isLt
     by_cases h : i.val + 1 ≤ k.val - i.val
-    · simp only [frameOf, dite_eq_left h]
+    · simp only [frameOf, h, ↓reduceDIte]
       simp only [codeOf, Bool.false_eq_true, ↓reduceIte]
       split_ifs <;> try omega
       all_goals
@@ -159,7 +159,7 @@ private theorem codeOf_frameOf (L : ℕ) (d : Code L) : codeOf L (frameOf L d) =
         apply Sigma.ext (Fin.ext (by dsimp; omega))
         apply (Fin.heq_ext_iff (by dsimp; omega)).2
         dsimp
-    · simp only [frameOf, dite_eq_right h]
+    · simp only [frameOf, h, ↓reduceDIte]
       simp only [codeOf, ↓reduceIte]
       split_ifs <;> try omega
       all_goals
@@ -189,18 +189,18 @@ private theorem frameOf_codeOf_key (L : ℕ) (f : Frame) :
   have hp := f.pos
   have hf := f.fit
   by_cases h₁ : L + 1 ≤ f.s
-  · simp only [codeOf, dite_eq_left h₁, frameOf, Frame.key, Prod.mk.injEq]
+  · simp only [codeOf, h₁, ↓reduceDIte, frameOf, Frame.key, Prod.mk.injEq]
     exact ⟨True.intro, by omega, by omega⟩
   · by_cases h₂ : L + 1 ≤ f.s + f.j + 1
-    · simp only [codeOf, dite_eq_right h₁, dite_eq_left h₂, frameOf, Frame.key, Prod.mk.injEq]
+    · simp only [codeOf, h₁, h₂, ↓reduceDIte, frameOf, Frame.key, Prod.mk.injEq]
       exact ⟨True.intro, by omega, by omega⟩
     · cases h : f.c <;> simp [h] at hf
-      · simp only [codeOf, dite_eq_right h₁, dite_eq_right h₂, h, Bool.false_eq_true, ↓reduceIte, frameOf]
-        rw [dite_eq_left (by omega)]
+      · simp only [codeOf, h₁, h₂, ↓reduceDIte, h, Bool.false_eq_true, ↓reduceIte, frameOf]
+        split <;> (try omega)
         simp only [Frame.key, h, Prod.mk.injEq]
         exact ⟨True.intro, by omega, by omega⟩
-      · simp only [codeOf, dite_eq_right h₁, dite_eq_right h₂, h, ↓reduceIte, frameOf]
-        rw [dite_eq_right (by omega)]
+      · simp only [codeOf, h₁, h₂, ↓reduceDIte, h, ↓reduceIte, frameOf]
+        split <;> (try omega)
         simp only [Frame.key, h, Prod.mk.injEq]
         exact ⟨True.intro, by omega, by omega⟩
 

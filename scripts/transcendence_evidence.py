@@ -20,11 +20,16 @@ cache directory):
     cf       certified continued fraction of rho and its Gauss-Kuzmin/Khinchin/Levy statistics
     digits   M = 10^6 digits: frequencies, block chi-square, runs, S(n) sign changes,
              subword complexity
-    all      everything above, in order (default)
+    stammer  exact repeated-prefix census, testing L ≥ ceil(P/D) and U ≤ CP
+             The infinite criterion also requires a non-eventually-periodic word, fixed C,D
+             and arbitrarily large P. The finite census records matches and censoring.
+    all      value, pslq, cf and digits, in order (default)
 
 Usage:
     python3 scripts/transcendence_evidence.py [all|value|pslq|cf|digits]
             [--cache DIR] [--jobs J] [--N 200000] [--M 1000000]
+
+The stammer task writes JSON to stdout and does not use the cache.
 
 Dependencies: Python 3, numpy, mpmath (no scipy/gmpy2/PARI). Output is deterministic apart
 from wall-clock timings.
@@ -662,7 +667,7 @@ def task_digits(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("task", nargs="?", default="all",
-                    choices=["all", "value", "pslq", "cf", "digits"])
+                    choices=["all", "value", "pslq", "cf", "digits", "stammer"])
     ap.add_argument("--cache", default=os.environ.get(
         "RHO_CACHE", os.path.join(tempfile.gettempdir(), "rokicki-transcendence-cache")))
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
@@ -670,9 +675,29 @@ def main():
     ap.add_argument("--M", type=int, default=1000000, help="digits for the statistics")
     ap.add_argument("--deep-dps", type=int, default=2500,
                     help="precision of the extra rho-only PSLQ tier (0 = skip)")
+    ap.add_argument("--summary", action="store_true", help="omit the per-period list from stammer JSON")
+    ap.add_argument("--max-period", type=int, help="largest period for the stammer census (default N−1)")
+    ap.add_argument("--preperiod-factor", type=int, default=4, help="test starts U ≤ this factor times P")
+    ap.add_argument("--overlap-denominator", type=int, default=4, help="require overlap at least P/D")
     args = ap.parse_args()
     if args.N < 1:
         ap.error("--N must be positive")
+    if args.task == "stammer":
+        from prime_stammering import census
+
+        max_period = args.N - 1 if args.max_period is None else args.max_period
+        if not 1 <= max_period < args.N:
+            ap.error("stammer requires 1 ≤ max-period < N")
+        if args.preperiod_factor < 0 or args.overlap_denominator < 1:
+            ap.error("preperiod-factor must be nonnegative and overlap-denominator positive")
+        digits, primes = rho_digits(args.N)
+        result = census(digits, max_period, args.preperiod_factor, args.overlap_denominator)
+        result["first_prime"] = int(primes[0])
+        result["last_prime"] = int(primes[-1])
+        if args.summary:
+            del result["periods"]
+        print(json.dumps(result, separators=(",", ":")))
+        return
     os.makedirs(args.cache, exist_ok=True)
     tasks = {"value": task_value, "pslq": task_pslq, "cf": task_cf, "digits": task_digits}
     for name in (tasks if args.task == "all" else [args.task]):
