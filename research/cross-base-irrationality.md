@@ -116,6 +116,10 @@ For arbitrary binary digits write X and Y for their values in bases two and four
 
 One surviving fifteenths offset admits an exact test. At 14/15 the only word for 3X − Y is 0101… . More generally, for either sign, equality with the value of either alternating word forces equality of every digit. After n matching digits the binary tails differ by at most 1/(9·2ⁿ), since sparse tails lie between zero and 1/3. A first disagreement with an alternating binary tail of 1/3 or 2/3 would give a difference of at least 1/6. Thus the greedy realization at 14/15 cannot give a counterexample with long constant runs. The declarations are `fullDifferenceInterval_proof`, `eq_alternating_of_signed_eq` and `difference_eq_fourteen_fifteenths_iff` in `CrossBaseSubsum.lean`.
 
+### An overlap-free rational offset
+
+The offset 43/30 has exactly one binary representation under 3X − Y. If two representations first disagree at digit j ≥ 1, multiply the common value by 4ʲ. Its contribution from the common prefix is an integer. Choosing one contributes a further integer 3·2ʲ − 1 and leaves a nonnegative tail. Choosing zero allows a remaining tail of at most 3·2ʲ − 1/3, attained by all ones. Thus the value on this scale lies between an integer and that integer plus 2/3. But 4·43/30 has fractional part 11/15, and multiplication by four alternates 11/15 and 14/15. Both exceed 2/3. The generic overlap exclusion and `uniqueFortyThreeThirtieths_proof` are in `CrossBaseSubsumUniqueness.lean`. The existence step uses the full subsum interval above.
+
 ## Reproduce the Lean checks locally
 
 From the repository root, build the 4.36 project and then compile and kernel-replay the research modules in dependency order.
@@ -136,7 +140,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
-    CrossBaseFifteenths CrossBaseFifteenthsRotation CrossBaseSubsum; do
+    CrossBaseFifteenths CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
