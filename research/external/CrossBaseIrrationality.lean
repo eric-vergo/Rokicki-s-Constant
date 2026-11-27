@@ -3,12 +3,39 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import research.CrossBaseIrrationality
+import research.CrossBaseShiftedSlopes
 import research.external.Shiu
 import RokickiConstant.General.GeneratingSeries
 
 /-! # Irrational sums and differences for the original prime digits -/
 
 namespace RokickiConstant.External
+
+/-- The sum and difference are irrational at every base `2 ^ k` with `k ≥ 2`. -/
+theorem crossBase_unitSlopeIrrationality {k : ℕ} (hk : 2 ≤ k) :
+    Irrational (Real.rokickiConstant + Real.rokickiConstantBase (2 ^ k)) ∧
+      Irrational (Real.rokickiConstant - Real.rokickiConstantBase (2 ^ k)) :=
+  CrossBase.unitSlopeIrrationality_of_runs (consecutivePrimesRuns_four (.inl rfl))
+    (consecutivePrimesRuns_four (.inr rfl)) hk
+
+/-- At every inverse power of two below one half, both signed generating-series
+combinations with the original binary value are irrational. -/
+theorem irrational_sum_and_difference_digitSeries_inv_pow {k : ℕ} (hk : 2 ≤ k) :
+    Irrational (Real.rokickiConstant + (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) ∧
+      Irrational (Real.rokickiConstant - (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) := by
+  have he := digitSeries_inv_natCast (2 ^ k)
+  push_cast at he
+  rw [he, Complex.ofReal_re]
+  exact crossBase_unitSlopeIrrationality hk
+
+/-- Either sign and any power-of-two slope with exponent divisible by `k - 1` are allowed.
+In particular every positive or negative exponent is allowed when `k = 2`. -/
+theorem crossBase_shiftedSlopeIrrationality {k : ℕ} (hk : 2 ≤ k) {v : ℤ}
+    (hv : (↑(k - 1) : ℤ) ∣ v) :
+    Irrational (Real.rokickiConstant + (2 : ℝ) ^ v * Real.rokickiConstantBase (2 ^ k)) ∧
+      Irrational (Real.rokickiConstant - (2 : ℝ) ^ v * Real.rokickiConstantBase (2 ^ k)) :=
+  CrossBase.primeShiftedSlopeIrrationality_of_unit CrossBase.unitSlopeIrrationality_proof
+    (consecutivePrimesRuns_four (.inl rfl)) (consecutivePrimesRuns_four (.inr rfl)) hk hv
 
 /-- The sum and difference of the original binary and base-four values are irrational. -/
 theorem crossBase_binaryBaseFourIrrationality : CrossBase.binaryBaseFourIrrationality :=
@@ -22,6 +49,9 @@ theorem irrational_sum_and_difference_digitSeries_fourth :
   rw [← show ((4 : ℕ) : ℂ) = 4 by norm_num, digitSeries_inv_natCast, Complex.ofReal_re]
   exact crossBase_binaryBaseFourIrrationality
 
+#print axioms crossBase_shiftedSlopeIrrationality
+#print axioms crossBase_unitSlopeIrrationality
+#print axioms irrational_sum_and_difference_digitSeries_inv_pow
 #print axioms crossBase_binaryBaseFourIrrationality
 #print axioms irrational_sum_and_difference_digitSeries_fourth
 

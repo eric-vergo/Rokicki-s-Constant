@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import research.CrossBaseBilateral
 import RokickiConstant.General.ErrorDistribution
+import RokickiConstant.General.Decoding
 
 /-! # Refining a phase for bilateral limits of binary tails -/
 
@@ -26,44 +27,66 @@ theorem not_subset_image_of_ssubset {α : Type*} {s t : Set α}
   exact (Set.ncard_lt_ncard h ht).not_ge
     ((Set.ncard_le_ncard hsub (hs.image f)).trans (Set.ncard_image_le hs))
 
-private theorem refine_witness {d : ℕ → ℕ} {H N : ℕ} {x y : ℝ} {a : ℤ}
-    (hd : ∀ i, d i ≤ 1) (ha : (2 ^ H - 1) * x = a) (hy : y ∈ phaseTails d H N) :
-    ∃ z ∈ phaseTails d (2 * H) N, z - x = y - x ∨ z - x = 2 ^ H * (y - x) := by
-  obtain ⟨i, hi, ⟨k, hk⟩, n, rfl⟩ := hy
-  by_cases he : 2 ∣ k
-  · obtain ⟨j, hj⟩ := he
-    exact ⟨_, ⟨i, hi, ⟨j, by rw [hk, hj]; ring⟩, n, rfl⟩, Or.inl rfl⟩
-  · let p := ∑ j ∈ Finset.range H, d (i + j) * 2 ^ (H - 1 - j)
-    have hp : 2 ^ H * binaryTail d i = (p : ℝ) + binaryTail d (i + H) :=
-      two_pow_mul_binaryTail hd i H
-    let m : ℤ := p + 2 ^ H * n - a
-    refine ⟨binaryTail d (i + H) + m, ⟨i + H, by omega, ?_, m, rfl⟩, Or.inr ?_⟩
-    · obtain ⟨j, hj⟩ : 2 ∣ k + 1 := by omega
-      exact ⟨j, by rw [hk]; linear_combination H * hj⟩
-    · dsimp [m]
-      push_cast
-      linear_combination ha - hp
+/-- Integer grid membership persists after every whole multiple of the period. -/
+theorem grid_mul_period {H : ℕ} {x : ℝ} {a : ℤ} (ha : (2 ^ H - 1) * x = a) (j : ℕ) :
+    ∃ z : ℤ, (2 ^ (H * j) - 1) * x = z := by
+  obtain ⟨m, hm⟩ := pow_one_sub_dvd_pow_mul_sub_one (2 : ℤ) H j
+  have hm' : (2 : ℝ) ^ (H * j) - 1 = (2 ^ H - 1) * m := by exact_mod_cast hm
+  exact ⟨m * a, by push_cast; rw [hm', ← ha]; ring⟩
 
-/-- Refinement uses either the original index or the index one period later. In the
-second case the signed error is multiplied by exactly `2 ^ H`, even at zero. -/
-theorem bilateralPhaseRefinement_proof : bilateralPhaseRefinement := by
-  intro d H N x hd ⟨a, ha⟩ hx e he
-  have hD : 1 ≤ (2 : ℝ) ^ H := one_le_pow₀ (by norm_num)
-  have hp : 0 < (2 : ℝ) ^ H := by positivity
-  have het : e / 2 ^ H ≤ e := div_le_self he.le hD
-  obtain ⟨⟨l, hl, hll, hlr⟩, ⟨r, hr, hrl, hrr⟩⟩ := hx (e / 2 ^ H) (div_pos he hp)
-  obtain ⟨u, hu, hul⟩ := refine_witness hd ha hl
-  obtain ⟨v, hv, hvr⟩ := refine_witness hd ha hr
-  have h₁ : -e < (2 : ℝ) ^ H * (l - x) := by
-    have := (div_lt_iff₀' hp).mp (show -e / 2 ^ H < l - x by rw [neg_div]; linarith)
-    linarith
-  have h₂ : (2 : ℝ) ^ H * (r - x) < e :=
-    (lt_div_iff₀' hp).mp (by linarith)
-  refine ⟨⟨u, hu, ?_, ?_⟩, ⟨v, hv, ?_, ?_⟩⟩
-  · rcases hul with h | h <;> linarith
-  · rcases hul with h | h <;> linarith [mul_neg_of_pos_of_neg hp (sub_neg.mpr hlr)]
-  · rcases hvr with h | h <;> linarith [mul_pos hp (sub_pos.mpr hrl)]
-  · rcases hvr with h | h <;> linarith
+private theorem refine_witness {d : ℕ → ℕ} {H N k : ℕ} {x y : ℝ} {a : ℤ}
+    (hk : 0 < k) (hd : ∀ i, d i ≤ 1) (ha : (2 ^ H - 1) * x = a)
+    (hy : y ∈ phaseTails d H N) :
+    ∃ z ∈ phaseTails d (k * H) N, ∃ D ∈ Set.Ioc (0 : ℝ) (2 ^ (H * k)), z - x = D * (y - x) := by
+  obtain ⟨i, hi, ⟨j, hj⟩, n, rfl⟩ := hy
+  let t := k - j % k
+  let L := H * t
+  have hmul : k ∣ j + t := by
+    refine ⟨j / k + 1, ?_⟩
+    have := Nat.mod_add_div j k
+    have := Nat.mod_lt j hk
+    dsimp [t]
+    rw [Nat.mul_add, Nat.mul_one]
+    omega
+  have hdiv : k * H ∣ i + L := by
+    obtain ⟨q, hq⟩ := hmul
+    exact ⟨q, by dsimp [L]; rw [hj, ← Nat.mul_add, hq]; ring⟩
+  obtain ⟨b, hb⟩ := grid_mul_period ha t
+  let p := ∑ j ∈ Finset.range L, d (i + j) * 2 ^ (L - 1 - j)
+  have hp : 2 ^ L * binaryTail d i = (p : ℝ) + binaryTail d (i + L) :=
+    two_pow_mul_binaryTail hd i L
+  let m : ℤ := p + 2 ^ L * n - b
+  refine ⟨binaryTail d (i + L) + m, ⟨i + L, by omega, hdiv, m, rfl⟩, 2 ^ L,
+    ⟨by positivity, pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul_left H (Nat.sub_le _ _))⟩, ?_⟩
+  change (2 ^ L - 1) * x = b at hb
+  dsimp [m]
+  push_cast
+  linear_combination hb - hp
+
+/-- Refinement to a multiple of the index period preserves both sides, even at zero. -/
+theorem bilateral_phase_refinement {d : ℕ → ℕ} {H N k : ℕ} {x : ℝ}
+    (hk : 0 < k) (hd : ∀ i, d i ≤ 1) (hgrid : ∃ a : ℤ, (2 ^ H - 1) * x = a)
+    (hx : Bilateral (phaseTails d H N) x) : Bilateral (phaseTails d (k * H) N) x := by
+  intro e he
+  obtain ⟨a, ha⟩ := hgrid
+  let B : ℝ := 2 ^ (H * k)
+  have hp : 0 < B := by dsimp [B]; positivity
+  obtain ⟨⟨l, hl, hll, hlr⟩, ⟨r, hr, hrl, hrr⟩⟩ := hx (e / B) (div_pos he hp)
+  obtain ⟨u, hu, D, ⟨hD, hDB⟩, hul⟩ := refine_witness hk hd ha hl
+  obtain ⟨v, hv, E, ⟨hE, hEB⟩, hvr⟩ := refine_witness hk hd ha hr
+  change D ≤ B at hDB
+  change E ≤ B at hEB
+  have h₁ : -e < B * (l - x) :=
+    (div_lt_iff₀' hp).mp (by rw [neg_div]; linarith)
+  have h₂ : B * (r - x) < e := (lt_div_iff₀' hp).mp (by linarith)
+  exact ⟨⟨u, hu, by linarith [mul_le_mul_of_nonpos_right hDB (sub_nonpos.mpr hlr.le)],
+    by linarith [mul_neg_of_pos_of_neg hD (sub_neg.mpr hlr)]⟩,
+    ⟨v, hv, by linarith [mul_pos hE (sub_pos.mpr hrl)],
+    by linarith [mul_le_mul_of_nonneg_right hEB (sub_nonneg.mpr hrl.le)]⟩⟩
+
+/-- Doubling the index modulus preserves each bilateral period-grid point. -/
+theorem bilateralPhaseRefinement_proof : bilateralPhaseRefinement :=
+  fun _ _ _ _ hd hx hb ↦ bilateral_phase_refinement (by decide) hd hx hb
 
 private theorem exists_aligned_run {d : ℕ → ℕ} {c H : ℕ}
     (hr : ∀ L, ∃ i, ∀ j < L, d (i + j) = c) (hH : 0 < H) (N L : ℕ) :
@@ -81,24 +104,49 @@ private theorem exists_aligned_run {d : ℕ → ℕ} {c H : ℕ}
     omega
   exact ⟨i + s, by omega, hdiv, fun j hj ↦ by simpa [Nat.add_assoc] using h (s + j) (by omega)⟩
 
-/-- Prime runs of both residues give a bilateral zero on every index grid, after any cutoff. -/
-theorem bilateral_zero_phaseTails_of_runs (h₀ : ConsecutivePrimesRuns 4 1)
-    (h₁ : ConsecutivePrimesRuns 4 3) {H : ℕ} (hH : 0 < H) (N : ℕ) :
-    Bilateral (phaseTails Real.rokickiDigit H N) 0 := by
+/-- Both digits occur after every cutoff if each has arbitrarily long runs. -/
+theorem binaryTail_mem_Ioo_of_runs {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1)
+    (h₀ : ∀ L, ∃ i, ∀ j < L, d (i + j) = 0) (h₁ : ∀ L, ∃ i, ∀ j < L, d (i + j) = 1)
+    (n : ℕ) : binaryTail d n ∈ Set.Ioo 0 1 := by
+  have occ {c : ℕ} (hc : ∀ L, ∃ i, ∀ j < L, d (i + j) = c) (N : ℕ) :
+      ∃ k ≥ N, d k = c := by
+    obtain ⟨i, hi, -, h⟩ := exists_aligned_run hc (H := 1) one_pos N 1
+    exact ⟨i, hi, by simpa using h 0 one_pos⟩
+  constructor
+  · apply binaryTail_pos hd _ n
+    intro N
+    obtain ⟨i, hi, h⟩ := occ h₁ N
+    exact ⟨i, hi, by omega⟩
+  · apply binaryTail_lt_one hd _ n
+    intro N
+    obtain ⟨i, hi, h⟩ := occ h₀ N
+    exact ⟨i, hi, by omega⟩
+
+/-- Runs of both digits give a bilateral zero at positive multiples of every period. -/
+theorem bilateral_zero_of_digit_runs {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1)
+    (h₀ : ∀ L, ∃ i, ∀ j < L, d (i + j) = 0) (h₁ : ∀ L, ∃ i, ∀ j < L, d (i + j) = 1)
+    {H : ℕ} (hH : 0 < H) (N : ℕ) : Bilateral (phaseTails d H N) 0 := by
   intro e he
   obtain ⟨L, hL⟩ := exists_pow_lt_of_lt_one he (by norm_num : (2 : ℝ)⁻¹ < 1)
   rw [inv_pow, ← one_div] at hL
-  obtain ⟨l, hl, hd, h⟩ := exists_aligned_run
-    (h₁.exists_forall_lt_rokickiDigit_eq fun _ ↦ Real.rokickiDigit_eq_one_iff) hH N L
-  obtain ⟨r, hr, hd', h'⟩ := exists_aligned_run
-    (h₀.exists_forall_lt_rokickiDigit_eq fun _ ↦ Real.rokickiDigit_eq_zero_iff) hH N L
-  have h₁' := one_sub_one_div_two_pow_le_binaryTail Real.rokickiDigit_le_one h
-  have h₀' := binaryTail_le_one_div_two_pow Real.rokickiDigit_le_one h'
-  refine ⟨⟨_, ⟨l, hl, hd, (-1 : ℤ), rfl⟩, ?_, ?_⟩, ⟨_, ⟨r, hr, hd', (0 : ℤ), rfl⟩, ?_, ?_⟩⟩
+  obtain ⟨l, hl, hlH, h⟩ := exists_aligned_run h₁ hH N L
+  obtain ⟨r, hr, hrH, h'⟩ := exists_aligned_run h₀ hH N L
+  have h₁' := one_sub_one_div_two_pow_le_binaryTail hd h
+  have h₀' := binaryTail_le_one_div_two_pow hd h'
+  have hint := binaryTail_mem_Ioo_of_runs hd h₀ h₁
+  refine ⟨⟨_, ⟨l, hl, hlH, (-1 : ℤ), rfl⟩, ?_, ?_⟩, ⟨_, ⟨r, hr, hrH, (0 : ℤ), rfl⟩, ?_, ?_⟩⟩
   · push_cast; linarith
-  · push_cast; linarith [Real.binaryTail_rokickiDigit_lt_one l]
-  · simpa using Real.binaryTail_rokickiDigit_pos r
+  · push_cast; linarith [(hint l).2]
+  · simpa using (hint r).1
   · push_cast; linarith
+
+/-- Prime runs of both residues give a bilateral zero on every index grid, after any cutoff. -/
+theorem bilateral_zero_phaseTails_of_runs (h₀ : ConsecutivePrimesRuns 4 1)
+    (h₁ : ConsecutivePrimesRuns 4 3) {H : ℕ} (hH : 0 < H) (N : ℕ) :
+    Bilateral (phaseTails Real.rokickiDigit H N) 0 :=
+  bilateral_zero_of_digit_runs Real.rokickiDigit_le_one
+    (h₀.exists_forall_lt_rokickiDigit_eq fun _ ↦ Real.rokickiDigit_eq_zero_iff)
+    (h₁.exists_forall_lt_rokickiDigit_eq fun _ ↦ Real.rokickiDigit_eq_one_iff) hH N
 
 end RokickiConstant.CrossBase
 

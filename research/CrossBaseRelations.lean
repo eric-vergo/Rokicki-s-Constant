@@ -40,20 +40,26 @@ private theorem aligned_run {d : ℕ → ℕ} {c : ℕ} (hr : ∀ L, ∃ n, ∀ 
   · simpa [Nat.add_assoc] using hn ((M - r) + j) (by omega)
 
 /-- A binary alphabet in base b confines every tail to the interval from zero to 1/(b−1). -/
-theorem expansionTail_rokickiDigit_mem_Icc {b : ℕ} (hb : 2 ≤ b) (l : ℕ) :
-    expansionTail b rokickiDigit l ∈ Set.Icc 0 (1 / ((b : ℝ) - 1)) := by
+theorem expansionTail_binary_mem_Icc {b : ℕ} (hb : 2 ≤ b) {d : ℕ → ℕ} (hdig : ∀ j, d j ≤ 1)
+    (l : ℕ) :
+    expansionTail b d l ∈ Set.Icc 0 (1 / ((b : ℝ) - 1)) := by
   have hb₁ : 0 < (b : ℝ) - 1 := sub_pos.mpr (by exact_mod_cast (show 1 < b by omega))
-  have hd (n) : (b - 1) * rokickiDigit n < b := by
-    have h := rokickiDigit_le_one n
-    interval_cases rokickiDigit n <;> simp <;> omega
+  have hd (n) : (b - 1) * d n < b := by
+    have h := hdig n
+    interval_cases d n <;> simp <;> omega
   have hu := (expansionTail_mem_Icc hb hd l).2
-  have he : expansionTail b (fun n ↦ (b - 1) * rokickiDigit n) l =
-      ((b : ℝ) - 1) * expansionTail b rokickiDigit l := by
+  have he : expansionTail b (fun n ↦ (b - 1) * d n) l =
+      ((b : ℝ) - 1) * expansionTail b d l := by
     rw [expansionTail, expansionTail, ← tsum_mul_left]
     refine tsum_congr fun j ↦ ?_
     rw [Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ b), Nat.cast_one, mul_div_assoc]
   refine ⟨tsum_nonneg (fun _ ↦ by positivity), (le_div_iff₀ hb₁).mpr ?_⟩
   linarith [he]
+
+/-- The odd-prime residue digits satisfy the binary-alphabet sparse-tail bound. -/
+theorem expansionTail_rokickiDigit_mem_Icc {b : ℕ} (hb : 2 ≤ b) (l : ℕ) :
+    expansionTail b rokickiDigit l ∈ Set.Icc 0 (1 / ((b : ℝ) - 1)) :=
+  expansionTail_binary_mem_Icc hb rokickiDigit_le_one l
 
 /-- At aligned indices a relation makes the two shifted tails differ by an integer after
 multiplication by the coefficients. The integer is `m P - B N - A 2 ^ i` for the binary prefix

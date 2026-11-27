@@ -22,43 +22,42 @@ theorem Bilateral.mem_closure {s : Set ℝ} {x : ℝ} (h : Bilateral s x) : x �
   obtain ⟨y, hy, hxy, hyx⟩ := (h e he).1
   exact ⟨y, hy, by rw [Real.dist_eq, abs_of_pos (sub_pos.mpr hyx)]; linarith⟩
 
-private theorem signed_tail_eq {r : ℚ} {s : ℤ}
-    (hr : rokickiConstant = r + s * rokickiConstantBase 4) (n : ℕ) :
-    IntCongr (binaryTail rokickiDigit (2 * n))
-      (2 ^ (2 * n) * r + s * expansionTail 4 rokickiDigit n) := by
-  have h₁ := two_pow_mul_tsum_sub_binaryTail rokickiDigit_le_one (2 * n)
-  have h₂ := pow_mul_tsum_sub_expansionTail (by decide : 2 ≤ 4)
-    (fun j ↦ (rokickiDigit_le_one j).trans_lt (by decide : 1 < 4)) n
-  change 2 ^ (2 * n) * rokickiConstant - _ = _ at h₁
-  change 4 ^ n * rokickiConstantBase 4 - _ = _ at h₂
-  let P (b l : ℕ) : ℤ := ∑ j ∈ Finset.range l, (rokickiDigit j : ℤ) * b ^ (l - 1 - j)
-  refine ⟨s * P 4 n - P 2 (2 * n), ?_⟩
+private theorem signed_tail_eq {d : ℕ → ℕ} {k : ℕ} {r : ℚ} {s : ℤ}
+    (hd : ∀ j, d j ≤ 1) (hb : 2 ≤ 2 ^ k)
+    (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0) (n : ℕ) :
+    IntCongr (binaryTail d (k * n))
+      (2 ^ (k * n) * r + s * expansionTail (2 ^ k) d n) := by
+  have h₁ := two_pow_mul_tsum_sub_binaryTail hd (k * n)
+  have h₂ := pow_mul_tsum_sub_expansionTail hb (fun j ↦ (hd j).trans_lt hb) n
+  rw [← binaryTail_zero, hr, pow_mul] at h₁
+  rw [← expansionTail_zero] at h₂
+  let P (b l : ℕ) : ℤ := ∑ j ∈ Finset.range l, (d j : ℤ) * b ^ (l - 1 - j)
+  refine ⟨s * P (2 ^ k) n - P 2 (k * n), ?_⟩
   dsimp [P]
-  push_cast
-  rw [hr, pow_mul, show (2 : ℝ) ^ 2 = 4 by norm_num] at h₁
-  rw [pow_mul, show (2 : ℝ) ^ 2 = 4 by norm_num]
+  push_cast at *
+  rw [pow_mul]
   linear_combination (s : ℝ) * h₂ - h₁
 
 /-- Positive multiples of the phase period, indexing the sparse predecessors. -/
 def positivePhase (H : ℕ) : Set ℕ := {n | H ≤ n ∧ H ∣ n}
 
-private theorem affine_witnesses {r : ℚ} {s : ℤ} {H : ℕ} {c : ℝ}
-    (hr : rokickiConstant = r + s * rokickiConstantBase 4)
+private theorem affine_witnesses {d : ℕ → ℕ} {k : ℕ} {r : ℚ} {s : ℤ} {H : ℕ} {c : ℝ}
+    (hd : ∀ j, d j ≤ 1) (hb : 2 ≤ 2 ^ k) (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0)
     (hc : ∀ i : ℕ, H ∣ i → H ≤ i → IntCongr (2 ^ i * r) c) :
-    phaseTails rokickiDigit (2 * H) H ⊆
+    phaseTails d (k * H) H ⊆
       {z | ∃ m : ℤ, z - m ∈ (fun y : ℝ ↦ c + s * y) ''
-        (expansionTail 4 rokickiDigit '' positivePhase H)} := by
-  rintro z ⟨i, hi, ⟨k, hk⟩, t, rfl⟩
-  let n := H * k
-  have hin : i = 2 * n := by dsimp [n]; rw [hk]; ring
+        (expansionTail (2 ^ k) d '' positivePhase H)} := by
+  rintro z ⟨i, hi, ⟨j, hj⟩, t, rfl⟩
+  let n := H * j
+  have hin : i = k * n := by dsimp [n]; rw [hj]; ring
   have hn : n ∈ positivePhase H := by
-    refine ⟨?_, ⟨k, rfl⟩⟩
+    refine ⟨?_, ⟨j, rfl⟩⟩
     dsimp [n]
-    by_cases hk' : k = 0
-    · simp [hk'] at hk; omega
-    · exact Nat.le_mul_of_pos_right H (Nat.pos_of_ne_zero hk')
-  obtain ⟨v, hv⟩ := hc i (dvd_trans (dvd_mul_left _ _) ⟨k, hk⟩) hi
-  obtain ⟨u, hu⟩ := signed_tail_eq hr n
+    by_cases hj' : j = 0
+    · simp [hj'] at hj; omega
+    · exact Nat.le_mul_of_pos_right H (Nat.pos_of_ne_zero hj')
+  obtain ⟨v, hv⟩ := hc i (dvd_trans (dvd_mul_left _ _) ⟨j, hj⟩) hi
+  obtain ⟨u, hu⟩ := signed_tail_eq hd hb hr n
   rw [← hin] at hu
   refine ⟨t + u + v, _, ⟨n, hn, rfl⟩, ?_⟩
   push_cast
@@ -66,22 +65,23 @@ private theorem affine_witnesses {r : ℚ} {s : ℤ} {H : ℕ} {c : ℝ}
 
 /-- Every bilateral point on the period grid has a strict interior sparse predecessor,
 with both approaches among actual tails in the same phase. -/
-theorem exists_bilateral_sparse_predecessor {r : ℚ} {s : ℤ} {H : ℕ} {c x : ℝ}
-    (hs : s = 1 ∨ s = -1)
-    (hr : rokickiConstant = r + s * rokickiConstantBase 4)
+theorem exists_bilateral_sparse_predecessor_of_digits {d : ℕ → ℕ} {k : ℕ} {r : ℚ}
+    {s : ℤ} {H : ℕ} {c x : ℝ} (hd : ∀ i, d i ≤ 1) (hk : 2 ≤ k) (hs : s = 1 ∨ s = -1)
+    (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0)
     (hc : ∀ i : ℕ, H ∣ i → H ≤ i → IntCongr (2 ^ i * r) c)
-    (hx : ∃ a : ℤ, (2 ^ H - 1) * x = a)
-    (hb : Bilateral (phaseTails rokickiDigit H H) x) :
+    (hx : ∃ a : ℤ, (2 ^ H - 1) * x = a) (hb : Bilateral (phaseTails d H H) x) :
     ∃ y : ℝ, y ∈ Set.Ioo 0 (1 / 3) ∧ IntCongr x (c + s * y) ∧
-      Bilateral (expansionTail 4 rokickiDigit '' positivePhase H) y := by
-  let S := expansionTail 4 rokickiDigit '' positivePhase H
+      Bilateral (expansionTail (2 ^ k) d '' positivePhase H) y := by
+  let S := expansionTail (2 ^ k) d '' positivePhase H
+  have hb₀ : 4 ≤ 2 ^ k := by simpa using Nat.pow_le_pow_right (by decide : 0 < 2) hk
   have hS {y : ℝ} (hy : y ∈ S) : y ∈ Set.Icc 0 (1 / 3) := by
     obtain ⟨n, -, rfl⟩ := hy
-    have h := expansionTail_rokickiDigit_mem_Icc (by decide : 2 ≤ 4) n
-    norm_num at h ⊢
-    exact h
-  have hb' := (bilateralPhaseRefinement_proof _ H H x rokickiDigit_le_one hx hb).mono
-    (affine_witnesses hr hc)
+    obtain ⟨h₁, h₂⟩ := expansionTail_binary_mem_Icc (by omega : 2 ≤ 2 ^ k) hd n
+    refine ⟨h₁, h₂.trans (one_div_le_one_div_of_le (by norm_num) ?_)⟩
+    have : (4 : ℝ) ≤ ((2 ^ k : ℕ) : ℝ) := by exact_mod_cast hb₀
+    linarith
+  have hb' := (bilateral_phase_refinement (by omega : 0 < k) hd hx hb).mono
+    (affine_witnesses hd (by omega) hr hc)
   rcases hs with rfl | rfl
   · let T := (fun y : ℝ ↦ c + (1 : ℤ) * y) '' S
     have ht : T ⊆ Set.Icc c (c + 1 / 3) := by
@@ -105,6 +105,18 @@ theorem exists_bilateral_sparse_predecessor {r : ℚ} {s : ℤ} {H : ℕ} {c x :
     obtain ⟨⟨_, ⟨l, hls, rfl⟩, hll, hlr⟩, ⟨_, ⟨v, hvs, rfl⟩, hvl, hvr⟩⟩ := hm e he
     exact ⟨⟨v, hvs, by push_cast at *; linarith, by push_cast at *; linarith⟩,
       ⟨l, hls, by push_cast at *; linarith, by push_cast at *; linarith⟩⟩
+
+/-- The sparse predecessor theorem specialized to the original prime digits in base four. -/
+theorem exists_bilateral_sparse_predecessor {r : ℚ} {s : ℤ} {H : ℕ} {c x : ℝ}
+    (hs : s = 1 ∨ s = -1) (hr : rokickiConstant = r + s * rokickiConstantBase 4)
+    (hc : ∀ i : ℕ, H ∣ i → H ≤ i → IntCongr (2 ^ i * r) c)
+    (hx : ∃ a : ℤ, (2 ^ H - 1) * x = a)
+    (hb : Bilateral (phaseTails rokickiDigit H H) x) :
+    ∃ y : ℝ, y ∈ Set.Ioo 0 (1 / 3) ∧ IntCongr x (c + s * y) ∧
+      Bilateral (expansionTail 4 rokickiDigit '' positivePhase H) y :=
+  exists_bilateral_sparse_predecessor_of_digits (k := 2) rokickiDigit_le_one (by decide) hs
+    (by simpa [binaryTail_zero, expansionTail_zero, rokickiConstant, rokickiConstantBase] using hr)
+    hc hx hb
 
 end RokickiConstant.CrossBase
 
