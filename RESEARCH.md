@@ -16,6 +16,8 @@ lake env lean research/independent-check.lean
 python3 -B -m unittest discover -s tests
 ```
 
+Set `ROKICKI_SLOW_TESTS=1` on the Python test command to include the exact sixteen-cell transition census below one billion. The `predict` command reproduces the model columns without sieving.
+
 The full natural-boundary theorem uses an optional external proof. To check the combined theorem against Lean 4.36, run `python3 -B research/external/check-szego.py`. It retrieves twelve original source files at a fixed revision into the ignored build directory, checks their digests and compiles them unchanged. The script prints the axiom report for the theorem about the original F.
 
 The classification for arbitrary weights and the extrema of the original truncation error have a separate unconditional check on Lean 4.33. Preparing that environment requires a large download on first use. Run `bash research/external/prepare-shiu.sh`, then `bash research/external/check-shiu.sh`. The latter audits nine classification and error declarations and seven discrepancy declarations against the pinned bounded-span prime theorem. A further check combines digit density one half and arbitrarily long zero runs in the same kernel. It uses this branch’s digit-density proof and the pinned upstream Wiener module. The same command checks six unconditional finite-automaton exclusions for the digit sequence and generating-series coefficients and three block-complexity theorems, including p(L) − 2L → +∞. The discrepancy results cover every nonprincipal character, including characters of order four and higher. [Classification](research/external/Shiu.lean) · [Discrepancy](research/external/RunDiscrepancy.lean) · [Joint density and run theorem](research/external/PrimeDigitInputs.lean)
@@ -36,3 +38,5 @@ The [magnitude and phase plot](research/figures/digit-series.png) samples the op
 6. Start at 1/7 and repeatedly double, keeping the fractional part. The three values 1/7, 2/7 and 4/7 have mean 1/3. The cycle starting at 3/7 has mean 2/3. Neither cycle can shadow the binary tail of ρ for a window proportional to N arbitrarily far out, since the mean of those tails tends to 1/2. [Odd-period proof](RokickiConstantPNT/OddPeriodApproximation.lean)
 
 7. To see the obstruction to writing F(X) as a rational function of F(X²) and X, label a monomial F(X)ⁱF(X²)ʲ by i+2j. With i = 0 its label is even and with i = 1 its label is odd. In characteristic two these are powers of the same transcendental series. The Lean proof transfers their independence to characteristic zero. [Mixed powers](research/external/CharacteristicZero.lean)
+
+8. Run `python3 -B scripts/consecutive_primes.py predict --mod 5 --at 10^9`. For the transition from residue 1 to residue 2 the refined integral gives 3773742.7. Compare that with the exact count of 3842263. [All sixteen counts and three models](research/error-and-character-experiments.md#all-primes-below-one-billion)

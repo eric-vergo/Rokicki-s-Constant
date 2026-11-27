@@ -22,26 +22,153 @@ bins collect the switches. Their combined count of 45144 exceeds the repeat coun
 
 ## Character values modulo five
 
-Here a pair belongs to the interval containing its **first** prime. Skip the prime five,
-where the characters vanish. The quadratic character identifies the two classes in each of
-{1,4} and {2,3}. The quartic character sends 2 to i and distinguishes all four classes.
+Here a pair belongs to the interval containing its **first** prime. The prime two is
+included and the prime five is skipped, so the pair (3, 7) has residues (3, 2). The
+quadratic character identifies the two classes in each of {1,4} and {2,3}. The quartic
+character sends 2 to i, hence 4 to −1 and 3 to −i, and distinguishes all four classes. A
+*repeat* is a pair with equal labels.
 
-| Prime range | Character | Pairs | Observed repeats | Uniform baseline | First-order predicted repeats |
-|---|---|---:|---:|---:|---:|
-| [0, 1000000) | Quadratic | 78497 | 33819 | 39248.50 | 35311.18 |
-| [1000000, 2000000) | Quadratic | 70435 | 30647 | 35217.50 | 31926.91 |
-| [0, 1000000) | Quartic | 78497 | 12052 | 19624.25 | 13718.27 |
-| [1000000, 2000000) | Quartic | 70435 | 11007 | 17608.75 | 12672.86 |
+Every prediction below is a heuristic. The Main Conjecture of Lemke Oliver and
+Soundararajan states that the number of consecutive primes p ≤ x with residues (a, b)
+modulo 5 is li(x)/16 · (1 + c₁ log(log x)/log x + c₂/log x + O((log x)^(−7/4))). The
+first coefficient is c₁ = −3/2 on the diagonal and 1/2 off it. Their more refined integral
+(2.16) does not expand in 1/log y. It sums the geometric series over prime gaps exactly and
+uses the main terms of Proposition 2.1 for the sums of Hardy–Littlewood singular series.
+Neither the asymptotic formula nor the integral is a theorem.
+[Lemke Oliver and Soundararajan, arXiv:1603.03720](https://arxiv.org/pdf/1603.03720)
 
-The predicted correction has the observed sign for both characters in both intervals. Its
-magnitude falls short in all four comparisons. The script sums the residue-pair coefficients
-in the Main Conjecture over the preimages of the requested character labels. For the sum of
-the diagonal entries this gives a correction to the uniform share of −1/4 times
-log(log x)/log x for the quadratic character and −3/8 times that factor for the quartic
-character. For a finite interval the script averages the factor over starting primes and
-normalizes to the observed pair count. The printed prediction omits the next term involving
-1/log x. In particular, quartic off-diagonal entries share a first-order prediction even
-though the ordered pairs have distinct observed counts. [Lemke Oliver and Soundararajan, Main Conjecture](https://arxiv.org/pdf/1603.03720)
+### The second-order constants
+
+The script derives c₂ for every pair of units from Proposition 2.1 and equation (2.20) of
+the arXiv version. The inputs are L(0, χ) and L(1, χ), which are exact finite sums, and the
+Euler products A₅,χ over the primes up to 2²⁰ with a correction for the tail. Moving the
+cutoff to 2²² changes no constant by more than 2·10⁻¹⁰. The values agree to within 4·10⁻¹⁵
+with every closed form printed in the paper: the constants for q = 3, 4, 8 and 12, the
+q = 5 formula with either complex character, the diagonal formula and the symmetric sum
+(1.2). Rows are
+the residue of p and columns the residue of the next prime.
+
+| c₂(5; (a, b)) | b = 1 | b = 2 | b = 3 | b = 4 |
+|---|---:|---:|---:|---:|
+| a = 1 | −0.342659 | 1.760602 | 2.282043 | −3.699986 |
+| a = 2 | −1.532163 | −0.342659 | −0.407221 | 2.282043 |
+| a = 3 | −2.053604 | 0.635660 | −0.342659 | 1.760602 |
+| a = 4 | 3.928426 | −2.053604 | −1.532163 | −0.342659 |
+
+The matrix satisfies c₂(a, b) = c₂(−b, −a), and its sixteen entries sum to zero. A label
+aggregates the residues mapping to it. Its second-order contribution to a word's share is the sum of c₂ over the
+residue pairs giving that word, divided by 16. Both quadratic repeats have c₂ share −0.028555, and both
+quadratic switches have +0.028555. Their signed combination is −log(2π/5)/2, the constant
+of the paper's conjecture on products of consecutive quadratic characters. The quartic
+shares are the matrix entries divided by 16. The first-order term gives all twelve quartic
+switches one common prediction. The c₂ term separates them, and only the symmetry pairs
+(a, b) and (−b, −a) remain tied.
+
+### Two intervals of one million
+
+The columns use four models.
+
+* **First order** is the existing normalized prediction N · (share + c₁ share · m₂). Here N
+  is the observed pair count and m₂ is the mean of log(log p)/log p over the first primes.
+* **With c₂** adds N · c₂ share · m₁, where m₁ is the mean of 1/log p. This uses the
+  conjectured density at each starting prime. Normalizing to N is consistent because the c₁
+  and c₂ shares each sum to zero over all words.
+* **Asymptotic** evaluates the Main Conjecture at both cutoffs and subtracts, without
+  normalization. Disjoint intervals therefore add up exactly.
+* **Refined** integrates (2.16) over the interval. The integrand is undefined below
+  e^(5/4) ≈ 3.5, so below 100 the script uses the uniform term instead. That part contributes
+  about two pairs per residue pair.
+
+| Prime range | Character | Pairs | Observed repeats | Uniform | First order | With c₂ | Asymptotic c₁ | Asymptotic c₁+c₂ | Refined (2.16) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [0, 1000000) | Quadratic | 78497 | 33819 | 39248.50 | 35311.18 | 34955.12 | 35577.76 | 35252.74 | 34883.19 |
+| [1000000, 2000000) | Quadratic | 70435 | 30647 | 35217.50 | 31926.91 | 31643.56 | 32079.90 | 31818.20 | 31508.82 |
+| [0, 1000000) | Quartic | 78497 | 12052 | 19624.25 | 13718.27 | 13184.18 | 14052.87 | 13565.33 | 12621.57 |
+| [1000000, 2000000) | Quartic | 70435 | 11007 | 17608.75 | 12672.86 | 12247.84 | 12906.20 | 12513.66 | 11787.50 |
+
+All five predictions undercut the uniform baseline, in the observed direction, and all
+overpredict the repeats. The c₂ term moves each prediction toward the data. The refined
+integral comes closest, with signed errors (observed minus predicted) of −1064 and −862
+for the quadratic character and −570 and −781 for the quartic one. The normalized and the
+asymptotic c₁+c₂ columns differ by 175 to 381. These differences are of the size of the
+terms that both models neglect, and they also include the normalization to the observed
+count.
+
+For the individual quartic words, the sign of c₂ matches the direction in which the
+observed count departs from the first-order prediction for 11 of the 12 switches in both
+intervals. The exception is the word (i, −i), the residues (2, 3). Adding c₂ to the
+asymptotic formula brings 14 of the 16 words closer to the data on the first interval and
+15 of 16 on the second. The root-mean-square error over the 16 words falls from 917 at first
+order to 303 with c₂ and to 231 for the refined integral on the first interval. On the
+second it falls from 730 to 242 and 173.
+
+### All primes below one billion
+
+These counts cover the 50847533 pairs whose first prime is below 10⁹. The script's segmented
+sieve and an independent NumPy sieve give the same sixteen counts. Rounded to the published
+precision, they reproduce the paper's ten "Actual" entries for q = 5 at x = 10⁹. The paper
+prints one pair from each symmetry orbit. The model gives equal predictions to (a, b) and
+(−b, −a). The sieve counts each orientation independently.
+The published entries carry four significant digits, so each is uncertain by ±500.
+
+The script's integral (2.16) follows the description on p. 15, and its output agrees with
+all twenty published refined q = 5 entries to within half a unit of the last printed digit.
+That covers x = 10⁹ and x = 10¹², with a largest deviation of 0.48 units. Over the 72
+refined entries of the paper's tables for q = 3, 4, 5, 8 and 12, it matches 69. The three
+exceptions are off by one in the last digit. The value of π(10⁹; 12, (1, 1)) is
+2364998.3, and the printed 2.364·10⁶ needs at most 2364500. The value of
+π(10¹²; 12, (5, 5)) is 1862794927, and the printed 1.862·10⁹ needs at most 1862500000. The
+value of π(10¹⁰; 8, (1, 3)) is 30815424, and the printed 3.081·10⁷ needs at most 30815000.
+The paper's own q = 12 diagonal entries differ between (1, 1) and (5, 5), while this
+integrand gives them equal values. The source of these three last-digit differences remains unresolved.
+
+| Pair | Quartic word | Actual | Published (2.16) | Script (2.16) | Asymptotic c₁ | Asymptotic c₁+c₂ |
+|---|---|---:|---:|---:|---:|---:|
+| (1, 1) | (1, 1) | 2328414 | 2.354·10⁶ | 2354004.6 | 2480776.2 | 2428226.8 |
+| (4, 4) | (−1, −1) | 2328896 | 2.354·10⁶ | 2354004.6 | 2480776.2 | 2428226.8 |
+| (2, 2) | (i, i) | 2227957 | 2.337·10⁶ | 2337087.0 | 2480776.2 | 2428226.8 |
+| (3, 3) | (−i, −i) | 2229686 | 2.337·10⁶ | 2337087.0 | 2480776.2 | 2428226.8 |
+| (1, 2) | (1, i) | 3842263 | 3.774·10⁶ | 3773742.7 | 3410510.8 | 3680513.1 |
+| (3, 4) | (−i, −1) | 3840531 | 3.774·10⁶ | 3773742.7 | 3410510.8 | 3680513.1 |
+| (1, 3) | (1, −i) | 3795751 | 3.835·10⁶ | 3834673.8 | 3410510.8 | 3760480.2 |
+| (2, 4) | (i, −1) | 3796948 | 3.835·10⁶ | 3834673.8 | 3410510.8 | 3760480.2 |
+| (1, 4) | (1, −1) | 2744958 | 2.750·10⁶ | 2749887.4 | 3410510.8 | 2843088.6 |
+| (2, 1) | (i, 1) | 3243702 | 3.149·10⁶ | 3149472.6 | 3410510.8 | 3175541.5 |
+| (4, 3) | (−1, −i) | 3243354 | 3.149·10⁶ | 3149472.6 | 3410510.8 | 3175541.5 |
+| (2, 3) | (i, −i) | 3443708 | 3.391·10⁶ | 3391075.1 | 3410510.8 | 3348060.2 |
+| (3, 1) | (−i, 1) | 3046813 | 3.033·10⁶ | 3033225.8 | 3410510.8 | 3095574.4 |
+| (4, 2) | (−1, i) | 3046626 | 3.033·10⁶ | 3033225.8 | 3410510.8 | 3095574.4 |
+| (3, 2) | (−i, i) | 3595469 | 3.568·10⁶ | 3568253.0 | 3410510.8 | 3507994.4 |
+| (4, 1) | (−1, 1) | 4092457 | 4.176·10⁶ | 4175605.5 | 3410510.8 | 4012966.1 |
+
+Across all sixteen residue pairs the root-mean-square count errors are 362810 at first
+order, 111933 with c₂ and 63899 with the refined integral. Each error compares the
+asymptotic or integral count directly with the exact count, with equal weight per pair.
+
+The observed counts are close to symmetric. Within the six symmetry orbits of two pairs the
+counts differ by 187 to 1732. That is at most 0.05 percent, and far below √x ≈ 31623, the
+scale of the error the symmetry conjecture allows. For the four self-symmetric pairs, every
+model prints a single value. The diagonal pair (2, 2) is the lowest count, 109130 below its
+refined prediction. The diagonal formula gives every repeat the same c₂, so the differences
+among the diagonal counts lie beyond the second-order terms.
+
+| Character | Repeats | Actual | Published (2.16) aggregate | Script (2.16) | First order | With c₂ | Asymptotic c₁ | Asymptotic c₁+c₂ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Quadratic | (+1, +1) | 11494725 | 11634000 ± 2000 | 11633502.1 | 11747584.2 | 11673507.2 | 11782574.1 | 11712508.2 |
+| Quadratic | (−1, −1) | 11496820 | 11633000 ± 2000 | 11633502.1 | 11747584.2 | 11673507.2 | 11782574.1 | 11712508.2 |
+| Quadratic | both | 22991545 | 23267000 ± 4000 | 23267004.3 | 23495168.4 | 23347014.3 | 23565148.2 | 23425016.4 |
+| Quartic | all four | 9114953 | 9382000 ± 2000 | 9382183.2 | 9818986.1 | 9596755.0 | 9923104.9 | 9712907.2 |
+
+Each published aggregate is the sum of the rounded entries, and the bound adds their
+rounding errors. The two quadratic repeat aggregates differ by 1000 only through rounding.
+The integral itself gives them equal values, as the symmetric sum (1.2) also does for c₂.
+Measured from the uniform count N/2, the quadratic repeats fall short by 2432221.5. The
+asymptotic formula recovers 76 percent of this deficit at first order and 82 percent with
+c₂. The refined integral recovers 89 percent. For the quartic repeats the deficit is
+3596930.25, and the same three models recover 78, 83 and 93 percent. The data also change
+order inside the switches. The pair (1, 2) exceeds (1, 3) at 10⁹, although c₂ and the
+integral rank them the other way. The paper's own counts at 10¹² put (1, 3) above (1, 2), in
+the order of c₂.
 
 ## Certified approximations
 
@@ -85,6 +212,8 @@ python3 -B scripts/rho.py 400 60 --json
 python3 -B scripts/consecutive_primes.py errors --bits 2 --whole --range 0:1000000 --range 1000000:2000000
 python3 -B scripts/consecutive_primes.py transitions --mod 5 --classes quadratic --range 0:1000000 --range 1000000:2000000
 python3 -B scripts/consecutive_primes.py transitions --mod 5 --classes quartic --range 0:1000000 --range 1000000:2000000
+python3 -B scripts/consecutive_primes.py predict --mod 5 --at 10^9 --at 10^12
+python3 -B scripts/consecutive_primes.py transitions --mod 5 --classes quadratic --range 0:10^9
 python3 -B scripts/transcendence_evidence.py cf --N 200000 --jobs 1 --cache .lake/research-numerics
 python3 -B scripts/transcendence_evidence.py cf --N 400000 --jobs 1 --cache .lake/research-numerics
 python3 -B research/check-cf.py 400000 .lake/research-numerics/rho_cf_N400000.txt --exclude 58329 5000
