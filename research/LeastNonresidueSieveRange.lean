@@ -67,5 +67,23 @@ theorem eventually_exceptional_card_le (r : ℕ) : ∀ᶠ y : ℕ in atTop, ∀ 
       by gcongr
     _ = _ := by ring
 
+/-- The unnormalized first moment in the dyadic interval (y,2y] of least
+nonresidues. The cutoff X always refers to the height of the prime modulus. -/
+noncomputable def dyadicMoment (X y : ℕ) : ℝ :=
+  ∑ p ∈ (exceptional X y).filter (fun p ↦ leastNonresidue p ≤ 2*y), (leastNonresidue p : ℝ)
+
+/-- First-moment control on a growing dyadic range, uniformly in the height cutoff. -/
+theorem eventually_dyadicMoment_le (r : ℕ) : ∀ᶠ y : ℕ in atTop, ∀ X : ℕ,
+    dyadicMoment X y ≤ 2*y*(X * r.factorial * (8*log y/y)^r + (y:ℝ)^(2*r)) := by
+  filter_upwards [eventually_exceptional_card_le r] with y hy X
+  let S := (exceptional X y).filter (fun p ↦ leastNonresidue p ≤ 2*y)
+  calc
+    _ ≤ ∑ _p ∈ S, (2*(y:ℝ)) := sum_le_sum fun _ hp ↦ by exact_mod_cast (mem_filter.mp hp).2
+    _ = 2*y*S.card := by simp [mul_comm]
+    _ ≤ 2*y*((exceptional X y).card : ℝ) := by
+      gcongr
+      exact filter_subset _ _
+    _ ≤ _ := mul_le_mul_of_nonneg_left (hy X) (by positivity)
+
 end RokickiConstant.LeastNonresidueSieve
 #print axioms RokickiConstant.LeastNonresidueSieve.eventually_exceptional_card_le
