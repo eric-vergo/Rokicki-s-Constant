@@ -1,18 +1,18 @@
 # All limiting errors of congruence predictions
 
-Authors: Eric Vergo, OpenAI Codex.
+Authors: Eric Vergo, Claude (Anthropic), OpenAI Codex.
 
 For each odd prime P for which 2 is a square, let Y(P) mean that its least quadratic nonresidue is 3 modulo 4. A rule reads only P modulo a fixed positive integer m and answers yes or no. Its error is the limiting fraction of these eligible primes on which its answer is wrong. Every such limit exists, and Lean verifies the minimum at each m. [Arbitrary-modulus theorem](../RokickiConstantPNT/ArbitraryModulusPrediction.lean)
 
 ## Range across all moduli
 
-The set of errors has the following description on paper:
+Lean proves that the set of all limiting errors on the eligible primes is
 
 $$
   \{a+b\rho : a,b\in\mathbb Q,\quad |b|\le 1,\quad 0<a+b\rho<1\}.
 $$
 
-Irrationality of ρ makes the rational coefficients unique. Every rational strictly between zero and one occurs. Half of ρ occurs too. The number 2ρ−1 is in (0,1), as its first binary digits show, and its slope of two excludes it. The Lean file proves the range for the two rational fractions used in the construction below. Transferring the range in both directions to the actual prime counts remains a formalization target. [Lean statements and mixture theorem](PredictionSpectrumTargets.lean)
+Irrationality of ρ makes the rational coefficients unique. Every rational strictly between zero and one occurs. Half of ρ occurs too. The number 2ρ−1 is in (0,1), as its first binary digits show, and its slope of two excludes it. The proof constructs a deterministic rule for every value in the displayed set. [Prime-count theorem](SpectrumTransfer.lean) · [Construction](SpectrumTransferSufficiency.lean)
 
 **Necessity.** Let the first N odd primes include all odd prime factors of m, set Q = 8∏ᵢ₌₁ᴺrᵢ and L = lcm(m,Q). Partition the eligible primes into reduced classes modulo L. Finitely many prime divisors of L have no effect on a limit. The classes have equal mass by the prime number theorem in progressions. Eligibility and the signs of the first N odd primes are constant within each such class by reciprocity. If any of these primes is a nonsquare, the least one fixes Y. Let α be the total mass of the resolved classes predicted incorrectly, relative to all eligible primes. It is rational.
 
@@ -42,9 +42,21 @@ For a hand check modulo 24, the eligible classes are 1, 7, 17 and 23. On 7 and 1
 
 Run the symbolic enumeration and the prime census locally with `python3 -I -B research/check-prediction-spectrum.py --limit 1000000`. Below the strict cutoff there are 39,221 eligible primes. The example rules modulo 8, 24, 144 and 480 give 19,613, 9,789, 13,113 and 13,755 errors. Their respective limiting rates computed from the class formula are 1/2, 1/4, 1/3 and ρ/2. The CLI also checks the multiplicity of every rate in the table and certifies the dyadic rounding in the modulus-budget table. A separate CLI test enumerates squares directly for primes below 1,000. [Census](check-prediction-spectrum.py) · [Test](../tests/test_prediction_spectrum.py)
 
+## Can the canonical moduli alone realize every rate?
+
+On paper **every admissible rate occurs at every sufficiently large canonical modulus** Q_N. This is stronger than realization at some freely chosen modulus. Write the rate v = a+bρ in its unique rational representation and put A_N = ⌊2ᴺρ⌋. There are H = 2ᴺU eligible classes and U = 2∏ᵢ₌₁ᴺ((rᵢ−1)/2) unresolved classes. Choose
+
+$$
+ k=(1-b)U/2,\qquad j=Ha-k+bUA_N .
+$$
+
+For a common positive denominator d of a and b, choose an odd prime r ≡ 1 modulo 4d by Dirichlet's theorem. Once r appears in the product, 2d divides U at every subsequent level. Thus k and j are integers and 0 ≤ k ≤ U. Substituting E = 2ᴺρ−A_N in the class formula gives exactly v. Its unresolved contribution lies between zero and U/H = 2⁻ᴺ. Once this is smaller than both v and 1−v, the required resolved contribution j/H lies in [0,1−U/H], so 0 ≤ j ≤ H−U. The independent choices of the two sets of classes realize the rate.
+
+For example, at any fixed level the rational rates alone are precisely (j+U/2)/H for integers 0 ≤ j ≤ H−U. Indeed irrationality forces k = U/2. At modulus 24 this gives 1/4, 1/2 and 3/4. The eventual realization proof awaits Lean verification. [Staged Lean statement](CanonicalAttainmentTargets.lean) A further question is the *first* canonical modulus attaining a specified a+bρ. The integrality of the displayed k,j together with the two count bounds gives an exact test for each N.
+
 ## Reproducing the Lean checks
 
-From the project root, use the pinned toolchain and place the two research modules under the same temporary search root.
+From the project root, use the pinned toolchain and compile the research modules in dependency order.
 
 ```sh
 lake build
@@ -54,7 +66,9 @@ out="$PWD/.lake/scratch/prediction-spectrum/check"
 mkdir -p "$out/research"
 lake env lean -o "$out/research/PredictionModulusTargets.olean" research/PredictionModulusTargets.lean
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
-lean -o "$out/research/PredictionSpectrumTargets.olean" research/PredictionSpectrumTargets.lean
-"$(lean --print-prefix)/bin/leanchecker" -v research.PredictionSpectrumTargets
+for m in PredictionSpectrumTargets SpectrumTransferTargets SpectrumTransferQuarter SpectrumTransferNecessity SpectrumTransferSufficiency SpectrumTransfer; do
+  lean -o "$out/research/$m.olean" "research/$m.lean" || exit 1
+  "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
+done
 python3 -I -B -m unittest discover -s tests -p test_prediction_spectrum.py
 ```

@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI Codex
 import RokickiConstant
 import RokickiConstantPNT.ArbitraryModulusPrediction
 import RokickiConstantPNT.Automatic
+import RokickiConstantPNT.ClassErrorLaw
 import RokickiConstantPNT.CoordinateSize
 import RokickiConstantPNT.Errors
 import RokickiConstantPNT.LeastNonresiduePrediction
@@ -247,3 +248,5 @@ elab "#audit_research " id:ident : command => do
 
 #audit_research RokickiConstant.ErdosPrimeSeries.linearIndependent_bitSection
 #audit_research RokickiConstant.ErdosPrimeSeries.eq_zero_of_add_sum_mul_bitSection_eq_zero
+
+#audit_research RokickiConstant.PNT.tendsto_modulusDisagreement_of_isSignModulus
