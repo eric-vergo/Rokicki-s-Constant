@@ -37,4 +37,11 @@ def unitSlopeIrrationality : Prop := ∀ (d : ℕ → ℕ) (k : ℕ), 2 ≤ k �
   Irrational (binaryTail d 0 + expansionTail (2 ^ k) d 0) ∧
     Irrational (binaryTail d 0 - expansionTail (2 ^ k) d 0)
 
+/-- Every signed power-of-two slope at every integer power-of-two base at least four,
+for a binary word with arbitrarily long runs of each digit. -/
+def powerSlopeIrrationality : Prop := ∀ (d : ℕ → ℕ) (k : ℕ), 2 ≤ k → (∀ j, d j ≤ 1) →
+  (∀ L, ∃ n, ∀ j < L, d (n + j) = 0) → (∀ L, ∃ n, ∀ j < L, d (n + j) = 1) →
+  ∀ v : ℤ, Irrational (binaryTail d 0 + (2 : ℝ) ^ v * expansionTail (2 ^ k) d 0) ∧
+    Irrational (binaryTail d 0 - (2 : ℝ) ^ v * expansionTail (2 ^ k) d 0)
+
 end RokickiConstant.CrossBase

@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import research.CrossBaseIrrationality
-import research.CrossBaseShiftedSlopes
+import research.CrossBasePowerSlopes
 import research.external.Shiu
 import RokickiConstant.General.GeneratingSeries
 
@@ -28,6 +28,17 @@ theorem irrational_sum_and_difference_digitSeries_inv_pow {k : ℕ} (hk : 2 ≤ 
   rw [he, Complex.ofReal_re]
   exact crossBase_unitSlopeIrrationality hk
 
+/-- Both signs of every power-of-two slope give irrational values for the original
+prime generating series at every `2⁻ᵏ` with `k ≥ 2`. -/
+theorem irrational_signed_power_mul_digitSeries_inv_pow {k : ℕ} (hk : 2 ≤ k) (v : ℤ) :
+    Irrational (Real.rokickiConstant + (2 : ℝ) ^ v * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) ∧
+      Irrational (Real.rokickiConstant - (2 : ℝ) ^ v * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) := by
+  have he := digitSeries_inv_natCast (2 ^ k)
+  push_cast at he
+  rw [he, Complex.ofReal_re]
+  exact CrossBase.primePowerSlopeIrrationality_of_runs (consecutivePrimesRuns_four (.inl rfl))
+    (consecutivePrimesRuns_four (.inr rfl)) hk v
+
 /-- Either sign and any power-of-two slope with exponent divisible by `k - 1` are allowed.
 In particular every positive or negative exponent is allowed when `k = 2`. -/
 theorem crossBase_shiftedSlopeIrrationality {k : ℕ} (hk : 2 ≤ k) {v : ℤ}
@@ -49,6 +60,7 @@ theorem irrational_sum_and_difference_digitSeries_fourth :
   rw [← show ((4 : ℕ) : ℂ) = 4 by norm_num, digitSeries_inv_natCast, Complex.ofReal_re]
   exact crossBase_binaryBaseFourIrrationality
 
+#print axioms irrational_signed_power_mul_digitSeries_inv_pow
 #print axioms crossBase_shiftedSlopeIrrationality
 #print axioms crossBase_unitSlopeIrrationality
 #print axioms irrational_sum_and_difference_digitSeries_inv_pow

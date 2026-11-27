@@ -2,11 +2,17 @@
 
 Authors: Eric Vergo, OpenAI Codex.
 
-**For every k ≥ 2, both ρ + F(2⁻ᵏ) and ρ − F(2⁻ᵏ) are irrational.** Here the coefficient of degree j + 1 in F is one exactly when the j-th odd prime, starting at three, is congruent to three modulo four. Thus F(1/2) = ρ and F(1/4) reads the same digits in base four. The Lean 4.36 theorem holds for any zero-one word with arbitrarily long runs of each digit. For primes these runs come from the two odd residue classes modulo four. The Lean 4.33 adapter discharges both hypotheses from the pinned consecutive-prime theorem. [Exact target](CrossBaseIrrationalityTargets.lean) · [Finite-state proof](CrossBaseIrrationality.lean) · [Prime-run adapter](external/CrossBaseIrrationality.lean) · [Generating-series evaluation](../RokickiConstant/General/GeneratingSeries.lean)
+**For every k ≥ 2 and every integer v, both ρ + 2ᵛF(2⁻ᵏ) and ρ − 2ᵛF(2⁻ᵏ) are irrational.** Here the coefficient of degree j + 1 in F is one exactly when the j-th odd prime, starting at three, is congruent to three modulo four. Thus F(1/2) = ρ and F(1/4) reads the same digits in base four. The Lean 4.36 theorem holds for any zero-one word with arbitrarily long runs of each digit. For primes these runs come from the two odd residue classes modulo four. The Lean 4.33 adapter discharges both hypotheses from the pinned consecutive-prime theorem. [Exact target](CrossBaseIrrationalityTargets.lean) · [All power-of-two slopes](CrossBasePowerSlopes.lean) · [Prime-run adapter](external/CrossBaseIrrationality.lean) · [Generating-series evaluation](../RokickiConstant/General/GeneratingSeries.lean)
 
 ## General signed dyadic coefficients
 
-For every integer v divisible by k−1, both ρ + 2ᵛF(2⁻ᵏ) and ρ − 2ᵛF(2⁻ᵏ) are irrational. At k = 2 this covers all integer v, including negative exponents. Removing t common leading digits multiplies the two readings by 2ᵗ and (2ᵏ)ᵗ up to integer prefixes. Prepending t zeros divides them by those same factors. Either operation preserves arbitrarily long runs of both digits and changes the slope by the ratio 2^((k−1)t) or its inverse. [Shift and padding proof](CrossBaseShiftedSlopes.lean) · [Original prime values](external/CrossBaseIrrationality.lean)
+Removing t common leading digits multiplies the binary and sparse readings by 2ᵗ and (2ᵏ)ᵗ up to integer prefixes. Prepending t zeros divides them by those factors. Either operation preserves arbitrarily long runs of both digits. It suffices to prove the result for the least nonnegative remainder r of v modulo k−1, including when v is negative. [Shift and padding proof](CrossBaseShiftedSlopes.lean)
+
+For these remaining exponents, 0 ≤ r < k−1. Put s = ±2ʳ. Then |s| < 2ᵏ−1 and 2s divides 2ᵏ as an integer. At a rational offset phase of period H use the grid with denominator 2(2ᴴ−1). A state is a grid point approached from both sides by binary tails on **every** index progression of positive multiples of Hkʲ, j ≥ 0. The two long-run hypotheses put zero in this finite set. A target realized at depth j+1 gives a sparse predecessor at depth j. Since the affine sparse readings lie in an interval of width |s|/(2ᵏ−1) < 1 and these sets are nested, the unique two-sided lift is the same at every depth. [Common predecessor at all depths](CrossBaseDeepPredecessor.lean)
+
+Write M = 2ᴴ−1 and b = 2ᵏ. The relation x ≡ c + sy gives 2Msy integral. Since 2s divides b and M divides bᴴ−1, the sparse reading is on the period-H grid after one initial digit. Its binary reading is therefore on the grid of denominator 2M. Two-sided sparse approach also forces every binary tail of this word to lie strictly between zero and one, so there is no ambiguous binary expansion. Compression supplies a strictly interior predecessor at every depth. A deterministic map from these interior states cannot cover the finite set which also contains zero. [Transient digit coding](CrossBaseTransientCoding.lean) · [Finite contradiction](CrossBasePowerSlopes.lean)
+
+The open dyadic slopes here have an odd numerator factor greater than one after powers of two are removed. For example, the multiplier 3 at b = 4 gives width 3/(4−1) = 1. The all-zero and all-one sparse words then map to the same point modulo one. The short-interval uniqueness step does not settle either sign of ρ ± 3F(1/4).
 
 The following argument on paper treats every k ≥ 2 and every nonzero dyadic rational c in ρ − cF(2⁻ᵏ). Its general conversion from realized periodic states to growing blocks in the actual digits remains to be formalized. The shorter bilateral argument below proves both unit-slope signs for all k without a digit-mean hypothesis.
 
@@ -67,10 +73,11 @@ export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
 for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseFiniteStates CrossBaseBilateral CrossBaseBilateralPhase \
     CrossBaseRationalPhase CrossBaseBilateralPredecessor CrossBaseBilateralCompression \
-    CrossBaseSparseCoding CrossBaseIrrationality CrossBaseShiftedSlopes; do
+    CrossBaseSparseCoding CrossBaseIrrationality CrossBaseShiftedSlopes \
+    CrossBaseDeepPredecessor CrossBaseTransientCoding CrossBasePowerSlopes; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
 ```
 
-In a separate shell with the prepared Lean 4.33 checkout, run `bash research/external/check-shiu.sh`. The declaration `RokickiConstant.External.crossBase_binaryBaseFourIrrationality` has no prime-run premises. The companion `irrational_sum_and_difference_digitSeries_inv_pow` states both signs for the real part of the generating series evaluated at every 2⁻ᵏ, k ≥ 2. Its base-four specialization is `irrational_sum_and_difference_digitSeries_fourth`. The axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
+In a separate shell with the prepared Lean 4.33 checkout, run `bash research/external/check-shiu.sh`. The declaration `RokickiConstant.External.crossBase_binaryBaseFourIrrationality` has no prime-run premises. The companion `irrational_sum_and_difference_digitSeries_inv_pow` states both signs for the real part of the generating series evaluated at every 2⁻ᵏ, k ≥ 2. Its base-four specialization is `irrational_sum_and_difference_digitSeries_fourth`. The unrestricted power-of-two slope is stated by `irrational_signed_power_mul_digitSeries_inv_pow`, including all negative v. The axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.

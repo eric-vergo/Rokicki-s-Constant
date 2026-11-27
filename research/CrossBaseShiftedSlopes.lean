@@ -19,6 +19,13 @@ def shiftedSlopeIrrationality : Prop :=
       Irrational (binaryTail d 0 + (2 : ℝ) ^ v * expansionTail (2 ^ k) d 0) ∧
       Irrational (binaryTail d 0 - (2 : ℝ) ^ v * expansionTail (2 ^ k) d 0)
 
+/-- Both signed readings at a fixed sparse multiplier for every word with long runs. -/
+def fixedSlopeIrrationality (k m : ℕ) : Prop :=
+  ∀ (d : ℕ → ℕ), (∀ j, d j ≤ 1) →
+    (∀ L, ∃ n, ∀ j < L, d (n + j) = 0) → (∀ L, ∃ n, ∀ j < L, d (n + j) = 1) →
+      Irrational (binaryTail d 0 + (m : ℝ) * expansionTail (2 ^ k) d 0) ∧
+      Irrational (binaryTail d 0 - (m : ℝ) * expansionTail (2 ^ k) d 0)
+
 private theorem runs_shift {d : ℕ → ℕ} {c : ℕ}
     (h : ∀ L, ∃ n, ∀ j < L, d (n + j) = c) (t : ℕ) :
     ∀ L, ∃ n, ∀ j < L, d (t + (n + j)) = c := by
@@ -37,22 +44,22 @@ private theorem binary_scale_factor {k : ℕ} (hk : 2 ≤ k) (n : ℕ) :
     k * n = (k - 1 + 1) * n := congrArg (· * n) (by omega)
     _ = n + (k - 1) * n := by rw [Nat.add_mul, one_mul, add_comm]
 
-private theorem irrational_after_shift (h : unitSlopeIrrationality)
-    {d : ℕ → ℕ} {k : ℕ} (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1)
+private theorem irrational_after_shift {d : ℕ → ℕ} {k m : ℕ}
+    (h : fixedSlopeIrrationality k m) (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1)
     (h₀ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0)
     (h₁ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 1) (n : ℕ) :
-    Irrational (binaryTail d 0 + (2 : ℝ) ^ ((k - 1) * n) * expansionTail (2 ^ k) d 0) ∧
-    Irrational (binaryTail d 0 - (2 : ℝ) ^ ((k - 1) * n) * expansionTail (2 ^ k) d 0) := by
+    Irrational (binaryTail d 0 + (2 : ℝ) ^ ((k - 1) * n) * (m * expansionTail (2 ^ k) d 0)) ∧
+    Irrational (binaryTail d 0 - (2 : ℝ) ^ ((k - 1) * n) * (m * expansionTail (2 ^ k) d 0)) := by
   let b := (2 : ℕ) ^ k
   have hb : 2 ≤ b := Nat.le_self_pow (by omega) 2
   have hdb (j : ℕ) : d j < b := (hd j).trans_lt (by omega)
-  obtain ⟨hp, hm⟩ := h (fun j ↦ d (n + j)) k hk (fun j ↦ hd _) (runs_shift h₀ n) (runs_shift h₁ n)
+  obtain ⟨hp, hm⟩ := h (fun j ↦ d (n + j)) (fun j ↦ hd _) (runs_shift h₀ n) (runs_shift h₁ n)
   have hx : binaryTail (fun j ↦ d (n + j)) 0 = binaryTail d n := by
     simpa using binaryTail_add_left d n 0
   have hy : expansionTail b (fun j ↦ d (n + j)) 0 = expansionTail b d n := by
     simp [expansionTail]
-  change Irrational (_ + expansionTail b _ _) at hp
-  change Irrational (_ - expansionTail b _ _) at hm
+  change Irrational (_ + (m : ℝ) * expansionTail b _ _) at hp
+  change Irrational (_ - (m : ℝ) * expansionTail b _ _) at hm
   rw [hx, hy] at hp hm
   let P : ℤ := ∑ j ∈ Finset.range n, (d j : ℤ) * 2 ^ (n - 1 - j)
   let Q : ℤ := ∑ j ∈ Finset.range n, (d j : ℤ) * (b : ℤ) ^ (n - 1 - j)
@@ -61,26 +68,27 @@ private theorem irrational_after_shift (h : unitSlopeIrrationality)
   have hy' : (b : ℝ) ^ n * expansionTail b d 0 - expansionTail b d n = (Q : ℝ) := by
     simpa [Q, expansionTail_zero] using pow_mul_tsum_sub_expansionTail hb hdb n
   rw [show (b : ℝ) ^ n = 2 ^ n * 2 ^ ((k - 1) * n) from binary_scale_factor hk n] at hy'
-  have hplus := hp.add_intCast (P + Q)
-  have hminus := hm.add_intCast (P - Q)
-  have hplus' : binaryTail d n + expansionTail b d n + (↑(P + Q) : ℝ) =
-      (↑(2 ^ n : ℕ) : ℝ) * (binaryTail d 0 + 2 ^ ((k - 1) * n) * expansionTail b d 0) := by
+  have hplus := hp.add_intCast (P + (m : ℤ) * Q)
+  have hminus := hm.add_intCast (P - (m : ℤ) * Q)
+  have hplus' : binaryTail d n + (m : ℝ) * expansionTail b d n + (↑(P + (m : ℤ) * Q) : ℝ) =
+      (↑(2 ^ n : ℕ) : ℝ) * (binaryTail d 0 + 2 ^ ((k - 1) * n) * (m * expansionTail b d 0)) := by
     push_cast
-    linear_combination -hx' - hy'
-  have hminus' : binaryTail d n - expansionTail b d n + (↑(P - Q) : ℝ) =
-      (↑(2 ^ n : ℕ) : ℝ) * (binaryTail d 0 - 2 ^ ((k - 1) * n) * expansionTail b d 0) := by
+    linear_combination -hx' - (m : ℝ) * hy'
+  have hminus' : binaryTail d n - (m : ℝ) * expansionTail b d n + (↑(P - (m : ℤ) * Q) : ℝ) =
+      (↑(2 ^ n : ℕ) : ℝ) * (binaryTail d 0 - 2 ^ ((k - 1) * n) * (m * expansionTail b d 0)) := by
     push_cast
-    linear_combination -hx' + hy'
+    linear_combination -hx' + (m : ℝ) * hy'
   rw [hplus'] at hplus
   rw [hminus'] at hminus
   exact ⟨hplus.of_natCast_mul _, hminus.of_natCast_mul _⟩
 
-private theorem irrational_after_padding (h : unitSlopeIrrationality)
-    {d : ℕ → ℕ} {k : ℕ} (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1)
+private theorem irrational_after_padding {d : ℕ → ℕ} {k m : ℕ}
+    (h : fixedSlopeIrrationality k m) (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1)
     (h₀ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0)
     (h₁ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 1) (n : ℕ) :
-    Irrational (binaryTail d 0 + ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * expansionTail (2 ^ k) d 0) ∧
-    Irrational (binaryTail d 0 - ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * expansionTail (2 ^ k) d 0) := by
+    Irrational (binaryTail d 0 + ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * (m * expansionTail (2 ^ k) d 0)) ∧
+      Irrational (binaryTail d 0 -
+        ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * (m * expansionTail (2 ^ k) d 0)) := by
   let b := (2 : ℕ) ^ k
   let f (j : ℕ) := if n ≤ j then d (j - n) else 0
   have hf (j : ℕ) : f j ≤ 1 := by
@@ -110,22 +118,29 @@ private theorem irrational_after_padding (h : unitSlopeIrrationality)
       ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * expansionTail b d 0 := by
     apply (eq_inv_mul_iff_mul_eq₀ (by positivity : (2 : ℝ) ^ ((k - 1) * n) ≠ 0)).mpr
     linear_combination hY
-  obtain ⟨hp, hm⟩ := h f k hk hf (hr h₀) (hr h₁)
-  change Irrational (_ + expansionTail b _ _) at hp
-  change Irrational (_ - expansionTail b _ _) at hm
+  obtain ⟨hp, hm⟩ := h f hf (hr h₀) (hr h₁)
+  change Irrational (_ + (m : ℝ) * expansionTail b _ _) at hp
+  change Irrational (_ - (m : ℝ) * expansionTail b _ _) at hm
   have hn : (2 ^ n : ℕ) ≠ 0 := by positivity
   have hp' := hp.natCast_mul hn
   have hm' := hm.natCast_mul hn
   push_cast at hp' hm'
-  rw [mul_add, hX, hY'] at hp'
-  rw [mul_sub, hX, hY'] at hm'
+  have hYm : 2 ^ n * ((m : ℝ) * expansionTail b f 0) =
+      ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * (m * expansionTail b d 0) := by
+    linear_combination (m : ℝ) * hY'
+  rw [mul_add, hX, hYm] at hp'
+  rw [mul_sub, hX, hYm] at hm'
   exact ⟨hp', hm'⟩
 
 /-- Removing digits proves the positive exponents, and prepending zeros proves the negative
 exponents. Both operations preserve arbitrarily long runs of both digits. -/
-theorem shiftedSlopeIrrationality_of_unit (h : unitSlopeIrrationality) :
-    shiftedSlopeIrrationality := by
-  intro d k hk hd h₀ h₁ v hv
+theorem shiftedSlopeIrrationality_of_fixed {k m : ℕ} (hk : 2 ≤ k)
+    (h : fixedSlopeIrrationality k m)
+    {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1)
+    (h₀ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0)
+    (h₁ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 1) {v : ℤ} (hv : (↑(k - 1) : ℤ) ∣ v) :
+    Irrational (binaryTail d 0 + (2 : ℝ) ^ v * (m * expansionTail (2 ^ k) d 0)) ∧
+    Irrational (binaryTail d 0 - (2 : ℝ) ^ v * (m * expansionTail (2 ^ k) d 0)) := by
   obtain ⟨t, rfl⟩ := hv
   cases t with
   | ofNat n =>
@@ -142,6 +157,38 @@ theorem shiftedSlopeIrrationality_of_unit (h : unitSlopeIrrationality) :
       ring
     rw [he, zpow_neg, zpow_natCast]
     exact irrational_after_padding h hk hd h₀ h₁ (n + 1)
+
+/-- Slopes from the least nonnegative exponent in each residue class suffice for all
+integer exponents, including the negative ones. -/
+theorem powerSlopeIrrationality_of_residues
+    (h : ∀ k : ℕ, 2 ≤ k → ∀ r < k - 1, fixedSlopeIrrationality k (2 ^ r)) :
+    powerSlopeIrrationality := by
+  intro d k hk hd h₀ h₁ v
+  let a : ℤ := (k - 1 : ℕ)
+  have ha : 0 < a := by dsimp [a]; exact_mod_cast (by omega : 0 < k - 1)
+  let r := (v % a).toNat
+  have hrCast : (r : ℤ) = v % a := Int.toNat_of_nonneg (Int.emod_nonneg _ ha.ne')
+  have hr : r < k - 1 := by
+    have : (r : ℤ) < (↑(k - 1) : ℤ) := hrCast ▸ Int.emod_lt_of_pos v ha
+    exact_mod_cast this
+  let t := a * (v / a)
+  have hv : v = t + (r : ℤ) := by
+    dsimp [t]
+    rw [hrCast, add_comm, Int.emod_add_mul_ediv]
+  have ht : (↑(k - 1) : ℤ) ∣ t := ⟨v / a, rfl⟩
+  have he := shiftedSlopeIrrationality_of_fixed hk (h k hk r hr) hd h₀ h₁ ht
+  push_cast at he
+  rw [hv, zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0), zpow_natCast, mul_assoc]
+  exact he
+
+/-- The unit slope is the fixed multiplier one. -/
+theorem shiftedSlopeIrrationality_of_unit (h : unitSlopeIrrationality) :
+    shiftedSlopeIrrationality := by
+  intro d k hk hd h₀ h₁ v hv
+  have hf : fixedSlopeIrrationality k 1 := by
+    intro f hfd hr₀ hr₁
+    simpa using h f k hk hfd hr₀ hr₁
+  simpa using shiftedSlopeIrrationality_of_fixed hk hf hd h₀ h₁ hv
 
 /-- For the odd-prime digits, runs in the two residue classes give the shifted sum and
 difference at every integer exponent divisible by `k - 1`. -/
@@ -164,6 +211,8 @@ theorem primeBaseFourShiftedSlopeIrrationality_of_unit (h : unitSlopeIrrationali
 
 end RokickiConstant.CrossBase
 
+#print axioms RokickiConstant.CrossBase.shiftedSlopeIrrationality_of_fixed
+#print axioms RokickiConstant.CrossBase.powerSlopeIrrationality_of_residues
 #print axioms RokickiConstant.CrossBase.shiftedSlopeIrrationality_of_unit
 #print axioms RokickiConstant.CrossBase.primeShiftedSlopeIrrationality_of_unit
 #print axioms RokickiConstant.CrossBase.primeBaseFourShiftedSlopeIrrationality_of_unit

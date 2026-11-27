@@ -41,7 +41,9 @@ private theorem signed_tail_eq {d : ℕ → ℕ} {k : ℕ} {r : ℚ} {s : ℤ}
 /-- Positive multiples of the phase period, indexing the sparse predecessors. -/
 def positivePhase (H : ℕ) : Set ℕ := {n | H ≤ n ∧ H ∣ n}
 
-private theorem affine_witnesses {d : ℕ → ℕ} {k : ℕ} {r : ℚ} {s : ℤ} {H : ℕ} {c : ℝ}
+/-- At aligned indices, the tail relation places the binary witnesses in integer translates
+of the affine sparse image. -/
+theorem affine_witnesses {d : ℕ → ℕ} {k : ℕ} {r : ℚ} {s : ℤ} {H : ℕ} {c : ℝ}
     (hd : ∀ j, d j ≤ 1) (hb : 2 ≤ 2 ^ k) (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0)
     (hc : ∀ i : ℕ, H ∣ i → H ≤ i → IntCongr (2 ^ i * r) c) :
     phaseTails d (k * H) H ⊆
