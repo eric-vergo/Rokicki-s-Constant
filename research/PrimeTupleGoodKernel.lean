@@ -46,12 +46,16 @@ private theorem restrict_prod {A U : Finset ℕ} (h : A ⊆ U) (f : ℕ → ℝ)
   ext p
   exact mem_filter.trans ⟨And.right, fun hp ↦ ⟨h hp, hp⟩⟩
 
-/-- The remainder per pair of squarefree divisors is no larger than d·e. -/
-theorem divisorWeight_correlation (T : Finset ℕ) {d e : ℕ} (hd : Squarefree d)
-    (he : Squarefree e) (hbig : ∀ p ∈ d.primeFactors ∪ e.primeFactors,
-      2 * T.card < p ∧ ∀ a ∈ T, a < p) (X : ℕ) :
-    ∑ n ∈ range X, divisorWeight T d n * divisorWeight T e n ≤
-      (if d = e then (X : ℝ) * divisorVariance T.card d else 0) + d * e := by
+/-- For centered factors on the prime residue rings the CRT error is at most
+the product of the two squarefree indices, uniformly in the local functions. -/
+theorem squarefreeKernel_correlation (u : (p : ℕ) → ZMod p → ℝ) (g : ℕ → ℝ)
+    {d e : ℕ} (hd : Squarefree d) (he : Squarefree e)
+    (hloc : ∀ p ∈ d.primeFactors ∪ e.primeFactors, ∀ hp : Fact p.Prime,
+      letI := hp
+      0 ≤ g p ∧ (∑ x, u p x) = 0 ∧ (∑ x, u p x ^ 2) = p * g p ∧ ∀ x, |u p x| ≤ 1)
+    (X : ℕ) :
+    ∑ n ∈ range X, (∏ p ∈ d.primeFactors, u p n) * (∏ p ∈ e.primeFactors, u p n) ≤
+      (if d = e then (X : ℝ) * ∏ p ∈ d.primeFactors, g p else 0) + d*e := by
   classical
   let U := d.primeFactors ∪ e.primeFactors
   have hp (p : U) : p.val.Prime := by
@@ -59,24 +63,12 @@ theorem divisorWeight_correlation (T : Finset ℕ) {d e : ℕ} (hd : Squarefree 
   have (p : U) : Fact p.val.Prime := ⟨hp p⟩
   let s := univ.filter fun p : U ↦ p.val ∈ d.primeFactors
   let t := univ.filter fun p : U ↦ p.val ∈ e.primeFactors
-  have hm (p : U) := good_moments T (p := p.val) (by have := (hbig p p.property).1; omega)
-    (hbig p p.property).2
-  have hdif (p : U) : 0 < (p.val : ℝ) - T.card := by
-    have H := (hbig p p.property).1
-    exact sub_pos.mpr (by exact_mod_cast (show T.card < p.val by omega))
-  have gpos (p : U) : 0 ≤ primeVariance T.card p := div_nonneg (Nat.cast_nonneg _) (hdif p).le
-  have ub (p : U) (x) : |primeWeight T p x| ≤ 1 := by
-    unfold primeWeight
-    split_ifs
-    · norm_num
-    · rw [abs_of_nonneg (gpos p), primeVariance, div_le_one (hdif p)]
-      have h' : (2 : ℝ) * T.card < p.val := by exact_mod_cast (hbig p p.property).1
-      linarith
   have hc := integerKernel_correlation (fun p : U ↦ p.val)
     (fun p q hpq ↦ (hp p).coprime_iff_not_dvd.mpr fun h ↦
       hpq (Subtype.ext (((Nat.prime_dvd_prime_iff_eq (hp p) (hp q)).mp h))))
-    (fun p ↦ primeWeight T p.val) (fun p ↦ primeVariance T.card p.val)
-    gpos (fun p ↦ (hm p).1) (fun p ↦ (hm p).2) ub s t X
+    (fun p ↦ u p.val) (fun p ↦ g p.val)
+    (fun p ↦ (hloc p p.property ⟨hp p⟩).1) (fun p ↦ (hloc p p.property ⟨hp p⟩).2.1)
+    (fun p ↦ (hloc p p.property ⟨hp p⟩).2.2.1) (fun p ↦ (hloc p p.property ⟨hp p⟩).2.2.2) s t X
   have hs : s = t ↔ d = e := by
     constructor
     · intro h
@@ -98,14 +90,36 @@ theorem divisorWeight_correlation (T : Finset ℕ) {d e : ℕ} (hd : Squarefree 
   simp only [integerKernel, s, t] at hc
   have hsubd : d.primeFactors ⊆ U := Finset.subset_union_left
   have hsube : e.primeFactors ⊆ U := Finset.subset_union_right
-  have hdw (n : ℕ) := restrict_prod hsubd (fun p ↦ primeWeight T p n)
-  have hew (n : ℕ) := restrict_prod hsube (fun p ↦ primeWeight T p n)
-  have hgv := restrict_prod hsubd (primeVariance T.card)
+  have hdw (n : ℕ) := restrict_prod hsubd (fun p ↦ u p n)
+  have hew (n : ℕ) := restrict_prod hsube (fun p ↦ u p n)
+  have hgv := restrict_prod hsubd g
   simp_rw [hdw, hew] at hc
   rw [hgv, Finset.prod_coe_sort (f := fun p : ℕ ↦ (p : ℝ)), ← Nat.cast_prod] at hc
   change _ ≤ (if s = t then _ else _) + _ at hc
   rw [if_congr hs rfl rfl] at hc
   exact hc.trans (add_le_add_right (by exact_mod_cast hL) _)
+
+/-- The remainder per pair of squarefree divisors is no larger than d·e. -/
+theorem divisorWeight_correlation (T : Finset ℕ) {d e : ℕ} (hd : Squarefree d)
+    (he : Squarefree e) (hbig : ∀ p ∈ d.primeFactors ∪ e.primeFactors,
+      2 * T.card < p ∧ ∀ a ∈ T, a < p) (X : ℕ) :
+    ∑ n ∈ range X, divisorWeight T d n * divisorWeight T e n ≤
+      (if d = e then (X : ℝ) * divisorVariance T.card d else 0) + d * e := by
+  apply squarefreeKernel_correlation (primeWeight T) (primeVariance T.card) hd he
+  intro p hp inst
+  let := inst
+  have H := hbig p hp
+  have hdiff : 0 < (p : ℝ) - T.card :=
+    sub_pos.mpr (by exact_mod_cast (show T.card < p by omega))
+  have hm := good_moments T (p := p) (by omega) H.2
+  have hg : 0 ≤ primeVariance T.card p := div_nonneg (Nat.cast_nonneg _) hdiff.le
+  refine ⟨hg, hm.1, hm.2, fun x ↦ ?_⟩
+  unfold primeWeight
+  split_ifs
+  · norm_num
+  · rw [abs_of_nonneg hg, primeVariance, div_le_one hdiff]
+    have h' : (2 : ℝ) * T.card < p := by exact_mod_cast H.1
+    linarith
 
 end RokickiConstant.PrimeTupleSelberg
 #print axioms RokickiConstant.PrimeTupleSelberg.divisorWeight_correlation
