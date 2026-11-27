@@ -31,7 +31,12 @@ private theorem signedTail_bounds {d : ℕ → ℕ} (hd : ∀ j, d j ≤ 1) (n :
   have hs : expansionTail 4 ones n = 1 / 3 := by
     have hh := expansionTail_succ (d := ones) (by decide : 2 ≤ 4)
       (fun _ ↦ by decide : ∀ j, ones j < 4) n
-    change expansionTail 4 ones n = 4 * expansionTail 4 ones n - 1 at hh
+    have hshift : expansionTail 4 ones (n + 1) = expansionTail 4 ones n := by
+      apply tsum_congr
+      intro j
+      rfl
+    rw [hshift] at hh
+    norm_num [ones] at hh ⊢
     linarith
   have hcoef (j : ℕ) : 0 ≤ c / 2 ^ (j + 1) - 1 / 4 ^ (j + 1) := by
     have hp : (2 : ℝ) ^ (j + 1) ≤ 4 ^ (j + 1) := by gcongr; norm_num

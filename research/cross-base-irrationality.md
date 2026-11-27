@@ -120,6 +120,8 @@ One surviving fifteenths offset admits an exact test. At 14/15 the only word for
 
 The offset 43/30 has exactly one binary representation under 3X − Y. If two representations first disagree at digit j ≥ 1, multiply the common value by 4ʲ. Its contribution from the common prefix is an integer. Choosing one contributes a further integer 3·2ʲ − 1 and leaves a nonnegative tail. Choosing zero allows a remaining tail of at most 3·2ʲ − 1/3, attained by all ones. Thus the value on this scale lies between an integer and that integer plus 2/3. But 4·43/30 has fractional part 11/15, and multiplication by four alternates 11/15 and 14/15. Both exceed 2/3. The generic overlap exclusion and `uniqueFortyThreeThirtieths_proof` are in `CrossBaseSubsumUniqueness.lean`. The existence step uses the full subsum interval above.
 
+Every representation of 43/30 is nonperiodic. More generally, suppose an eventually periodic word has a positive period H and minimal preperiod T for that H. Put D = 4ᴴ − 1. For T = 0 both readings have denominators dividing D. For T > 0, the adjacent digits at indices T−1 and T+H−1 differ. The numerator of 4ᵀDY is the sum of D times the length-T prefix and the next length-H block, both in base four. Its parity is the sum of those two differing digits, hence odd. The number 2ᵀDX is integral, so 4ᵀD·3X is even. Thus the reduced denominator of 3X − Y has dyadic exponent exactly 2T. The denominator 30 has dyadic exponent one. The declarations `existsUnique_nonperiodic_difference_eq_fortyThreeThirtieths` and `exists_nonperiodic_of_odd_dyadic_difference` are in `CrossBaseSubsumExample.lean`. The latter covers every rational in the subsum interval whose reduced denominator has odd dyadic exponent. Whether the word for 43/30 has positive limiting digit density or arbitrarily long constant runs remains open.
+
 ## Reproduce the Lean checks locally
 
 From the repository root, build the 4.36 project and then compile and kernel-replay the research modules in dependency order.
@@ -140,7 +142,8 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
-    CrossBaseFifteenths CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness; do
+    CrossBaseFifteenths CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
+    CrossBaseSubsumPeriod CrossBaseSubsumExample; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
