@@ -79,3 +79,9 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.PNT.not_isAutomaticReverse_digitSeriesCoeff
 #audit_research RokickiConstant.PNT.not_isAutomatic_rokickiDigit
 #audit_research RokickiConstant.PNT.not_isAutomaticReverse_rokickiDigit
+
+#audit_research RokickiConstant.BinarySeq.complexity_add_card_le
+#audit_research RokickiConstant.BinarySeq.tendsto_complexity_sub_two_mul
+#audit_research RokickiConstant.ShiuHypothesis.primeBlockComplexity_add_two_le
+#audit_research RokickiConstant.ShiuHypothesis.two_mul_le_primeBlockComplexity
+#audit_research RokickiConstant.ShiuHypothesis.tendsto_primeBlockComplexity_sub_two_mul

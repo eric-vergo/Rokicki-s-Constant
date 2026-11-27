@@ -3,17 +3,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant.General.GeneratingSeries
+import RokickiConstant.General.PrimeBlocks
 
-/-! # Factor complexity of the binary expansion of Rokicki's constant -/
+/-!
+# Factor complexity of the binary expansion of Rokicki's constant
+
+The blocks `primeBlock` and their count `primeBlockComplexity` are defined in
+`RokickiConstant.General.PrimeBlocks`, together with the bounds `p(L + 1) ≥ p(L) + 2` and
+`p(L) - 2L → ∞` under Shiu's theorem. This file proves `p(L) ≥ L + 1` unconditionally, from the
+fact that the digits of `ρ` are not eventually periodic.
+-/
 
 namespace RokickiConstant
-
-/-- A block beginning at position `n` of the prime digit sequence. -/
-noncomputable def primeBlock (L n : ℕ) (t : Fin L) : Fin 2 :=
-  ⟨Real.rokickiDigit (n + t), Nat.lt_succ_of_le (Real.rokickiDigit_le_one _)⟩
-
-/-- The number of distinct words of length `L` that occur among the odd prime residues. -/
-noncomputable def primeBlockComplexity (L : ℕ) : ℕ := Nat.card (Set.range (primeBlock L))
 
 /-- Deleting the last digit maps the occurring words onto all shorter occurring words.
 If two consecutive complexities agreed, every block would determine its next digit. -/
