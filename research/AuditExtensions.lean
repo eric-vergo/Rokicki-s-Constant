@@ -158,3 +158,11 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.mixedWindow_of_primes
 #audit_research RokickiConstant.card_le_mul_transitionStarts
 #audit_research RokickiConstant.le_abs_rokickiConstant_sub_dyadic_of_mixedWindow
+
+#audit_research Real.linearIndependent_primeBitCoordinate
+#audit_research Real.irrational_primeBitCoordinate
+#audit_research Real.rokickiConstant_notMem_span
+#audit_research Real.finite_setOf_primeBitCoordinate_mem_intermediateField
+#audit_research Real.ncard_setOf_primeBitCoordinate_mem_intermediateField_le
+#audit_research Real.ncard_setOf_primeBitCoordinate_mem_range_le
+#audit_research Real.transcendental_rokickiConstant_of_infinite
