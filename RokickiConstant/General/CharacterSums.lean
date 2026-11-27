@@ -98,9 +98,11 @@ theorem abs_re_primePart_sub_mul_tsum_le {c C : ℝ}
       Complex.ofReal_re]
   have hs : HasSum (fun k ↦ ((χ (nthPrime k)).re - c) * (nthPrime k : ℝ) ^ (-σ))
       ((χ.primePart σ).re - c * ∑' k : ℕ, (nthPrime k : ℝ) ^ (-σ)) := by
-    convert (hasSum_re (χ.summable_primeTerm hσ').hasSum).sub (hfs.hasSum.mul_left c) using 1
-    · exact funext fun k ↦ by rw [sub_mul, ← hterm k]; rfl
-    · rfl
+    have hf : (fun k ↦ ((χ (nthPrime k)).re - c) * (nthPrime k : ℝ) ^ (-σ)) =
+        fun k ↦ (χ.primeTerm k σ).re - c * (nthPrime k : ℝ) ^ (-σ) :=
+      funext fun k ↦ by rw [sub_mul, ← hterm k]; rfl
+    rw [hf]
+    exact (hasSum_re (χ.summable_primeTerm hσ').hasSum).sub (hfs.hasSum.mul_left c)
   have he : ∀ n, |∑ k ∈ range n, ((χ (nthPrime k)).re - c)| ≤ C := fun n ↦ by
     refine le_trans (le_of_eq ?_) ((abs_re_le_norm _).trans (h n))
     simp [Finset.sum_sub_distrib, mul_comm]

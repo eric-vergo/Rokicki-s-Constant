@@ -80,9 +80,11 @@ theorem abs_re_primePart_sub_mul_tsum_le {c C : ℝ}
       Complex.ofReal_re]
   have hs : HasSum (fun k ↦ ((ZMod.χ₄ (oddPrime k) : ℝ) - c) * (oddPrime k : ℝ) ^ (-σ))
       ((primePart σ).re - c * ∑' k : ℕ, (oddPrime k : ℝ) ^ (-σ)) := by
-    convert (hasSum_re (summable_primePart hσ').hasSum).sub (hfs.hasSum.mul_left c) using 1
-    · exact funext fun k ↦ by rw [sub_mul, ← hterm k]; rfl
-    · rfl
+    have hf : (fun k ↦ ((ZMod.χ₄ (oddPrime k) : ℝ) - c) * (oddPrime k : ℝ) ^ (-σ)) =
+        fun k ↦ (primeTerm k σ).re - c * (oddPrime k : ℝ) ^ (-σ) :=
+      funext fun k ↦ by rw [sub_mul, ← hterm k]; rfl
+    rw [hf]
+    exact (hasSum_re (summable_primePart hσ').hasSum).sub (hfs.hasSum.mul_left c)
   have he : ∀ n, |∑ k ∈ range n, ((ZMod.χ₄ (oddPrime k) : ℝ) - c)| ≤ C := fun n ↦ by
     simpa [Finset.sum_sub_distrib, mul_comm] using h n
   have hC : 0 ≤ C := (abs_nonneg _).trans (h 0)

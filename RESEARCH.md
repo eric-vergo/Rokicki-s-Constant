@@ -25,6 +25,8 @@ The classification for arbitrary weights and the extrema of the original truncat
 
 The same check verifies nine character-value declarations, including independence at actual inverse integer bases over imaginary quadratic fields and formal independence in any characteristic. [Character-value theorems](research/external/CharacterSeries.lean)
 
+The same local command checks the unconditional independence of the prime-bit coordinates, their finite-bit products, and the irrationality of each finite section of the Erdős prime series that retains at least two bits. The two-bit section is exactly 3/2 + ρ. [Coordinate family](research/external/CoordinateIndependence.lean) · [Erdős series assembly](RokickiConstant/General/ErdosPrimeSeries.lean)
+
 The discrepancy results cover every nonprincipal character, including characters of order four and higher. [Classification](research/external/Shiu.lean) · [Discrepancy](research/external/RunDiscrepancy.lean) · [Joint density and run theorem](research/external/PrimeDigitInputs.lean)
 
 Run `bash research/external/check-shiu.sh --with-christol` to check transcendence of the reduced generating series over 𝔽ₚ(X) for every prime p. This uses the same Lean 4.33 environment and compiles 16 digest-checked original source files at a separate pin. The audit covers Christol’s theorem, the general result for binary words with positive mean and long zero runs, and its unconditional specialization to the prime digits. The same command checks transcendence of F over K(X) for every characteristic-zero field K and excludes all inhomogeneous linear Mahler equations for prime-power bases. [Finite-field theorem](research/external/Christol.lean) · [Characteristic-zero theorems](research/external/CharacteristicZero.lean)

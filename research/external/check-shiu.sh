@@ -78,6 +78,17 @@ RokickiConstant/General/ReductionModP.lean
 RokickiConstant/General/ClassSeries.lean
 RokickiConstant/General/CharacterValues.lean
 RokickiConstant/General/CharacterSeries.lean
+RokickiConstant/EulerProduct.lean
+RokickiConstant/CharacterSums.lean
+RokickiConstant/General/EulerProduct.lean
+RokickiConstant/General/CharacterSums.lean
+RokickiConstant/General/Expansion.lean
+RokickiConstant/General/Irrational.lean
+RokickiConstant/General/Decoding.lean
+RokickiConstant/General/BitCoordinates.lean
+RokickiConstant/General/CoordinateIndependence.lean
+RokickiConstant/General/Diophantine.lean
+RokickiConstant/General/ErdosPrimeSeries.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -127,7 +138,8 @@ audit_adapter() {
 
 audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
   audit_adapter Nonautomatic 6 && audit_adapter BlockComplexity 3 &&
-  audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 || exit 1
+  audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 &&
+  audit_adapter CoordinateIndependence 10 && audit_adapter ErdosPrimeSeries 4 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

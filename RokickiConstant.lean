@@ -18,6 +18,7 @@ import RokickiConstant.General.CoordinateIndependence
 import RokickiConstant.General.Decoding
 import RokickiConstant.General.Dilation
 import RokickiConstant.General.Diophantine
+import RokickiConstant.General.ErdosPrimeSeries
 import RokickiConstant.General.ErrorDistribution
 import RokickiConstant.General.ErrorRate
 import RokickiConstant.General.EulerProduct

@@ -51,11 +51,15 @@ private theorem hasSum_sub_one_div_pow (hb : 2 ≤ b) :
   have h := (hasSum_geometric_of_lt_one (r := 1 / (b : ℝ)) (by positivity)
     ((div_lt_one hb0).mpr hb1)).mul_left (((b : ℝ) - 1) / b)
   have hb1' : (b : ℝ) - 1 ≠ 0 := by linarith
-  convert h using 1
-  · ext k
+  have hf : (fun k : ℕ ↦ ((b : ℝ) - 1) / b ^ (k + 1)) =
+      fun k ↦ ((b : ℝ) - 1) / b * (1 / (b : ℝ)) ^ k := by
+    funext k
     rw [one_div_pow, pow_succ]
     field_simp
-  · field_simp
+  have hv : ((b : ℝ) - 1) / b * (1 - 1 / (b : ℝ))⁻¹ = 1 := by
+    field_simp
+  rw [hf]
+  rwa [hv] at h
 
 /-- Each term `d n / b ^ (k + 1)` is at most the term `(b - 1) / b ^ (k + 1)` of the geometric
 series `hasSum_sub_one_div_pow`. -/

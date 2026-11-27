@@ -166,3 +166,12 @@ elab "#audit_research " id:ident : command => do
 #audit_research Real.ncard_setOf_primeBitCoordinate_mem_intermediateField_le
 #audit_research Real.ncard_setOf_primeBitCoordinate_mem_range_le
 #audit_research Real.transcendental_rokickiConstant_of_infinite
+
+#audit_research RokickiConstant.ErdosPrimeSeries.bitSection_eq_sum
+#audit_research RokickiConstant.ErdosPrimeSeries.bitSection_two
+#audit_research RokickiConstant.ErdosPrimeSeries.tendsto_bitSection
+#audit_research RokickiConstant.ErdosPrimeSeries.hasSum_weighted_primeBitCoordinate
+#audit_research RokickiConstant.ErdosPrimeSeries.primeSeries_eq_tsum_primeBitCoordinate
+#audit_research RokickiConstant.ErdosPrimeSeries.irrational_bitSection_two
+#audit_research RokickiConstant.ErdosPrimeSeries.irrational_bitSection
+#audit_research Real.linearIndependent_primeBitMonomial

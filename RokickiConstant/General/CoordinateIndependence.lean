@@ -31,6 +31,12 @@ positive bit indices, the number `ρ_S` whose `k`-th binary digit is `∏_{j ∈
 proof evaluates the weight at the residues `1 + ∑_{j ∈ S} 2 ^ j`, where the matrix of the bit
 products is the zeta matrix of the inclusion order on finite sets, which is unitriangular.
 
+## Main definitions
+
+* `RokickiConstant.primeBitProduct S k`: the product over `j ∈ S` of the bits of weight `2 ^ j`
+  of the `k`-th odd prime.
+* `Real.primeBitMonomial S`: the bit-product constant `ρ_S`, with `ρ_∅ = 1` and `ρ_{j} = ρⱼ`.
+
 ## Main statements
 
 * `RokickiConstant.ShiuHypothesis.linearIndependent_primeBitCoordinate`: under Shiu's theorem
@@ -46,6 +52,8 @@ products is the zeta matrix of the inclusion order on finite sets, which is unit
   `Real.ncard_setOf_primeBitCoordinate_mem_range_le`).
 * `Real.transcendental_rokickiConstant_of_infinite`: if infinitely many coordinates lie in
   `ℚ(ρ)`, then Rokicki's constant `ρ` is transcendental.
+* `RokickiConstant.ShiuHypothesis.eq_zero_of_sum_mul_primeBitMonomial_eq_zero`: under Shiu's
+  theorem modulo `2 ^ k`, the constants `ρ_S` with `S ⊆ {1, …, k - 1}` are linearly independent.
 * `Real.linearIndependent_primeBitMonomial`: under Shiu's theorem modulo every `2 ^ k`, the
   bit-product constants `ρ_S` over the finite sets `S` of positive bit indices are linearly
   independent over `ℚ`.
@@ -350,5 +358,138 @@ theorem transcendental_rokickiConstant_of_infinite (h : ∀ k, 2 ≤ k → ShiuH
     (hx : {j | primeBitCoordinate j ∈ ℚ⟮rokickiConstant⟯}.Infinite) :
     Transcendental ℚ rokickiConstant :=
   transcendental_of_infinite_setOf_primeBitCoordinate_mem_adjoin h hx
+
+end Real
+
+namespace RokickiConstant
+
+/-- The product over `j ∈ S` of the bits of weight `2 ^ j` of the `k`-th odd prime: `1` exactly
+when all these bits are `1`. -/
+noncomputable def primeBitProduct (S : Finset ℕ) (k : ℕ) : ℕ := ∏ j ∈ S, primeBit j k
+
+/-- Products of prime bits are binary digits. -/
+theorem primeBitProduct_le_one (S : Finset ℕ) (k : ℕ) : primeBitProduct S k ≤ 1 :=
+  prod_induction _ (· ≤ 1) (fun _ _ ha hb ↦ Nat.mul_le_mul ha hb) le_rfl
+    fun j _ ↦ primeBit_le_one j k
+
+end RokickiConstant
+
+namespace Real
+
+open RokickiConstant
+
+/-- The **bit-product constant** `ρ_S`: the number whose `k`-th binary digit is the product over
+`j ∈ S` of the bits of weight `2 ^ j` of the `k`-th odd prime. -/
+noncomputable def primeBitMonomial (S : Finset ℕ) : ℝ :=
+  ∑' k : ℕ, (primeBitProduct S k : ℝ) / 2 ^ (k + 1)
+
+/-- The empty product gives the all-ones digit string, `ρ_∅ = 1`. -/
+theorem primeBitMonomial_empty : primeBitMonomial ∅ = 1 := by
+  rw [← primeBitCoordinate_zero]
+  simp [primeBitMonomial, primeBitProduct, primeBitCoordinate, primeBit_zero]
+
+/-- A single bit position gives the prime-bit coordinate, `ρ_{j} = ρⱼ`. -/
+theorem primeBitMonomial_singleton (j : ℕ) : primeBitMonomial {j} = primeBitCoordinate j := by
+  simp [primeBitMonomial, primeBitProduct, primeBitCoordinate]
+
+/-- The last bit of an odd prime is `1`, so position `0` does not change a bit product. -/
+theorem primeBitMonomial_insert_zero (S : Finset ℕ) :
+    primeBitMonomial (insert 0 S) = primeBitMonomial S := by
+  by_cases h : 0 ∈ S
+  · rw [insert_eq_of_mem h]
+  · simp [primeBitMonomial, primeBitProduct, prod_insert h, primeBit_zero]
+
+end Real
+
+namespace RokickiConstant.ShiuHypothesis
+
+open Real
+
+/-- **Rational relations among the bit-product constants at level `2 ^ k`**, under Shiu's theorem
+modulo `2 ^ k`: a vanishing rational combination of the constants `ρ_S`, over sets `S` of positive
+bit positions below `k`, has all coefficients zero. -/
+theorem eq_zero_of_sum_mul_primeBitMonomial_eq_zero {k : ℕ} (h : ShiuHypothesis (2 ^ k))
+    {t : Finset (Finset ℕ)} (ht : ∀ S ∈ t, 0 ∉ S ∧ ∀ j ∈ S, j < k) {c : Finset ℕ → ℚ}
+    (hc : ∑ S ∈ t, (c S : ℝ) * primeBitMonomial S = 0) {S : Finset ℕ} (hS : S ∈ t) :
+    c S = 0 := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · have hempty (T : Finset ℕ) (hT : T ∈ t) : T = ∅ :=
+      eq_empty_iff_forall_notMem.2 fun j hj ↦ Nat.not_lt_zero j ((ht T hT).2 j hj)
+    rw [sum_eq_single_of_mem S hS fun T hT hTS ↦
+        absurd ((hempty T hT).trans (hempty S hS).symm) hTS,
+      hempty S hS, primeBitMonomial_empty, mul_one] at hc
+    rw [hempty S hS]
+    exact_mod_cast hc
+  set f : ℕ → ℚ := fun x ↦ ∑ T ∈ t, c T * (∏ j ∈ T, x / 2 ^ j % 2 : ℕ)
+  have hf (n : ℕ) : f (n % 2 ^ k) = f n :=
+    sum_congr rfl fun T hT ↦ by
+      rw [prod_congr rfl fun j hj ↦ Nat.mod_two_pow_div_two_pow_mod_two ((ht T hT).2 j hj) n]
+  have hsummable (T : Finset ℕ) :
+      Summable fun n : ℕ ↦ (primeBitProduct T n : ℝ) / 2 ^ (n + 1) := by
+    simpa using summable_div_pow_of_abs_le (b := 2) (B := 1) le_rfl fun n ↦ by
+      rw [abs_of_nonneg (Nat.cast_nonneg _)]
+      exact_mod_cast primeBitProduct_le_one T n
+  have h0 : ∑' n : ℕ, (f (oddPrime n) : ℝ) / 2 ^ (n + 1) = 0 := by
+    have hterm (n : ℕ) : (f (oddPrime n) : ℝ) / 2 ^ (n + 1) =
+        ∑ T ∈ t, (c T : ℝ) * ((primeBitProduct T n : ℝ) / 2 ^ (n + 1)) := by
+      simp only [f, primeBitProduct, primeBit, Rat.cast_sum, Rat.cast_mul, Rat.cast_natCast,
+        sum_div, mul_div]
+    rw [tsum_congr hterm, Summable.tsum_finsetSum fun T _ ↦ (hsummable T).mul_left _]
+    simpa only [tsum_mul_left, primeBitMonomial] using hc
+  have hodd (R : Finset ℕ) : Odd (∑ i ∈ insert 0 R, 2 ^ i) := by
+    have := Nat.sum_two_pow_div_two_pow_mod_two (insert 0 R) 0
+    rw [pow_zero, Nat.div_one] at this
+    simpa [Nat.odd_iff] using this
+  have hzero (R : Finset ℕ) : ∑ T ∈ t, c T * (if T ⊆ insert 0 R then 1 else 0) = 0 := by
+    refine Eq.trans (sum_congr rfl fun T _ ↦ ?_)
+      (h.eq_zero_of_tsum_oddPrime_eq_zero hk hf h0 (hodd R))
+    simp only [Nat.sum_two_pow_div_two_pow_mod_two, prod_boole, Nat.cast_ite, Nat.cast_one,
+      Nat.cast_zero, subset_iff]
+  suffices H : ∀ n, ∀ S ∈ t, #S = n → c S = 0 from H _ S hS rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro S hS hn
+    have := hzero S
+    rw [sum_eq_single_of_mem S hS fun T hT hTS ↦ ?_] at this
+    · simpa [subset_insert] using this
+    · split_ifs with hsub
+      · have hTS' : T ⊂ S := by
+          refine Finset.ssubset_iff_subset_ne.2 ⟨fun j hj ↦ ?_, hTS⟩
+          rcases mem_insert.1 (hsub hj) with rfl | hj'
+          · exact absurd hj (ht T hT).1
+          · exact hj'
+        rw [ih _ (hn ▸ card_lt_card hTS') T hT rfl, zero_mul]
+      · rw [mul_zero]
+
+end RokickiConstant.ShiuHypothesis
+
+namespace Real
+
+open RokickiConstant
+
+/-- **Linear independence of the bit-product constants**, under Shiu's theorem modulo every
+`2 ^ k`: the constants `ρ_S`, over the finite sets `S` of positive bit positions, are linearly
+independent over `ℚ`. The constant `ρ_∅ = 1` and the coordinates `ρ_{j} = ρⱼ` are among them. -/
+theorem linearIndependent_primeBitMonomial (h : ∀ k, 2 ≤ k → ShiuHypothesis (2 ^ k)) :
+    LinearIndependent ℚ fun S : {S : Finset ℕ // 0 ∉ S} ↦ primeBitMonomial S := by
+  rw [linearIndependent_iff']
+  intro s g hg i hi
+  set k := (s.sup fun T ↦ T.1.sup id) + 2
+  have hs (T : {S : Finset ℕ // 0 ∉ S}) (hT : T ∈ s) (j : ℕ) (hj : j ∈ T.1) : j < k := by
+    have h₁ := le_sup (f := id) hj
+    have h₂ := le_sup (f := fun T : {S : Finset ℕ // 0 ∉ S} ↦ T.1.sup id) hT
+    simp only [id] at h₁ h₂
+    omega
+  set c : Finset ℕ → ℚ := fun S ↦ if hS : 0 ∉ S then g ⟨S, hS⟩ else 0
+  have := (h k (by omega)).eq_zero_of_sum_mul_primeBitMonomial_eq_zero
+    (t := s.map (Function.Embedding.subtype _)) (c := c) ?_ ?_ (mem_map_of_mem _ hi)
+  · simpa [c, i.2] using this
+  · intro S hS
+    obtain ⟨T, hT, rfl⟩ := mem_map.1 hS
+    exact ⟨T.2, hs T hT⟩
+  · rw [sum_map]
+    refine (sum_congr rfl fun T _ ↦ ?_).trans hg
+    simp [c, T.2, Rat.smul_def]
 
 end Real
