@@ -3,7 +3,8 @@
 
 Run python3 -B research/check-gap-tails.py for the million cutoff. Add --full
 for all published cutoffs. Indices start at zero and p[0] = 2. Endpoints and
-threshold comparisons use integer arithmetic throughout.
+threshold comparisons use integer arithmetic throughout. Add --orbit to check
+that all fractional parts in each selected range are distinct.
 
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
@@ -54,7 +55,40 @@ def independent_excess(prime):
     return lower, lower + gap_tail_bound(last), denominator
 
 
-def verify(cutoff):
+def distance_lower(lo, hi, scale):
+    """Lower bound on the distance of [lo, hi] to the nearest multiple of scale."""
+    if lo // scale != hi // scale:
+        return 0
+    return min(lo % scale, scale - hi % scale)
+
+
+def sorted_orbit_clearance(primes, count):
+    """Separate every pair by sorting binary windows of a single finite prime sum."""
+    bits = 64
+    grid = 1 << bits
+    m = len(primes)
+    # At each i < count the omitted prime tail contributes less than one grid unit.
+    if grid * gap_tail_bound(m) >= 1 << (m - (count - 1)):
+        raise ArithmeticError("insufficient extra primes for binary windows")
+    carry = window = 0
+    windows = []
+    for i in reversed(range(m)):
+        carry, bit = divmod(carry + primes[i], 2)
+        window = (window >> 1) | (bit << (bits - 1))
+        if i < count:
+            windows.append(window)
+    windows.sort()
+    # The finite value is less than one grid unit above its window, and its
+    # positive omitted tail is also less than one. Intervals can wrap around 1.
+    minimum = windows[0] + grid - windows[-1]
+    for i in range(1, count):
+        minimum = min(minimum, windows[i] - windows[i - 1])
+    if minimum <= 2:
+        raise ArithmeticError("sorted windows do not separate every fractional part")
+    return minimum - 2, grid
+
+
+def verify(cutoff, orbit=False):
     stream = primes_from(2)
     primes = array('Q')
     for p in stream:
@@ -69,12 +103,23 @@ def verify(cutoff):
     thresholds = tuple(target + (SCALE >> power) for power in POWERS)
     counts = [0] * len(thresholds)
     best = second = None
+    endpoint = None
+    clearance = SCALE
     for i in reversed(range(index)):
         gap = primes[i + 1] - primes[i]
         lo = (gap * SCALE + lo) // 2
         hi = (gap * SCALE + hi + 1) // 2
         if i >= count:
             continue
+        if orbit:
+            if endpoint is None:
+                endpoint = (lo, hi)
+            else:
+                # An earlier collision would propagate to a collision with this endpoint.
+                distance = distance_lower(lo - endpoint[1], hi - endpoint[0], SCALE)
+                if distance == 0:
+                    raise ArithmeticError(f"unresolved orbit collision with endpoint at {i}")
+                clearance = min(clearance, distance)
         if lo <= target <= hi:
             raise ArithmeticError(f"unresolved comparison to 6 at {i}")
         if hi < target:
@@ -102,11 +147,21 @@ def verify(cutoff):
     if result != EXPECTED[cutoff]:
         raise ArithmeticError(f"expected {EXPECTED[cutoff]}, obtained {result}")
     print(cutoff, *result, flush=True)
+    if orbit:
+        pair_lower, pair_grid = sorted_orbit_clearance(primes, count)
+        print(f"orbit {cutoff}: {count} distinct; endpoint clearance >= {clearance}/{SCALE}",
+              flush=True)
+        print(f"all pairs {cutoff}: circular separation > {pair_lower}/{pair_grid}", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--full", action="store_true", help="verify all five cutoffs through 10^8")
+    cutoffs = parser.add_mutually_exclusive_group()
+    cutoffs.add_argument("--full", action="store_true", help="verify all five cutoffs through 10^8")
+    cutoffs.add_argument("--cutoff", type=int, choices=EXPECTED, default=10 ** 6,
+                         help="verify one published cutoff (default: 1000000)")
+    parser.add_argument("--orbit", action="store_true",
+                        help="also certify pairwise distinct fractional parts")
     args = parser.parse_args()
-    for cutoff in EXPECTED if args.full else (10 ** 6,):
-        verify(cutoff)
+    for cutoff in EXPECTED if args.full else (args.cutoff,):
+        verify(cutoff, args.orbit)

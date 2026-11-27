@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, Claude (Anthropic)
+Authors: Eric Vergo, Claude (Anthropic), OpenAI Codex
 -/
 import RokickiConstant.General.ErdosPrimeSeries
 
@@ -102,6 +102,31 @@ theorem fract_primeTail (N : ℕ) : Int.fract (primeTail N) = Int.fract (2 ^ N *
 theorem fract_gapTail (N : ℕ) : Int.fract (gapTail N) = Int.fract (primeTail N) := by
   rw [gapTail_eq, Int.fract_sub_natCast]
 
+/-- For a deterministic sequence, a collision in a finite prefix propagates to its last entry. -/
+theorem terminal_ne_iff_pairwise_ne {α : Type*} (s : ℕ → α) (N : ℕ)
+    (hs : ∀ i j, s i = s j → s (i + 1) = s (j + 1)) :
+    (∀ i < N, s i ≠ s N) ↔ ∀ i j, i < j → j ≤ N → s i ≠ s j := by
+  refine ⟨?_, fun h i hi ↦ h i N hi le_rfl⟩
+  intro h i j hij hj he
+  have shift (k : ℕ) : s (i + k) = s (j + k) := by
+    induction k with
+    | zero => simpa using he
+    | succ k ih => exact hs _ _ ih
+  exact h (i + (N - j)) (by omega) (by simpa [Nat.add_sub_of_le hj] using shift (N - j))
+
+/-- Checking the last gap tail against its predecessors certifies the whole finite sample. -/
+theorem fract_gapTail_terminal_iff (N : ℕ) :
+    (∀ i < N, Int.fract (gapTail i) ≠ Int.fract (gapTail N)) ↔
+      ∀ i j, i < j → j ≤ N → Int.fract (gapTail i) ≠ Int.fract (gapTail j) := by
+  apply terminal_ne_iff_pairwise_ne
+  intro i j h
+  simp only [fract_gapTail, fract_primeTail, Int.fract_eq_fract] at h ⊢
+  obtain ⟨z, hz⟩ := h
+  refine ⟨2 * z, ?_⟩
+  push_cast
+  simp only [pow_succ]
+  linarith only [hz]
+
 /-- A real number is irrational exactly when its orbit under doubling modulo one is infinite. -/
 theorem irrational_iff_infinite_range_fract (x : ℝ) :
     Irrational x ↔ (Set.range fun N : ℕ ↦ Int.fract (2 ^ N * x)).Infinite := by
@@ -201,8 +226,8 @@ theorem irrational_primeSeries_of_gapTail_above (k : ℤ)
 
 /-- If the gap tails exceed six by arbitrarily small positive amounts, then the prime series is
 irrational. -/
-theorem irrational_primeSeries_of_gapTail_six (h : ∀ ε > 0, ∃ N, 6 < gapTail N ∧ gapTail N < 6 + ε) :
-    Irrational primeSeries :=
+theorem irrational_primeSeries_of_gapTail_six
+    (h : ∀ ε > 0, ∃ N, 6 < gapTail N ∧ gapTail N < 6 + ε) : Irrational primeSeries :=
   irrational_primeSeries_of_gapTail_above 6 (by exact_mod_cast h)
 
 end RokickiConstant.ErdosTailOrbit

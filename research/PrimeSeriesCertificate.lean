@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant.General.ErdosResidueCountermodel
+import RokickiConstant.General.ErdosTailOrbit
 
 /-! # A finite denominator certificate for the prime series
 
@@ -109,6 +110,46 @@ theorem primeSeries_mem_Ioo_three_four : primeSeries ∈ Set.Ioo (3 : ℝ) 4 := 
   obtain ⟨hl, hu⟩ := primeSeries_mem_Ioc
   constructor <;> norm_num at hl hu ⊢ <;> linarith
 
+private theorem terminal_interval_check (i : Fin 71) :
+    let c := 2 ^ 71 - 2 ^ (i : ℕ)
+    let b := c * 9316329258278604653134747666625 / 2 ^ 101
+    b * 2 ^ 101 ≤ c * 9316329258278604653134747666625 ∧
+      c * 9316329258278604653134747843057 < (b + 1) * 2 ^ 101 := by
+  revert i
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+/-- The first 72 gap tails of the actual prime series have pairwise distinct fractional parts. -/
+theorem fract_gapTail_ne_of_le_seventy_one :
+    ∀ i j, i < j → j ≤ 71 →
+      Int.fract (ErdosTailOrbit.gapTail i) ≠ Int.fract (ErdosTailOrbit.gapTail j) := by
+  apply (ErdosTailOrbit.fract_gapTail_terminal_iff 71).mp
+  intro i hi he
+  rw [ErdosTailOrbit.fract_gapTail, ErdosTailOrbit.fract_gapTail,
+    ErdosTailOrbit.fract_primeTail, ErdosTailOrbit.fract_primeTail] at he
+  obtain ⟨z, hz⟩ := Int.fract_eq_fract.mp he.symm
+  let c := 2 ^ 71 - 2 ^ i
+  let b := c * 9316329258278604653134747666625 / 2 ^ 101
+  have hp : 2 ^ i < 2 ^ 71 := Nat.pow_lt_pow_right (by decide : 1 < 2) hi
+  have hc : 0 < (c : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hp
+  have heq : (c : ℝ) * primeSeries = z := by
+    change ((2 ^ 71 - 2 ^ i : ℕ) : ℝ) * primeSeries = z
+    rw [Nat.cast_sub hp.le]
+    push_cast
+    linarith only [hz]
+  obtain ⟨h₁, h₂⟩ := terminal_interval_check ⟨i, hi⟩
+  have hb₁ : (b : ℝ) * 2 ^ 101 ≤ c * 9316329258278604653134747666625 := by exact_mod_cast h₁
+  have hb₂ : (c : ℝ) * 9316329258278604653134747843057 < (b + 1) * 2 ^ 101 := by exact_mod_cast h₂
+  obtain ⟨hlo, hhi⟩ := primeSeries_mem_Ioc
+  have hl := mul_lt_mul_of_pos_left hlo hc
+  have hu := mul_le_mul_of_nonneg_left hhi hc.le
+  rw [heq] at hl hu
+  have hz₁ : (b : ℝ) < z := by linarith only [hl, hb₁]
+  have hz₂ : (z : ℝ) < b + 1 := by linarith only [hu, hb₂]
+  have : (b : ℤ) < z := by exact_mod_cast hz₁
+  have : z < (b : ℤ) + 1 := by exact_mod_cast hz₂
+  omega
+
 set_option maxRecDepth 8192 in
 /-- The first 30 binary digits used by the explicit sum-four construction. -/
 theorem floor_residue_correction_prefix :
@@ -175,6 +216,7 @@ end RokickiConstant.ErdosPrimeSeries
 #print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_mem_Ioc
 #print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_mem_Ioo_three_four
 #print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_denominator_ge
+#print axioms RokickiConstant.ErdosPrimeSeries.fract_gapTail_ne_of_le_seventy_one
 
 #print axioms RokickiConstant.ErdosPrimeSeries.floor_residue_correction_prefix
 

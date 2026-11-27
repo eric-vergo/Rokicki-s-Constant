@@ -233,3 +233,8 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.ErdosTailOrbit.irrational_primeSeries_of_gapTail_below
 #audit_research RokickiConstant.ErdosTailOrbit.irrational_primeSeries_of_gapTail_above
 #audit_research RokickiConstant.ErdosTailOrbit.irrational_primeSeries_of_gapTail_six
+#audit_research RokickiConstant.ErdosTailOrbit.fract_gapTail_terminal_iff
+#audit_research RokickiConstant.ErdosMultiscale.exists_hasSum_indicator
+#audit_research RokickiConstant.ErdosMultiscale.exists_dilute
+#audit_research RokickiConstant.ErdosMultiscale.slot_add_one_le_totient
+#audit_research RokickiConstant.ErdosMultiscale.exists_interval
