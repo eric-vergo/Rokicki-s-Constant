@@ -40,7 +40,7 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    `p(n)/n → ∞`*; so any irrational with `p(n) = O(n)` is transcendental.
    For `ρ`: to *use* the criterion one would have to prove `p(n) = O(n)`, a strong structural
    statement about consecutive primes that contradicts the Hardy–Littlewood heuristics
-   (`p(n) = 2^n` is expected) and is consistent with nothing that is known. The primality indicator on all integers and the residue sequence indexed by successive primes are different sequences. Automaticity of the latter remains undecided in this project.
+   (`p(n) = 2^n` is expected) and is consistent with nothing that is known. The digits indexed by successive odd primes are nonautomatic in every integer base, by the run argument below. Nonautomaticity alone gives no upper bound on block complexity.
 
 2. **Stammering sequences** (Adamczewski–Bugeaud–Luca 2004, Adamczewski–Bugeaud 2007). If
    there are `w > 1` and prefixes of the digit sequence of the form `U_n V_n^w` with
@@ -55,13 +55,7 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    estimate of §4 they are at most `x^{7/12+ε}`. For general `P` nothing is proved, and no estimate for a fixed word alone controls periods growing with the prefix length.
    The criterion cannot be applied. For each family of proposed repetitions, one must check both the prefix position and the condition that the periods grow without bound.
 
-3. **Mahler's method** (transcendence of `f(α)` for `f` satisfying `f(z^d) = R(z, f(z))`, e.g.
-   `Σ z^{2^n}`). Needs a functional equation for the generating function
-   `F(z) = Σ_{k≥2} b_k z^{k-1}`, with `ρ = F(1/2)`. None is known. Every known example of a
-   Mahler function with coefficients in a finite set comes from a highly structured coefficient
-   sequence (`d`-automatic or `d`-regular in the sense of Allouche–Shallit). Nobody expects that
-   kind of structure from the prime residues. Whether a Mahler equation *forces* automaticity in
-   general is not settled in these notes.
+3. **Linear Mahler equations.** A paper deduction from the prime number theorem in progressions, Shiu’s theorem and two results on automatic sequences rules out every nontrivial homogeneous linear Mahler equation in characteristic zero for this F. The argument below also covers a polynomial right-hand side. The arithmetic nature of F(1/2) remains open.
    What *is* true is that `F` has the unit circle as a natural boundary (Pólya–Carlson: a
    power series with integer coefficients and radius `1` is rational or has a natural boundary;
    Szegő: the same for finitely many distinct coefficients; `F` is not rational since `(b_k)` is
@@ -103,7 +97,19 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
 
 1. **Rational approximations.** A sufficient condition is a fixed η > 0 and infinitely many coprime pairs (p,q) with unbounded q and |ρ − p/q| < q^(−2−η), by Roth's theorem and the proved irrationality of ρ. For every ε > 0 our stronger dyadic-grid theorem gives |ρ − a/2^N| > 2^(−(1+ε)N) eventually, uniformly in a. It leaves nondyadic denominators available. A next test is to extend the exact continued-fraction prefix and tabulate convergents satisfying q_(k+1) > q_k^(1+η) for a fixed η. Every observed exception is finite evidence.
 2. **Block complexity and repeated prefixes.** Adamczewski and Bugeaud proved that for every algebraic irrational in an integer base, p(L)/L tends to infinity. Thus a bounded subsequence of that ratio, together with irrationality, would suffice. Lean proves p(L) ≥ L+1 for these actual digits. That lower bound supplies no upper bound. A different sufficient input is an infinite family of stammering prefixes with uniformly bounded preperiod-to-period ratio and exponent bounded away from one. Test new record repeats against both constraints. [Adamczewski and Bugeaud, Theorems 1 and 4](https://annals.math.princeton.edu/2007/165-2/p04)
-3. **Functional equations.** As formal power series, F cannot equal P(z) + G(z^d) for any polynomial P, integer d ≥ 2 and power series G. Beyond the degree of P, nonzero coefficients in such a representation would have to occur at multiples of d. The one-sided prime-race oscillation gives infinitely many pairs of consecutive ones, which forbids that support. This excludes in particular the scalar relation F(z) = P(z) + cF(z^d). For A(z)F(z) + B(z)F(z²) = C(z), Lean proves A = B = C = 0 whenever all three degrees are at most eight, over any characteristic-zero field. The first 26 prime digits give an exact matrix certificate. The next test is degree nine, or a relation involving F(z⁴). [Coefficient certificate](../RokickiConstant/General/MahlerTest.lean) A successful finite fit would still require a proof at every index and a specialization theorem regular at z = 1/2. [Lean proof](../RokickiConstant/General/Dilation.lean)
+3. **Functional equations.** A degree-independent obstruction for linear Mahler equations follows on paper from nonautomaticity. The project also has a kernel-checked finite certificate for first-order equations of degree at most eight and a separate checked exclusion of F(z) = P(z) + G(zᵈ). The next formal target is the finite-state argument below. [Coefficient certificate](../RokickiConstant/General/MahlerTest.lean) · [Dilation theorem](../RokickiConstant/General/Dilation.lean)
+
+### A run obstruction to automaticity and Mahler equations
+
+Write a₀ = 0 and aₙ = dₙ for n ≥ 1, so aₙ is exactly the coefficient of zⁿ in F. Fix an integer k ≥ 2. A sequence is k-automatic if a finite automaton can output its nth term by reading the base-k expansion of n. The following deductions use published theorems on paper. The general finite-state and Mahler implications have no kernel check in this branch yet.
+
+1. Shiu gives arbitrarily long runs of primes congruent to 1 modulo 4, hence arbitrarily long zero runs for a. The digit-density theorem gives A(N) = N/2 + o(N), where A(N) counts ones at indices below N. Thus for every fixed c > 0, A(⌊(1+c)N⌋) − A(N) = cN/2 + o(N), which is positive for all sufficiently large N. No interval [N,(1+c)N] can then contain only zeros. [Shiu](https://doi.org/10.1112/S0024610799007863) · [Lean density theorem](../RokickiConstantPNT/DigitDensity.lean)
+2. Schlage-Puchta’s Theorem 3 says that an automatic sequence with arbitrarily long runs of a specified letter has runs of that letter covering [N,(1+c)N] for infinitely many N and some fixed c > 0. Applying it to the letter zero contradicts step 1. This works for every k and applies also with the first odd prime indexed by zero. [Schlage-Puchta, Theorem 3](https://cs.uwaterloo.ca/journals/JIS/VOL6/Puchta/puchta70.pdf)
+3. Over any field of characteristic zero the coefficients of F form a two-element set. If F were k-Mahler, its coefficient sequence would therefore be k-automatic by Adamczewski, Bell and Smertnig. Relabeling the two outputs by the bits 0 and 1 would give the automaton excluded in step 2. Thus F satisfies no linear k-Mahler equation, for any integer k ≥ 2 or any finite order. [Adamczewski–Bell–Smertnig, Theorem 11.1](https://adamczewski.perso.math.cnrs.fr/Height_Gap_Theorem.pdf)
+
+For a polynomial right-hand side, suppose L(z) = Σⱼ Pⱼ(z)F(z^(kʲ)) = C(z) with C nonzero and at least one Pⱼ nonzero. Then C(zᵏ)L(z) − C(z)L(zᵏ) = 0. At the smallest occupied index the coefficient is C(zᵏ)Pⱼ(z), which is nonzero. If the smallest index j is positive, separate each coefficient polynomial into residue classes of exponents modulo kʲ. In at least one component the lowest coefficient survives. Replacing z^(kʲ) by a new variable yields a homogeneous Mahler equation with nonzero coefficient of F itself. This also handles homogeneous relations originally indexed from j > 0. Polynomial degrees are unrestricted.
+
+A related formalization target arises in positive characteristic. For each prime p the two coefficients are still distinct in the field with p elements. Christol’s theorem would turn the same nonautomaticity obstruction into transcendence of the reduced formal series over the rational function field. This is a statement about a formal series over a finite field. The question about the real number ρ requires a separate argument. [Schlage-Puchta, statement of Christol’s theorem](https://cs.uwaterloo.ca/journals/JIS/VOL6/Puchta/puchta70.pdf)
 
 ## 3. Formal comparison with the closest solved cases
 
