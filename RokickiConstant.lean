@@ -7,7 +7,9 @@ import RokickiConstant.General.Beatty
 import RokickiConstant.General.BitCoordinates
 import RokickiConstant.General.Automatic
 import RokickiConstant.General.BlockComplexity
+import RokickiConstant.General.CharacterSeries
 import RokickiConstant.General.CharacterSums
+import RokickiConstant.General.CharacterValues
 import RokickiConstant.General.ClassSeries
 import RokickiConstant.General.DecimalCertification
 import RokickiConstant.General.CharacterBias
