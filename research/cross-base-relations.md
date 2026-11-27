@@ -74,7 +74,7 @@ For a fixed B ≠ 0, this excludes every sufficiently large prime length in the 
 
 The Lean proof for m = 341 avoids limits. Align a run so that i+v = 2l and l+v = 2h, that is, so that four divides i+3v. Then e = a−341Yₗ lies in a small interval (0,ε). Since 4⁵ = 3·341+1 and every sparse tail lies in [0,1/3], the next five sparse digits read 3a in base four and a−341Yₗ₊₅ = 4⁵e. Hence K successive blocks repeat a single 0/1 word. Its binary reading c satisfies 0 < c < 31 and |31Xₗ−c| ≤ 31·2⁻⁵ᴷ. At the second scale 10571Yₕ lies within |B|·31·2⁻⁵ᴷ of an integer H ≡ Bc modulo 31, on either side. Once this error is below 1/(3·4⁹), the first ten lifted residues of H are integers in [0,10571/3], and the lifted grid certificate gives 31 dividing H and hence B. The intercept follows from the explicit prefix identity at the same aligned run, without a further subsequence.
 
-A separate paper argument using all preceding scales treats every dyadic slope and rational offset simultaneously. Its new ingredient is a uniform period bound for the predecessors of a constant run. [Irrationality argument and its outstanding check](cross-base-irrationality.md)
+The independently replayed signed-dyadic theorem treats every nonzero dyadic slope and rational offset. It uses a uniform period bound for predecessors of a constant run and the positive digit mean. [Irrationality proof and verification](cross-base-irrationality.md)
 
 ## A complexity test for rational independence
 
