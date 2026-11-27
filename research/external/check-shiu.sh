@@ -133,6 +133,8 @@ research/CrossBaseSignedDyadic.lean
 research/CrossBaseCoprimeTargets.lean
 research/CrossBaseCoprimeGrid.lean
 research/CrossBaseFifteenths.lean
+research/CrossBaseFifteenthsWord.lean
+research/CrossBasePrimeWord.lean
 RokickiConstant/General/GeneratingSeries.lean
 "
 
@@ -189,7 +191,7 @@ audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDig
   audit_adapter ReplacementSectionThresholds 2 && audit_adapter PrescribedSections 1 &&
   audit_adapter CrossBaseRelations 5 && audit_adapter CrossBaseRunGrowth 2 &&
   audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseIrrationality 12 &&
-  audit_adapter CrossBaseCoprimeGrid 5 || exit 1
+  audit_adapter CrossBaseCoprimeGrid 6 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

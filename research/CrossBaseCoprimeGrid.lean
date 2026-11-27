@@ -23,7 +23,8 @@ theorem congr_of_coprime_mul {M q : ℕ} (hcop : q.Coprime M) {x y : ℝ}
   push_cast
   linear_combination (u : ℝ) * hz + (v : ℝ) * (hm - hn) - (x - y) * hb
 
-private theorem weighted_tail_eq {d : ℕ → ℕ} {k q : ℕ} {r : ℚ} {s : ℤ}
+/-- Shift a signed relation to the aligned binary and sparse tails modulo integers. -/
+theorem weighted_tail_eq {d : ℕ → ℕ} {k q : ℕ} {r : ℚ} {s : ℤ}
     (hd : ∀ j, d j ≤ 1) (hk : 2 ≤ 2 ^ k)
     (hr : (q : ℝ) * binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0) (n : ℕ) :
     IntCongr (q * binaryTail d (k * n)) (2 ^ (k * n) * r + s * expansionTail (2 ^ k) d n) := by

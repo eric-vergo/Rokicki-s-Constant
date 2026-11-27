@@ -104,6 +104,10 @@ Consider the sum phase c=1/15 at an even predecessor index n. All three targets 
 
 No cycle through zero follows from this graph. Its forward images at the sum's even phase, starting from the all-zero word, are exactly 1/45, 16/45 and 31/45, all outside the compressed grid. The local prime-run theorem can exclude a forced macroscopic block with a fixed forbidden word; the finite graph does not place the forward trajectory in such a family. [Exact edges, zero images and periodic example](CrossBaseFifteenths.lean)
 
+### A finite prime certificate at denominator fifteen
+
+For either signed relation let j be the start of the prime word 0010010. An occurrence forces the dyadic exponent t in A/(15·2ᵗ) to exceed j. One of the overlapping copies of 0010 starts at an even index i, either j or j+3. Its binary tail Xᵢ is between 1/8 and 3/16. If i ≥ t, clearing the dyadic denominator leaves the signed phase 1/15 or 4/15, and the sparse tail lies in [0,1/3]. The resulting signed adjustment puts 3Xᵢ strictly between two integers while the aligned relation requires it to be an integer after adjustment. At zero-based odd-prime index 134 the seven primes are 769, 773, 787, 797, 809, 811 and 821. Thus both original combinations exclude every A/(15·2ᵗ) with t ≤ 134. Recurrence of this particular word would exclude the entire family for both signs. It remains an open prime-pattern input. For the unique word at 43/30 the same calculation with t = 1 excludes every positive start, certifying non-normality. The proofs and the finite certificate are in `CrossBaseFifteenthsWord.lean` and `CrossBasePrimeWord.lean`. The actual-prime adapter is `External.three_mul_add_sub_digitSeries_fourth_ne_small_fifteenths`.
+
 ### What the escaping branches imply
 
 Write a periodic source in an even number P of binary digits and let J = 4ᴾ − 1. The three lifts of its signed sparse image have numerators N + jJ modulo 3J, with j = 0, 1, 2. Multiplying by 4ᴾ = 1 + J sends the label j to j + N modulo 3 because 3 divides J. Whenever 3 does not divide N, the three lifts are rotations through 2P binary places. This gives a period of 6P for a lifted word. Minimality of that period requires a separate argument. The exact integer congruence and the counts at the thresholds 1/3, 1/2 and 2/3 are in `CrossBaseFifteenthsRotation.lean`.
@@ -142,7 +146,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
-    CrossBaseFifteenths CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
+    CrossBaseFifteenths CrossBaseFifteenthsWord CrossBasePrimeWord CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
     CrossBaseSubsumPeriod CrossBaseSubsumExample; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1

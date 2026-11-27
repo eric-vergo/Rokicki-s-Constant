@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import research.CrossBaseFifteenths
+import research.CrossBasePrimeWord
 import research.external.CrossBaseRelations
 import RokickiConstant.General.GeneratingSeries
 
@@ -118,6 +118,40 @@ theorem three_mul_add_sub_digitSeries_fourth_fifteenths_numerator (t : ℕ) (A :
     have hh := lift 1 (.inl rfl) (by push_cast; linarith)
     simpa [mul_comm] using hh
 
+/-- An occurrence of 0010010 at any odd-prime digit index excludes both signs
+at every fifteenths denominator with dyadic exponent at most that index. -/
+theorem three_mul_add_sub_digitSeries_fourth_ne_of_word {j t : ℕ}
+    (hj : CrossBase.has0010010 Real.rokickiDigit j) (ht : t ≤ j) (A : ℤ) :
+    3 * Real.rokickiConstant + (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) ∧
+    3 * Real.rokickiConstant - (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) := by
+  rw [← show ((4 : ℕ) : ℂ) = 4 by norm_num, digitSeries_inv_natCast, Complex.ofReal_re]
+  have exclude (s : ℤ) (hs : s = 1 ∨ s = -1)
+      (h : 3 * Real.rokickiConstant = A / (2 ^ t * 15) + s * Real.rokickiConstantBase 4) :
+      False := by
+    have h' : 3 * binaryTail Real.rokickiDigit 0 =
+        A / (2 ^ t * 15) + s * expansionTail 4 Real.rokickiDigit 0 := by
+      simpa only [binaryTail_zero, expansionTail_zero, Real.rokickiConstant,
+        Real.rokickiConstantBase] using h
+    have hc := CrossBase.fifteenths_numerator Real.rokickiDigit_le_one
+      ((consecutivePrimesRuns_four (.inl rfl)).exists_forall_lt_rokickiDigit_eq
+        fun _ ↦ Real.rokickiDigit_eq_zero_iff)
+      ((consecutivePrimesRuns_four (.inr rfl)).exists_forall_lt_rokickiDigit_eq
+        fun _ ↦ Real.rokickiDigit_eq_one_iff)
+      (q := 3) (t := t) (by decide) hs (by simpa using h')
+    exact (Nat.not_lt_of_ge ht) (CrossBase.lt_of_fifteenths_double_word
+      Real.rokickiDigit_le_one hs h' hc hj)
+  constructor
+  · intro hh
+    exact exclude (-1) (.inr rfl) (by push_cast; linarith)
+  · intro hh
+    exact exclude 1 (.inl rfl) (by push_cast; linarith)
+
+/-- The explicitly verified prime block excludes the entire grid through exponent 134. -/
+theorem three_mul_add_sub_digitSeries_fourth_ne_small_fifteenths {t : ℕ} (ht : t ≤ 134) (A : ℤ) :
+    3 * Real.rokickiConstant + (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) ∧
+    3 * Real.rokickiConstant - (digitSeries (4 : ℂ)⁻¹).re ≠ A / (2 ^ t * 15) :=
+  three_mul_add_sub_digitSeries_fourth_ne_of_word CrossBase.rokickiDigit_has0010010 ht A
+
 end RokickiConstant.External
 
 #print axioms RokickiConstant.External.crossBase_coprimeGridObstruction
@@ -127,3 +161,5 @@ end RokickiConstant.External
 #print axioms RokickiConstant.External.three_mul_add_sub_digitSeries_fourth_ne_fifths
 
 #print axioms RokickiConstant.External.three_mul_add_sub_digitSeries_fourth_fifteenths_numerator
+
+#print axioms RokickiConstant.External.three_mul_add_sub_digitSeries_fourth_ne_small_fifteenths
