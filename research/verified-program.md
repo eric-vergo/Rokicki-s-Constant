@@ -183,3 +183,15 @@ Over any field K, the class-indicator formal series satisfy a stronger linear in
 The normalized errors have further accumulation points accessible from Shiu alone. Take arbitrarily late zero runs of length j preceded by a one. The binary tail beginning at that one lies between 1/2 and 1/2 + 2⁻⁽ʲ⁺¹⁾, so 1/2 is a subsequential limit. Going back k−1 digits and choosing a fixed preceding word along a subsequence gives a limit a/2ᵏ for some odd 0 < a < 2ᵏ, for every k ≥ 1. This forces infinitely many distinct interior limits. Determining which numerators occur at a given level is a finer question about the words bordering long runs. [Run-boundary input](../RokickiConstant/General/PrimeWords.lean)
 
 The odd-period hypothesis in the digit-density theorem has a sharp converse on paper. For each odd q with even order of 2, a balanced rational orbit admits sparse digit changes giving a Liouville number of digit density 1/2, exceptionally close to grids of denominator q·2ᴺ. The counterexamples describe the limitation of this input. [Construction and formal targets](transcendence.md#which-denominator-grids-can-digit-density-alone-control)
+
+### A noninteger base with a contracting conjugate
+
+A candidate extension of the base classification replaces the integer base by a real Pisot number β. This means β is an algebraic integer greater than one and every other conjugate has magnitude less than one. The target is that a finite weight function with values in K = ℚ(β) gives a prime-residue sum in K exactly when it is constant. This includes base φ = (1+√5)/2, where the claim for the original digits is F(1/φ) ∉ ℚ(√5). This is a deduction on paper awaiting independent review and Lean verification.
+
+For the argument, subtract the smallest weight from every weight. This shifts the sum by an element of K. Suppose the resulting sum x belongs to K. Choose a positive integer D such that Dx and all the scaled weights Dw are algebraic integers. The normalized tail after N digits is
+
+    T_N = βᴺ Dx − ∑ₙ₌₁ᴺ Dwₙ βᴺ⁻ⁿ.
+
+Each T_N is an algebraic integer in K. For any nonidentity embedding σ of K, the magnitude of σ(T_N) is at most |σ(Dx)| + max_w |σ(Dw)|/(1−|σ(β)|). This follows from the displayed finite sum. If T_N is nonzero, its field norm is a nonzero integer. Taking the product of the bounds over the other embeddings therefore gives a positive uniform lower bound on |T_N|. On the real side, a recurrent positive weight makes every T_N strictly positive. A run of L minimum weights beginning immediately after N gives T_N ≤ D·max_w(w)·β⁻ᴸ/(β−1). Arbitrarily long runs contradict the lower bound. For constant weight w the sum is w/(β−1).
+
+For φ the other embedding sends φ to (1−√5)/2. The norm of an integer combination a+bφ is a²+ab−b², so the lower-bound argument can first be checked using two real embeddings and integer arithmetic. Prescribed prime digits in a noninteger base need not be greedy. The finite-tail argument above uses their actual order. Related literature on the greedy expansion is discussed by Akiyama. [Pisot numbers and the greedy algorithm](https://math.tsukuba.ac.jp/~akiyama/papers/BETAorg2.pdf)
