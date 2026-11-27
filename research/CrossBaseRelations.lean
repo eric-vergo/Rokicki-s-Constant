@@ -26,21 +26,21 @@ part of the sparse coefficient. -/
 def periodObstruction : Prop := ∀ k v m : ℕ, 2 ≤ k → 0 < m → Odd m → ∀ A B : ℤ, B ≠ 0 →
   relation k v m A B → ∀ t : ℕ, 0 < t → m ∣ 2 ^ t - 1 → k ∣ t
 
-/-- A binary run can be shifted to begin at any required residue of the index. -/
+/-- A run can be shifted to begin at any required residue of the index. -/
 private theorem aligned_run {d : ℕ → ℕ} {c : ℕ} (hr : ∀ L, ∃ n, ∀ j < L, d (n + j) = c)
-    {k : ℕ} (hk : 0 < k) (v L : ℕ) :
-    ∃ i l, i + v = k * l ∧ ∀ j < L, d (i + j) = c := by
-  obtain ⟨n, hn⟩ := hr (L + k)
-  let r := (n + v) % k
-  have hrk : r < k := Nat.mod_lt _ hk
-  have ht : r + k * ((n + v) / k) = n + v := Nat.mod_add_div _ _
-  refine ⟨n + (k - r), (n + v) / k + 1, ?_, fun j hj ↦ ?_⟩
+    {M : ℕ} (hM : 0 < M) (w L : ℕ) :
+    ∃ i, M ∣ i + w ∧ ∀ j < L, d (i + j) = c := by
+  obtain ⟨n, hn⟩ := hr (L + M)
+  let r := (n + w) % M
+  have hrM : r < M := Nat.mod_lt _ hM
+  have ht : r + M * ((n + w) / M) = n + w := Nat.mod_add_div _ _
+  refine ⟨n + (M - r), ⟨(n + w) / M + 1, ?_⟩, fun j hj ↦ ?_⟩
   · rw [Nat.mul_add, Nat.mul_one]
     omega
-  · simpa [Nat.add_assoc] using hn ((k - r) + j) (by omega)
+  · simpa [Nat.add_assoc] using hn ((M - r) + j) (by omega)
 
 /-- A binary alphabet in base b confines every tail to the interval from zero to 1/(b−1). -/
-private theorem tail_bounds {b : ℕ} (hb : 2 ≤ b) (l : ℕ) :
+theorem expansionTail_rokickiDigit_mem_Icc {b : ℕ} (hb : 2 ≤ b) (l : ℕ) :
     expansionTail b rokickiDigit l ∈ Set.Icc 0 (1 / ((b : ℝ) - 1)) := by
   have hb₁ : 0 < (b : ℝ) - 1 := sub_pos.mpr (by exact_mod_cast (show 1 < b by omega))
   have hd (n) : (b - 1) * rokickiDigit n < b := by
@@ -55,10 +55,13 @@ private theorem tail_bounds {b : ℕ} (hb : 2 ≤ b) (l : ℕ) :
   refine ⟨tsum_nonneg (fun _ ↦ by positivity), (le_div_iff₀ hb₁).mpr ?_⟩
   linarith [he]
 
-private theorem lattice_identity {k v m i l : ℕ} {A B : ℤ} (hk : 2 ≤ k)
+/-- At aligned indices a relation makes the two shifted tails differ by an integer after
+multiplication by the coefficients. The integer is `m P - B N - A 2 ^ i` for the binary prefix
+`N` of the original value and the base-`2 ^ k` prefix `P` of the sparse value. -/
+theorem exists_mul_binaryTail_sub_mul_expansionTail_eq {k v m i l : ℕ} {A B : ℤ} (hk : 2 ≤ k)
     (hi : i + v = k * l) (h : relation k v m A B) :
-    ∃ z : ℤ, (B : ℝ) * binaryTail rokickiDigit i -
-      m * expansionTail (2 ^ k) rokickiDigit l = z := by
+    ∃ N P : ℕ, (B : ℝ) * binaryTail rokickiDigit i -
+      m * expansionTail (2 ^ k) rokickiDigit l = m * P - B * N - A * 2 ^ i := by
   let b : ℕ := 2 ^ k
   have hb : 2 ≤ b := by exact Nat.le_self_pow (by omega) _
   let P : ℕ := ∑ j ∈ range l, rokickiDigit j * b ^ (l - 1 - j)
@@ -69,9 +72,8 @@ private theorem lattice_identity {k v m i l : ℕ} {A B : ℤ} (hk : 2 ≤ k)
   have hx := two_pow_mul_rokickiConstant_sub_oeisA362583 i
   change (A : ℝ) + B * rokickiConstant = m * (2 : ℝ) ^ v * rokickiConstantBase b at h
   have hpw : (2 : ℝ) ^ i * 2 ^ v = (b : ℝ) ^ l := by simp [b, ← pow_add, ← pow_mul, hi]
-  refine ⟨(m : ℤ) * P - B * oeisA362583 i - A * 2 ^ i, ?_⟩
+  refine ⟨oeisA362583 i, P, ?_⟩
   change (B : ℝ) * binaryTail rokickiDigit i - m * expansionTail b rokickiDigit l = _
-  push_cast
   have hh := congrArg (fun x : ℝ ↦ 2 ^ i * x) h
   rw [mul_sub, mul_div_cancel₀ _ (by positivity)] at hx
   have hshift : (2 : ℝ) ^ i * (m * 2 ^ v * rokickiConstantBase b) =
@@ -80,11 +82,15 @@ private theorem lattice_identity {k v m i l : ℕ} {A B : ℤ} (hk : 2 ≤ k)
   linear_combination hh - (B : ℝ) * hx + (m : ℝ) * hp
 
 /-- A putative relation forces sparse tails to approach the positive integer grid from below
-after multiplication by the coefficient. -/
-private theorem near_grid {k v m : ℕ} {A B : ℤ} (hk : 2 ≤ k) (hB : B ≠ 0)
+after multiplication by the coefficient. The binary index `i` of the run can be required to
+satisfy any congruence `M ∣ i + w` compatible with the alignment `k ∣ i + v`. The integer `a`
+is congruent to `A 2 ^ i` modulo `B` and `m`. -/
+theorem exists_nat_sub_mul_expansionTail_mem_Ioo {k v m : ℕ} {A B : ℤ} (hk : 2 ≤ k) (hB : B ≠ 0)
     (h : relation k v m A B) (h₀ : ConsecutivePrimesRuns 4 1) (h₁ : ConsecutivePrimesRuns 4 3)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ l a : ℕ, 0 < a ∧ (a : ℝ) - m * expansionTail (2 ^ k) rokickiDigit l ∈ Set.Ioo 0 ε := by
+    {ε : ℝ} (hε : 0 < ε) {M w : ℕ} (hM : 0 < M) (hMw : ∀ i, M ∣ i + w → k ∣ i + v) :
+    ∃ i l a : ℕ, i + v = k * l ∧ M ∣ i + w ∧ 0 < a ∧
+      (∃ N P : ℕ, (a : ℤ) = B * N + A * 2 ^ i - m * P) ∧
+      (a : ℝ) - m * expansionTail (2 ^ k) rokickiDigit l ∈ Set.Ioo 0 ε := by
   obtain ⟨L, hL⟩ := pow_unbounded_of_one_lt (|(B : ℝ)| / ε) (by norm_num : (1 : ℝ) < 2)
   have hband : |(B : ℝ)| * (1 / 2 ^ L) < ε := by
     rw [mul_one_div, div_lt_iff₀ (by positivity)]
@@ -94,17 +100,21 @@ private theorem near_grid {k v m : ℕ} {A B : ℤ} (hk : 2 ≤ k) (hB : B ≠ 0
     by_cases hpos : 0 < B
     · simpa [c, hpos] using h₁.exists_forall_lt_rokickiDigit_eq (fun _ ↦ rokickiDigit_eq_one_iff)
     · simpa [c, hpos] using h₀.exists_forall_lt_rokickiDigit_eq (fun _ ↦ rokickiDigit_eq_zero_iff)
-  obtain ⟨i, l, hil, hr⟩ := aligned_run hr (by omega : 0 < k) v L
-  obtain ⟨z, hz⟩ := lattice_identity hk hil h
+  obtain ⟨i, hiw, hr⟩ := aligned_run hr hM w L
+  obtain ⟨l, hil⟩ := hMw i hiw
+  obtain ⟨N, P, hNP⟩ := exists_mul_binaryTail_sub_mul_expansionTail_eq hk hil h
+  let z : ℤ := m * P - B * N - A * 2 ^ i
+  have hz : (B : ℝ) * binaryTail rokickiDigit i - m * expansionTail (2 ^ k) rokickiDigit l = z := by
+    rw [hNP]; push_cast [z]; ring
   let x := binaryTail rokickiDigit i
   let y := expansionTail (2 ^ k) rokickiDigit l
   change (B : ℝ) * x - m * y = z at hz
   have hx : x ∈ Set.Ioo (0 : ℝ) 1 := binaryTail_rokickiDigit_mem_Ioo _
   have hy : 0 ≤ (m : ℝ) * y := mul_nonneg (Nat.cast_nonneg _) (tsum_nonneg fun _ ↦ by positivity)
-  suffices ∃ a : ℤ, (a : ℝ) - m * y ∈ Set.Ioo 0 ε by
-    obtain ⟨a, ha, ha'⟩ := this
+  suffices ∃ a : ℤ, (∃ N P : ℕ, a = B * N + A * 2 ^ i - m * P) ∧ (a : ℝ) - m * y ∈ Set.Ioo 0 ε by
+    obtain ⟨a, hNP, ha, ha'⟩ := this
     have hpos : (0 : ℤ) < a := by exact_mod_cast (show (0 : ℝ) < a by linarith)
-    refine ⟨l, a.toNat, by omega, ?_⟩
+    refine ⟨i, l, a.toNat, hil, hiw, by omega, by rwa [Int.toNat_of_nonneg hpos.le], ?_⟩
     exact_mod_cast (show ((a.toNat : ℤ) : ℝ) - m * y ∈ Set.Ioo 0 ε by
       simpa [hpos.le] using And.intro ha ha')
   by_cases hpos : 0 < B
@@ -114,7 +124,7 @@ private theorem near_grid {k v m : ℕ} {A B : ℤ} (hk : 2 ≤ k) (hB : B ≠ 0
     rw [abs_of_pos hb] at hband
     have hh : (B : ℝ) * (1 - x) < ε :=
       (mul_le_mul_of_nonneg_left (by change 1 - binaryTail _ _ ≤ _; linarith) hb.le).trans_lt hband
-    refine ⟨B - z, ?_⟩
+    refine ⟨B - z, ⟨N + 1, P, by push_cast [z]; ring⟩, ?_⟩
     rw [Int.cast_sub]
     exact ⟨by linarith [mul_pos hb (sub_pos.mpr hx.2)], by linarith⟩
   · have hb : (B : ℝ) < 0 := by exact_mod_cast (show B < 0 by omega)
@@ -123,12 +133,12 @@ private theorem near_grid {k v m : ℕ} {A B : ℤ} (hk : 2 ≤ k) (hB : B ≠ 0
     rw [abs_of_neg hb] at hband
     have hh : -(B : ℝ) * x < ε :=
       (mul_le_mul_of_nonneg_left hr' (neg_nonneg.mpr hb.le)).trans_lt hband
-    refine ⟨-z, ?_⟩
+    refine ⟨-z, ⟨N, P, by push_cast [z]; ring⟩, ?_⟩
     rw [Int.cast_neg]
     exact ⟨by linarith [mul_neg_of_neg_of_pos hb hx.1], by linarith⟩
 
 /-- The base-b prefix between two aligned sparse tails is an ordinary integer. -/
-private theorem tail_prefix {b : ℕ} (hb : 2 ≤ b) (l j : ℕ) :
+theorem exists_pow_mul_expansionTail_eq_add {b : ℕ} (hb : 2 ≤ b) (l j : ℕ) :
     ∃ P : ℕ, (b : ℝ) ^ j * expansionTail b rokickiDigit l =
       P + expansionTail b rokickiDigit (l + j) := by
   induction j with
@@ -152,7 +162,7 @@ private theorem grid_prefix {b m J l a : ℕ} (hb : 3 ≤ b) (hm : 0 < m)
     (h : (a : ℝ) - m * expansionTail b rokickiDigit l ∈
       Set.Ioo 0 (1 / ((b : ℝ) ^ J * (b - 1)))) {j : ℕ} (hj : j ≤ J) :
     (b ^ j * a % m) * (b - 1) ≤ m ∧ (j = 0 → a < m) := by
-  obtain ⟨P, hP⟩ := tail_prefix (by omega : 2 ≤ b) l j
+  obtain ⟨P, hP⟩ := exists_pow_mul_expansionTail_eq_add (by omega : 2 ≤ b) l j
   let y := expansionTail b rokickiDigit (l + j)
   let e := (a : ℝ) - m * expansionTail b rokickiDigit l
   let r : ℤ := (b : ℤ) ^ j * a - m * P
@@ -163,7 +173,7 @@ private theorem grid_prefix {b m J l a : ℕ} (hb : 3 ≤ b) (hm : 0 < m)
     have := mul_le_mul_of_nonneg_right hp (mul_nonneg h.1.le (sub_nonneg.mpr hb'.le))
     dsimp only [e]
     linarith
-  have hy := tail_bounds (by omega : 2 ≤ b) (l + j)
+  have hy := expansionTail_rokickiDigit_mem_Icc (by omega : 2 ≤ b) (l + j)
   have hry : (r : ℝ) = (b : ℝ) ^ j * e + m * y := by
     dsimp [r, e, y]
     push_cast
@@ -219,8 +229,8 @@ theorem gridObstruction_of_runs (h₀ : ConsecutivePrimesRuns 4 1)
     · exact ⟨0, fun hh ↦ (ha hh).elim⟩
   choose j hj using hf
   let J := Finset.univ.sup j
-  obtain ⟨l, a, ha, he⟩ := near_grid hk hB hrel h₀ h₁
-    (show (0 : ℝ) < 1 / ((b : ℝ) ^ J * (b - 1)) by positivity)
+  obtain ⟨-, l, a, -, -, ha, -, he⟩ := exists_nat_sub_mul_expansionTail_mem_Ioo hk hB hrel h₀ h₁
+    (show (0 : ℝ) < 1 / ((b : ℝ) ^ J * (b - 1)) by positivity) (by omega : 0 < k) fun _ h ↦ h
   have ham := (grid_prefix hb hm he (Nat.zero_le _)).2 rfl
   let i : Fin m := ⟨a, ham⟩
   exact (hj i ha).not_ge (grid_prefix hb hm he (Finset.le_sup (Finset.mem_univ i) : j i ≤ J)).1

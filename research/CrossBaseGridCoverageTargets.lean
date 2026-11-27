@@ -43,6 +43,15 @@ when 341 is the odd part of the sparse coefficient. -/
 def coefficient341Obstruction : Prop :=
   ∀ v : ℕ, ∀ A B : ℤ, B ≠ 0 → relation 2 v 341 A B → (31 : ℤ) ∣ B
 
+/-- The residues modulo 31 whose five-bit expansion has exactly three ones. -/
+def threeOnesResidues : Finset ℤ := {7, 11, 13, 14, 19, 21, 22, 25, 26, 28}
+
+/-- With 341 as the odd part of the sparse coefficient, three times the integer intercept is
+a residue modulo 31 with exactly three ones among its five bits. In particular 31 does not
+divide the intercept. -/
+def coefficient341InterceptObstruction : Prop :=
+  ∀ v : ℕ, ∀ A B : ℤ, B ≠ 0 → relation 2 v 341 A B → 3 * A % 31 ∈ threeOnesResidues
+
 /-- For a large prime length, some prime dividing the binary period denominator of the
 first sparse orbit must also divide the coefficient of the binary value. -/
 def repunitBinaryCoefficientObstruction : Prop :=
