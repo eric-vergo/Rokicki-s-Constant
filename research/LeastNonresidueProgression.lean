@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
+import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
 import research.PrimeTupleGoodKernel
 import research.LeastNonresidueSmallSieve
 
@@ -121,3 +122,64 @@ theorem progression_count_le (a M Y z : ℕ) (hM : 0 < M) (hz : 0 < z) :
 
 end RokickiConstant.LeastNonresidueSieve
 #print axioms RokickiConstant.LeastNonresidueSieve.progression_count_le
+
+namespace RokickiConstant.LeastNonresidueSieve
+open Finset Real
+
+/-- A uniform sieve bound for a union of classes below X. The sixteenth root
+sets the sieve level, independently of the modulus and selected classes. -/
+theorem class_union_count_le {M X : ℕ} (hM : 0 < M) (hXM : M ≤ X) (hX : 1 < X)
+    (A : Finset ℕ) :
+    ((#((range X).filter fun p ↦ p.Prime ∧ p % M ∈ A) : ℕ) : ℝ) ≤
+      A.card * (32*X/(M.totient*log X) + ((Nat.nthRoot 16 X : ℝ)+1)^4 +
+        ((Nat.nthRoot 16 X : ℝ)+1)) := by
+  classical
+  let z := Nat.nthRoot 16 X
+  let Y := X/M+1
+  have hz : 0 < z := (Nat.le_nthRoot_iff (by decide : 16 ≠ 0)).2 (by simpa using hX.le)
+  have hg := log_le_smallSieveDenominator M z hM
+  have hMx : 0 < (M:ℝ) := by exact_mod_cast hM
+  have hxl : 0 < log X := log_pos (by exact_mod_cast hX)
+  have hphi : 0 < (M.totient:ℝ) := by exact_mod_cast Nat.totient_pos.mpr hM
+  have hlog : log X ≤ 16*log ((z:ℝ)+1) := by
+    have H := Nat.lt_pow_nthRoot_add_one (by decide : 16 ≠ 0) X
+    have H' : (X:ℝ) ≤ ((z:ℝ)+1)^16 := by exact_mod_cast H.le
+    have ht := log_le_log (by positivity : 0<(X:ℝ)) H'
+    simpa using ht
+  have hY : (Y:ℝ) ≤ 2*X/M := by
+    dsimp [Y]
+    push_cast
+    have H : ((X/M:ℕ):ℝ) ≤ (X:ℝ)/M := Nat.cast_div_le
+    have H' : 1 ≤ (X:ℝ)/M := (one_le_div hMx).2 (by exact_mod_cast hXM)
+    rw [mul_div_assoc]
+    linarith
+  have hmain : (Y:ℝ)/smallSieveDenominator M z ≤ 32*X/(M.totient*log X) := by
+    have hminor : (M.totient:ℝ)*log X/(16*M) ≤ smallSieveDenominator M z := by
+      apply le_trans _ hg
+      field_simp
+      exact hlog
+    have hG := lt_of_lt_of_le (show 0 < (M.totient:ℝ)*log X/(16*M) by positivity) hminor
+    apply (div_le_iff₀ hG).2
+    apply hY.trans
+    calc
+      _ = 32*X/(M.totient*log X)*((M.totient:ℝ)*log X/(16*M)) := by field_simp; ring
+      _ ≤ _ := by gcongr
+  let S := (range X).filter fun p ↦ p.Prime ∧ p % M ∈ A
+  let T (a : ℕ) := (range Y).filter fun t ↦ (a+M*t).Prime
+  have hsub : S ⊆ A.biUnion (fun a ↦ (T a).image (fun t ↦ a+M*t)) := by
+    intro p hp
+    obtain ⟨hpX,hP,ha⟩ := mem_filter.mp hp
+    refine mem_biUnion.mpr ⟨p%M,ha,mem_image.mpr ⟨p/M,?_,Nat.mod_add_div p M⟩⟩
+    refine mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le (Nat.div_le_div_right (mem_range.mp hpX).le)),?_⟩
+    rwa [Nat.mod_add_div]
+  have hcnt := (card_le_card hsub).trans ((card_biUnion_le).trans (sum_le_sum fun a _ ↦
+    card_image_le (s := T a) (f := fun t ↦ a+M*t)))
+  have hcnt' : (S.card:ℝ) ≤ ∑ a ∈ A, ((T a).card:ℝ) := by exact_mod_cast hcnt
+  apply hcnt'.trans
+  rw [← nsmul_eq_mul, ← sum_const]
+  apply sum_le_sum
+  intro a ha
+  exact (progression_count_le a M Y z hM hz).trans (by gcongr)
+
+end RokickiConstant.LeastNonresidueSieve
+#print axioms RokickiConstant.LeastNonresidueSieve.class_union_count_le
