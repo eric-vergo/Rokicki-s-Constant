@@ -226,7 +226,36 @@ theorem strictLowerBound_proof : strictLowerBound := by
   rw [hs.tsum_eq] at h
   linarith
 
+/-- When the next `L` steps agree, their contribution cancels exactly from the surplus. -/
+theorem surplus_eq_of_agree {W n L : ℕ} (hW : 0 < W) (hb : beyondFactors W n)
+    (ha : ∀ j < L, coprimeSuccessor W (Nat.nth Nat.Prime (n + j)) 0 =
+      Nat.nth Nat.Prime (n + j + 1)) :
+    gapTail n - wheelValue W (Nat.nth Nat.Prime n) =
+      (gapTail (n + L) - wheelValue W (Nat.nth Nat.Prime (n + L))) / 2 ^ L := by
+  induction L with
+  | zero => simp
+  | succ L ih =>
+    have hw := wheelValue_succ hW (prime_coprime hb L)
+    rw [ha L (Nat.lt_succ_self L)] at hw
+    rw [ih (fun j hj ↦ ha j (Nat.lt_succ_of_lt hj)), Nat.add_succ, pow_succ,
+      gapTail_succ (n + L)]
+    field_simp
+    linarith
+
+/-- A finite shared prefix gives a strict two-sided enclosure using just the later gap tail. -/
+theorem surplus_bounds_of_agree {W n L : ℕ} (hW : 0 < W) (hb : beyondFactors W n)
+    (ha : ∀ j < L, coprimeSuccessor W (Nat.nth Nat.Prime (n + j)) 0 =
+      Nat.nth Nat.Prime (n + j + 1)) :
+    0 < gapTail n - wheelValue W (Nat.nth Nat.Prime n) ∧
+      gapTail n - wheelValue W (Nat.nth Nat.Prime n) < gapTail (n + L) / 2 ^ L := by
+  refine ⟨sub_pos.mpr (strictLowerBound_proof W n hW hb), ?_⟩
+  rw [surplus_eq_of_agree hW hb ha]
+  exact div_lt_div_of_pos_right (sub_lt_self _ (wheelValue_bounds hW (prime_coprime hb L)).1)
+    (by positivity)
+
 end RokickiConstant.GapWheelTargets
 
 #print axioms RokickiConstant.GapWheelTargets.skippedCompositeIdentity_proof
 #print axioms RokickiConstant.GapWheelTargets.strictLowerBound_proof
+
+#print axioms RokickiConstant.GapWheelTargets.surplus_bounds_of_agree

@@ -55,6 +55,20 @@ Strictness follows at every starting prime beyond the prime divisors of W. For e
 
 For a hand check with W = 6, the alternating coprime gaps give f(5 mod 6) = 8/3 and f(1 mod 6) = 10/3. The prime gap from 23 to 29 skips exactly one surviving integer, 25. Both endpoint values are 8/3, so the surplus is 6 + 8/3 − 2(8/3) = 10/3 = f(25). The complete modulus-six evaluation remains a separate Lean target. Proving that the actual prime tails approach six from above at arbitrarily small distance remains open. [Modulus-six target](GapWheelTargets.lean)
 
+## Accuracy when the first gaps agree
+
+Write p = pₙ and take a positive modulus W whose prime divisors are smaller than p. Suppose that for each of the first L prime gaps, the very next coprime integer is the very next prime. Subtracting the two recurrences L times gives the exact residual
+$$
+G_n-f(p)=2^{-L}(G_{n+L}-f(p_{n+L})).
+$$
+Lean proves this formula and the strict enclosure $0<G_n-f(p)<2^{-L}G_{n+L}$. The quadratic prime bound gives an explicit upper endpoint $E(n,L)=16((n+L+4)^2+2(n+L+4)+3)/2^L$. [Shared-prefix theorems](GapWheelIdentity.lean) · [Quadratic estimate](GapTailWitness.lean)
+
+There is an elementary uniform approximation as the **starting prime varies**. Take W to be the product of all primes strictly below p, with the empty product equal to one. Every composite between p and p² has a prime divisor strictly below p. Thus the walks agree through any prime endpoint strictly below p². The endpoint condition matters because p² itself survives the sieve. For example, p = 5 gives W = 6 and agrees through 23, but the coprime walk visits 25 next.
+
+On paper an explicit choice is $m=\lfloor p/4\rfloor-5$ for all sufficiently large p. The bound $p_m\le16(m+4)^2<p^2$ makes $L=m-n$ steps available. To bound n, count consecutive blocks of 210 integers. Each contains precisely 48 integers coprime to 210, so $n\le 4+48(\lfloor p/210\rfloor+1)$. Consequently $L\ge (3/140)p-58$ for all sufficiently large p, and $E(n,L)=O(p^2\,2^{-3p/140})$ uniformly over these starting primes. This argument proves uniform decay of the absolute error; the product W and its full period can be very large.
+
+An individual start is certified to satisfy $6<G_n<6+\varepsilon$ if $f(p)\ge6$ and $f(p)+E(n,L)\le6+\varepsilon$. Uniform absolute accuracy does not force any wheel values into those intervals. If positive excesses are smaller than the enclosure error, the lower endpoint may lie below six. The open issue is to establish starts on the required side at arbitrarily small scales. [Erdős criterion](../RokickiConstant/General/ErdosTailOrbit.lean)
+
 ## Local verification
 
 From the worktree root run the following commands with the pinned Lean toolchain.
