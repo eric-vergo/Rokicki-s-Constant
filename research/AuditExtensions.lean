@@ -62,3 +62,4 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.digitSeriesCoeff_ne_polynomial_add_expand
 #audit_research RokickiConstant.not_hasAnalyticContinuationAt_digitSeries_one
 #audit_research RokickiConstant.hasNaturalBoundary_digitSeries_of_szego
+#audit_research RokickiConstant.digitSeries_mahler_eq_zero

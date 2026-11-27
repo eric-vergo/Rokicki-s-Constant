@@ -1,0 +1,102 @@
+# Independent check of the research artifacts
+
+Authors: Eric Vergo, Claude Sonnet 5.5 (Anthropic), OpenAI Codex (integration checks)
+
+The checker did not write any of the checked modules. It reviewed the working tree of
+`research/general-character` (Lean and Mathlib `v4.36.0`), including uncommitted and untracked
+files. It ran every command below itself and recorded its results here. It used no git,
+made no downloads and changed no settings. The external checkers ran only on sources that were
+already cached. The cited papers were not reread, except where noted for BFT.
+
+## Verdict
+
+All theorem statements and axiom checks below passed.
+
+## Commands run
+
+| Check | Result |
+|---|---|
+| `lake build` (default targets `RokickiConstant`, `Comparator`, `RokickiConstantPNT`) | `Build completed successfully (18332 jobs)`. The root `RokickiConstant.lean` imports all 31 modules in `General/`, including `MahlerTest` and `ResidueRuns`. `RokickiConstantPNT` (root `Errors`, which imports `DigitDensity` and `CharacterSums`) is a default target. Warnings: Mathlib's "consider adding `module`" notes, and the header linter on the 8 files without a copyright line (see I2). |
+| `lake env lean RokickiConstant/General/MahlerTest.lean` | Exit 0 with no messages. The build only replayed this module, so this step re-checks it from source. |
+| `lake env lean research/independent-check.lean` | Exit 0. All hand checks pass. All 36 `#print axioms` lines report `[propext, Classical.choice, Quot.sound]`. |
+| `lake env lean research/AuditExtensions.lean` | Exit 0. 46 declarations, all with the three standard axioms. The `#audit_research` command fails on any other axiom. |
+| `lake env lean research/AuditInherited.lean` | Exit 0. 13 declarations, all with the three standard axioms. |
+| `bash research/external/check-shiu.sh` (Lean 4.33) | `OK: 9 axiom reports, all [propext, Classical.choice, Quot.sound]`. My first run overlapped with an edit to the adapter and the script and printed a truncated log. A rerun on the stable files passed. |
+| `python3 -B research/external/check-szego.py` (Lean 4.36) | The source digests match. `hasNaturalBoundary_digitSeries_rule30` depends on `[propext, Classical.choice, Quot.sound]`. |
+| `python3 -B -m unittest discover -s tests` | 22 tests, OK. |
+
+## Statements read against the source
+
+Each item below was read in full, hypotheses and conclusion. The output of `#check` confirms how
+the PNT and weighted-residue statements elaborate.
+
+- **PNT.** `PNT.tendsto_classCount_mul_log_div` assumes `1 ≤ q`, `a.Coprime q` and `a < q`, and
+  concludes `π(n; q, a) · log n / n → 1/φ(q)`. The digit mean tends to `1/2`.
+- **Rate.** Unconditionally: the mean of `Eₙ` tends to `1/2`, `(ρ − A_N/2ᴺ)^(1/N) → 1/2`, and
+  `logb 2 (ρ − A_N/2ᴺ) / N → −1`.
+- **Dyadic.** For every `ε > 0`, eventually, for **every** integer `a`, `(1/2)^((1+ε)N) < |ρ − a/2ᴺ|`.
+- **ℚ-weights.** The case `q = 4` is unconditional: the constant is rational iff `w 1 = w 3`, for
+  any `b ≥ 2`. The general criterion, the full set of linear relations
+  (`∑ᵤ xᵤ = 1/(b−1)` and its multiples) and the linear independence of `1, xᵤ (u ≠ u₀)` take
+  `ShiuHypothesis q` as a hypothesis in 4.36.
+- **Quartic.** The order and normalization of `quarticChar` are unconditional. The linear
+  independence of `1, Re Z, Im Z` takes `ShiuHypothesis 5`.
+- **Normality.** Three properties are equivalent: uniform distribution of `binaryTail rokickiDigit`,
+  `ρ.IsNormal 2`, and `ConsecutivePrimesEquidistributed 4`. All three remain open.
+- **Natural boundary.** Unconditional in the core: there is no continuation at `1`, and no
+  `P = Q·F` on the disk with complex polynomials `P, Q` and `Q ≠ 0`. The full circle is proved
+  with `SzegoStatement` as a hypothesis, which `research/external/Szego.lean` discharges.
+- **Mahler, degree ≤ 8.** `digitSeries_mahler_eq_zero`: over any field of characteristic 0, if
+  `A·F + B·F(z²) = C` with `deg A, deg B, deg C ≤ 8`, then `A = B = C = 0`.
+  - The prime table is certified by `decide +kernel`, and an integer left inverse of the
+    `18 × 18` matrix (rows `z⁹`…`z²⁶`) is checked in the kernel.
+  - I rederived the 27-term digit prefix by hand from the primes up to 103, and it matches.
+  - The result excludes only this bounded family of equations. It says nothing about higher
+    degrees.
+- **The two external proof adapters.** All rerun here:
+  - `research/external/Shiu.lean` (Lean 4.33). It uses `MaynardBFT.consecutive_primes` unchanged
+    to discharge `ShiuHypothesis q` for every `q > 0`. That gives, unconditionally: the general
+    ℚ-weight criterion, the linear relations and independence, the character-encoding criterion,
+    quartic independence, and `liminf Eₙ = 0`, `limsup Eₙ = 1`.
+  - `research/external/Szego.lean` (Lean 4.36). It proves the natural boundary on the whole
+    circle.
+- **BFT scope.**
+  - The `#check` that `check-shiu.sh` prints matches `BoundedSpanPrimeRuns` symbol for symbol:
+    `m > 0`, `C > 0`, `q > 0`, span `≤ q * C`.
+  - The docstring and row 3.3′ of `verified-program.md` correctly give the paper's scope:
+    Corollary 3 assumes `m ≥ 2` and `q ≥ 3`, with span `≤ q·C_m`.
+  - The Lean form covers more cases, but they follow from the paper. For `m = 1` the span is 0.
+    For `q = 1, 2`, use `q = 4` and replace `C` by `4C`.
+- **Hand checks in `independent-check.lean`.**
+  - `ShiuHypothesis 1` holds and `¬ ShiuHypothesis 0`, so the hypothesis is neither vacuous nor
+    trivially true.
+  - The primes 7, 11 witness `q = 4`, `a = 3`, `L = 2`.
+  - `oeisA362583 3 = 5` and `⌊8ρ⌋₊ = 5`.
+  - `HasAnalyticContinuationAt` holds for some function at `−1`, so `HasNaturalBoundary` is not
+    trivially true.
+
+## Figures
+
+- **`digit-series.png` (2D) and `digit-series-surface.png` (3D)**, inspected as displayed and
+  against `scripts/plot_digit_series.py` and `scripts/plot_digit_surface.py`.
+  - `sample_ring` computes `Σ dₙ rⁿ e^{+2πinj/K}`, the correct sign. `dₙ` starts at the prime 3,
+    and the tail stays below the stated tolerance.
+  - The coefficients are real, so the samples are conjugate-symmetric by construction.
+  - In both figures, `F(z) ≈ z` near 0 gives white (phase 0) on the positive real axis, warm
+    colours for `Im z > 0` and cool colours for `Im z < 0`. The orientation is consistent.
+- **3D surface.**
+  - The height is `np.log`, the natural log, labelled `ln|F(z)|`.
+  - The smallest radius is 0.0025, so `r = 0` is missing. The caption says so, and the bottom of
+    the height axis (≈ −6 ≈ ln 0.0025) agrees.
+  - The top of the height axis (≈ 7) agrees with `F(0.9995) ≈ 0.5/(1−r) ≈ 10³`.
+  - The phase legend uses the same `twilight_shifted` colours and `Normalize(−π, π)` as the 2D
+    plot. Faces are coloured by the average of unit phasors, so no seam appears at ±π.
+- **Not done.** The permission settings blocked my own Python numerical scripts and the
+  regeneration of the figures from their entry points. The checks above therefore come from
+  reading the code and the images. They are not an independent recomputation.
+
+## Integration checks by the project owner
+
+The index records which results the external Lean 4.33 and 4.36 adapters close, their source revisions, and the scope of the degree-eight functional-equation theorem. The commands in `RESEARCH.md` reproduce the local verification. Mathlib's header linter emits warnings for files that carry only the project's licence and author lines.
+
+The full CLI and figure suite passes 24 tests. It regenerates both PNGs and the interactive HTML through their public entry points. The HTML test independently recomputes a nonreal sample from primes found by trial division. An offline headless Chromium session rendered the complete 230400-triangle mesh with no WebGL error and exercised rotation, zoom, resetting the view and toggling shading. The reported height and phase use the same natural logarithm and cyclic color scale as the static figure.

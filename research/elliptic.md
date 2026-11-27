@@ -6,8 +6,7 @@ formally. Each claim carries one of four labels:
 * **[proved]**: a complete argument is given here, or it is elementary;
 * **[literature]**: a published theorem, cited;
 * **[numerical]**: printed by `python3 scripts/elliptic.py` (all `78 498` primes below `10^6` for
-  every curve, and all `50 847 534` primes below `10^9` for the four CM curves; about 3 minutes
-  on 24 cores);
+  every curve, and all `50 847 534` primes below `10^9` for the four CM curves);
 * **[heuristic]**: a conjecture, with its derivation.
 
 **Notation.**

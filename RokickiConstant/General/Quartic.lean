@@ -1,9 +1,10 @@
 /-
-Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, Claude (Anthropic)
 -/
-import RokickiConstant.General.WeightedResidues
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import Mathlib.Tactic.NormNum.Prime
+import RokickiConstant.General.ResidueRuns
 
 /-!
 # The quartic character modulo `5` at the primes
@@ -102,14 +103,15 @@ theorem eq_quarticChar_of_apply_two {ψ : DirichletCharacter ℂ 5} (h : ψ 2 = 
   · rw [show (4 : ZMod 5) = 2 * 2 by decide, map_mul, h]
     simp
 
-/-- The square of the quartic character is the Legendre symbol modulo `5`. -/
-theorem quarticChar_sq : quarticChar ^ 2 = Real.legendreChar 5 := by
+/-- The square of the quartic character is the Legendre symbol modulo `5`, the quadratic
+character of `ZMod 5` with values in `ℂ`. -/
+theorem quarticChar_sq :
+    quarticChar ^ 2 = (quadraticChar (ZMod 5)).ringHomComp (Int.castRingHom ℂ) := by
   refine MulChar.ext' fun a ↦ ?_
   rw [MulChar.pow_apply' _ two_ne_zero]
   revert a
   refine ZMod.forall_five ?_ ?_ ?_ ?_ ?_ <;>
-    simp (config := { decide := true }) [Real.legendreChar, quadraticChar_apply,
-      quadraticCharFun]
+    simp (config := { decide := true }) [quadraticChar_apply, quadraticCharFun]
 
 /-- The square of the quartic character is not trivial: `χ² (2) = i² = -1`. -/
 theorem quarticChar_sq_ne_one : quarticChar ^ 2 ≠ 1 := by

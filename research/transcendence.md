@@ -1,11 +1,6 @@
 # Is Rokicki's constant transcendental?
 
-**Status.** Open. Conjecturally yes. No known method applies, and this note explains precisely
-why: every transcendence criterion for digit expansions needs the digit sequence to be *simple*
-in a specific sense. Nobody can prove that the residues of consecutive primes modulo `4` have
-any such structure, and every heuristic says they are as *complicated* as a binary sequence can
-be. (That maximal complexity is itself conjectural; §1 lists what is proved.) The companion file `transcendence-evidence.md`
-gathers computational evidence; `scripts/transcendence_evidence.py` reproduces it.
+**The arithmetic nature of the original ρ is open.** Its irrationality, its truncation rate and a restriction on functional equations are proved in Lean. For each serious approach below the missing input is a statement about infinitely many primes or prefixes. The finite continued-fraction computation has certified endpoints. [Theorem index](verified-program.md) · [Reproducible measurements](error-and-character-experiments.md)
 
 Notation: `b_k = [p_k ≡ 3 (mod 4)]` for the odd primes `p_2 = 3 < p_3 < …`, so that
 `ρ = Σ_{k≥2} b_k 2^{-(k-1)} = 0.b_2 b_3 b_4 … (binary)`, and `S(n) = Σ_{2≤k≤n} χ₄(p_k)` is the
@@ -16,17 +11,16 @@ character sum, `χ₄(p) = 1 - 2 b_k`.
 | Property of `(b_k)` | Status | Source |
 |---|---|---|
 | Not eventually periodic (so `ρ ∉ ℚ`) | **proved, formalized** | this project: `S(n)` is neither bounded nor `c n + O(1)` |
-| Density of `1`s is `1/2` | proved | prime number theorem in arithmetic progressions (not used here) |
+| Density of `1`s is `1/2` | proved in Lean | `RokickiConstant.PNT.tendsto_rokickiDigit_mean` |
 | `S` is unbounded; `|S(n)| ≠ O(n^{1/2-ε})`; `S(n) < -C√n/(log n)^A` infinitely often (`A > 1/2`) | **proved, formalized** | this project (`oscillation.md`, `landau.md`); none of these gives a sign change |
 | `S(n)` changes sign infinitely often | proved, not formalized | Littlewood (1914), via zeros of `L(s, χ₄)` |
 | `S < 0` "most" of the time | conjectural | Rubinstein–Sarnak (1994), under GRH + LI: logarithmic density `≈ 0.9959` for `π(x; 4, 3) > π(x; 4, 1)`; the natural density is not expected to exist |
 | Both constant words `0^L` and `1^L` occur for every `L` | proved | Shiu (2000): for every `q ≥ 3` and every unit class mod `q` there are arbitrarily long runs of consecutive primes in that class. With bounded gaps: Banks–Freiberg–Turnage-Butterbaugh (2015), via Maynard–Tao. For a fixed length and a prescribed class, such strings have positive lower proportion: Maynard, *Dense clusters of primes in subsets* |
-| The four run-boundary words `0^{L-1}1`, `10^{L-1}`, `1^{L-1}0`, `01^{L-1}` occur infinitely often, for every `L` | proved (elementary from the previous row) | a run of `≥ L - 1` zeros is a block of a maximal run, and the sequence is not eventually constant, so the run ends (and, if it starts after position `0`, begins) with a `1`; likewise for ones. For `L = 2` this gives all four words; for `L = 3`, six of the eight (not `010`, `101`) |
+| The four run-boundary words `0^{L-1}1`, `10^{L-1}`, `1^{L-1}0`, `01^{L-1}` occur infinitely often, for every `L` | proved (elementary from the previous row) | a run of `≥ L - 1` zeros is a block of a maximal run, and the sequence is not eventually constant, so the run ends (and, if it starts after position `0`, begins) with a `1`; likewise for ones. Including the two constant words, this accounts for all four words when `L = 2` and six of the eight when `L = 3` (not `010`, `101`) |
 | `010` and `101` occur | proved, by computation | `p = 3, 5, 7` give `101`; `p = 29, 31, 37` give `010`. That they occur infinitely often is not covered by the results in this table |
 | Every finite `0/1` word occurs infinitely often, with frequency `2^{-L}` | conjectured | Lemke Oliver–Soundararajan, Main Conjecture, derived from the Hardy–Littlewood conjectures. Lau (arXiv:2409.12819 v2) proves, for squarefree `q`, that a sufficiently long prescribed list of classes contains a shorter ordered block pattern (block multiplicities at most `⌈log m⌉`) that recurs among consecutive primes; it does not assert that arbitrary words occur, and `4` is not squarefree |
 | Subword complexity `p(n)` | `p(n) ≥ n + 1` proved (Morse–Hedlund, from non-periodicity); the words above give only a few more; `p(n) = 2^n` conjectured | — |
-| Runs of equal digits starting near index `n` have length `≤ n^{7/12+ε}` | conditional | on the fixed-modulus short-interval estimate of §4, which is attributed to Huxley-type zero-density results but has not been compared with a source |
-| Frequency of the digit `1` is `1/2` | proved, not formalized | prime number theorem in arithmetic progressions; frequencies of longer words are not known (not even for `00`) |
+| Runs of equal digits starting near index `n` have length `≤ n^{7/12+ε}` | on paper | deduction from Maynard, Theorem 3.4, in §4 |
 | Normal in base `2` | open; conjectured | would follow from equidistribution of consecutive-prime residue patterns (formal implication: `Real.isNormal_rokickiConstant_of_consecutivePrimesEquidistributed`). At finite range the digits are visibly *not* i.i.d. (see §6): consecutive digits repeat with probability `≈ 0.437`. This is the Lemke Oliver–Soundararajan bias. Their Main Conjecture and Conjecture 1.3 predict that it decays like `(log log x)/log x` relative to the main term, so it is invisible in the limit frequencies |
 
 Beyond non-periodicity, the proved statements about blocks of digits are: long runs exist
@@ -46,9 +40,7 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    `p(n)/n → ∞`*; so any irrational with `p(n) = O(n)` is transcendental.
    For `ρ`: to *use* the criterion one would have to prove `p(n) = O(n)`, a strong structural
    statement about consecutive primes that contradicts the Hardy–Littlewood heuristics
-   (`p(n) = 2^n` is expected) and is consistent with nothing that is known. The criterion is
-   useless here. Worse, the primes cannot be recognized by any finite automaton reading `n` in
-   base `b` (Minsky–Papert 1966, Hartmanis–Shank 1968), so no automatic reformulation exists.
+   (`p(n) = 2^n` is expected) and is consistent with nothing that is known. The primality indicator on all integers and the residue sequence indexed by successive primes are different sequences. Automaticity of the latter remains undecided in this project.
 
 2. **Stammering sequences** (Adamczewski–Bugeaud–Luca 2004, Adamczewski–Bugeaud 2007). If
    there are `w > 1` and prefixes of the digit sequence of the form `U_n V_n^w` with
@@ -60,11 +52,8 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    `P = 1` this is a run of congruent primes. The prime number theorem in arithmetic
    progressions puts primes of both classes in `[x, (1 + δ)x]` for every `δ > 0` and large `x`,
    so runs have length `o(π(x))`, below the position `π(x) ≈ x/log x`; under the short-interval
-   estimate of §4 they are at most `x^{7/12+ε}/log x`. For general `P` nothing is proved, but the heuristic
-   (Hardy–Littlewood / Lemke Oliver–Soundararajan) makes long periodic stretches at the
-   start of the sequence absurdly unlikely, and in any case *the criterion needs them to exist*.
-   The criterion cannot be applied. For `P = 1` the needed repetitions are provably absent; for
-   `P ≥ 2` they are not ruled out by any theorem, but they are expected not to exist.
+   estimate of §4 they are at most `x^{7/12+ε}`. For general `P` nothing is proved, and no estimate for a fixed word alone controls periods growing with the prefix length.
+   The criterion cannot be applied. For each family of proposed repetitions, one must check both the prefix position and the condition that the periods grow without bound.
 
 3. **Mahler's method** (transcendence of `f(α)` for `f` satisfying `f(z^d) = R(z, f(z))`, e.g.
    `Σ z^{2^n}`). Needs a functional equation for the generating function
@@ -76,19 +65,16 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    What *is* true is that `F` has the unit circle as a natural boundary (Pólya–Carlson: a
    power series with integer coefficients and radius `1` is rational or has a natural boundary;
    Szegő: the same for finitely many distinct coefficients; `F` is not rational since `(b_k)` is
-   not eventually periodic). Neither theorem is formalized here. A Lean formalization of Szegő's
+   not eventually periodic). The 4.36 core proves nonrationality, a singularity at 1, and the implication from a finite-alphabet continuation theorem. A Lean formalization of Szegő's
    theorem exists in `WolframInstitute/Rule30PrizeKit` (revision
    `fe21c6e1d73fe7cc27072bdd764d0242c99fb727`); no licence permitting reuse has been verified,
-   and no code is ported from it. This is a mild indication that
-   `F` is "wild", but natural boundaries are compatible with both algebraic and transcendental
-   values at `1/2`.
+   and the optional checker compiles its source unchanged. The combined theorem for F is unconditional in Lean 4.36. The natural boundary alone does not classify the value at 1/2. [Lean adapter](external/Szego.lean)
 
 4. **Diophantine approximation: Liouville and Roth.** If `|ρ - a/q| < q^{-μ}` infinitely often
    with `μ > 2`, Roth's theorem gives transcendence. Good rational approximations correspond to
    long stretches of the binary expansion that are periodic with the period of `1/q`. The
    dyadic case `q = 2^m` is exactly a long run of equal digits after position `m`; runs are
-   `o(m)` unconditionally, and §4 gives the sharper conditional bound. For general `q` the needed periodic stretch has period
-   `ord_2(q)`, which can exceed its length, so there is no constraint from digits alone. The
+   `o(m)` unconditionally, and §4 gives the sharper conditional bound. For a general reduced denominator q = 2^t u with u odd, the rational expansion has a preperiod of at most t and then a period dividing the multiplicative order of 2 modulo u when u > 1. Long agreement with such an expansion needs separate control. The
    expectation (and the evidence in `transcendence-evidence.md`) is `μ(ρ) = 2`, i.e. Roth gives
    nothing. A proof of `μ(ρ) = 2` would be a real theorem about primes.
 
@@ -113,14 +99,11 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    transcendence criterion can use. The second is a measured, finite-range deviation from
    randomness in the first million digits of `ρ`. Its asymptotic form is conjectural.
 
-**Summary of the obstruction.** Transcendence proofs for digit expansions exploit *structure*
-(automata, repetitions, functional equations, exceptional approximations). No one can prove
-that the prime residues have any of these structures, and only some are provably absent: runs
-are short compared with their position, and the sequence is not eventually periodic. It is not even proved that the residues
-are not automatic. Heuristically they have no structure at all beyond the density-`1/2`
-statistics and the slowly vanishing biases. A transcendence proof for `ρ` would
-need a genuinely new idea: a criterion that works for "random-like" sequences, which currently
-does not exist for any explicit example.
+### Three tests for the original number
+
+1. **Rational approximations.** A sufficient condition is a fixed η > 0 and infinitely many coprime pairs (p,q) with unbounded q and |ρ − p/q| < q^(−2−η), by Roth's theorem and the proved irrationality of ρ. For every ε > 0 our stronger dyadic-grid theorem gives |ρ − a/2^N| > 2^(−(1+ε)N) eventually, uniformly in a. It leaves nondyadic denominators available. A next test is to extend the exact continued-fraction prefix and tabulate convergents satisfying q_(k+1) > q_k^(1+η) for a fixed η. Every observed exception is finite evidence.
+2. **Block complexity and repeated prefixes.** Adamczewski and Bugeaud proved that for every algebraic irrational in an integer base, p(L)/L tends to infinity. Thus a bounded subsequence of that ratio, together with irrationality, would suffice. Lean proves p(L) ≥ L+1 for these actual digits. That lower bound supplies no upper bound. A different sufficient input is an infinite family of stammering prefixes with uniformly bounded preperiod-to-period ratio and exponent bounded away from one. Test new record repeats against both constraints. [Adamczewski and Bugeaud, Theorems 1 and 4](https://annals.math.princeton.edu/2007/165-2/p04)
+3. **Functional equations.** As formal power series, F cannot equal P(z) + G(z^d) for any polynomial P, integer d ≥ 2 and power series G. Beyond the degree of P, nonzero coefficients in such a representation would have to occur at multiples of d. The one-sided prime-race oscillation gives infinitely many pairs of consecutive ones, which forbids that support. This excludes in particular the scalar relation F(z) = P(z) + cF(z^d). For A(z)F(z) + B(z)F(z²) = C(z), Lean proves A = B = C = 0 whenever all three degrees are at most eight, over any characteristic-zero field. The first 26 prime digits give an exact matrix certificate. The next test is degree nine, or a relation involving F(z⁴). [Coefficient certificate](../RokickiConstant/General/MahlerTest.lean) A successful finite fit would still require a proof at every index and a specialization theorem regular at z = 1/2. [Lean proof](../RokickiConstant/General/Dilation.lean)
 
 ## 3. Formal comparison with the closest solved cases
 
@@ -144,9 +127,7 @@ Hardy–Littlewood-type conjecture, so `ρ` is in this respect harder than Copel
 **Hypothesis SI(θ).** For every `ε > 0` and all large `x`, each of the classes `1, 3 (mod 4)`
 contains a prime in `[x, x + x^{θ+ε}]`.
 
-The inherited notes attribute SI(`7/12`) to Huxley's zero-density estimates for Dirichlet
-`L`-functions. No source stating the fixed-modulus
-version has been compared, so everything below is conditional on SI(θ).
+For fixed modulus 4, Maynard’s Theorem 3.4 gives a direct published route to SI(7/12). Apply it with m = 1 to k forms 4n + a + 4k!j, with fixed k supplied by the theorem. For primes p ≤ k the shifts agree modulo p and there is a safe residue of n (for p = 2 the forms are odd). For p > k at most k residues are forbidden. The forms are distinct and admissible. Taking the interval for n to start at x/4 and of length (x/4)^(7/12+δ), for 0 < δ < ε, absorbs the factor four and the fixed largest shift into x^(7/12+ε) for all sufficiently large x. For large ε it suffices to use a smaller exponent. This deduction is on paper. The short-interval theorem is not imported in Lean. [Maynard, Theorem 3.4](https://arxiv.org/pdf/1405.2593)
 
 **Proposition** (conditional on SI(θ); not formalized). For every `ε > 0` there is `m_0` such
 that for all `m ≥ m_0` and all integers `a`,
@@ -157,7 +138,7 @@ that for all `m ≥ m_0` and all integers `a`,
 *Proof sketch.* If `|ρ - a/2^m| < 2^{-(m+L)}` then the digits `b` in positions `m+1, …, m+L-1`
 are all equal (all `0` or all `1`): a run of `L - 1` consecutive primes in one residue class,
 starting at the prime `p ≈ m log m`. By SI(θ) the interval `[p, p + p^{θ+ε}]` contains primes of
-both classes, so the run has length `≤ π(p + p^{θ+ε}) - π(p) ≪ p^{θ+ε}/log p ≤ m^{θ+2ε}`. ∎
+both classes, so the run has length `≤ 1 + p^{θ+ε} ≤ m^{θ+2ε} for large m after shrinking ε in SI`. ∎
 
 With `θ = 7/12` this is the exponent quoted in §1. This is far from an irrationality measure (it only controls denominators `2^m`), but it is the
 kind of statement the framework can actually deliver, and it rules out "dyadic Liouville"
@@ -174,7 +155,7 @@ Ranked by plausibility.
 1. **Computational evidence** (done, see `transcendence-evidence.md`): no algebraic relation of
    small degree and height; continued fraction statistics of a generic number; digit statistics
    consistent with normality.
-2. **Dyadic approximation exponent** (§4): conditional on the short-interval hypothesis SI(θ);
+2. **Dyadic approximation exponent** (§4). The exponent 1 + ε bound is unconditional in Lean. The stronger sublinear correction follows on paper from the short-interval hypothesis SI(θ);
    the Breusch-based weak form is formalized conditionally on `BreuschFour`, and Breusch's
    theorem itself is a formalization target.
 3. **Conditional normality** (formalized as an implication:
@@ -188,9 +169,7 @@ Ranked by plausibility.
    over a stretch of consecutive primes comparable to its position, for *all* periods. Not
    provable with current sieve technology beyond period `1`, but it is the natural next
    Diophantine question and a proof would be a notable theorem about primes.
-5. **Transcendence.** Needs a new criterion applicable to random-like sequences. None is in
-   sight; a positive answer would, with the same method, likely settle the Copeland–Erdős
-   constant too.
+5. **Transcendence.** The available criteria would require stronger information on these specific digits. The three tests above specify the additional input a proof would need.
 
 ## 6. Computational evidence (summary)
 

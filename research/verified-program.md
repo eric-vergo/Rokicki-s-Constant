@@ -1,6 +1,6 @@
 # Theorem and evidence inventory
 
-Authors: Eric Vergo; Claude (Anthropic).
+Authors: Eric Vergo, OpenAI Codex, Claude (Anthropic).
 
 This file lists what the branch `research/general-character` establishes and how firmly. It
 lists the conditional inputs and the open questions. It makes no claim of novelty. Many items
@@ -9,7 +9,7 @@ are formal versions of classical facts.
 **Check levels**
 
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
-  built locally with Lean 4.34.1, `#print axioms` reported exactly `propext`,
+  the declarations were built locally with Lean 4.34.1 and again after the port to 4.36.0. Both runs of `#print axioms` reported exactly `propext`,
   `Classical.choice` and `Quot.sound`.
 * **L**: a Lean declaration with this name is present in the source. The project records it as
   sorry-free with standard axioms; its axioms were not printed in the audit.
@@ -23,28 +23,35 @@ are formal versions of classical facts.
 Notation: `b_k = [p_k ≡ 3 (mod 4)]` (the digits of `ρ`). `S(n)` is the index-scale character sum
 and `S*(x) = Σ_{p≤x} χ(p)`.
 
-## Research targets
+## Provenance of the sequence
 
-Use zero-based Lean indices for the odd primes, so index zero contributes the digit of 3 with weight 1/2.
-The following are targets. A proof appears in the theorem inventory once its hypotheses and axioms have been checked.
+Joseph Biberstine recorded the second binary bit of successive primes in 2004. Removing the term for 2 gives exactly the digits of ρ. Eric Vergo recorded the successive integers formed by concatenating the odd-prime bits in 2023. The repository credits Tom Rokicki with observing the convergence of their normalization. Shiu’s 2000 theorem already implies irrationality because both constant words occur with unbounded lengths. Lemke Oliver and Soundararajan studied the frequencies of words in this same residue stream in 2016. These facts establish prior work on the digits. Priority for studying the specific real value remains undetermined. [Biberstine, A100672](https://oeis.org/A100672) · [Vergo, A362583](https://oeis.org/A362583) · [Shiu](https://doi.org/10.1112/S0024610799007863) · [Lemke Oliver and Soundararajan](https://pmc.ncbi.nlm.nih.gov/articles/PMC4978288/)
 
-* For every n, the last bit of the integer part of 2^(n+1)ρ is the digit of the nth odd prime.
-  The strict truncation error after N odd primes is between 0 and 2^(-N).
-  Its normalized value is the binary tail and the fractional part of 2^Nρ.
-* From the binary coordinates of the ordered odd primes, reconstruct their residues modulo 2^k.
-  Coordinate zero is the constant 1, represented by an infinite string of ones.
-* The normalized errors have mean 1/2, lower limit 0 and upper limit 1.
-  The Nth root of the positive unscaled error tends to 1/2.
-  Uniform distribution of the normalized errors is equivalent to binary normality
-  and to equidistribution of the consecutive residue words modulo four.
-* For b ≥ 2, q ≥ 3 and rational weights on the units modulo q, summing the weights
-  at the successive primes coprime to q with coefficients b^(-n), n ≥ 1, gives
-  a rational number exactly for constant weights. The relation between 1 and the
-  sum of all unit-class indicators generates all rational relations.
-  In particular, for the quartic character modulo five with χ(2) = i, the real
-  and imaginary parts of its weighted prime sum are linearly independent together with 1.
-* The power series of the original digits has radius one and a natural boundary
-  on the unit circle, and its value at 1/b recovers the base-b constant.
+## Results for the research program
+
+Lean indices start at zero. Write A_N for the integer formed by the first N digits, S_N = A_N/2^N, and E_N = 2^N(ρ − S_N). The level **K** indicates a theorem in the pinned 4.36 build. `research/AuditExtensions.lean` checks the axiom dependencies of the headline results and fails on an unexpected axiom. **K with input** means that Lean checks the implication with the stated premise. **K33** marks a closed theorem compiled against the external consecutive-primes proof on its pinned Lean 4.33 environment. Both environments check the branch’s own mathematical definitions. The external audit reports only the same three standard axioms.
+
+| Result | Status | Lean declaration or module |
+|---|---|---|
+| The last bit of floor(2^(n+1)ρ) is the indicator that odd prime n is 3 mod 4. It determines both the race lead and each adjacent gap mod 4. | K | `Real.nat_floor_two_pow_succ_mul_rokickiConstant_mod_two`, `RokickiConstant.primeRaceLead_eq_sum`, `oddPrime_succ_sub_mod_four` |
+| 0 < ρ − S_N < 2^(−N) for every N, including N = 0. E_N equals the binary tail and the fractional part of 2^Nρ. | K | `General/Decoding.lean` |
+| For a strict interval (l,u) scaled by 10^m, truncation is certified exactly when floor(l) = ceil(u) − 1. For half-up rounding, shift both endpoints by 1/2. An interior boundary permits both answers. | K | `General/DecimalCertification.lean` |
+| The j-th coordinate records bit j of each odd prime. Coordinate 0 equals 1 by its all-ones expansion, coordinate 1 equals ρ. Coordinates up to k−1 recover the residue mod 2^k and the whole prime when it is below 2^k. | K | `General/BitCoordinates.lean` |
+| For q ≥ 1, (a,q) = 1 and 0 ≤ a < q the count below x times log(x)/x tends to 1/φ(q). The first N odd-prime digits have average tending to 1/2. | K | `PNT.tendsto_classCount_mul_log_div`, `PNT.tendsto_rokickiDigit_mean` |
+| The average of E_N tends to 1/2, the Nth root of ρ − S_N tends to 1/2, and its base-two log divided by N tends to −1. | K | `RokickiConstantPNT/Errors.lean` |
+| For each ε > 0, for all sufficiently large N and **every** integer a, the distance from ρ to a/2^N exceeds 2^(−(1+ε)N). The proof uses positive density for both bits and bounds the distances to both endpoints. | K | `PNT.eventually_lt_abs_rokickiConstant_sub_dyadic` |
+| Normality in base two, uniform distribution of E_N and equidistribution of all words of consecutive prime residues mod 4 are equivalent. | K (equivalences). All three properties remain open. | `Real.isUniformlyDistributedModOne_binaryTail_rokickiDigit_iff_isNormal`, `Real.isNormal_rokickiConstant_iff_consecutivePrimesEquidistributed` |
+| The words 01, 10 and 11 occur infinitely often. Both 010 and 101 have explicit finite witnesses. For every L at least L+1 distinct words of length L occur. | K | `General/PrimeWords.lean`, `General/Dilation.lean`, `General/BlockComplexity.lean` |
+| E_N has lower limit zero and upper limit one. Arbitrarily long monochromatic words occur with a change at either end, arbitrarily far out. | K33 for both extrema. The 4.36 core proves the run-boundary implication from `ShiuHypothesis 4`. | `ShiuHypothesis.rokickiTail_extrema`, `ShiuHypothesis.rokicki_run_boundaries` |
+| Bounded, nonnegative integral weights with arbitrarily long zero runs and recurrent positive terms give an irrational base-b sum. Weights may exceed the base. | K | `irrational_tsum_div_pow_of_zero_runs` |
+| For rational weights on the units modulo q and b ≥ 2, the constant is rational iff all weights agree. Every relation with the constant 1 is a multiple of the sum of all class indicators = 1/(b−1). | K33 for every q ≥ 3. The 4.36 core checks the implication from `ShiuHypothesis q`. The two-unit case for q ≥ 3, in particular q = 4, is also unconditional in 4.36. | `General/WeightedResidues.lean`. The coprime-prime enumeration starts at its least element and eventually agrees with the all-prime enumeration with a fixed index shift. `Real.unitClassConstant_four_three_two` gives the original ρ. |
+| For a character of any order, a rational encoding gives a rational sum iff it is constant on the image of the units. For the quartic character mod 5 taking 2 to i, the three numbers 1, Re Z and Im Z are linearly independent over ℚ. | K33 for both theorems. The 4.36 core separately proves both implications from the prime-run input, the character order, and its normalization. | `ShiuHypothesis.character_encoding_rational_iff`, `General/Quartic.lean` |
+| F converges absolutely exactly on the open unit disk, F(1/b) gives the base-b constant, and F is nonrational over ℂ. No identity F(z) = P(z) + G(z^d) holds as formal series for any polynomial P, any series G and any integer d ≥ 2. | K | `General/GeneratingSeries.lean`, `General/NaturalBoundary.lean`, `General/Dilation.lean` |
+| The only polynomials A, B, C of degree at most eight with A(z)F(z) + B(z)F(z²) = C(z) are the three zero polynomials, over every field of characteristic zero. | K | `General/MahlerTest.lean` |
+| F has a singularity at 1. A natural boundary means failure of analytic continuation from inside the disk across **every** point of the unit circle. | K at 1 in the core. **Unconditional in Lean 4.36** for the entire circle with the separately built external proof. | `not_hasAnalyticContinuationAt_digitSeries_one`, `hasNaturalBoundary_digitSeries_rule30` in [the external adapter](external/Szego.lean) |
+| Exact dyadic-bin counts, finite biases and 58330 common continued-fraction partial quotients from 200000 bits | N | [Cutoffs, exact counts and reproduction commands](error-and-character-experiments.md) |
+
+The inherited quadratic theorem covers every nonprincipal quadratic character, including imprimitive ones. Its encoding is a map ℂ → ℕ bounded by b−1 and must separate +1 and −1. The cubic theorem assumes χ ≠ 1 and χ³ = 1. For the irrationality conclusion, the digit assigned to 1 must differ from that of each other cube root of unity. The two nonidentity roots may share a digit. The character-sum conclusion excludes O(n^(1/3−ε)) for every ε > 0.
 
 ## 1. Unconditional theorems
 
@@ -85,28 +92,28 @@ of `L(s, χ)` (`landau.md` §5).
 The `ChowlaHypothesis` docstring attributes the all-characters statement to Chowla; whether
 Chowla's conjecture was stated for real characters only has not been compared with a source.
 
-## 3. Literature inputs about the digits (not formalized)
+## 3. Literature inputs about the digits
 
 | # | Claim | Level | Source and exact scope |
 |---|---|---|---|
 | 3.1 | `S(n)` changes sign infinitely often | C | Littlewood 1914 |
 | 3.2 | Logarithmic density `≈ 0.9959` of `π(x;4,3) > π(x;4,1)` | C | Rubinstein–Sarnak 1994, **under GRH + LI** |
 | 3.3 | For every `q ≥ 3`, every unit class `a` mod `q` and every `L`, some `L` consecutive primes all lie in class `a` | S | D. K. L. Shiu, *Strings of congruent primes*, J. London Math. Soc. 61 (2000), <https://doi.org/10.1112/S0024610799007863>. For `ρ`: `0^L` and `1^L` occur for every `L` |
-| 3.3′ | Such strings with bounded gaps | C | Banks–Freiberg–Turnage-Butterbaugh 2015 |
+| 3.3′ | Such strings with bounded span | S | For length m ≥ 2, modulus q ≥ 3 and (a,q) = 1, the span is at most q C_m, where C_m depends only on m. [Banks, Freiberg and Turnage-Butterbaugh, Corollary 3](https://arxiv.org/pdf/1311.7003) |
 | 3.4 | For fixed length and a prescribed reduced class, strings of consecutive primes all in that class have positive lower proportion | S | J. Maynard, *Dense clusters of primes in subsets*, <https://arxiv.org/abs/1405.2593> |
-| 3.5 | Runs starting near index `n` have length `≤ n^{7/12+ε}` | H | follows from a fixed-modulus short-interval estimate: each class mod 4 contains a prime in `[x, x + x^{7/12+ε}]` for large `x`. That estimate is attributed to Huxley-type zero-density results in the inherited notes; no source stating it has been compared |
-| 3.6 | Digit `1` has frequency `1/2` | C | PNT in arithmetic progressions |
+| 3.5 | Runs starting near index n have length ≤ n^(7/12+ε) for every ε > 0 and large n | S + E | Specialization of Maynard, Theorem 3.4, with fixed admissible forms of slope four. The scaling argument is in [the transcendence note, §4](transcendence.md). [Primary source](https://arxiv.org/pdf/1405.2593) |
+| 3.6 | Digit `1` has frequency `1/2` | K | `RokickiConstant.PNT.tendsto_rokickiDigit_mean` |
 | 3.7 | Consecutive-prime pattern frequencies `φ(q)^{-r}(1 + c₁(log log x)/log x + …)` and the bias between patterns | conjecture, S | R. J. Lemke Oliver, K. Soundararajan, *Unexpected biases in the distribution of consecutive primes*, <https://arxiv.org/pdf/1603.03720>: Main Conjecture and Conjecture 1.3, derived from Hardy–Littlewood; conditional, not theorems. The finite-range bias is observed (N) |
-| 3.8 | Recurrent mixed patterns for squarefree moduli | S | C. F. Lau, *Residue class patterns of consecutive primes*, arXiv:2409.12819 v2, <https://arxiv.org/abs/2409.12819>. For squarefree `q`, any sufficiently long prescribed list of classes contains a shorter ordered pattern of blocks, with block multiplicities bounded by `⌈log m⌉` (`m` as in the abstract), that recurs among consecutive primes. The abstract notes that Shiu with Dirichlet already gives at least `m·φ(q)` recurrent patterns. It does not assert that arbitrary words occur, and `4` is not squarefree, so it does not apply to modulus `4` as stated |
+| 3.8 | Recurrent mixed patterns for squarefree moduli | S | C. F. Lau, *Residue class patterns of consecutive primes*, [Acta Arithmetica, published online October 2026](https://doi.org/10.4064/aa240925-22-9), [preprint](https://arxiv.org/abs/2409.12819). For squarefree `q`, any sufficiently long prescribed list of classes contains a shorter ordered pattern of blocks, with block multiplicities bounded by `⌈log m⌉` (`m` as in the abstract), that recurs among consecutive primes. The abstract notes that Shiu with Dirichlet already gives at least `m·φ(q)` recurrent patterns. It does not assert that arbitrary words occur, and `4` is not squarefree, so it does not apply to modulus `4` as stated |
 
 ## 4. Elementary consequences recorded in the notes
 
 | # | Statement | Level |
 |---|---|---|
-| 4.1 | For every `L ≥ 2`, the words `0^{L-1}1`, `10^{L-1}`, `1^{L-1}0`, `01^{L-1}` occur infinitely often in `(b_k)`. This follows from 3.3 and non-periodicity (1.1): every maximal run is finite and borders the other digit. All four length-2 words, and six of the eight length-3 words, are covered; `010` and `101` are not | E (3.3 is not in Mathlib) |
-| 4.2 | `010` and `101` occur at least once: `p = 3, 5, 7` give `101`, and `p = 29, 31, 37` give `010` | E (direct computation) |
-| 4.3 | Subword complexity `p(n) ≥ n + 1` | E (Morse–Hedlund from 1.1) |
-| 4.4 | Dyadic exponent: `|ρ − a/2^m| ≥ 2^{-(m + m^{7/12+ε})}` for large `m` | H (from 3.5; `transcendence.md` §4) |
+| 4.1 | For every `L ≥ 2`, the words `0^{L-1}1`, `10^{L-1}`, `1^{L-1}0`, `01^{L-1}` occur infinitely often in `(b_k)`. This follows from 3.3 and non-periodicity (1.1): every maximal run is finite and borders the other digit. All four length-2 words, and six of the eight length-3 words, are covered; `010` and `101` are not | K with input 3.3, `ShiuHypothesis.rokicki_run_boundaries` |
+| 4.2 | `010` and `101` occur at least once: `p = 3, 5, 7` give `101`, and `p = 29, 31, 37` give `010` | K, `rokickiDigit_word_010` and `rokickiDigit_word_101` |
+| 4.3 | Subword complexity `p(n) ≥ n + 1` | K, `add_one_le_primeBlockComplexity` |
+| 4.4 | Dyadic exponent: `|ρ − a/2^m| ≥ 2^{-(m + m^{7/12+ε})}` for large `m` | E (from 3.5, `transcendence.md` §4), outside the Lean build |
 
 ## 5. Numerical evidence (N; `research/transcendence-evidence.md`)
 
@@ -119,10 +126,12 @@ Chowla's conjecture was stated for real characters only has not been compared wi
 
 ## 6. External formalizations
 
+* The external Lean 4.33 proof of the Banks–Freiberg–Turnage-Butterbaugh bounded-span theorem implies Shiu’s prime runs. The local adapter checks the closed weighted classification, linear relations, character encodings, quartic independence and the extrema of the original errors. Nine axiom reports contain only the standard three axioms. Redistribution rights for the external implementation are unclear. Verification compiles the pinned upstream code in a separate local checkout. [Upstream theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean) · [Combined theorems](external/Shiu.lean) · [Local commands](../RESEARCH.md)
+
 * Szegő's theorem (a power series with finitely many distinct coefficients is rational or has
   the unit circle as natural boundary) is formalized in Lean in
   `WolframInstitute/Rule30PrizeKit`, revision `fe21c6e1d73fe7cc27072bdd764d0242c99fb727`. No
-  licence permitting reuse has been verified. No code is ported from it.
+  licence permitting redistribution has been verified. The local check compiles the original source without changes and audits the combined Lean 4.36 theorem. [Pinned source](https://github.com/WolframInstitute/Rule30PrizeKit/tree/fe21c6e1d73fe7cc27072bdd764d0242c99fb727/equivalents) · [Checker](external/check-szego.py)
 
 ## 7. Open questions
 
@@ -135,4 +144,4 @@ Chowla's conjecture was stated for real characters only has not been compared wi
 4. Unboundedness of `S` for characters of order `m ≥ 4` without zeros (`higher-order.md`).
 5. Irrationality measure: is `μ(ρ) < ∞`? Is `μ(ρ) = 2`?
 6. Transcendence of `ρ`: no applicable criterion is known.
-7. Even unions with `ν(A) = |A|`, where the parity mechanism is silent (`unions.md`).
+7. For even unions with `ν(A) = |A|`, which prime-counting discrepancy bounds hold? The classification settles irrationality for every nonempty proper union of reduced residue classes. The parity argument for quantitative bounds covers a narrower family.

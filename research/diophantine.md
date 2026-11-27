@@ -360,7 +360,7 @@ periods comparable to the denominator are not about primes at all.**
 
 ## 5. Mathlib: what is there, and what formalizing Breusch would take
 
-Survey of the Mathlib in this project (`v4.34.1`):
+The table records the Mathlib v4.34.1 survey. The research build uses v4.36.0. The unconditional dyadic exponent bound is checked in [Errors.lean](../RokickiConstantPNT/Errors.lean).
 
 | Topic | Declarations | Usable here? |
 |---|---|---|

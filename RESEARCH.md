@@ -1,70 +1,29 @@
-# Research fork: coverage map
+# Rokicki’s constant research branch
 
-This branch (`research/general-character`) extends the development on `main` without changing
-its statements. New Lean code lives under `RokickiConstant/General/`, and the notes live under
-`research/`. This file maps the approved research topics to what the branch covers.
+The [theorem and evidence index](research/verified-program.md) lists the Lean statements, hypotheses, external mathematical inputs and numerical observations. The [transcendence investigation](research/transcendence.md) concerns the original number. The [numerical study](research/error-and-character-experiments.md) gives the prime cutoffs, counting conventions and commands for the bias and precision experiments.
 
-## Status labels
+The binary expansion begins with the odd prime three. In Lean, `rokickiDigit 0` is its bit and has weight one half. `Real.oeisA362583 N` is the integer formed by the first N odd-prime bits. The historical CLI argument to `scripts/rho.py` counts all primes, so its argument is N + 1.
 
-* **Checked.** One of the 13 declarations listed in `research/AuditInherited.lean`. At commit
-  `ed87f4e`, built locally with Lean 4.34.1, `#print axioms` reported exactly `propext`,
-  `Classical.choice` and `Quot.sound` for each of them.
-* **Inherited.** Lean declarations, scripts and notes present at `ed87f4e` from earlier rounds.
-  The project records the Lean declarations as sorry-free. Only the 13 checked names had their
-  axioms printed. Literature statements in the notes carry their own source status
-  (`research/verified-program.md`).
-* **Forthcoming.** Approved work that is not yet in commit `ed87f4e`.
+## Local verification
 
-## The 13 checked declarations
+Use the pinned Lean and Mathlib 4.36.0 environment from this directory. The default build includes the PNT target, which contains the prime number theorem in arithmetic progressions and the unconditional convergence rates.
 
-| Declaration | File | Content |
-|---|---|---|
-| `rho_irrational` | `Comparator/Solution.lean` | Rokicki's constant is irrational |
-| `Real.irrational_rokickiConstantBase` | `General/Irrational.lean` | the same digits read in any base `b ≥ 2` |
-| `DirichletCharacter.IsQuadratic.not_exists_norm_sum_le` | `General/CharacterSums.lean` | `Σ_{k<n} χ(p_k)` is unbounded, quadratic nonprincipal `χ` |
-| `DirichletCharacter.IsQuadratic.not_exists_norm_sum_sub_mul_le` | `General/CharacterSums.lean` | that sum is not `c·n + O(1)` with `c ≠ 0` |
-| `DirichletCharacter.IsQuadratic.irrational_tsum` | `General/Irrational.lean` | `Σ f(χ(p_k))/b^{k+1}` is irrational for an encoding with `f(1) ≠ f(-1)` |
-| `Real.irrational_legendreConstant` | `General/Irrational.lean` | Legendre-symbol constants are irrational |
-| `DirichletCharacter.irrational_tsum_of_pow_three` | `General/HigherOrder.lean` | cubic-character digit constants are irrational |
-| `DirichletCharacter.not_isBigO_rpow_one_third_sub_of_pow_three` | `General/HigherOrder.lean` | order 3: the sum is not `O(n^{1/3-ε})` |
-| `Real.irrational_classConstant` | `General/SingleClass.lean` | the digit `[p_k ≡ a (mod q)]`, `q ≥ 3`, gives an irrational constant |
-| `Real.irrational_unionConstant_of_odd` | `General/Unions.lean` | the same for a union of an odd number of unit classes |
-| `Real.irrational_unionConstant_of_chowla` | `General/Unions.lean` | even unions with `ν(A) ≠ |A|`, assuming `ChowlaHypothesis q` |
-| `Real.isNormal_rokickiConstant_of_consecutivePrimesEquidistributed` | `General/Normal.lean` | `ρ` is normal in base 2 if consecutive-prime residue patterns mod 4 are equidistributed |
-| `exists_abs_tsum_sub_div_le_of_periodic` | `General/Diophantine.lean` | a periodic stretch of digits gives a rational approximation |
+```sh
+lake build RokickiConstant Comparator RokickiConstantPNT
+lake env lean research/AuditInherited.lean
+lake env lean research/AuditExtensions.lean
+lake env lean research/independent-check.lean
+python3 -B -m unittest discover -s tests
+```
 
-Conditional statements are checked as implications. The two hypotheses (`ChowlaHypothesis`,
-`ConsecutivePrimesEquidistributed 4`) are open.
+The full natural-boundary theorem uses an optional external proof. To check the combined theorem against Lean 4.36, run `python3 -B research/external/check-szego.py`. It retrieves twelve original source files at a fixed revision into the ignored build directory, checks their digests and compiles them unchanged. The script prints the axiom report for the theorem about the original F.
 
-## Coverage by topic
+The classification for arbitrary weights and the extrema of the original truncation error have a separate unconditional check on Lean 4.33. Preparing that environment requires a large download on first use. Run `bash research/external/prepare-shiu.sh`, then `bash research/external/check-shiu.sh`. The latter audits nine declarations against the pinned external bounded-span prime theorem. [Lean adapter](research/external/Shiu.lean)
 
-| Topic | Inherited coverage | Checked | Forthcoming |
-|---|---|---|---|
-| Core theorem | `General/EulerProduct.lean`, `General/CharacterSums.lean`: for quadratic nonprincipal `χ` the prime sum is neither bounded nor linear. `General/HigherOrder.lean`: linear case for every nonprincipal `χ`, unboundedness for order 3 | `rho_irrational`, both `IsQuadratic` sum theorems | — |
-| Decoding | `Real.rokickiDigit` (`Defs.lean`); `Real.irrational_residueConstant` (digits recording `p_k mod q`); `scripts/rho.py` (the integers of OEIS A362583 and certified decimal enclosures of `ρ`) | — | approved, not yet present |
-| Bit coordinates | `binaryTail` and its recursion (`BinaryExpansion.lean`); base-`b` expansions (`General/Expansion.lean`); digit constants for classes, unions, Beatty, squarefree and two-squares sequences | base-`b`, quadratic, Legendre, cubic, single-class, odd-union and Chowla-conditional constants | approved, not yet present |
-| Tails and error limits | `binaryTail_mem_Icc`; `one_div_two_pow_le_abs_tsum_sub_div_two_pow` and the `BreuschFour`-conditional dyadic bound (`General/Diophantine.lean`); enclosures in `scripts/rho.py`; `research/diophantine.md` | `exists_abs_tsum_sub_div_le_of_periodic` | approved, not yet present |
-| Weighted sums | summation by parts and the Abel series (`PartialSums.lean`); polynomial and log-power rates (`General/Oscillation.lean`, `General/SingleClassRate.lean`) | order-3 rate | approved, not yet present |
-| Quartic | `research/higher-order.md`: for order `m ≥ 4` unboundedness is not proved by this method; a conditional theorem for squarefree `m`; the cancellation for `m = 4`. The linear case covers quartic `χ` | — | approved, not yet present |
-| Generating series | the Euler product and Abel series (`General/EulerProduct.lean`, `PartialSums.lean`); the natural boundary of `Σ b_k z^{k-1}` (cited, `research/transcendence.md` §2) | — | approved, not yet present |
-| Normality | `General/Normal.lean`; `research/transcendence.md` §1, §5 | the conditional normality theorem | approved, not yet present |
-| Biases | one-sided Chebyshev bias `Ω₋` via Landau's theorem (`General/Landau.lean`, `research/landau.md`); `research/oscillation.md`; finite-range statistics (`research/transcendence-evidence.md`) | — | approved, not yet present; `scripts/consecutive_primes.py` and `tests/test_cli.py` are in the working tree, outside `ed87f4e` |
-| Transcendence | `research/transcendence.md`; Liouville variant at factorial positions (`General/Lacunary.lean`) | — | approved, not yet present |
+The [magnitude and phase plot](research/figures/digit-series.png) samples the open unit disk. Reproduce it with `python3 -B scripts/plot_digit_series.py` using NumPy and Matplotlib. The [3D surface](research/figures/digit-series-surface.png) uses height ln|F| and phase color. The [interactive surface](research/figures/digit-series-surface.html) rotates locally in a WebGL 2 browser. Regenerate them with `python3 -B scripts/plot_digit_surface.py` and `python3 -B scripts/interactive_digit_surface.py`.
 
-An external Lean formalization of Szegő's theorem (a power series with finitely many distinct
-coefficients is rational or has the unit circle as natural boundary) exists in
-`WolframInstitute/Rule30PrizeKit` at revision `fe21c6e1d73fe7cc27072bdd764d0242c99fb727`. No
-licence permitting reuse has been verified, so no code is ported from it.
+## Checks by hand
 
-## Notes
-
-| File | Contents |
-|---|---|
-| `research/verified-program.md` | inventory of theorems, conditional inputs and literature claims, with source and axiom status |
-| `research/transcendence.md` | transcendence criteria, what is known about the digit sequence, dyadic approximation |
-| `research/transcendence-evidence.md` | computational evidence, reproduced by `scripts/transcendence_evidence.py` |
-| `research/PROGRAM.md` | the earlier rounds and their outcomes |
-| `research/higher-order.md`, `oscillation.md`, `landau.md`, `diophantine.md`, `sequences.md` | the four directions and the Landau round |
-| `research/single-class.md`, `single-class-rate.md`, `unions.md` | single classes, rates, unions |
-| `research/beatty.md`, `two-squares-squarefree.md`, `gaussian-primes.md`, `elliptic.md` | other sequences |
-| `research/AuditInherited.lean` | the 13 `#print axioms` checks |
+1. The odd primes 3, 5, 7, 11 and 13 give bits `10110`. Their integer prefix is 22, so `22/32 < ρ < 23/32`. The race lead is one and the four gaps are 2, 2, 0 and 2 modulo four.
+2. Run `python3 -B scripts/rho.py 400 60 --json`. Inspect the outward enclosure, the common truncated digits and the round-to-nearest certificate.
+3. Run `python3 -B scripts/consecutive_primes.py errors --bits 2 --whole --range 0:1000000`. The four exact binary bins contain 16603, 22572, 22572 and 16749 starts, in that order.
