@@ -67,39 +67,46 @@ private theorem mask_offset {W c H h : ℕ} {b : Fin k → ℕ} (hW : 0 < W)
     field_simp at hi
     linear_combination hi
 
-private theorem base_admissible (k : ℕ) :
-    Admissible (4 * k.factorial) (fun i : Fin k ↦ 1 + (i.val + 1) * (4 * k.factorial)) := by
+private theorem base_admissible (k m u : ℕ) (hm : 0 < m) (hu : u.Prime) (hbig : m * k.factorial < u) :
+    Admissible (m * k.factorial) (fun i : Fin k ↦ u + (i.val + 1) * (m * k.factorial)) := by
   intro q hq
   let : Fact q.Prime := ⟨hq⟩
-  let D := 4 * k.factorial
+  let D := m * k.factorial
   by_cases hw : (D : ZMod q) = 0
   · refine ⟨0, fun i ↦ ?_⟩
-    change (D : ZMod q) * 0 + ((1 + (i.val + 1) * D : ℕ) : ZMod q) ≠ 0
+    change (D : ZMod q) * 0 + ((u + (i.val + 1) * D : ℕ) : ZMod q) ≠ 0
     push_cast
-    simp [hw]
+    have hd := (ZMod.natCast_eq_zero_iff _ _).mp hw
+    have hD : 0 < D := Nat.mul_pos hm (Nat.factorial_pos _)
+    have hqu : (u : ZMod q) ≠ 0 := by
+      rw [Ne, ZMod.natCast_eq_zero_iff]
+      intro h
+      obtain rfl := (Nat.prime_dvd_prime_iff_eq hq hu).mp h
+      exact (Nat.le_of_dvd hD hd).not_gt hbig
+    simp [hw, hqu]
   · have hqk : k < q := by
       by_contra! h
       exact hw ((ZMod.natCast_eq_zero_iff _ _).mpr (dvd_mul_of_dvd_right
-        (Nat.dvd_factorial hq.pos h) 4))
-    refine ⟨-1 / D, fun i hi ↦ ?_⟩
+        (Nat.dvd_factorial hq.pos h) m))
+    refine ⟨-(u : ZMod q) / D, fun i hi ↦ ?_⟩
     have hn : (((i.val + 1 : ℕ) : ZMod q) * D) ≠ 0 := mul_ne_zero (by
       rw [Ne, ZMod.natCast_eq_zero_iff]
       exact fun h ↦ (Nat.le_of_dvd (Nat.zero_lt_succ _) h).not_gt (by omega)) hw
     apply hn
-    change (D : ZMod q) * (-1 / D) + ((1 + (i.val + 1) * D : ℕ) : ZMod q) = 0 at hi
+    change (D : ZMod q) * (-(u : ZMod q) / D) + ((u + (i.val + 1) * D : ℕ) : ZMod q) = 0 at hi
     push_cast at hi ⊢
     field_simp at hi
     linear_combination hi
 
 /-- Mask a finite set of unwanted offsets by distinct prime divisors of the slope. -/
-private theorem mask_finset {D H : ℕ} {b : Fin k → ℕ} (hD : 0 < D) (hH : ∀ i, b i ≤ H)
-    (had : Admissible D fun i ↦ 1 + b i) (S : Finset ℕ)
+private theorem mask_finset {D H u : ℕ} {b : Fin k → ℕ} (hD : 0 < D) (hH : ∀ i, b i ≤ H)
+    (had : Admissible D fun i ↦ u + b i) (S : Finset ℕ)
     (hS : ∀ h ∈ S, h ≤ H ∧ ∀ i, b i ≠ h) :
-    ∃ W c : ℕ, 0 < W ∧ D ∣ W ∧ c % D = 1 % D ∧
+    ∃ W c : ℕ, 0 < W ∧ D ∣ W ∧ c % D = u % D ∧
       Admissible W (fun i ↦ c + b i) ∧
       ∀ h ∈ S, ∃ q, q.Prime ∧ q ∣ W ∧ q ∣ c + h := by
   induction S using Finset.induction_on with
-  | empty => exact ⟨D, 1, hD, dvd_refl _, rfl, had, by simp⟩
+  | empty => exact ⟨D, u, hD, dvd_refl _, rfl, had, by simp⟩
   | @insert h S _ ih =>
     obtain ⟨W, c, hW, hDW, hc, ha, hm⟩ := ih fun x hx ↦ hS x (mem_insert_of_mem hx)
     obtain ⟨hle, hmiss⟩ := hS h (mem_insert_self _ _)
@@ -114,29 +121,31 @@ private theorem mask_finset {D H : ℕ} {b : Fin k → ℕ} (hD : 0 < D) (hH : �
           rw [add_assoc]; exact dvd_add (dvd_mul_of_dvd_left hqW _) hqc⟩
 
 /-- A fixed admissible tuple whose only prime values in its translated window
-can occur at numbers congruent to one modulo four. -/
-theorem exists_masked_tuple (k : ℕ) :
+can occur in a specified reduced residue class. -/
+theorem exists_masked_tuple_modEq (k m a : ℕ) (hm₁ : 1 < m) (ha : a.Coprime m) :
     ∃ (W c H : ℕ) (b : Fin k → ℕ), 1 < W ∧ Function.Injective b ∧
       (∀ i, b i ≤ H) ∧ Admissible W (fun i ↦ c + b i) ∧
-      ∀ t ≥ 2, ∀ h ≤ H, (W * t + c + h).Prime → (W * t + c + h) % 4 = 1 := by
-  let D := 4 * k.factorial
-  have hD : 0 < D := Nat.mul_pos (by decide) (Nat.factorial_pos _)
+      ∀ t ≥ 2, ∀ h ≤ H, (W * t + c + h).Prime → W * t + c + h ≡ a [MOD m] := by
+  let D := m * k.factorial
+  have hD : 0 < D := Nat.mul_pos (by omega) (Nat.factorial_pos _)
   let b := fun i : Fin k ↦ (i.val + 1) * D
   let H := k * D
   have hH (i : Fin k) : b i ≤ H := Nat.mul_le_mul_right _ i.isLt
   let S := (range (H + 1)).filter fun h ↦ ∀ i, b i ≠ h
-  obtain ⟨W, c, hW, hDW, hc, ha, hm⟩ := mask_finset hD hH (base_admissible k) S (by
+  obtain ⟨u, huD, hprime, hua⟩ := Nat.forall_exists_prime_gt_and_modEq D (by omega : m ≠ 0) ha
+  obtain ⟨W, c, hW, hDW, hc, had, hm⟩ := mask_finset hD hH
+    (base_admissible k m u (by omega) hprime huD) S (by
     intro h hh
     obtain ⟨h₁, h₂⟩ := mem_filter.mp hh
     exact ⟨Nat.le_of_lt_succ (mem_range.mp h₁), h₂⟩)
   have hlarge : 1 < W := by
     have := Nat.le_of_dvd hW hDW
-    dsimp [D] at this
-    have := Nat.factorial_pos k
+    have := Nat.le_mul_of_pos_right m (Nat.factorial_pos k)
+    dsimp [D] at *
     omega
   refine ⟨W, c, H, b, hlarge, fun i j h ↦ Fin.ext (by
     change (i.val + 1) * D = (j.val + 1) * D at h
-    exact Nat.add_right_cancel (Nat.eq_of_mul_eq_mul_right hD h)), hH, ha, ?_⟩
+    exact Nat.add_right_cancel (Nat.eq_of_mul_eq_mul_right hD h)), hH, had, ?_⟩
   intro t ht h hle hp
   by_cases hmem : h ∈ S
   · obtain ⟨q, hq, hqW, hqc⟩ := hm h hmem
@@ -147,15 +156,22 @@ theorem exists_masked_tuple (k : ℕ) :
   · obtain ⟨i, rfl⟩ : ∃ i, b i = h := by
       by_contra! hmiss
       exact hmem (mem_filter.mpr ⟨mem_range.mpr (by omega), hmiss⟩)
-    have h4D : 4 ∣ D := dvd_mul_right _ _
-    have h4W := h4D.trans hDW
-    have h4c : c ≡ 1 [MOD 4] := (show c ≡ 1 [MOD D] from hc).of_dvd h4D
-    have h4b : 4 ∣ b i := h4D.trans (dvd_mul_left _ _)
-    have h4 : W * t + c + b i ≡ c [MOD 4] := by
-      change (W * t + c + b i) % 4 = c % 4
-      rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd h4b, add_zero, Nat.mod_mod]
-      exact (Nat.ModEq.modulus_mul_add (m := W) (a := t) (b := c)).of_dvd h4W
-    exact h4.trans h4c
+    have hmD : m ∣ D := dvd_mul_right _ _
+    have hmW := hmD.trans hDW
+    have hmc : c ≡ u [MOD m] := (show c ≡ u [MOD D] from hc).of_dvd hmD
+    have hmb : m ∣ b i := hmD.trans (dvd_mul_left _ _)
+    have hmod : W * t + c + b i ≡ c [MOD m] := by
+      change (W * t + c + b i) % m = c % m
+      rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd hmb, add_zero, Nat.mod_mod]
+      exact (Nat.ModEq.modulus_mul_add (m := W) (a := t) (b := c)).of_dvd hmW
+    exact (hmod.trans hmc).trans hua
+
+/-- The class-one modulus-four specialization used for equal prime digits. -/
+theorem exists_masked_tuple (k : ℕ) :
+    ∃ (W c H : ℕ) (b : Fin k → ℕ), 1 < W ∧ Function.Injective b ∧
+      (∀ i, b i ≤ H) ∧ Admissible W (fun i ↦ c + b i) ∧
+      ∀ t ≥ 2, ∀ h ≤ H, (W * t + c + h).Prime → (W * t + c + h) % 4 = 1 :=
+  exists_masked_tuple_modEq k 4 1 (by decide) (by decide)
 
 /-- Sublinear height windows of exponent two thirds have sublinear length in prime index,
 even if each intervening integer is counted. -/
