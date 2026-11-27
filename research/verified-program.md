@@ -286,6 +286,12 @@ One numerical quantity measures the approximation for *every* set of odd-prime v
 
 For fixed K the distance is at most ∑ₙ₌₁ᴷ |uₙ−vₙ| + 2⁻ᴷ. To see this, sum the deficits max(vₙ−uₙ,0), whose total equals the sum of the excesses. The atom law makes each of the first K discrepancies tend to zero. Sending K to infinity gives uniform convergence across sets, even when the set changes with the cutoff. This is an on-paper strengthening of the checked fixed-set transfer. Convergence of the mean of the unbounded statistic ℓ(P) also requires control of its large values.
 
+### Which part of Erdős's mean needs a tail estimate?
+
+For the mean over all odd prime moduli below X, write μ_X for the empirical mean of ℓ(P). Write μ_X,k for the mean after keeping ℓ(P) = 2 intact and replacing every odd value r by its lowest k bits. For each fixed k the resulting statistic takes only finitely many values. Summing its possible values times their frequencies proves μ_X,k → Sₖ from the checked fixed-set law, including k = 0 with S₀ = 1. As k grows, the empirical sections increase to μ_X. Hence for every ε > 0, eventually μ_X > S − ε. This lower bound follows from the fixed-rank law and the checked convergence Sₖ → S.
+
+On paper the remaining requirement for μ_X → S is exactly that for every ε > 0 some K makes μ_X − μ_X,k < ε at **every** cutoff X and depth k ≥ K. Such a bound gives the upper estimate by fixing K and taking X to infinity. Conversely, assuming the full mean formula, choose a fixed depth k₀ with S − Sₖ₀ < ε/2. The difference μ_X − μ_X,k₀ then tends to S − Sₖ₀, so it is below ε at every sufficiently large X. Increasing the depth can only decrease the difference. At the finitely many smaller cutoffs all sampled prime values fit exactly once the depth is large enough. Erdős's 1961 paper proves the full mean using a large-sieve argument for the large least nonresidues. The Lean targets separate the finite-section argument from this analytic input. For a hand check, below 8 the least nonresidues at 3, 5 and 7 are 2, 2 and 3. The full mean is 7/3 and its one-bit section is 5/3. [Lean target statements](LeastNonresidueMeanTargets.lean) · [Erdős, equations (3), (7) and (15)](https://www.renyi.hu/~p_erdos/1961-23.pdf)
+
 ### Prime counts at evenly spaced thresholds
 
 Write M = 2ᵏ with k ≥ 1 and aₘ = π(mM) for m ≥ 1. Two on-paper identities express the bit-section remainder and the individual coordinate using exactly the same counts.
