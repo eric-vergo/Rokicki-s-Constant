@@ -30,7 +30,7 @@ $$
        \frac{j+k+(U-2k)E}{H}.
 $$
 
-Here 0 ≤ j ≤ R and 0 ≤ k ≤ U. The tail E is irrational. Equality of two such errors therefore forces first k and then j to agree. The multiplicity of the rate among rules restricted to eligible classes is binom(R,j) binom(U,k), because the two sets of choices can be made independently.
+Here 0 ≤ j ≤ R and 0 ≤ k ≤ U. The tail E is irrational. Equality of two such errors therefore forces first k and then j to agree. The multiplicity of the rate among rules restricted to eligible classes is binom(R,j) binom(U,k), because the two sets of choices can be made independently. Lean verifies both the limiting error on actual prime inputs and the number of eligible-class rules that attain it. [Canonical rate and multiplicity theorems](SpectrumTransferMultiplicity.lean)
 
 | Modulus Q | Eligible classes | Unresolved | Rules | Distinct limiting errors |
 |---:|---:|---:|---:|---:|
@@ -52,7 +52,11 @@ $$
 
 For a common positive denominator d of a and b, choose an odd prime r ≡ 1 modulo 4d by Dirichlet's theorem. Once r appears in the product, 2d divides U at every subsequent level. Thus k and j are integers and 0 ≤ k ≤ U. Substituting E = 2ᴺρ−A_N in the class formula gives exactly v. Its unresolved contribution lies between zero and U/H = 2⁻ᴺ. Once this is smaller than both v and 1−v, the required resolved contribution j/H lies in [0,1−U/H], so 0 ≤ j ≤ H−U. The independent choices of the two sets of classes realize the rate.
 
-For example, at any fixed level the rational rates alone are precisely (j+U/2)/H for integers 0 ≤ j ≤ H−U. Indeed irrationality forces k = U/2. At modulus 24 this gives 1/4, 1/2 and 3/4. The eventual realization proof awaits Lean verification. [Staged Lean statement](CanonicalAttainmentTargets.lean) A further question is the *first* canonical modulus attaining a specified a+bρ. The integrality of the displayed k,j together with the two count bounds gives an exact test for each N.
+For example, at any fixed level the rational rates alone are precisely (j+U/2)/H for integers 0 ≤ j ≤ H−U. Indeed irrationality forces k = U/2. At modulus 24 this gives 1/4, 1/2 and 3/4. For a reduced rational x = f/g strictly between zero and one, the first level is the smallest N satisfying **both** g dividing H and 2ᴺ⁺¹ min(f,g−f) ≥ g. Indeed j = Hx−U/2 must be an integer between zero and H−U, and U is even. For 1/3 the first level is N = 3, modulus 840, with H = 96, U = 12 and j = 26. For ρ/2 the first level is N = 2, modulus 120. The required counts are j = 3, k = 1. Answering yes on the six residues 1, 41, 79, 89, 103 and 113 works. Among the eligible residues it gives three wrong resolved answers and one unresolved yes, so its error is (4+2E₂)/16 = ρ/2.
+
+The first canonical modulus can exceed the smallest unrestricted modulus. For example, on eligible primes the rule answering yes on 1, 5, 7 modulo 12 agrees with the quarter-error rule modulo 24. Every positive m < 12 misses the first required sign in the sharp minimum-error theorem, so its minimum is min(ρ,1−ρ) > 1/4, as follows from the prefix 1011 and the strict binary tail bound. Hence 12 is the least positive modulus for error 1/4. This minimality argument is on paper. [Sharp minimum for arbitrary moduli](PredictionModulusTargets.lean)
+
+The eventual realization proof awaits Lean verification. [Staged Lean statement](CanonicalAttainmentTargets.lean) A further question is the *first* canonical modulus attaining a specified a+bρ. The integrality of the displayed k,j together with the two count bounds gives an exact test for each N.
 
 ## Reproducing the Lean checks
 
@@ -66,7 +70,7 @@ out="$PWD/.lake/scratch/prediction-spectrum/check"
 mkdir -p "$out/research"
 lake env lean -o "$out/research/PredictionModulusTargets.olean" research/PredictionModulusTargets.lean
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
-for m in PredictionSpectrumTargets SpectrumTransferTargets SpectrumTransferQuarter SpectrumTransferNecessity SpectrumTransferSufficiency SpectrumTransfer; do
+for m in PredictionSpectrumTargets SpectrumTransferTargets SpectrumTransferQuarter SpectrumTransferNecessity SpectrumTransferSufficiency SpectrumTransfer SpectrumTransferMultiplicity; do
   lean -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
