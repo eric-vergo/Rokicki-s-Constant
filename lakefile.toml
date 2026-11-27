@@ -70,7 +70,7 @@ weak.linter.style.longLine = false
 
 [[lean_lib]]
 name = "RokickiConstantPNT"
-roots = ["RokickiConstantPNT.Automatic", "RokickiConstantPNT.CoordinateSize", "RokickiConstantPNT.Errors", "RokickiConstantPNT.LeastNonresiduePrediction", "RokickiConstantPNT.OddPeriodApproximation"]
+roots = ["RokickiConstantPNT.ArbitraryModulusPrediction", "RokickiConstantPNT.Automatic", "RokickiConstantPNT.CoordinateSize", "RokickiConstantPNT.Errors", "RokickiConstantPNT.LeastNonresiduePrediction", "RokickiConstantPNT.OddPeriodApproximation"]
 
 # The Verso blueprint document (not a default target: `lake build` does not build it).
 # Build the site with `lake exe vbp build`; see `blueprint/README.md`.

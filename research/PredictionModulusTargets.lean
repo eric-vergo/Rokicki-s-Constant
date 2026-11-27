@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import RokickiConstantPNT.LeastNonresidue
+import RokickiConstantPNT.ArbitraryModulusPrediction
 
 /-! # Sharp prediction error for an arbitrary fixed modulus -/
 
@@ -30,4 +30,14 @@ def classification : Prop := ∀ m : ℕ, 0 < m →
   (∃! N : ℕ, firstMissing m N) ∧ ∀ N : ℕ, firstMissing m N →
     sharp m ((1 / 2) ^ N * min (binaryTail rokickiDigit N) (1 - binaryTail rokickiDigit N))
 
+/-- The sharp classification holds for the original counts, including the initial length zero. -/
+theorem classification_proof : classification := classification_modulusDisagreement
+
+/-- The fraction of misclassified eligible primes converges for every fixed rule. -/
+theorem limit_exists {m : ℕ} (hm : 0 < m) (G : ℕ → Prop) :
+    ∃ l, Tendsto (disagreement m G) atTop (𝓝 l) := exists_tendsto_modulusDisagreement hm G
+
 end RokickiConstant.PNT.ModulusTargets
+
+#print axioms RokickiConstant.PNT.ModulusTargets.classification_proof
+#print axioms RokickiConstant.PNT.ModulusTargets.limit_exists

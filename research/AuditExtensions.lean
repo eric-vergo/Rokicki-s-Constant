@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant
+import RokickiConstantPNT.ArbitraryModulusPrediction
 import RokickiConstantPNT.Automatic
 import RokickiConstantPNT.CoordinateSize
 import RokickiConstantPNT.Errors
@@ -238,3 +239,8 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.ErdosMultiscale.exists_dilute
 #audit_research RokickiConstant.ErdosMultiscale.slot_add_one_le_totient
 #audit_research RokickiConstant.ErdosMultiscale.exists_interval
+#audit_research RokickiConstant.PNT.existsUnique_isFirstMissing
+#audit_research RokickiConstant.PNT.tendsto_modulusDisagreement_firstMissingRule
+#audit_research RokickiConstant.PNT.eventually_lt_modulusDisagreement
+#audit_research RokickiConstant.PNT.classification_modulusDisagreement
+#audit_research RokickiConstant.PNT.exists_tendsto_modulusDisagreement
