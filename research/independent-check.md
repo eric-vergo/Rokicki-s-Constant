@@ -103,7 +103,7 @@ The full CLI and figure suite passes 46 tests with `ROKICKI_SLOW_TESTS=1`. It re
 
 ## Complexity and continued fractions
 
-The integrated Lean 4.36 build checks thirteen original declarations and 92 research declarations. The Lean 4.33 block-complexity adapter checks the two-step growth bound, the linear lower bound, and the limit of p(L) − 2L against the prime-run proof. The moved definitions of the prime blocks and their cardinality are unchanged. The finite-field theorem, its underlying finite-state obstruction and the upstream Christol theorem also passed a kernel replay of each module against its imports.
+The integrated Lean 4.36 build checks thirteen original declarations and 100 research declarations. The Lean 4.33 block-complexity adapter checks the two-step growth bound, the linear lower bound, and the limit of p(L) − 2L against the prime-run proof. The moved definitions of the prime blocks and their cardinality are unchanged. The finite-field theorem, its underlying finite-state obstruction and the upstream Christol theorem also passed a kernel replay of each module against its imports.
 
 The independent continued-fraction checker uses a segmented prime sieve and tests containment in a rational continued-fraction cylinder. The producer instead uses a full sieve and Euclidean division at both endpoints of the open enclosure. At 400000 bits the two methods agree on all 116441 certified quotients. A separate 30-bit command-line test checks the inferred separation bound against every denominator in its test interval using trial-division prime digits and exact integer arithmetic. [Checker](check-cf.py) · [Commands and bounds](error-and-character-experiments.md#certified-approximations)
 
@@ -123,3 +123,9 @@ The characteristic-zero transfer and its application to the actual prime series 
 ## Character-bias predictions
 
 An independent odd-only NumPy sieve counted all 50847533 pairs starting below one billion in the sequence of primes coprime to five. All sixteen entries matched the command-line experiment, including the final pair crossing the cutoff. The two directed quadratic switches each occurred 13927994 times. Across the sixteen residue pairs the root-mean-square errors against the three cumulative models were 362810, 111933 and 63899 pairs. The modulo-five refined predictions match the ten published entries at each of the two cutoffs to their printed precision. Three last-digit discrepancies remain across the other published moduli, as recorded in the numerical study. [Comparison and commands](error-and-character-experiments.md#all-primes-below-one-billion)
+
+## A small class-series certificate
+
+For modulus five the first nine primes coprime to five have residues 2, 3, 2, 1, 3, 2, 4, 3, 4. Order the columns as F₁, F₂, F₃, F₄, XF₁, XF₂, XF₃, XF₄. Take their coefficients at exponents 1, 2, 3, 4, 5, 7, 8 and 9. The resulting integer matrix has determinant −1 by rational elimination. These nine primes thus suffice to rule out every homogeneous relation of degree at most one over any field. This explicitly tests the one-based exponent and the omission of the prime five. The Lean theorem treats unbounded degree. [Class-series proofs](../RokickiConstant/General/ClassSeries.lean)
+
+The complete Lean 4.36 build and the original irrationality audit passed with the class-series module included. A separate kernel replay checked that module. In the 4.33 environment, a second replay checked both the general module and the specialization to the actual primes. The six class-series axiom reports contain only the usual three axioms. [Prime specialization](external/ClassSeries.lean)

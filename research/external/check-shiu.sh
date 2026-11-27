@@ -74,6 +74,8 @@ RokickiConstantPNT/DigitDensity.lean
 RokickiConstant/General/Automatic.lean
 RokickiConstant/General/FactorComplexity.lean
 RokickiConstant/General/PrimeBlocks.lean
+RokickiConstant/General/ReductionModP.lean
+RokickiConstant/General/ClassSeries.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -122,13 +124,13 @@ audit_adapter() {
 }
 
 audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
-  audit_adapter Nonautomatic 6 && audit_adapter BlockComplexity 3 || exit 1
+  audit_adapter Nonautomatic 6 && audit_adapter BlockComplexity 3 &&
+  audit_adapter ClassSeries 6 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"
   export LEAN_PATH
   python3 -B research/external/build-christol.py || exit 1
   audit_adapter Christol 3 || exit 1
-  compile RokickiConstant/General/ReductionModP.lean || exit 1
   audit_adapter CharacteristicZero 6 || exit 1
 fi
