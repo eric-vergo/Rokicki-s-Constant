@@ -1,6 +1,6 @@
 # Rokicki’s constant research branch
 
-The [theorem and evidence index](research/verified-program.md) lists the Lean statements, hypotheses, external mathematical inputs and numerical observations. The [transcendence investigation](research/transcendence.md) concerns the original number. The [numerical study](research/error-and-character-experiments.md) gives the prime cutoffs, counting conventions and commands for the bias and precision experiments.
+The [research program](research/PROGRAM.md) defines the active goal, including the [least-nonresidue and Erdős 251 milestone](research/PROGRAM.md#6-least-quadratic-nonresidues-and-erdős-problem-251). The [theorem and evidence index](research/verified-program.md) lists the Lean statements, hypotheses, external mathematical inputs and numerical observations. The [transcendence investigation](research/transcendence.md) concerns the original number. The [numerical study](research/error-and-character-experiments.md) gives the prime cutoffs, counting conventions and commands for the bias and precision experiments.
 
 The binary expansion begins with the odd prime three. In Lean, `rokickiDigit 0` is its bit and has weight one half. `Real.oeisA362583 N` is the integer formed by the first N odd-prime bits. The historical CLI argument to `scripts/rho.py` counts all primes, so its argument is N + 1.
 

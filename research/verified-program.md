@@ -27,6 +27,8 @@ and `S*(x) = Σ_{p≤x} χ(p)`.
 
 Joseph Biberstine recorded the second binary bit of successive primes in 2004. Removing the term for 2 gives exactly the digits of ρ. Eric Vergo recorded the successive integers formed by concatenating the odd-prime bits in 2023. The repository credits Tom Rokicki with observing the convergence of their normalization. Shiu’s 2000 theorem already implies irrationality because both constant words occur with unbounded lengths. Lemke Oliver and Soundararajan studied the frequencies of words in this same residue stream in 2016. These facts establish prior work on the digits. Priority for studying the specific real value remains undetermined. [Biberstine, A100672](https://oeis.org/A100672) · [Vergo, A362583](https://oeis.org/A362583) · [Shiu](https://doi.org/10.1112/S0024610799007863) · [Lemke Oliver and Soundararajan](https://pmc.ncbi.nlm.nih.gov/articles/PMC4978288/)
 
+The [active research program](PROGRAM.md) specifies the required proofs, experiments and completion checks.
+
 ## Results for the research program
 
 Lean indices start at zero. Write A_N for the integer formed by the first N digits, S_N = A_N/2^N, and E_N = 2^N(ρ − S_N). The level **K** indicates a theorem in the pinned 4.36 build. `research/AuditExtensions.lean` checks the axiom dependencies of the headline results and fails on an unexpected axiom. **K with input** means that Lean checks the implication with the stated premise. **K33** marks a closed theorem compiled against the external consecutive-primes proof on its pinned Lean 4.33 environment. Both environments check the branch’s own mathematical definitions. The external audit reports only the same three standard axioms.
