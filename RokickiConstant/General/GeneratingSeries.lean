@@ -90,14 +90,14 @@ theorem periodic_of_predictable_block (d : ℕ → ℕ) (hd : ∀ k, d k ≤ 1)
   obtain ⟨i, j, hij, hb⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem
     (f := block) (t := Set.univ) (fun _ ↦ Set.mem_univ _) Set.finite_univ
   have he (t : ℕ) : d (K + i + t) = d (K + j + t) := by
-    induction t using Nat.strong_induction_on with
-    | ind t ih =>
-      by_cases ht : t < D
-      · exact congrArg Fin.val (congrFun hb ⟨t, ht⟩)
-      · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_gt ht)
-        have hm := step (K + i + k) (K + j + k) (by omega) (by omega) (fun u hu ↦ by
-          simpa only [Nat.add_assoc] using ih (k + u) (by omega))
-        convert hm using 2 <;> omega
+    induction t using Nat.strong_induction_on
+    rename_i t ih
+    by_cases ht : t < D
+    · exact congrArg Fin.val (congrFun hb ⟨t, ht⟩)
+    · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_not_gt ht)
+      have hm := step (K + i + k) (K + j + k) (by omega) (by omega) (fun u hu ↦ by
+        simpa only [Nat.add_assoc] using ih (k + u) (by omega))
+      convert hm using 2 <;> omega
   refine ⟨j - i, by omega, eventually_atTop.mpr ⟨K + i, fun n hn ↦ ?_⟩⟩
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hn
   rw [show K + i + t + (j - i) = K + j + t by omega]

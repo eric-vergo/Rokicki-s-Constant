@@ -2,7 +2,11 @@
 
 Authors: Eric Vergo, OpenAI Codex.
 
-**Proof on paper, pending independent mathematical review and Lean verification.** For k ≥ 2 put b = 2ᵏ. For every nonzero dyadic rational c, the argument below gives irrationality of ρ − cF(1/b). This includes both ρ + F(1/4) and ρ − F(1/4). The narrower signed statements for dyadic offsets already have unconditional Lean proofs. [New Lean target](CrossBaseIrrationalityTargets.lean) · [Checked dyadic-offset results](external/CrossBaseRunGrowth.lean)
+**Both ρ + F(1/4) and ρ − F(1/4) are irrational.** Here the coefficient of degree j + 1 in F is one exactly when the j-th odd prime, starting at three, is congruent to three modulo four. Thus F(1/2) = ρ and F(1/4) reads the same digits in base four. The Lean 4.36 theorem uses arbitrarily long runs of primes in each of the two odd residue classes modulo four. The Lean 4.33 adapter discharges both hypotheses from the pinned consecutive-prime theorem. [Exact target](CrossBaseIrrationalityTargets.lean) · [Finite-state proof](CrossBaseIrrationality.lean) · [Prime-run adapter](external/CrossBaseIrrationality.lean) · [Generating-series evaluation](../RokickiConstant/General/GeneratingSeries.lean)
+
+## General signed dyadic coefficients
+
+The following argument on paper treats every k ≥ 2 and every nonzero dyadic rational c in ρ − cF(2⁻ᵏ). Its general conversion from realized periodic states to growing blocks in the actual digits remains to be formalized. The shorter bilateral argument below proves the individual base-four sum and difference without a digit-mean hypothesis.
 
 The proof uses only a binary sequence with arbitrarily long zero runs and an asymptotic digit mean δ > 0. Such a sequence is not eventually periodic. Its binary tails Xₙ and its base-b tails Yₙ are therefore irrational. The index n counts digits removed. For any infinite binary word W let x(W) and y(W) denote its values after the binary point in bases two and b respectively. For periodic words keep the all-zero and all-one words distinct.
 
@@ -36,27 +40,35 @@ Realization alone concerns limits. To transfer a *single* long prime run along t
 
 Choose a zero run in the realized phase long enough that L₀ > C/(k−1)+1, starting at n₀ sufficiently large. Set nₑ₊₁ = knₑ−w and Lₑ₊₁ = kLₑ−C. Then nₑ grows proportionally to kᵉ and Lₑ ≥ kᵉ. Whenever the cycle returns to the zero state, the entire length-Lₑ block starting at nₑ is zero. On the other hand the count of ones below N is δN+o(N). Subtracting at nₑ+Lₑ and nₑ shows that the mean on these blocks tends to δ > 0. This contradiction completes the paper argument. For the original ρ the zero runs come from the prime-run theorem and δ = 1/2 from the prime number theorem in progressions. [Locally checked digit inputs](external/PrimeDigitInputs.lean)
 
-## A shorter route for ρ ± F(1/4)
+## The checked bilateral argument for ρ ± F(1/4)
 
-For m < b−1 the rational-offset conclusion also follows on paper from arbitrarily long runs of *both* digits alone. Use the same finite grid and phase cycle. Regard zero as a point of the circle, approached both from 0 above and from 1 below. Long zero and one runs supply both approaches in the same phase. At a nonintegral rational grid point use both ordinary sides of its unique binary expansion.
+Suppose ρ = r + εF(1/4), where r is rational and ε is either sign. Some positive H gives a constant value c modulo one for 2ⁱr at all positive multiples i of H, with (2ᴴ−1)c integral. This also handles even denominators. Let S consist of the points of the grid of denominator 2ᴴ−1 in [0,1) that the binary tails at these indices approach strictly from both sides modulo one. Arbitrarily long zero and one runs put 0 in S. At zero the approach from below uses a binary tail just below one with one subtracted. [Rational phase](CrossBaseRationalPhase.lean) · [Zero state and phase refinement](CrossBaseBilateralPhase.lean)
 
-For such a two-sided target, all preceding sparse limits y solve the same congruence εm y modulo one. The allowed interval for m y has length m/(b−1) < 1, so the congruence has at most one solution there. Both approaches to the target require that solution, and give approaches to y from opposite sides. In particular y is neither zero nor the upper endpoint. Its compressed binary word is a nonconstant H-periodic state approached on both sides. When m = 1 the congruence puts y directly on the grid with denominator M, so (bᴴ−1)y is integral without any period-lifting argument. Shifting by whole H-periods achieves the required predecessor phase while preserving the two approaches. Let S be the finite set of realized grid points with both approaches, marked by phase. Every member has a predecessor in the subset of nonconstant points in S. At nonconstant points the forward operation is single valued on the circle, including when the result is zero. Its image from this strict subset would have to contain all of S. This contradicts finite cardinality because S contains a zero point. This treats m = 1 and k = 2 with only the two prime-run inputs. The density argument above also handles m ≥ b−1.
+For x in S, double the index modulus to 2H. A witness at i either fits already or can be moved to i+H. This multiplies its signed error by 2ᴴ and preserves its side, because (2ᴴ−1)x is integral. At i = 2n the rational relation gives the circle identity Xᵢ ≡ c + εYₙ, and n is a positive multiple of H. The values c + εYₙ lie in an interval of width one third. All sufficiently close witnesses on the circle therefore use a single integer translate. The resulting sparse point y lies strictly between 0 and 1/3 and is approached by actual sparse tails from both sides. [Unique bilateral lift](CrossBaseBilateral.lean) · [Sparse predecessor](CrossBaseBilateralPredecessor.lean)
+
+The congruence x ≡ c + εy puts (2ᴴ−1)y on the integers, so (4ᴴ−1)y is integral too. Compactness of the space of zero-one words gives a word with sparse reading y. Its first H-digit shift has the same sparse value, hence the word is H-periodic. Reading it in binary gives a point v on the original grid. Actual binary tails approach v from both sides, so 0 < v < 1 and v belongs to S. A nonconstant periodic binary word is determined by its binary value, including its sparse reading. Consequently v determines x modulo one and hence in [0,1). Every x in S would be the image of an element of S other than zero. Such an image cannot cover the finite set S. [Sparse coding](CrossBaseSparseCoding.lean) · [Strict two-sided transfer](CrossBaseBilateralCompression.lean) · [Finite contradiction and both signs](CrossBaseIrrationality.lean)
+
+For general m < b−1 the same uniqueness of the sparse lift works on paper because the interval has width m/(b−1) < 1. The phase and period requirements for general dyadic coefficients are those in the preceding sections.
 
 For full rational linear independence of 1, ρ and F(1/b), the remaining slopes in ρ = r + cF(1/b) have an odd prime in the reduced denominator of c. Division by that odd factor can give several forward states for a given sparse word. The deterministic-cycle step above needs a further argument in that case.
 
-## Reproduce the checked parts locally
+## Reproduce the Lean checks locally
 
-From the worktree root, use the pinned 4.36 build and a temporary object directory for the research modules.
+From the repository root, build the 4.36 project and then compile and kernel-replay the research modules in dependency order.
 
 ```sh
 lake build
+ulimit -s 65520
 out="$PWD/.lake/scratch/cross-base-state-check"
 mkdir -p "$out/research"
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
-for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod CrossBaseFiniteStates; do
+for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
+    CrossBaseFiniteStates CrossBaseBilateral CrossBaseBilateralPhase \
+    CrossBaseRationalPhase CrossBaseBilateralPredecessor CrossBaseBilateralCompression \
+    CrossBaseSparseCoding CrossBaseIrrationality; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
 ```
 
-The two supporting theorems report only propext, Classical.choice and Quot.sound. The declarations for irrationality in the targets file specify propositions. Closing them requires the connection between periodic states and the actual prime tails. In the prepared 4.33 environment, `bash research/external/check-shiu.sh` checks the earlier signed and two-scale obstructions with their prime-run hypotheses discharged.
+In a separate shell with the prepared Lean 4.33 checkout, run `bash research/external/check-shiu.sh`. The declaration `RokickiConstant.External.crossBase_binaryBaseFourIrrationality` has no prime-run premises. The companion `irrational_sum_and_difference_digitSeries_fourth` writes both signs using the real part of the generating series evaluated at 1/4. Both axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
