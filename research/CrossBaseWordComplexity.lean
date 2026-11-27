@@ -198,10 +198,9 @@ theorem polynomial_primeBlockComplexity_of_relation {k : ℕ} (hk : 2 ≤ k) {A 
   exact ⟨_, _, polynomial_bound_of_dilation (monotone_nat_of_le_succ fun n ↦
     (primeBlockComplexity_lt_succ n).le) hk hM⟩
 
-/-- Superpolynomial prime-word complexity would give rational linear independence
-of one, the original binary constant and the base-2ᵏ reading. -/
-theorem linearIndependent_of_superpolynomialPrimeWords {k : ℕ} (hk : 2 ≤ k)
-    (hc : SuperpolynomialPrimeWords) :
+/-- Unbounded doubling ratios alone give independence at every fixed dilation k ≥ 2. -/
+theorem linearIndependent_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
+    (hc : ∀ M : ℕ, ∃ L : ℕ, M * primeBlockComplexity L < primeBlockComplexity (2 * L)) :
     LinearIndependent ℚ ![(1 : ℝ), rokickiConstant, rokickiConstantBase (2 ^ k)] := by
   rw [← LinearIndependent.iff_fractionRing ℤ ℚ, Fintype.linearIndependent_iff]
   intro g hg
@@ -211,9 +210,10 @@ theorem linearIndependent_of_superpolynomialPrimeWords {k : ℕ} (hk : 2 ≤ k)
     by_contra hn
     have hh : (g 0 : ℝ) + g 1 * rokickiConstant = (-(g 2) : ℤ) * rokickiConstantBase (2 ^ k) := by
       push_cast; linarith
-    obtain ⟨D,e,he⟩ := polynomial_primeBlockComplexity_of_relation hk hn hh
-    obtain ⟨L,hL,hl⟩ := hc D e
-    exact (he L hL).not_gt hl
+    obtain ⟨M,hM⟩ := wordComplexityTransfer_proof _ hk _ _ _ hn hh
+    obtain ⟨L,hl⟩ := hc M
+    have hmono := monotone_nat_of_le_succ fun n ↦ (primeBlockComplexity_lt_succ n).le
+    exact (hM L).not_gt (hl.trans_le (hmono (Nat.mul_le_mul_right L hk)))
   rw [h1, Int.cast_zero, zero_mul, add_zero] at hg
   have h2 : g 2 = 0 := by
     by_contra hn
@@ -225,6 +225,23 @@ theorem linearIndependent_of_superpolynomialPrimeWords {k : ℕ} (hk : 2 ≤ k)
   have h0 : g 0 = 0 := by simpa [h2] using hg
   intro i
   fin_cases i <;> assumption
+
+/-- Superpolynomial complexity forces unbounded doubling ratios. -/
+theorem unbounded_doubling_of_superpolynomialPrimeWords (hc : SuperpolynomialPrimeWords) :
+    ∀ M : ℕ, ∃ L : ℕ, M * primeBlockComplexity L < primeBlockComplexity (2 * L) := by
+  intro M
+  by_contra! h
+  have hP := polynomial_bound_of_dilation (monotone_nat_of_le_succ fun n ↦
+    (primeBlockComplexity_lt_succ n).le) (le_refl 2) h
+  obtain ⟨L,hL,hl⟩ := hc _ M
+  exact (hP L hL).not_gt hl
+
+/-- Superpolynomial prime-word complexity would give rational linear independence
+of one, the original binary constant and the base-2ᵏ reading. -/
+theorem linearIndependent_of_superpolynomialPrimeWords {k : ℕ} (hk : 2 ≤ k)
+    (hc : SuperpolynomialPrimeWords) :
+    LinearIndependent ℚ ![(1 : ℝ), rokickiConstant, rokickiConstantBase (2 ^ k)] :=
+  linearIndependent_of_unbounded_doubling hk (unbounded_doubling_of_superpolynomialPrimeWords hc)
 
 /-- Base-two normality would give the maximal prime-word complexity at every length. -/
 theorem primeBlockComplexity_of_isNormal (h : rokickiConstant.IsNormal 2) (L : ℕ) :
@@ -238,10 +255,10 @@ theorem primeBlockComplexity_of_isNormal (h : rokickiConstant.IsNormal 2) (L : �
   simp [primeBlockComplexity, Set.range_eq_univ.mpr hs, Nat.card_eq_fintype_card]
 
 /-- An exact statement about the complex generating function values F(1/2) and F(2⁻ᵏ). -/
-theorem linearIndependent_digitSeries_of_superpolynomialPrimeWords {k : ℕ} (hk : 2 ≤ k)
-    (hc : SuperpolynomialPrimeWords) :
+theorem linearIndependent_digitSeries_of_unbounded_doubling {k : ℕ} (hk : 2 ≤ k)
+    (hc : ∀ M : ℕ, ∃ L : ℕ, M * primeBlockComplexity L < primeBlockComplexity (2 * L)) :
     LinearIndependent ℚ ![(1 : ℂ), digitSeries (1 / 2), digitSeries ((2 ^ k : ℂ)⁻¹)] := by
-  have hl := linearIndependent_of_superpolynomialPrimeWords hk hc
+  have hl := linearIndependent_of_unbounded_doubling hk hc
   let f : ℝ →ₗ[ℚ] ℂ := Complex.ofRealAm.toLinearMap.restrictScalars ℚ
   have hf : Function.Injective f := Complex.ofReal_injective
   have hm := hl.map' f (LinearMap.ker_eq_bot.mpr hf)
@@ -252,6 +269,13 @@ theorem linearIndependent_digitSeries_of_superpolynomialPrimeWords {k : ℕ} (hk
   · simpa [f, one_div, digitSeries_inv_natCast, rokickiConstantBase, rokickiConstant] using
       digitSeries_inv_natCast 2
   · simpa [f] using digitSeries_inv_natCast (2 ^ k)
+
+/-- The superpolynomial criterion for the actual complex series evaluations. -/
+theorem linearIndependent_digitSeries_of_superpolynomialPrimeWords {k : ℕ} (hk : 2 ≤ k)
+    (hc : SuperpolynomialPrimeWords) :
+    LinearIndependent ℚ ![(1 : ℂ), digitSeries (1 / 2), digitSeries ((2 ^ k : ℂ)⁻¹)] :=
+  linearIndependent_digitSeries_of_unbounded_doubling hk
+    (unbounded_doubling_of_superpolynomialPrimeWords hc)
 
 /-- Binary normality of the original constant is a sufficient input for full rational
 linear independence of the two series values and one. -/

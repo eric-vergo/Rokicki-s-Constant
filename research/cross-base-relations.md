@@ -84,4 +84,6 @@ For n = kj+s, 0 ≤ s < k, write Xₙ for the ordinary binary tail and Yⱼ for 
 
 To check the signs, use the repeating word 0101… in bases two and four. Its values are 1/3 and 1/15, with B = 1 and C = 5. At n = 0, L = 1, the two carries are 0 and −1, the short digit is zero and the recovered binary integer is 1 (01). At n = 1 the carries are 0 and −2 and the recovered binary integer is 2 (10).
 
+In fact a single doubling test suffices for every fixed k ≥ 2. If for every M some L has P(2L) > M P(L), monotonicity yields P(kL) ≥ P(2L), contradicting the finite transfer. Unbounded doubling ratios for the prime words remain open.
+
 Consequently, if for every pair of natural numbers D,e there is an L ≥ 1 with P(L) > D Lᵉ, then 1, F(1/2) and F(2⁻ᵏ) are linearly independent over ℚ for every fixed k ≥ 2. Lean also proves this conclusion from binary normality of ρ, since normality forces P(L) = 2ᴸ. The proved prime-specific lower bound P(L)−2L → +∞ is compatible with polynomial growth. Lau’s lower bound counts patterns on a sufficiently large squarefree modulus and does not supply superpolynomial growth for the two digits modulo four. Both sufficient conditions remain open for ρ. [Full series-value theorems](CrossBaseWordComplexity.lean) · [Proved lower bound](external/BlockComplexity.lean) · [Lau’s hypotheses](https://arxiv.org/abs/2409.12819)
