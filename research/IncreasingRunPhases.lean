@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import research.CrossBaseRunBoundary
+import research.CrossBasePowerReadings
 import RokickiConstant.General.TwoSquares
 import Mathlib.RingTheory.Localization.Module
 import research.IncreasingRunWords
@@ -51,11 +51,12 @@ theorem recurrentRunStart_zero_one {k : ℕ} (hk : 2 ≤ k) :
   · simpa using recurrentRunStart_square k 0 (by omega)
   · simpa [Nat.mod_eq_of_lt (by omega : 1 < k)] using recurrentRunStart_square k 1 (by omega)
 
-/-- Both readings of the increasing-run word, and one, are rationally independent
-for every dilation k ≥ 2, even though its full word complexity is quadratic. -/
-theorem linearIndependent_readings {k : ℕ} (hk : 2 ≤ k) :
+/-- Any two distinct positive power-of-two readings of the increasing-run word,
+together with one, are rationally independent. -/
+theorem linearIndependent_power_readings {a k : ℕ} (ha : 0 < a) (hak : a < k) :
     let d := fun n ↦ (digit n).val
-    LinearIndependent ℚ ![(1 : ℝ), binaryTail d 0, expansionTail (2 ^ k) d 0] := by
+    LinearIndependent ℚ ![(1 : ℝ), expansionTail (2 ^ a) d 0, expansionTail (2 ^ k) d 0] := by
+  have hk : 2 ≤ k := by omega
   let d := fun n ↦ (digit n).val
   have hd (n) : d n ≤ 1 := by have := (digit n).isLt; dsimp [d]; omega
   have hper (p : ℕ) (hp : 0 < p) : ¬ Function.EventuallyPeriodic d p := by
@@ -74,14 +75,15 @@ theorem linearIndependent_readings {k : ℕ} (hk : 2 ≤ k) :
       rw [hz]
       decide
   have hb : 2 ≤ 2 ^ k := Nat.le_self_pow (by omega) _
-  have hx : Irrational (binaryTail d 0) := by
-    rw [binaryTail_zero]
-    exact irrational_tsum_div_two_pow hd hper
+  have ha₂ : 2 ≤ 2 ^ a := Nat.le_self_pow ha.ne' _
+  have hx : Irrational (expansionTail (2 ^ a) d 0) := by
+    rw [expansionTail_zero]
+    exact irrational_tsum_div_pow ha₂ (fun n ↦ (hd n).trans_lt ha₂) hper
   have hy : Irrational (expansionTail (2 ^ k) d 0) := by
     rw [expansionTail_zero]
     exact irrational_tsum_div_pow hb (fun n ↦ (hd n).trans_lt hb) hper
   have phases := recurrentRunStart_zero_one hk
-  change LinearIndependent ℚ ![(1 : ℝ), binaryTail d 0, expansionTail (2 ^ k) d 0]
+  change LinearIndependent ℚ ![(1 : ℝ), expansionTail (2 ^ a) d 0, expansionTail (2 ^ k) d 0]
   rw [← LinearIndependent.iff_fractionRing ℤ ℚ, Fintype.linearIndependent_iff]
   intro g hg
   simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
@@ -95,7 +97,8 @@ theorem linearIndependent_readings {k : ℕ} (hk : 2 ≤ k) :
       apply (div_eq_iff (by exact_mod_cast h₁ : (g 1 : ℝ) ≠ 0)).2
       rw [h₂, Int.cast_zero, zero_mul, add_zero] at hg
       linarith
-    · apply CrossBase.ne_of_distinct_recurrentRunStart hd hk (by decide : 0 ≠ 1)
+    · apply CrossBase.ne_power_readings_of_distinct_recurrentRunStart hd hd ha hk
+        (show (a * 0) % k ≠ (a * 1) % k by simp [Nat.mod_eq_of_lt hak, ha.ne])
         phases.1 phases.2 (g 1) (-(g 2)) h₁ (neg_ne_zero.mpr h₂) (-(g 0 : ℚ))
       push_cast
       linarith
@@ -111,7 +114,15 @@ theorem linearIndependent_readings {k : ℕ} (hk : 2 ≤ k) :
   intro i
   fin_cases i <;> assumption
 
+/-- Specialization with the ordinary binary reading first. -/
+theorem linearIndependent_readings {k : ℕ} (hk : 2 ≤ k) :
+    let d := fun n ↦ (digit n).val
+    LinearIndependent ℚ ![(1 : ℝ), binaryTail d 0, expansionTail (2 ^ k) d 0] := by
+  simpa [binaryTail, expansionTail] using
+    (linearIndependent_power_readings (a := 1) (k := k) (by decide) (by omega))
+
 end RokickiConstant.IncreasingRun
+#print axioms RokickiConstant.IncreasingRun.linearIndependent_power_readings
 #print axioms RokickiConstant.IncreasingRun.recurrentRunStart_zero_one
 
 #print axioms RokickiConstant.IncreasingRun.linearIndependent_readings
