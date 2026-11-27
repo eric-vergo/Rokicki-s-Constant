@@ -59,6 +59,7 @@ RokickiConstant/General/Normal.lean
 RokickiConstant/General/ErrorDistribution.lean
 RokickiConstant/General/ResidueRuns.lean
 RokickiConstant/General/Quartic.lean
+RokickiConstant/General/RunDiscrepancy.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -83,18 +84,27 @@ for m in $MODULES; do
   compile "$m" || { echo "FAILED: $m"; exit 1; }
 done
 
-echo "== research/external/Shiu.lean"
-LOG="$PROOF_VERIFY_ROOT/adapter/Shiu.out"
-# shellcheck disable=SC2086
-"$LEAN" $OPTS "$ROOT/research/external/Shiu.lean" > "$LOG" 2>&1
-status=$?
-cat "$LOG"
-[ "$status" = 0 ] || { echo "FAILED: research/external/Shiu.lean"; exit 1; }
-# Each axiom report must list exactly `propext`, `Classical.choice` and `Quot.sound`.
-reports=$(grep -c "depends on axioms" "$LOG")
-standard=$(tr -d '\n' < "$LOG" | grep -o "depends on axioms: \[propext, *Classical.choice, *Quot.sound\]" | wc -l)
-if [ "$reports" -ne 9 ] || [ "$reports" -ne "$standard" ]; then
-  echo "FAILED: expected nine standard reports; found $reports total and $standard standard."
-  exit 1
-fi
-echo "OK: $reports axiom reports, all [propext, Classical.choice, Quot.sound]."
+# Compile the named external adapter and retain its object so later proofs can import it.
+audit_adapter() {
+  name="$1"
+  expected="$2"
+  base="research/external/$name"
+  log="$PROOF_VERIFY_ROOT/adapter/$name.out"
+  mkdir -p "$OUT/research/external"
+  echo "== $base.lean"
+  # shellcheck disable=SC2086
+  if ! "$LEAN" $OPTS -R "$ROOT" -o "$OUT/$base.olean" "$ROOT/$base.lean" > "$log" 2>&1; then
+    cat "$log"
+    return 1
+  fi
+  cat "$log"
+  reports=$(grep -c "depends on axioms" "$log")
+  standard=$(tr -d '\n' < "$log" | grep -o "depends on axioms: \[propext, *Classical.choice, *Quot.sound\]" | wc -l)
+  if [ "$reports" -ne "$expected" ] || [ "$reports" -ne "$standard" ]; then
+    echo "FAILED: expected $expected standard reports; found $reports total and $standard standard."
+    return 1
+  fi
+  echo "OK: $reports axiom reports, all [propext, Classical.choice, Quot.sound]."
+}
+
+audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7

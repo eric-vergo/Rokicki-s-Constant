@@ -15,6 +15,12 @@ For a single character of order `m ≥ 4` the method stops; section 4 says exact
 conditional version needs, and why non-squarefree orders such as `m = 4` are out of reach of the
 method even conditionally.
 
+### A prime-run proof for individual characters of every order
+
+Fix a positive modulus and let χ be any nonprincipal complex Dirichlet character. Choose a reduced class where its value differs from χ(1) = 1. Shiu supplies runs of arbitrary length in each of the two classes. If Sχ(n) were always within C of a + cn, subtract the errors at the two ends of a length-L run in a class with value v. The triangle inequality gives L|v−c| ≤ 2C. Letting L grow forces c = v for both distinct values. Thus Sχ is unbounded and its distance from every affine function is unbounded. This proof applies to the actual enumeration starting at 2, including primes dividing the modulus. The finite initial contributions do not enter the subtraction.
+
+The same argument works after taking any real projection on which the character assumes two distinct values. When χ² ≠ 1 this includes every nonzero real-linear projection of the complex plane onto a line. For a real nonprincipal character its imaginary part vanishes identically. These qualitative conclusions leave open the sharp growth rates for each projection. [Conditional 4.36 proof](../RokickiConstant/General/RunDiscrepancy.lean) · [Combined 4.33 statements](external/RunDiscrepancy.lean)
+
 Notation: `p_0 = 2 < p_1 < …` are the primes (`Nat.nth Nat.Prime`), `χ` is a Dirichlet character
 modulo `q`, `S_χ(n) = Σ_{k<n} χ(p_k)`, `G_ψ(s) = Σ_k ψ(p_k) p_k^{-s}` (`primePart ψ s`), and for
 `re s > 1`
@@ -193,7 +199,7 @@ So, granting a rigorous version of this scan, the partial sums of the order-5 ch
 of the order-6 character mod 7 are unbounded by the conditional argument (`μ(5) = -1`,
 `μ(6) = +1`).
 
-## 6. Open questions
+## 6. Questions for the Euler-product approach
 
 1. **Formalize order `m ≥ 4`.** Two routes: (a) the conditional theorem of section 4, which needs
    holomorphic logarithms along real segments (`log L(w, ψ)` on a simply connected zero-free
@@ -209,14 +215,14 @@ of the order-6 character mod 7 are unbounded by the conditional argument (`μ(5)
    sequences that distinguish `ω` from `ω²` but not `1` from `ω` is open by this method.
 3. **Rates.** Done for order 3: `S_χ ≠ O(n^{1/3-ε})` without zeros (section 7). Open: any
    zero-free improvement of the exponent `1/3` (the method cannot give one, see section 7).
-4. **Prime-power moduli and non-squarefree orders.** Is there any zero-free argument for a single
+4. **Prime-power moduli and non-squarefree orders.** What quantitative bound can this approach give for a single
    character of order 4? Section 4 shows the blow-up method cannot work; the multiplicative
    identity `L(s, χ)² / L(2s, χ²) = exp(H(s))` on `re s > 1/5` is the precise residual
    information.
 5. **Other cubic constants.** Mathlib's `MulChar.exists_mulChar_orderOf` gives characters of every
    order `n ∣ ℓ - 1` modulo a prime `ℓ`; the cubic residue constant is the first instance beyond the
    quadratic one. For order 5 or 7 residue symbols, irrationality would follow from the
-   conditional theorem of section 4 (squarefree orders) but not from what is formalized.
+   conditional theorem of section 4 (squarefree orders). The classification by prime runs already settles irrationality for each rational encoding that varies on the units.
 
 ## 7. Quantitative version
 

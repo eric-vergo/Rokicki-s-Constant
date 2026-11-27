@@ -29,6 +29,7 @@ import RokickiConstant.General.PrimeWords
 import RokickiConstant.General.Quartic
 import RokickiConstant.General.ResidueConstant
 import RokickiConstant.General.ResidueRuns
+import RokickiConstant.General.RunDiscrepancy
 import RokickiConstant.General.SingleClass
 import RokickiConstant.General.SingleClassRate
 import RokickiConstant.General.TwoSquares

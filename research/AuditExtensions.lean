@@ -63,3 +63,11 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.not_hasAnalyticContinuationAt_digitSeries_one
 #audit_research RokickiConstant.hasNaturalBoundary_digitSeries_of_szego
 #audit_research RokickiConstant.digitSeries_mahler_eq_zero
+
+#audit_research RokickiConstant.eq_of_forall_norm_sum_range_sub_le
+#audit_research RokickiConstant.ShiuHypothesis.not_exists_norm_sum_nth_prime_sub_le
+#audit_research RokickiConstant.ShiuHypothesis.not_exists_norm_sum_coprimePrimeUnit_sub_le
+#audit_research RokickiConstant.ShiuHypothesis.not_exists_norm_sum_sub_add_mul_le
+#audit_research RokickiConstant.ShiuHypothesis.not_exists_norm_sum_le
+#audit_research DirichletCharacter.exists_re_mul_apply_ne_iff
+#audit_research RokickiConstant.ShiuHypothesis.not_exists_abs_sum_re_mul_sub_le_of_sq_ne_one
