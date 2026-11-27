@@ -14,7 +14,7 @@ The bit bⱼ contributes four to every xₙ from n = j+1 onward. Its total contr
 
 For a hand check, Lean uses the certified 101-prime enclosure to prove that the first 30 digits of y are `000101001101001010100010000111` (the integer 87,337,095). The first fourteen replacement integers are 2, 3, 5, 7, 15, 17, 25, 27, 31, 41, 47, 53, 61, 63. The 15 replacing 11 leaves the modulo-four digit unchanged. [Certified interval for S](PrimeSeriesCertificate.lean)
 
-More generally, fix M ≥ 1, preserve the first N primes exactly, and use increments M bⱼ from index N onward, with an arbitrary binary digit stream. Every term agrees with its prime modulo M. The additions to the full sum range over the entire closed interval [0, 2M·2⁻ᴺ], by the same geometric calculation. These are the on-paper claims specified by `valueFour` and `intervalOfValues`.
+More generally, fix M ≥ 1, preserve the first N primes exactly, and use increments M bⱼ from index N onward, with an arbitrary binary digit stream. Every term agrees with its prime modulo M. The additions to the full sum range over the entire closed interval [0, 2M·2⁻ᴺ], by the same geometric calculation. Lean 4.36 checks the full closed-interval construction, including N = 0 and both endpoints. For M = 4 and N = 1 the certificate combines it with S < 4 and explicitly proves equality of the replacement digit series with the repository’s original ρ. [General construction](../RokickiConstant/General/ErdosResidueCountermodel.lean) · [Unconditional sum-four theorem](PrimeSeriesCertificate.lean)
 
 ## Eventual agreement for every fixed modulus at once
 

@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import RokickiConstant.General.ErdosPrimeSeries
+import RokickiConstant.General.ErdosResidueCountermodel
 
 /-! # A finite denominator certificate for the prime series
 
@@ -152,6 +152,24 @@ theorem primeSeries_denominator_ge {p q : ℤ} (hq : 0 < q) (h : primeSeries = (
       field_simp [hq'.ne'] at hu
       linarith)
 
+/-- A strictly increasing sequence starts at two, has exactly the original modulo-four
+digits of ρ, and sums to four with the prime-series weights. Each gap changes by zero or four. -/
+theorem exists_same_digits_hasSum_four :
+    ∃ x : ℕ → ℕ, StrictMono x ∧ x 0 = 2 ∧ (∀ n, x n ≡ Nat.nth Nat.Prime n [MOD 4]) ∧
+      (∑' n : ℕ, (if x (n + 1) % 4 = 3 then (1 : ℝ) else 0) / 2 ^ (n + 1)) =
+        Real.rokickiConstant ∧
+      HasSum (fun n ↦ (x n : ℝ) / 2 ^ (n + 1)) 4 ∧
+      ∀ n, x (n + 1) - x n = Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n ∨
+        x (n + 1) - x n = Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n + 4 := by
+  obtain ⟨x, hx, hprefix, hmod, hsum, hgap⟩ :=
+    ErdosResidueCountermodel.exists_hasSum_four primeSeries_mem_Ioo_three_four.2.le
+  refine ⟨x, hx, (hprefix 0 (by decide)).trans Nat.nth_prime_zero_eq_two, hmod, ?_, hsum, hgap⟩
+  apply tsum_congr
+  intro n
+  have h : x (n + 1) % 4 = Nat.nth Nat.Prime (n + 1) % 4 := hmod (n + 1)
+  rw [h, Real.rokickiDigit]
+  split_ifs <;> simp
+
 end RokickiConstant.ErdosPrimeSeries
 
 #print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_mem_Ioc
@@ -159,3 +177,5 @@ end RokickiConstant.ErdosPrimeSeries
 #print axioms RokickiConstant.ErdosPrimeSeries.primeSeries_denominator_ge
 
 #print axioms RokickiConstant.ErdosPrimeSeries.floor_residue_correction_prefix
+
+#print axioms RokickiConstant.ErdosPrimeSeries.exists_same_digits_hasSum_four

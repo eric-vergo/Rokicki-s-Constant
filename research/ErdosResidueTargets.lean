@@ -1,8 +1,8 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo, OpenAI Codex
+Authors: Eric Vergo, OpenAI Codex, Claude (Anthropic)
 -/
-import RokickiConstant.General.ErdosPrimeSeries
+import RokickiConstant.General.ErdosResidueCountermodel
 
 /-! # What congruence information alone can establish about the Erdős prime series -/
 
@@ -47,6 +47,17 @@ def boundedRigidity : Prop := ∀ (x : ℕ → ℕ) (C : ℕ),
   (∀ n, p n ≤ x n ∧ x n ≤ p n + C) →
   (∀ m : ℕ, 0 < m → ∀ᶠ n in atTop, x n ≡ p n [MOD m]) → x =ᶠ[atTop] p
 
+/-- Every value of the closed interval is attained with each gap raised by zero or `M`. -/
+theorem intervalOfValues_proof : intervalOfValues := by
+  intro M N _ y hy
+  obtain ⟨x, h₁, h₂, h₃, h₄, h₅⟩ := ErdosResidueCountermodel.exists_of_mem_Icc M N hy
+  exact ⟨x, ⟨h₁, h₂, h₃⟩, h₄, h₅⟩
+
+/-- The value-four construction from the certified enclosure `3 < S < 4`. -/
+theorem valueFour_of_mem_Ioo (h : ErdosPrimeSeries.primeSeries ∈ Ioo 3 4) : valueFour := by
+  obtain ⟨x, h₁, h₂, h₃, h₄, h₅⟩ := ErdosResidueCountermodel.exists_hasSum_four h.2.le
+  exact ⟨x, ⟨h₁, h₂, h₃⟩, h₄, h₅⟩
+
 /-- One modulus larger than the displacement forces eventual equality. -/
 theorem boundedRigidity_proof : boundedRigidity := by
   intro x C h hmod
@@ -58,3 +69,5 @@ theorem boundedRigidity_proof : boundedRigidity := by
 
 end RokickiConstant.ErdosResidueTargets
 #print axioms RokickiConstant.ErdosResidueTargets.boundedRigidity_proof
+#print axioms RokickiConstant.ErdosResidueTargets.intervalOfValues_proof
+#print axioms RokickiConstant.ErdosResidueTargets.valueFour_of_mem_Ioo

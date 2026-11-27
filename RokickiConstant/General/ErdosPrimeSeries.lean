@@ -130,15 +130,25 @@ private theorem summable_weighted_oddPrime :
   field_simp
   nlinarith
 
+/-- The terms of the prime series are summable. -/
+theorem summable_primeSeries :
+    Summable fun n : ℕ ↦ (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1) := by
+  refine (summable_nat_add_iff 1).mp
+    ((summable_weighted_oddPrime.div_const 2).congr fun n ↦ ?_)
+  simp only [oddPrime, pow_succ (2 : ℝ) (n + 1), div_div]
+
+/-- The prime series converges to its value. -/
+theorem hasSum_primeSeries :
+    HasSum (fun n : ℕ ↦ (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1)) primeSeries :=
+  summable_primeSeries.hasSum
+
 private theorem primeSeries_eq :
     primeSeries = 1 + (∑' n : ℕ, (oddPrime n : ℝ) / 2 ^ (n + 1)) / 2 := by
   let f := fun n : ℕ ↦ (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1)
   have hf (n : ℕ) : f (n + 1) = ((oddPrime n : ℝ) / 2 ^ (n + 1)) / 2 := by
     simp only [f, oddPrime, pow_succ (2 : ℝ) (n + 1), div_div]
-  have hs : Summable f := (summable_nat_add_iff 1).mp
-    ((summable_weighted_oddPrime.div_const 2).congr fun n ↦ (hf n).symm)
   change ∑' n, f n = _
-  rw [hs.tsum_eq_zero_add, tsum_congr hf, tsum_div_const]
+  rw [summable_primeSeries.tsum_eq_zero_add, tsum_congr hf, tsum_div_const]
   norm_num [f, Nat.nth_prime_zero_eq_two]
 
 /-- Increasing the number of retained bits recovers the full prime series. -/

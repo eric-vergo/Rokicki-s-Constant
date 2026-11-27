@@ -220,3 +220,7 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.PNT.eventually_lt_disagreement
 #audit_research RokickiConstant.PNT.optimalRule_mod_iff
 #audit_research RokickiConstant.PNT.tendsto_disagreement_optimalRule
+
+#audit_research RokickiConstant.ErdosPrimeSeries.hasSum_primeSeries
+#audit_research RokickiConstant.ErdosResidueCountermodel.exists_of_mem_Icc
+#audit_research RokickiConstant.ErdosResidueCountermodel.exists_hasSum_four
