@@ -18,6 +18,12 @@ Write rⱼ(y) = (−1) raised to the jth binary digit of y, with j starting at o
 
 The sum terminates for every dyadic t, and the geometric bound gives a continuous extension to all t. In the published convention T̃₀(2t) = 2h(t), giving the stated factor of −1/4. At t = 1/4 one obtains −1/8, directly from the coefficient of the word 00. At t = 1/2 the coefficient vanishes, in agreement with digit density one half.
 
+There is a direct digital-sum check. Number the words from 0 to 2ᴸ−1 and let g(n) be the bitwise exclusive-or of n and ⌊n/2⌋, its reflected binary Gray code. Every Gray bit below the leading position records a change between two adjacent original bits. Thus for L ≥ 1 and t = m/2ᴸ,
+
+    2ᴸ H(t) = ∑ₙ₌₀ᵐ⁻¹ popcount(g(n)) − max(0,m−2ᴸ⁻¹) − m(L−1)/2.
+
+Here popcount counts ones and the maximum subtracts the number of original words with leading bit one. For example the words 00 and 01 have opposite adjacent-pair scores, which cancel at t = 1/2.
+
 ## The sharp coefficient and the limit that follows
 
 Put B(t) = ∑ⱼ₌₀³ 2⁻ʲ h(2ʲt). This piecewise linear function has all its knots at multiples of 1/32. Checking the 33 endpoints gives −1/4 ≤ B ≤ 1/4, with the upper bound attained at numerators 4, 5, 8 and 9. Grouping the full series into blocks of four therefore gives |H| ≤ (1/8)/(1−1/16) = 2/15. At t = 2/15, multiplication by 16 returns to t modulo one and B(t) = 1/4. Hence H(2/15) = −2/15, attaining the bound. This also recovers the value from the published global extremum of T̃. [Galkin and Galkina](https://doi.org/10.20537/vm170102)
