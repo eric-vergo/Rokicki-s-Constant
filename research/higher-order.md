@@ -366,6 +366,13 @@ The converse holds for pointwise weights. Given rational coefficients cχ on the
 
 Modulo 16 the full dual is isomorphic to the unit group C₂ × C₄, so the eight characters split into six generator sets. To check the count using units, these are {1}, {7}, {9}, {15}, {3,11}, {5,13}. Raising members of each pair to the third power exchanges them. The two order-four subgroups contain different pairs of generators and both contain the involution 9. The identification of the dual with the units is noncanonical; the subgroup count and the six-term independence statement hold for the character group itself.
 
+#### Native series at different moduli
+
+Fix a base b ≥ 2 and choose any common multiple Q of the native moduli. For a native modulus q, let e count the prime factors of Q absent from q, and let P(q,w) be the native prefix through the primes at most Q. Pull w back to W on the units modulo Q. The exact identity is C(q,w) = P(q,w) + b⁻ᵉ(C(Q,W) − P(Q,W)). Past Q the native list has precisely e additional positions. Consequently a finite rational combination with coefficients cᵢ is rational exactly when ∑ᵢ cᵢ b^(−eᵢ) Wᵢ is constant on the common unit group. This also gives an affine relation when an imprimitive character and its inducing character are read at different native moduli. One and the native signed readings of any finite family of distinct primitive nonprincipal rational characters are rationally linearly independent. Their lifts are distinct because level change preserves the conductor. These closed results are `External.exists_sum_nativePrimeReadings_eq_ratCast_iff` and `External.nativeQuadraticRank` in `research/external/CommonModulusRelations.lean`.
+
+For an explicit example take b = 2, Q = 20, the original digit modulo four, and the nonsquare digit modulo five (residues 2 and 3). The common primes through 20 are 3, 7, 11, 13, 17, 19. The native modulus-four sequence inserts 5 in second position, while the native modulus-five sequence inserts 2 in first position. Both common readings therefore acquire a factor of 1/2. The native and common prefixes are 89/128 and 57/64 for the original digit, and 59/64 and 27/32 for the nonsquare digit. Subtracting half the common prefix gives offsets 1/4 and 1/2. On the common units 1, 11 and 17 the two weights give (0,0), (1,0) and (0,1), respectively. Their linear combination can be constant only if both coefficients vanish. Thus 1, ρ, and the modulo-five nonsquare reading are rationally linearly independent. The checked fixture is `fourFive_commonOffsets`, and the prime theorem is `External.linearIndependent_rokickiConstant_fiveNonsquare`.
+
+
 
 
 

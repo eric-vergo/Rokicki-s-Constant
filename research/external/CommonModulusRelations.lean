@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import research.external.Shiu
-import research.CommonModulusRelations
+import research.CommonModulusFourFive
 import research.CommonModulusQuadratic
 
 /-! # Rational relations across native prime moduli -/
@@ -32,8 +32,16 @@ theorem nativeQuadraticRank {ι : Type*} [Finite ι] {q : ι → ℕ} [∀ i, Ne
   exact (shiuHypothesis (NeZero.pos Q)).commonModulusQuadratic hb
     (fun i ↦ Finset.dvd_prod_of_mem q (Finset.mem_univ i)) hprim hne hinj
 
+/-- The original constant and the native reading of nonsquare residues modulo five are
+independent over the rationals together with one. -/
+theorem linearIndependent_rokickiConstant_fiveNonsquare :
+    LinearIndependent ℚ ![(1 : ℝ), Real.rokickiConstant, fiveNonsquareReading] :=
+  (shiuHypothesis (by decide : 0 < 20)).linearIndependent_rokickiConstant_fiveNonsquare
+
 end RokickiConstant.External
 
 #print axioms RokickiConstant.External.exists_sum_nativePrimeReadings_eq_ratCast_iff
 #print axioms RokickiConstant.External.nativeQuadraticRank
 #print axioms RokickiConstant.commonModulusTransfer
+#print axioms RokickiConstant.External.linearIndependent_rokickiConstant_fiveNonsquare
+#print axioms RokickiConstant.fourFive_commonOffsets
