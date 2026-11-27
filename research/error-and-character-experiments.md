@@ -219,3 +219,19 @@ python3 -B scripts/transcendence_evidence.py cf --N 400000 --jobs 1 --cache .lak
 python3 -B research/check-cf.py 400000 .lake/research-numerics/rho_cf_N400000.txt --exclude 58329 5000
 python3 -B -m unittest discover -s tests
 ```
+
+## What a finite sample of normalized errors retains
+
+Write Eⱼ = {2ʲρ}, with E₀ = ρ, and let Mₙ be the mean of E₀ through Eₙ₋₁ for n ≥ 1. If Cₙ is the number of ones in the first n digits and Pₙ = ⌊2ⁿρ⌋, then
+
+    n Mₙ = Cₙ + Eₙ − ρ = (2ⁿ−1)ρ + Cₙ − Pₙ.
+
+Indeed 2Eⱼ = dⱼ₊₁ + Eⱼ₊₁. Summing gives the first equality. The prime prefix therefore recovers ρ from its finite mean, and ℚ(Mₙ) = ℚ(ρ) for every n. Although Mₙ tends to 1/2, every finite Mₙ is irrational. These deductions are on paper. The density input and the identity expressing E as a fractional part are already checked. [Error identities](../RokickiConstant/General/ErrorDistribution.lean) · [Mean limit](../RokickiConstantPNT/Errors.lean)
+
+For the 78497 odd primes below one million, Cₙ = 39322. Trial division gives the next 32 bits as the integer 2491261320 and the first 32 bits as 3008195686. Substitution into the first equality puts Mₙ strictly between 168886187078945/337142047834112 and 168886187078947/337142047834112.
+
+The star discrepancy Dₙ is the supremum, for 0 ≤ t ≤ 1, of the absolute difference between the fraction of sampled errors in [0,t) and the interval length t. At t = 1/2 the exact difference is |Cₙ/n−1/2|. Consequently for every A > 1/2, Dₙ is not O(1/(√n (log n)ᴬ)). The same lower-bound obstruction holds for |Mₙ−1/2| since |nMₙ−Cₙ| < 1. These conclusions follow on paper from the checked quantitative oscillation of the prime digits. They leave open whether Dₙ tends to zero. [Prime digit rate](../RokickiConstant/General/Oscillation.lean)
+
+There is also an exact arithmetic statement about Dₙ. It holds for the doubling orbit of any irrational x in (0,1). Sort the n points {2ʲx} as t₁ < ⋯ < tₙ. They are distinct because equality of two orbit points would make a nonzero integer multiple of x integral. Between successive points the empirical distribution is constant. Hence Dₙ is the maximum of the 2n numbers i/n−tᵢ and tᵢ−(i−1)/n. Each is a rational constant plus a signed power of two times x. The 2n slopes are distinct, so two candidates cannot tie at an irrational x. In particular ℚ(Dₙ) = ℚ(x). For the prime digits this proves on paper that every finite Dₙ is irrational and has the same algebraic or transcendental status as ρ.
+
+To identify the winning candidate using finitely many digits, enclose each tail in its dyadic interval of width 2⁻ᵏ. Sort the integer prefixes and compare the rational endpoint bounds on all 2n candidates. Increasing k eventually separates the distinct tails and the unique maximum. For n = 78497 and k = 48, the winning point has zero-based index 8159 and sorted rank 7439, with first prime 83617 and 48-bit prefix 39867080681915. Thus Dₙ = E₈₁₅₉ − 7438/78497 and 0.04688110929744 < Dₙ < 0.04688110929745. The gap between its lower bound and every competing upper bound exceeds 0.00000866. These figures come from a finite sieve and integer comparisons.
