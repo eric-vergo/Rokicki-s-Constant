@@ -6,7 +6,7 @@ import RokickiConstant
 import RokickiConstantPNT.Automatic
 import RokickiConstantPNT.CoordinateSize
 import RokickiConstantPNT.Errors
-import RokickiConstantPNT.LeastNonresidue
+import RokickiConstantPNT.LeastNonresiduePrediction
 import RokickiConstantPNT.OddPeriodApproximation
 import Lean.Util.CollectAxioms
 
@@ -210,3 +210,13 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.PNT.tendsto_leastNonresidue_binaryTail
 #audit_research RokickiConstant.PNT.tendsto_leastNonresidue_mod_four
 #audit_research RokickiConstant.PNT.tendsto_leastNonresidue_testBit
+
+#audit_research RokickiConstant.PNT.isSquare_iff_of_mod_eq
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidue_class
+#audit_research RokickiConstant.PNT.tendsto_leastNonresidue_class_binaryTail
+#audit_research RokickiConstant.PNT.oddPrime_dvd_predictionModulus_iff
+#audit_research RokickiConstant.PNT.tendsto_predictionModulus_binaryTail
+#audit_research RokickiConstant.PNT.half_lt_binaryTail_iff
+#audit_research RokickiConstant.PNT.eventually_lt_disagreement
+#audit_research RokickiConstant.PNT.optimalRule_mod_iff
+#audit_research RokickiConstant.PNT.tendsto_disagreement_optimalRule
