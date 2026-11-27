@@ -115,3 +115,7 @@ elab "#audit_research " id:ident : command => do
 
 #audit_research RokickiConstant.sum_bias_of_invariant_classes
 #audit_research RokickiConstant.sum_even_character_bias
+#audit_research RokickiConstant.sum_bias_symmetric_pair
+#audit_research RokickiConstant.sum_bias_binary_cut
+#audit_research RokickiConstant.sum_losPairCoefficient
+#audit_research RokickiConstant.sum_losPairCoefficient_binary_cut

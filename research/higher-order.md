@@ -303,6 +303,27 @@ The paper gives c₂(a,a) = (1−φ)λ/2 for prime modulus and c₂(a,b)+c₂(b,
 
 For the quadratic character modulo five, both fibers have two elements. Dividing by φ² = 16 gives a c₂ coefficient of −λ/8 for each repeat cell and +λ/8 for each switch cell. The quartic character with χ(2) = i has χ(−1) = −1, so its individual fibers distinguish signs.
 
+### Two classes, including odd quadratic characters
+
+For a prime p, take **any** partition of the reduced residues into A and B. Write a = |A|, b = |B|, φ = p−1 and λ = log(2π/p). In the predicted shares, the coefficients of 1/log x for A→A and B→B both equal −abλ/(2φ²). For each direction across the partition the coefficient is +abλ/(2φ²). This includes every quadratic character at an odd prime, even when χ(−1) = −1.
+
+The diagonal block A × A is invariant under interchanging its indices. Equations (1.1)–(1.2) therefore give its coefficient sum as (a² − φa)λ/2. The A→B sum is its negative because the rows of the full coefficient matrix sum to zero. To check that cancellation in the paper's expression (2.20), put the reduced residues in increasing order around a circle. For fixed starting class, let j count the classes strictly between the start and the endpoint in the forward direction. The endpoint equal to the start closes the full circle and has j = φ−1. As the endpoint varies, j runs over 0 through φ−1 once. The contribution of the forward distance cancels between the two terms involving ε and B in (2.20). The remaining rank term is ((φ−1)/2−j)/φ. The rest is a matrix with its row and column means subtracted and its overall mean added. Each part has exactly zero row sum. Lean checks the rank expression, the row sums, and the binary partition identity with its symmetric-coefficient premise. The identification with (2.20) is the substitution above. [Lemke Oliver and Soundararajan](https://arxiv.org/pdf/1603.03720) · [Finite-sum proof](../RokickiConstant/General/CharacterBias.lean)
+
+For quadratic characters the two fibers have size φ/2, so the predicted total repeat share through second order is 1/2 − (log log x + λ)/(4 log x). The secondary correction increases the predicted repeat count for p = 7 and 13 and decreases it for p = 3 and 5. Its sign alone does not determine whether a finite prediction improves. The table compares cumulative-asymptotic differences against counts from two independent sieves. A transition belongs to the interval of its first prime, and the prime equal to p is skipped.
+
+| Modulus | First-prime range | Observed repeats | Leading prediction | With secondary term |
+|---:|---|---:|---:|---:|
+| 3 | [0, 1000000) | 32822 | 35577.8 | 34525.9 |
+| 3 | [1000000, 2000000) | 30102 | 32079.9 | 31233.0 |
+| 5 | [0, 1000000) | 33819 | 35577.8 | 35252.7 |
+| 5 | [1000000, 2000000) | 30647 | 32079.9 | 31818.2 |
+| 7 | [0, 1000000) | 35525 | 35577.8 | 35731.5 |
+| 7 | [1000000, 2000000) | 32084 | 32079.9 | 32203.7 |
+| 13 | [0, 1000000) | 36102 | 35577.8 | 36612.3 |
+| 13 | [1000000, 2000000) | 32334 | 32079.9 | 32912.8 |
+
+Reproduce a row with `python3 -B scripts/consecutive_primes.py transitions --mod 7 --classes quadratic --range 0:1000000 --range 1000000:2000000 --json`. Sum the two equal-label cells in each range.
+
 ### Longer character words
 
 There is a further deduction on paper from the same Main Conjecture. Let the image of the even character have t elements. Each value in the image has exactly φ/t preimages. Fix a word of r ≥ 2 values in the image and let Eⱼ count the pairs of equal entries exactly j positions apart. Relative to the uniform word share t^(−r), the conjectured coefficients are
