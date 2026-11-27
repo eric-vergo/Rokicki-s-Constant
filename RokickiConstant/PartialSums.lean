@@ -94,13 +94,16 @@ section SummationByParts
 
 /-- **Summation by parts**: `∑ k ∈ range (n + 1), a k * w k` equals the boundary term
 `(∑ j ∈ range (n + 1), a j) * w n` plus the sum
-`∑ k ∈ range n, (∑ j ∈ range (k + 1), a j) * (w k - w (k + 1))`. This is
-`Finset.sum_range_by_parts'` with the differences of `w` taken in the opposite order. -/
+`∑ k ∈ range n, (∑ j ∈ range (k + 1), a j) * (w k - w (k + 1))`. -/
 theorem sum_range_succ_mul_eq_sum_mul_sub {R : Type*} [CommRing R] (a w : ℕ → R) (n : ℕ) :
     ∑ k ∈ range (n + 1), a k * w k = (∑ j ∈ range (n + 1), a j) * w n +
       ∑ k ∈ range n, (∑ j ∈ range (k + 1), a j) * (w k - w (k + 1)) := by
-  simp only [← smul_eq_mul, sum_range_by_parts' a w (n + 1), Nat.add_sub_cancel, sub_eq_add_neg,
-    ← sum_neg_distrib, ← smul_neg, neg_add_rev, neg_neg]
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ _ (n + 1), ih, sum_range_succ a (n + 1),
+      sum_range_succ (fun k ↦ (∑ j ∈ range (k + 1), a j) * (w k - w (k + 1))) n]
+    ring
 
 /-- **Summation by parts bound.** If the partial sums of `e` are bounded by `C` and `f` is
 nonnegative and antitone, then every partial sum of `∑ₖ e k * f k` is bounded by `2 C f 0`. -/

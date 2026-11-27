@@ -48,5 +48,5 @@ for name, filename in re.findall(r'\("([^"]+)", "([^"]+\.patch)"\)', Path('lakef
         subprocess.run(command + ['--reverse', '--check', str(patch)], check=True)
 PY
 lake exe cache get
-lake build Util.MaynardTao.BFT.Result
+lake build Util.MaynardTao.BFT.Result PrimeNumberTheoremAnd.Wiener
 lake env lean Util/MaynardTao/BFT/Result.lean

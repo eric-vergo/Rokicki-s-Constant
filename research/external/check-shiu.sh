@@ -35,7 +35,7 @@ OPTS="-DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3
 "$LEAN" --version
 
 RESULT="$UP/.lake/build/lib/lean/Util/MaynardTao/BFT/Result.olean"
-if [ ! -f "$RESULT" ]; then
+if [ ! -f "$RESULT" ] || [ ! -f "$UP/.lake/build/lib/lean/PrimeNumberTheoremAnd/Wiener.olean" ]; then
   echo "Build the pinned external proof with bash research/external/prepare-shiu.sh." >&2
   exit 2
 fi
@@ -51,7 +51,7 @@ LEAN_PATH="$LEAN_PATH:$UP/.lake/build/lib/lean"
 export LEAN_PATH
 
 # The project modules imported by the adapter, in dependency order, compiled from the sources of
-# this checkout. They need Mathlib and Dirichlet's theorem only.
+# this checkout. The digit-density proof also imports the pinned Wiener module.
 MODULES="
 RokickiConstant/BinaryExpansion.lean
 RokickiConstant/Defs.lean
@@ -60,6 +60,10 @@ RokickiConstant/General/ErrorDistribution.lean
 RokickiConstant/General/ResidueRuns.lean
 RokickiConstant/General/Quartic.lean
 RokickiConstant/General/RunDiscrepancy.lean
+RokickiConstant/PartialSums.lean
+RokickiConstant/Chi4.lean
+RokickiConstantPNT/CharacterSums.lean
+RokickiConstantPNT/DigitDensity.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -107,4 +111,4 @@ audit_adapter() {
   echo "OK: $reports axiom reports, all [propext, Classical.choice, Quot.sound]."
 }
 
-audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7
+audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1
