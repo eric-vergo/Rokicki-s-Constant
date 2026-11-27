@@ -126,6 +126,16 @@ The offset 43/30 has exactly one binary representation under 3X − Y. If two re
 
 Every representation of 43/30 is nonperiodic. More generally, suppose an eventually periodic word has a positive period H and minimal preperiod T for that H. Put D = 4ᴴ − 1. For T = 0 both readings have denominators dividing D. For T > 0, the adjacent digits at indices T−1 and T+H−1 differ. The numerator of 4ᵀDY is the sum of D times the length-T prefix and the next length-H block, both in base four. Its parity is the sum of those two differing digits, hence odd. The number 2ᵀDX is integral, so 4ᵀD·3X is even. Thus the reduced denominator of 3X − Y has dyadic exponent exactly 2T. The denominator 30 has dyadic exponent one. The declarations `existsUnique_nonperiodic_difference_eq_fortyThreeThirtieths` and `exists_nonperiodic_of_odd_dyadic_difference` are in `CrossBaseSubsumExample.lean`. The latter covers every rational in the subsum interval whose reduced denominator has odd dyadic exponent. Whether the word for 43/30 has positive limiting digit density or arbitrarily long constant runs remains open.
 
+## A necessary residue for the start of a long run
+
+Use zero-based prime-digit indices, beginning with the prime three. A recurrent run start in residue s modulo k means that arbitrarily late runs of arbitrarily large length begin at an index m ≡ s modulo k, and the digit immediately before m is opposite. Either digit may form the run. If B·X = r + C·Y with rational r, nonzero integer B and C, and sparse base 2ᵏ, then **s + v₂(C) ≡ v₂(B) modulo k**. Here v₂ counts the factors of two in the absolute value. Two distinct recurrent run-start residues would therefore exclude every such rational relation. For 3ρ ± F(1/4), one recurrent odd run-start class would suffice. The usual theorem giving long constant runs does not control the parity of their starting indices. The original unrestricted irrationality question remains open.
+
+To check the residue by hand, write B = 2ᵘb and C = 2ᵛc with b and c odd. Pick a fixed h > u congruent to s modulo k, and move h digits back from each run start m. The new start m−h is aligned with a sparse tail. Shifting the rational relation far enough clears the power of two in the offset denominator. Multiplication by its remaining odd part Q leaves an integer difference between the two weighted tails. Now 2ʰ times the aligned binary tail, minus the error Xₘ − dₘ, is an odd integer. Indeed the last prefix digit is opposite dₘ, so their sum is one; all earlier prefix digits contribute even numbers. The absolute error is at most 2⁻ᴸ for a run of length L. Multiplying the integer difference by 2ʰ⁻ᵘ therefore places 2ʰ⁻ᵘ⁺ᵛQc times each sparse tail within a vanishing error of an odd integer. A convergent subsequence gives a genuine sparse word on that exact odd-numerator grid. A base-2ᵏ word using digits zero and one can have only a multiple of k as the exponent of two in a reduced rational denominator. Thus k divides h−u+v. This uses only one sequence of approaches and includes eventually constant sparse limit words.
+
+The main declarations are `runStartResidueLaw_proof`, `ne_of_distinct_recurrentRunStart`, `primeRunStartIndependence_proof` and `irrational_three_mul_add_sub_digitSeries_fourth_of_odd_runStart` in `CrossBaseRunBoundary.lean`. The sparse-grid assertion is `sparse_dyadic_exponent_dvd_int` in `CrossBaseSparseValuation.lean`.
+
+A further question concerns readings in bases 2ᵃ and 2ᵇ with 1 ≤ a < b. The expected run-start condition is b ∣ am − v₂(B) + v₂(C). For the first reading its all-ones tail equals 1/(2ᵃ−1). Multiplication by this odd denominator should preserve the last-digit parity in the argument. A separate formalization is needed when a does not divide b.
+
 ## Reproduce the Lean checks locally
 
 From the repository root, build the 4.36 project and then compile and kernel-replay the research modules in dependency order.
@@ -147,7 +157,8 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
     CrossBaseFifteenths CrossBaseFifteenthsWord CrossBasePrimeWord CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
-    CrossBaseSubsumPeriod CrossBaseSubsumExample; do
+    CrossBaseSubsumPeriod CrossBaseSubsumExample CrossBaseRunBoundaryTargets \
+    CrossBaseSparseValuation CrossBaseRunBoundary; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
