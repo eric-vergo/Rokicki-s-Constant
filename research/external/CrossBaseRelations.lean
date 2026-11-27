@@ -30,6 +30,11 @@ theorem not_crossBase_relation_four_five (v : ℕ) (A B : ℤ) (hB : B ≠ 0) :
     ¬CrossBase.relation 2 v 5 A B :=
   CrossBase.not_relation_four_five crossBase_gridObstruction v A B hB
 
+/-- Among even spacings an odd prime-power coefficient requires spacing two and prime three. -/
+theorem crossBase_primePowerObstruction : CrossBase.primePowerObstruction :=
+  CrossBase.primePowerObstruction_of_grid crossBase_gridObstruction
+
+#print axioms crossBase_primePowerObstruction
 #print axioms crossBase_coefficientBound
 #print axioms crossBase_gridObstruction
 #print axioms crossBase_periodObstruction

@@ -150,7 +150,7 @@ audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDig
   audit_adapter CoordinateIndependence 10 && audit_adapter ErdosPrimeSeries 4 &&
   audit_adapter ReplacementSections 3 && audit_adapter ReplacementSectionFamily 6 &&
   audit_adapter ReplacementSectionThresholds 2 && audit_adapter PrescribedSections 1 &&
-  audit_adapter CrossBaseRelations 4 || exit 1
+  audit_adapter CrossBaseRelations 5 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

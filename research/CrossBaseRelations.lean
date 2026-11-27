@@ -296,9 +296,122 @@ theorem not_relation_four_five (hgrid : gridObstruction) (v : ℕ) (A B : ℤ) (
   have hh := horbit 1
   norm_num at hh
 
+/-- For even spacing an odd prime-power coefficient can only occur at base four,
+and its prime must be three. -/
+def primePowerObstruction : Prop := ∀ k v p e : ℕ, 2 ≤ k → Even k → p.Prime → Odd p → 0 < e →
+  ∀ A B : ℤ, B ≠ 0 → relation k v (p ^ e) A B → k = 2 ∧ p = 3
+
+/-- If a power of two acts as minus one on the grid, the reflected numerator and a shifted
+numerator must together reach the modulus. The sparse interval permits this only at base four. -/
+private theorem reflection {k m a t : ℕ} (hk : 2 ≤ k) (hm : 0 < m) (ha : 0 < a) (ham : a < m)
+    (hgood : ∀ j : ℕ, ((2 ^ k) ^ j * a % m) * (2 ^ k - 1) ≤ m)
+    (hneg : m ∣ 2 ^ t + 1) : k = 2 ∧ 3 ∣ m := by
+  let b : ℕ := 2 ^ k
+  let s := t % k
+  let q := t / k
+  let r := b ^ q * a % m
+  have ht : s + k * q = t := Nat.mod_add_div _ _
+  have hs : s < k := Nat.mod_lt _ (by omega)
+  have hscale : 2 ^ s * b ^ q = 2 ^ t := by rw [← ht, pow_add, pow_mul]
+  have hEq : a + 2 ^ s * r ≡ 0 [MOD m] := calc
+    _ ≡ a + 2 ^ s * (b ^ q * a) [MOD m] :=
+      ((Nat.mod_modEq _ _).mul_left _).add_left _
+    _ = (2 ^ t + 1) * a := by rw [← hscale]; ring
+    _ ≡ 0 [MOD m] := Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_left hneg _)
+  have hsum : m ≤ a + 2 ^ s * r :=
+    Nat.le_of_dvd (by positivity) (Nat.modEq_zero_iff_dvd.mp hEq)
+  have h₀ := hgood 0
+  simp only [pow_zero, one_mul, Nat.mod_eq_of_lt ham] at h₀
+  change a * (b - 1) ≤ m at h₀
+  have hr : r * (b - 1) ≤ m := hgood q
+  have hmax : b - 1 ≤ 1 + 2 ^ s := by
+    apply (Nat.le_of_mul_le_mul_right ?_ hm)
+    calc
+      (b - 1) * m ≤ (b - 1) * (a + 2 ^ s * r) := Nat.mul_le_mul_left _ hsum
+      _ = a * (b - 1) + 2 ^ s * (r * (b - 1)) := by ring
+      _ ≤ m + 2 ^ s * m := Nat.add_le_add h₀ (Nat.mul_le_mul_left _ hr)
+      _ = (1 + 2 ^ s) * m := by ring
+  have hpow : 2 ^ s * 2 ≤ b := by
+    simpa only [pow_succ] using Nat.pow_le_pow_right (by decide : 0 < 2) (show s+1 ≤ k by omega)
+  have hk' : k = 2 := by
+    by_contra! hh
+    have hbig : 8 ≤ b :=
+      Nat.pow_le_pow_right (by decide : 0 < 2) (show 3 ≤ k by omega)
+    omega
+  refine ⟨hk', ?_⟩
+  have hb : b = 4 := by simp [b, hk']
+  have hs' : 2 ^ s ≤ 2 := by omega
+  have := Nat.mul_le_mul_right r hs'
+  rw [hb] at h₀ hr
+  exact ⟨a, by omega⟩
+
+/-- An even minimal doubling period modulo an odd prime power contains minus one at its
+half-period. -/
+private theorem exists_dvd_two_pow_add_one {p e : ℕ} (hp : p.Prime) (hodd : Odd p)
+    (hperiod : ∀ t : ℕ, 0 < t → p^e ∣ 2^t - 1 → Even t) : ∃ t : ℕ, p^e ∣ 2^t + 1 := by
+  classical
+  let m := p^e
+  have hm : 0 < m := pow_pos hp.pos _
+  have hcop : (2 : ℕ).Coprime m := (Nat.coprime_two_left.mpr hodd).pow_right e
+  have hne : ∃ t : ℕ, 0 < t ∧ m ∣ 2^t - 1 := by
+    refine ⟨m.totient, Nat.totient_pos.mpr hm, ?_⟩
+    exact (Nat.modEq_iff_dvd' (Nat.one_le_pow _ 2 (by decide))).mp
+      (Nat.ModEq.pow_totient hcop).symm
+  let T := Nat.find hne
+  have hT : 0 < T ∧ m ∣ 2^T - 1 := Nat.find_spec hne
+  obtain ⟨t, ht⟩ := hperiod T hT.1 hT.2
+  have htpos : 0 < t := by omega
+  let x := 2^t
+  have hx : 1 ≤ x := Nat.one_le_pow _ 2 (by decide)
+  have heq : 2^T - 1 = (x-1)*(x+1) := by
+    rw [ht, pow_add]
+    change x*x-1 = (x-1)*(x+1)
+    obtain ⟨u, hu⟩ := Nat.exists_eq_add_of_le hx
+    rw [hu]
+    simp only [Nat.add_sub_cancel_left]
+    have h : (1 + u) * (1 + u) = 1 + u * (1 + u + 1) := by ring
+    rw [h, Nat.add_sub_cancel_left]
+  have hprod : m ∣ (x-1)*(x+1) := heq ▸ hT.2
+  have hnot : ¬m ∣ x-1 := fun hd ↦ by
+    have := Nat.find_min' hne (And.intro htpos hd)
+    change T ≤ t at this
+    omega
+  have hplus : p ∣ x+1 := by
+    by_contra hbad
+    have hc : m.Coprime (x+1) := (hp.coprime_iff_not_dvd.mpr hbad).pow_left e
+    exact hnot (hc.dvd_of_dvd_mul_right hprod)
+  have hminus : ¬p ∣ x-1 := by
+    intro hh
+    have hd := Nat.dvd_sub hplus hh
+    have : x+1-(x-1) = 2 := by omega
+    rw [this] at hd
+    have hp2 := Nat.le_of_dvd (by decide : 0 < 2) hd
+    have hp₁ := hp.two_le
+    obtain ⟨u, hu⟩ := hodd
+    omega
+  exact ⟨t, ((hp.coprime_iff_not_dvd.mpr hminus).pow_left e).dvd_of_dvd_mul_left hprod⟩
+
+/-- The grid and period obstructions rule out all prime powers except powers of three
+in the base-four case, for every even spacing. -/
+theorem primePowerObstruction_of_grid (hgrid : gridObstruction) : primePowerObstruction := by
+  intro k v p e hk heven hp hodd _ A B hB hrel
+  have hm := pow_pos hp.pos e
+  have hord := periodObstruction_of_grid hgrid k v (p^e) hk hm (hodd.pow) A B hB hrel
+  obtain ⟨t, ht⟩ := exists_dvd_two_pow_add_one hp hodd fun t ht hd ↦ by
+    obtain ⟨j, hj⟩ := hord t ht hd
+    obtain ⟨u, hu⟩ := heven
+    exact ⟨u * j, by rw [hj, hu, Nat.add_mul]⟩
+  obtain ⟨a, ha, ham, hg⟩ := hgrid _ _ _ hk hm _ _ hB hrel
+  obtain ⟨hk', hd⟩ := reflection hk hm ha ham hg ht
+  have hp' : 3 = p := (Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp
+    (Nat.prime_three.dvd_of_dvd_pow hd)
+  exact ⟨hk', hp'.symm⟩
+
 end RokickiConstant.CrossBase
 
 #print axioms RokickiConstant.CrossBase.coefficientBound_of_runs
 
 #print axioms RokickiConstant.CrossBase.gridObstruction_of_runs
 #print axioms RokickiConstant.CrossBase.periodObstruction_of_grid
+
+#print axioms RokickiConstant.CrossBase.primePowerObstruction_of_grid
