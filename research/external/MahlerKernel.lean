@@ -26,8 +26,19 @@ theorem not_hasNormalizedMahlerEquation (K : Type) [Field K] {b : ℕ} (hb : 2 �
     PNT.tendsto_rokickiDigit_mean hb
   simpa only [PowerSeries.coeff_mk] using h.fg_radixKernel hb
 
+/-- The normalized obstruction also allows any polynomial forcing term on the right. -/
+theorem not_hasAffineMahlerEquation (K : Type) [Field K] {b : ℕ} (hb : 2 ≤ b) :
+    ¬ HasAffineMahlerEquation K b (by omega)
+      (PowerSeries.mk fun n ↦ (rokickiCoeff n : K)) := by
+  intro h
+  apply (shiuHypothesis (by norm_num)).not_fg_radixKernel_rokickiCoeff K
+    PNT.tendsto_rokickiDigit_mean hb
+  simpa only [PowerSeries.coeff_mk] using h.fg_radixKernel hb
+
 end RokickiConstant.External
 
 #print axioms RokickiConstant.External.infiniteRokickiKernelRank
 
 #print axioms RokickiConstant.External.not_hasNormalizedMahlerEquation
+
+#print axioms RokickiConstant.External.not_hasAffineMahlerEquation
