@@ -15,6 +15,17 @@ CHECKER = Path(__file__).resolve().parents[1] / "research/check-gap-tails.py"
 
 
 class GapOrbitTest(unittest.TestCase):
+    def test_primorial_shared_prefix_and_period(self):
+        output = subprocess.check_output(
+            [sys.executable, "-I", "-B", str(CHECKER), "--primorial"], text=True)
+        expected = [(2, 1, 1, 3, 4, 1, "1"), (3, 2, 2, 7, 9, 1, "2"),
+                    (5, 6, 6, 23, 25, 2, "8/3"), (7, 30, 11, 47, 49, 8, "866/255"),
+                    (11, 210, 25, 113, 121, 48, "157305295466638/56294995342131")]
+        for row, (p, modulus, length, last, square, period, value) in zip(
+                output.splitlines(), expected, strict=True):
+            self.assertEqual(row, f"p={p} W={modulus} L={length} last={last} first_skip={square} "
+                                  f"period={period} wheel={value}")
+
     def test_distinct_fractional_parts_from_single_prime_sum(self):
         output = subprocess.check_output(
             [sys.executable, "-I", "-B", str(CHECKER), "--orbit", "--cutoff", "10000"],

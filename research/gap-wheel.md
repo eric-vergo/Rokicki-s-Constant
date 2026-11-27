@@ -69,6 +69,30 @@ On paper an explicit choice is $m=\lfloor p/4\rfloor-5$ for all sufficiently lar
 
 An individual start is certified to satisfy $6<G_n<6+\varepsilon$ if $f(p)\ge6$ and $f(p)+E(n,L)\le6+\varepsilon$. Uniform absolute accuracy does not force any wheel values into those intervals. If positive excesses are smaller than the enclosure error, the lower endpoint may lie below six. The open issue is to establish starts on the required side at arbitrarily small scales. [Erdős criterion](../RokickiConstant/General/ErdosTailOrbit.lean)
 
+### How accurate is the wheel through all primes below p?
+
+Let W be the product of primes below the starting prime p = pₙ, counting p₀ = 2. The first composite surviving the wheel is exactly p². Every smaller composite above p has a prime factor below p; the square is coprime to W. Consequently the number of full shared prime gaps is L = π(p²)−π(p), where π includes the endpoint. The last shared prime is the one immediately below p². At p = 2 it is 3, and L = 1.
+
+Write Δ = Gₙ−f_W(p). The omitted p² adds at least one wheel unit to the skipped weight in the following gap. Its discount is 2⁻⁽ᴸ⁺¹⁾. From the shared-prefix identity and the quadratic prime-tail bound, the enclosure is
+$$
+2^{-L-1}\leq\Delta < 128p^4\,2^{-L}.
+$$
+Thus $L-7-4\log_2p\leq-\log_2\Delta\leq L+1$, including both endpoint cases at small primes. By the prime number theorem $L\sim\pi(p^2)\sim p^2/(2\log p)$, and the logarithmic correction is negligible on this scale. Lean checks the finite inequalities and the limit $(-\log_2\Delta)(2\log p)/p^2\to1$ without an external analytic hypothesis. [Finite inequalities](PrimorialWheel.lean) · [Limit using the pinned PNT](PrimorialWheelRate.lean)
+
+The period of the wheel gaps has φ(W) steps, so one common denominator of f_W(p) is D = 2^φ(W)−1. Write d for the reduced denominator. If the Erdős sum were rational with denominator b, every Gₙ would lie on the grid (1/b)ℤ. Strict positivity would then force Δ ≥ 1/(bd). The common denominator alone cannot contradict rationality: φ(W) ≥ 2^(π(p)−2) for p ≥ 3, by multiplying the factors r−1 for primes 3 ≤ r < p. By PNT this grows faster than p², whereas L ≤ p². In particular DΔ grows without bound even using the lower bound on Δ. The unresolved arithmetic quantity is d, which can be smaller than D. For fixed W it is the same at every phase: each successor replaces f by 2f minus an integer, and d divides the odd number D. A subsequence along which d·p⁴/2ᴸ tends to zero would suffice for irrationality by the upper bound. None of these estimates place Gₙ above six at starts arbitrarily close to six. [Orbit formula](../RokickiConstant/General/ErdosTailOrbit.lean)
+
+The small-wheel check enumerates a whole period, compares its exact rational value with a separate forward prime-tail enclosure, and includes the square endpoint.
+
+| p | W | L | Last shared prime | First skipped composite | f_W(p) |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | 1 | 3 | 4 | 1 |
+| 3 | 2 | 2 | 7 | 9 | 2 |
+| 5 | 6 | 6 | 23 | 25 | 8/3 |
+| 7 | 30 | 11 | 47 | 49 | 866/255 |
+| 11 | 210 | 25 | 113 | 121 | 157305295466638/56294995342131 |
+
+At p = 11, the reduced denominator is (2⁴⁸−1)/5. Run `python3 -I -B research/check-gap-tails.py --primorial` to reproduce the table.
+
 ## Local verification
 
 From the worktree root run the following commands with the pinned Lean toolchain.
@@ -85,5 +109,10 @@ lean -o "$out/research/GapWheelIdentity.olean" research/GapWheelIdentity.lean
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapTailWitness
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapWheelTargets
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapWheelIdentity
+for module in PrimorialWheelTargets PrimorialWheel PrimorialWheelRate; do
+  lean -o "$out/research/$module.olean" "research/$module.lean"
+  "$(lean --print-prefix)/bin/leanchecker" -v "research.$module"
+done
+python3 -I -B research/check-gap-tails.py --primorial
 python3 -I -B research/check-gap-tails.py --full
 ```

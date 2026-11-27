@@ -12,8 +12,9 @@ Authors: Eric Vergo, OpenAI Codex
 
 import argparse
 from array import array
+from fractions import Fraction
 from itertools import islice
-from math import isqrt
+from math import gcd, isqrt
 from pathlib import Path
 import sys
 
@@ -54,6 +55,35 @@ def independent_excess(prime):
     lower = prefix - 6 * denominator
     # The zero-based index of any prime is smaller than the prime itself.
     return lower, lower + gap_tail_bound(last), denominator
+
+
+def verify_primorial_wheels():
+    """Compare a full coprime period and a certified prime tail at five small starts."""
+    modulus = 1
+    for prime in (2, 3, 5, 7, 11):
+        units = [x for x in range(prime + 1, prime + modulus + 1) if gcd(x, modulus) == 1]
+        previous = prime
+        numerator = 0
+        for x in units:
+            numerator = 2 * numerator + x - previous
+            previous = x
+        wheel = Fraction(numerator, (1 << len(units)) - 1)
+        shared = [x for x in range(prime + 1, prime ** 2) if gcd(x, modulus) == 1]
+        if any(any(x % d == 0 for d in range(2, isqrt(x) + 1)) for x in shared):
+            raise ArithmeticError("composite inside the claimed shared prefix")
+        if gcd(prime ** 2, modulus) != 1:
+            raise ArithmeticError("square did not survive the primorial sieve")
+        last = shared[-1] if shared else prime
+        length = len(shared)
+        low, high, scale = independent_excess(prime)
+        lo = Fraction(low, scale) + 6 - wheel
+        hi = Fraction(high, scale) + 6 - wheel
+        tail_lower, _, scale = independent_excess(last)
+        if not Fraction(1, 2 << length) <= lo <= hi < (Fraction(tail_lower, scale) + 6) / (1 << length):
+            raise ArithmeticError("prime enclosure fails the primorial wheel bounds")
+        print(f"p={prime} W={modulus} L={length} last={last} first_skip={prime ** 2} "
+              f"period={len(units)} wheel={wheel}")
+        modulus *= prime
 
 
 def distance_lower(lo, hi, scale):
@@ -165,8 +195,14 @@ if __name__ == "__main__":
     cutoffs.add_argument("--full", action="store_true", help="verify all six cutoffs through 200000000")
     cutoffs.add_argument("--cutoff", type=int, choices=EXPECTED, default=10 ** 6,
                          help="verify one published cutoff (default: 1000000)")
+    cutoffs.add_argument("--primorial", action="store_true", help="check five full primorial wheels")
     parser.add_argument("--orbit", action="store_true",
                         help="also certify pairwise distinct fractional parts")
     args = parser.parse_args()
-    for cutoff in EXPECTED if args.full else (args.cutoff,):
-        verify(cutoff, args.orbit)
+    if args.primorial:
+        if args.orbit:
+            parser.error("--orbit applies to prime-census cutoffs")
+        verify_primorial_wheels()
+    else:
+        for cutoff in EXPECTED if args.full else (args.cutoff,):
+            verify(cutoff, args.orbit)
