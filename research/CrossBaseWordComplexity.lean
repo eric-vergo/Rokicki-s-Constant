@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant.General.BlockComplexity
 import research.RecurrentPrimeWords
+import research.BinaryWordRelationComplexity
 import Mathlib.RingTheory.Localization.Module
 
 /-! # Cross-base relations impose polynomial growth on binary factor complexity -/
@@ -22,151 +23,14 @@ def wordComplexityTransfer : Prop :=
     (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k) →
       ∃ M : ℕ, ∀ L, primeBlockComplexity (k * L) ≤ M * primeBlockComplexity L
 
-private noncomputable def code (b n : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | L + 1 => b * code b n L + rokickiDigit (n + L)
-
-private theorem code_congr {b n m L : ℕ}
-    (h : ∀ j < L, rokickiDigit (n + j) = rokickiDigit (m + j)) :
-    code b n L = code b m L := by
-  induction L with
-  | zero => rfl
-  | succ L ih => rw [code, code, ih (fun j hj ↦ h j (by omega)), h L (by omega)]
-
-private theorem block_eq_of_code {n m L : ℕ} (h : code 2 n L = code 2 m L) :
-    primeBlock L n = primeBlock L m := by
-  have hh : ∀ j < L, rokickiDigit (n + j) = rokickiDigit (m + j) := by
-    induction L with
-    | zero => simp
-    | succ L ih =>
-      simp only [code] at h
-      have ha := rokickiDigit_le_one (n + L)
-      have hb := rokickiDigit_le_one (m + L)
-      intro j hj
-      rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hj) with rfl | hj
-      · omega
-      · exact ih (by omega) j hj
-  funext j
-  exact Fin.ext (hh j j.isLt)
-
-private theorem prefix_tail {b : ℕ} (hb : 2 ≤ b) (n L : ℕ) :
-    (b : ℝ) ^ L * expansionTail b rokickiDigit n =
-      code b n L + expansionTail b rokickiDigit (n + L) := by
-  induction L with
-  | zero => simp [code]
-  | succ L ih =>
-    have h := expansionTail_succ hb (fun j ↦ (rokickiDigit_le_one j).trans_lt hb) (n + L)
-    rw [Nat.add_succ, code, pow_succ]
-    push_cast
-    linear_combination (b : ℝ) * ih - h
-
-private theorem bounded_carry {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
-    (h : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k))
-    (n : ℕ) :
-    ∃ z : ℤ, |z| ≤ |B| + |C| * (2 : ℤ) ^ k ∧
-      (B : ℝ) * expansionTail 2 rokickiDigit n -
-        C * 2 ^ (n % k) * expansionTail (2 ^ k) rokickiDigit (n / k) = z := by
-  let b := 2 ^ k
-  have hb : 2 ≤ b := Nat.le_self_pow (by omega) _
-  let l := n / k
-  let s := n % k
-  have hpow : (2 : ℝ) ^ n = 2 ^ s * (b : ℝ) ^ l := by
-    dsimp [s,b,l]; push_cast; rw [← pow_mul, ← pow_add, Nat.mod_add_div]
-  let z := C * 2 ^ s * code b 0 l - (2 : ℤ) ^ n * A - B * code 2 0 n
-  have hbin := prefix_tail (by decide : 2 ≤ 2) 0 n
-  have hs := prefix_tail hb 0 l
-  have hr : (A : ℝ) + B * expansionTail 2 rokickiDigit 0 = C * expansionTail b rokickiDigit 0 := by
-    simpa [expansionTail_zero, rokickiConstant, rokickiConstantBase, b] using h
-  simp only [Nat.zero_add] at hbin hs
-  have he : (B : ℝ) * expansionTail 2 rokickiDigit n -
-      C * 2 ^ s * expansionTail b rokickiDigit l = z := by
-    dsimp [z]; push_cast
-    linear_combination (2 : ℝ) ^ n * hr - B * hbin + C * 2 ^ s * hs +
-      C * expansionTail b rokickiDigit 0 * hpow
-  refine ⟨z, ?_, he⟩
-  have hx := expansionTail_mem_Icc (by decide : 2 ≤ 2) (fun j ↦ (rokickiDigit_le_one j).trans_lt (by decide)) n
-  have hy := expansionTail_mem_Icc hb (fun j ↦ (rokickiDigit_le_one j).trans_lt hb) l
-  have hle : (2 : ℝ) ^ s ≤ b := by
-    dsimp [b]; exact_mod_cast (Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.mod_lt n (by omega : 0 < k)).le)
-  have hh : |(z : ℝ)| ≤ |(B : ℝ)| + |(C : ℝ)| * b := by
-    rw [← he]
-    apply (abs_sub ..).trans
-    rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg hx.1, abs_of_nonneg hy.1,
-      abs_of_nonneg (by positivity : (0 : ℝ) ≤ 2 ^ s)]
-    apply add_le_add
-    · simpa using mul_le_mul_of_nonneg_left hx.2 (abs_nonneg (B : ℝ))
-    · calc
-        _ ≤ (|(C : ℝ)| * 2 ^ s) * 1 := mul_le_mul_of_nonneg_left hy.2 (by positivity)
-        _ ≤ _ := by rw [mul_one]; exact mul_le_mul_of_nonneg_left hle (abs_nonneg _)
-  dsimp [b] at hh
-  exact_mod_cast hh
-
-/-- The carry transfer restricted to two families of actual factors. Each long word must
-have a start whose compressed short word belongs to the designated short family. -/
-private theorem card_mul_le_of_starts {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
-    (hB : B ≠ 0) (hr : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k)) (L : ℕ)
-    (S : Set (Fin (k * L) → Fin 2)) (T : Set (Fin L → Fin 2))
-    (starts : ∀ w : S, ∃ n, primeBlock (k * L) n = w.val ∧ primeBlock L (n / k) ∈ T) :
-    let K := |B| + |C| * (2 : ℤ) ^ k
-    Nat.card S ≤ k * (2 * K + 1).toNat ^ 2 * Nat.card T := by
-  classical
-  let K : ℤ := |B| + |C| * 2 ^ k
-  let I := Finset.Icc (-K) K
-  choose z hz he using bounded_carry hk hr
-  let c (n : ℕ) : I := ⟨z n, Finset.mem_Icc.mpr (abs_le.mp (hz n))⟩
-  let phase (n : ℕ) : Fin k := ⟨n % k, Nat.mod_lt _ (by omega)⟩
-  let b := 2 ^ k
-  have hb : 2 ≤ b := Nat.le_self_pow (by omega) _
-  have hid (n : ℕ) : (B : ℝ) * (code 2 n (k * L) : ℕ) =
-      (C : ℝ) * 2 ^ (n % k) * (code b (n / k) L : ℕ) + 2 ^ (k * L) * (z n : ℝ) -
-        z (n + k * L) := by
-    have h₁ := he n
-    have h₂ := he (n + k * L)
-    rw [Nat.add_mul_mod_self_left, Nat.add_mul_div_left _ _ (by omega : 0 < k)] at h₂
-    have h₃ := prefix_tail (by decide : 2 ≤ 2) n (k * L)
-    have h₄ := prefix_tail hb (n / k) L
-    have hp : (b : ℝ) ^ L = 2 ^ (k * L) := by simp [b, pow_mul]
-    rw [hp] at h₄
-    change (B : ℝ) * _ - C * 2 ^ (n % k) * expansionTail b rokickiDigit _ = _ at h₁ h₂
-    linear_combination (2 : ℝ) ^ (k * L) * h₁ - h₂ - B * h₃ + C * 2 ^ (n % k) * h₄
-  let start (w : S) : ℕ := (starts w).choose
-  let tag (w : S) : Fin k × T × I × I :=
-    let n := start w
-    (phase n, ⟨primeBlock L (n / k), (starts w).choose_spec.2⟩, c n, c (n + k * L))
-  have hinj : Function.Injective tag := by
-    intro u v huv
-    let n := start u
-    let m := start v
-    have hphase : n % k = m % k := congrArg (fun t ↦ (t.1 : Fin k).val) huv
-    have hshort : primeBlock L (n / k) = primeBlock L (m / k) :=
-      congrArg (fun t ↦ t.2.1.val) huv
-    have hc : z n = z m := congrArg (fun t ↦ t.2.2.1.val) huv
-    have hc' : z (n + k * L) = z (m + k * L) := congrArg (fun t ↦ t.2.2.2.val) huv
-    have hs : code b (n / k) L = code b (m / k) L := by
-      apply code_congr
-      intro j hj
-      exact congrArg Fin.val (congrFun hshort ⟨j,hj⟩)
-    have h := hid n
-    rw [hphase, hs, hc, hc', ← hid m] at h
-    have heq : code 2 n (k * L) = code 2 m (k * L) := by
-      exact_mod_cast (mul_left_cancel₀ (by exact_mod_cast hB : (B : ℝ) ≠ 0) h)
-    exact Subtype.ext <| (starts u).choose_spec.1.symm.trans ((block_eq_of_code heq).trans (starts v).choose_spec.1)
-  have hcard := Fintype.card_le_of_injective tag hinj
-  have hI : I.card = (2 * K + 1).toNat := by
-    dsimp [I]
-    rw [Int.card_Icc]
-    congr 1
-    ring
-  simpa [Nat.card_eq_fintype_card, hI, K, pow_two, mul_comm, mul_left_comm,
-    mul_assoc] using hcard
-
 /-- The short word, the index phase, and the two bounded integer carries determine
 the whole binary word of length kL. -/
 theorem primeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k) {A B C : ℤ}
     (hB : B ≠ 0) (hr : (A : ℝ) + B * rokickiConstant = C * rokickiConstantBase (2 ^ k)) (L : ℕ) :
     let K := |B| + |C| * (2 : ℤ) ^ k
     primeBlockComplexity (k * L) ≤ k * (2 * K + 1).toNat ^ 2 * primeBlockComplexity L := by
-  apply card_mul_le_of_starts hk hB hr L (Set.range _) (Set.range _)
+  apply card_mul_le_of_starts (d := rokickiDigit) rokickiDigit_le_one hk hB (by
+    simpa only [binaryTail_zero, expansionTail_zero, rokickiConstant, rokickiConstantBase] using hr) L (Set.range _) (Set.range _)
   rintro ⟨_, n, rfl⟩
   exact ⟨n, rfl, n / k, rfl⟩
 
@@ -180,7 +44,8 @@ theorem recurrentPrimeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k
     let K := |B| + |C| * (2 : ℤ) ^ k
     recurrentPrimeBlockComplexity (k * L) ≤
       k * (2 * K + 1).toNat ^ 2 * recurrentPrimeBlockComplexity L := by
-  apply card_mul_le_of_starts hk hB hr L _ _
+  apply card_mul_le_of_starts (d := rokickiDigit) rokickiDigit_le_one hk hB (by
+    simpa only [binaryTail_zero, expansionTail_zero, rokickiConstant, rokickiConstantBase] using hr) L _ _
   intro w
   obtain ⟨N, hN⟩ := BinarySeq.exists_range_suffix_eq_recurrentFactors
     (fun n ↦ primeBlock 1 n 0) L
@@ -198,32 +63,6 @@ theorem recurrentPrimeBlockComplexity_mul_le_of_relation {k : ℕ} (hk : 2 ≤ k
 theorem wordComplexityTransfer_proof : wordComplexityTransfer := by
   intro k hk A B C hB hr
   exact ⟨_, primeBlockComplexity_mul_le_of_relation hk hB hr⟩
-
-/-- A constant-factor dilation bound for a monotone integer sequence implies a
-polynomial upper bound at every positive length. -/
-theorem polynomial_bound_of_dilation {P : ℕ → ℕ} (hP : Monotone P) {k M : ℕ}
-    (hk : 2 ≤ k) (h : ∀ L, P (k * L) ≤ M * P L) :
-    ∀ L : ℕ, 0 < L → P L ≤ (M * P 1) * L ^ M := by
-  have hpow (j : ℕ) : P (k ^ j) ≤ M ^ j * P 1 := by
-    induction j with
-    | zero => simp
-    | succ j ih =>
-      rw [pow_succ', pow_succ' M, mul_assoc]
-      exact (h _).trans (Nat.mul_le_mul_left _ ih)
-  intro L hL
-  let j := Nat.log k L
-  have hj : k ^ j ≤ L := Nat.pow_log_le_self k hL.ne'
-  have hm : M ≤ k ^ M := (Nat.lt_two_pow_self.le).trans (Nat.pow_le_pow_left hk M)
-  have hMj : M ^ j ≤ L ^ M := by
-    calc
-      _ ≤ (k ^ M) ^ j := Nat.pow_le_pow_left hm j
-      _ = (k ^ j) ^ M := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
-      _ ≤ _ := Nat.pow_le_pow_left hj M
-  calc
-    P L ≤ P (k ^ (j + 1)) := hP (Nat.lt_pow_succ_log_self (by omega : 1 < k) L).le
-    _ ≤ M ^ (j + 1) * P 1 := hpow _
-    _ = (M * P 1) * M ^ j := by rw [pow_succ]; ring
-    _ ≤ _ := Nat.mul_le_mul_left _ hMj
 
 /-- An affine relation with a nonzero binary coefficient bounds the factor complexity
 of the original prime words by one polynomial. -/
