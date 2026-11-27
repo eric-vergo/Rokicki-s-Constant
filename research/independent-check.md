@@ -115,3 +115,5 @@ P = 47003057. For A on either side of the interval [QP/d, Q(P+1)/d], put
 numerators occurs at A = 173, Q = 247 and exceeds 5. This proves the strict bound
 for every real in the enclosure. Lean separately checks the prime prefix and the
 two cylinder arguments for ρ. [Formal theorem](../RokickiConstant/General/ContinuedFractionBounds.lean)
+
+The odd-period approximation theorem uses only the mean of the actual doubling orbit plus the odd-period arithmetic condition. Independent review checked the upper bound from the nearest integer, the two limiting arguments, the dyadic case q = 1 and the three-point orbit for q = 7. The two-cycle 1/3, 2/3 confirms why digit density alone does not yield the same conclusion for all q. [Odd-period proof](../RokickiConstant/General/OddPeriodApproximation.lean)

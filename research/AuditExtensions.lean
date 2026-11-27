@@ -96,3 +96,10 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.farey_exclusion_of_growth
 #audit_research RokickiConstant.exists_tail_of_mem_cylinder
 #audit_research RokickiConstant.farey_rokicki_26
+
+#audit_research RokickiConstant.frequently_one_div_base_add_one_le
+#audit_research RokickiConstant.limsup_grid_error_rpow
+#audit_research RokickiConstant.limsup_rokickiConstant_grid_error_rpow
+#audit_research RokickiConstant.grid_bound_of_word
+#audit_research RokickiConstant.grid_bound_of_nearby_word
+#audit_research RokickiConstant.tendsto_grid_error_rpow_of_nearby_words
