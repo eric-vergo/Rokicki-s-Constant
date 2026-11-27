@@ -2,8 +2,9 @@
 
 **Status.** Open. Conjecturally yes. No known method applies, and this note explains precisely
 why: every transcendence criterion for digit expansions needs the digit sequence to be *simple*
-in a specific sense, and the residues of consecutive primes modulo `4` are provably as
-*complicated* as a binary sequence can be. The companion file `transcendence-evidence.md`
+in a specific sense. Nobody can prove that the residues of consecutive primes modulo `4` have
+any such structure, and every heuristic says they are as *complicated* as a binary sequence can
+be. (That maximal complexity is itself conjectural; §1 lists what is proved.) The companion file `transcendence-evidence.md`
 gathers computational evidence; `scripts/transcendence_evidence.py` reproduces it.
 
 Notation: `b_k = [p_k ≡ 3 (mod 4)]` for the odd primes `p_2 = 3 < p_3 < …`, so that
@@ -16,15 +17,23 @@ character sum, `χ₄(p) = 1 - 2 b_k`.
 |---|---|---|
 | Not eventually periodic (so `ρ ∉ ℚ`) | **proved, formalized** | this project: `S(n)` is neither bounded nor `c n + O(1)` |
 | Density of `1`s is `1/2` | proved | prime number theorem in arithmetic progressions (not used here) |
-| `S(n)` changes sign infinitely often, `S(n) < 0` "most" of the time | proved / conjectural quantification | Littlewood (1914); Chebyshev bias, Rubinstein–Sarnak (1994) under GRH + LI |
-| Both constant words `0^L` and `1^L` occur for every `L` | proved | Shiu (2000); Maynard, *Dense clusters of primes in subsets* (2016) gives the right order of magnitude for the number of such strings |
-| Every finite `0/1` word occurs as a block of consecutive digits | conjectured; even one non-constant word of each length is out of reach | Hardy–Littlewood prime tuples; Lemke Oliver–Soundararajan (2016) predict the frequencies; see *Residue class patterns of consecutive primes* (arXiv:2409.12819, 2024) for the state of the art |
-| Subword complexity `p(n)` | `p(n) ≥ n + 1` proved (Morse–Hedlund, from non-periodicity); `p(n) = 2^n` conjectured | — |
-| Runs of equal digits starting near index `n` have length `≤ n^{7/12+ε}` | proved | primes in short intervals in arithmetic progressions (Huxley-type zero-density results for fixed modulus); see §4 |
-| Normal in base `2` | open; conjectured | would follow from equidistribution of consecutive-prime residue patterns; at finite range the digits are visibly *not* i.i.d. (see §6): consecutive digits repeat with probability `≈ 0.437`, the Lemke Oliver–Soundararajan bias, which decays like `1/log x` and so is invisible in the limit frequencies |
+| `S` is unbounded; `|S(n)| ≠ O(n^{1/2-ε})`; `S(n) < -C√n/(log n)^A` infinitely often (`A > 1/2`) | **proved, formalized** | this project (`oscillation.md`, `landau.md`); none of these gives a sign change |
+| `S(n)` changes sign infinitely often | proved, not formalized | Littlewood (1914), via zeros of `L(s, χ₄)` |
+| `S < 0` "most" of the time | conjectural | Rubinstein–Sarnak (1994), under GRH + LI: logarithmic density `≈ 0.9959` for `π(x; 4, 3) > π(x; 4, 1)`; the natural density is not expected to exist |
+| Both constant words `0^L` and `1^L` occur for every `L` | proved | Shiu (2000): for every `q ≥ 3` and every unit class mod `q` there are arbitrarily long runs of consecutive primes in that class. With bounded gaps: Banks–Freiberg–Turnage-Butterbaugh (2015), via Maynard–Tao. For a fixed length and a prescribed class, such strings have positive lower proportion: Maynard, *Dense clusters of primes in subsets* |
+| The four run-boundary words `0^{L-1}1`, `10^{L-1}`, `1^{L-1}0`, `01^{L-1}` occur infinitely often, for every `L` | proved (elementary from the previous row) | a run of `≥ L - 1` zeros is a block of a maximal run, and the sequence is not eventually constant, so the run ends (and, if it starts after position `0`, begins) with a `1`; likewise for ones. For `L = 2` this gives all four words; for `L = 3`, six of the eight (not `010`, `101`) |
+| `010` and `101` occur | proved, by computation | `p = 3, 5, 7` give `101`; `p = 29, 31, 37` give `010`. That they occur infinitely often is not covered by the results in this table |
+| Every finite `0/1` word occurs infinitely often, with frequency `2^{-L}` | conjectured | Lemke Oliver–Soundararajan, Main Conjecture, derived from the Hardy–Littlewood conjectures. Lau (arXiv:2409.12819 v2) proves, for squarefree `q`, that a sufficiently long prescribed list of classes contains a shorter ordered block pattern (block multiplicities at most `⌈log m⌉`) that recurs among consecutive primes; it does not assert that arbitrary words occur, and `4` is not squarefree |
+| Subword complexity `p(n)` | `p(n) ≥ n + 1` proved (Morse–Hedlund, from non-periodicity); the words above give only a few more; `p(n) = 2^n` conjectured | — |
+| Runs of equal digits starting near index `n` have length `≤ n^{7/12+ε}` | conditional | on the fixed-modulus short-interval estimate of §4, which is attributed to Huxley-type zero-density results but has not been compared with a source |
+| Frequency of the digit `1` is `1/2` | proved, not formalized | prime number theorem in arithmetic progressions; frequencies of longer words are not known (not even for `00`) |
+| Normal in base `2` | open; conjectured | would follow from equidistribution of consecutive-prime residue patterns (formal implication: `Real.isNormal_rokickiConstant_of_consecutivePrimesEquidistributed`). At finite range the digits are visibly *not* i.i.d. (see §6): consecutive digits repeat with probability `≈ 0.437`. This is the Lemke Oliver–Soundararajan bias. Their Main Conjecture and Conjecture 1.3 predict that it decays like `(log log x)/log x` relative to the main term, so it is invisible in the limit frequencies |
 
-The last two rows are the only quantitative handles on the digits beyond non-periodicity, and
-they point in the "generic" direction: no long repetitions, all patterns present.
+Beyond non-periodicity, the proved statements about blocks of digits are: long runs exist
+(Shiu), constant strings of fixed length have positive lower proportion (Maynard), the
+run-boundary words recur, and finitely many concrete words are seen to occur by computation.
+Infinite recurrence of the other mixed words, and every block frequency except that of the
+single digits, is conjectural.
 
 ## 2. The transcendence criteria, and why each one fails here
 
@@ -48,29 +57,37 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    comparable to their length.
    For `ρ`: a block `V^w` of period `|V| = P` and length `L ≈ w P` among the primes near `x`
    means that `L` consecutive primes near `x` follow a residue pattern of period `P`. For
-   `P = 1` this is a run of congruent primes, of length at most `x^{7/12+ε}/log x`, far
-   below the position `π(x) ≈ x/log x`. For general `P` nothing is proved, but the heuristic
+   `P = 1` this is a run of congruent primes. The prime number theorem in arithmetic
+   progressions puts primes of both classes in `[x, (1 + δ)x]` for every `δ > 0` and large `x`,
+   so runs have length `o(π(x))`, below the position `π(x) ≈ x/log x`; under the short-interval
+   estimate of §4 they are at most `x^{7/12+ε}/log x`. For general `P` nothing is proved, but the heuristic
    (Hardy–Littlewood / Lemke Oliver–Soundararajan) makes long periodic stretches at the
    start of the sequence absurdly unlikely, and in any case *the criterion needs them to exist*.
-   This criterion fails in the strongest possible way.
+   The criterion cannot be applied. For `P = 1` the needed repetitions are provably absent; for
+   `P ≥ 2` they are not ruled out by any theorem, but they are expected not to exist.
 
 3. **Mahler's method** (transcendence of `f(α)` for `f` satisfying `f(z^d) = R(z, f(z))`, e.g.
    `Σ z^{2^n}`). Needs a functional equation for the generating function
-   `F(z) = Σ_{k≥2} b_k z^{k-1}`, with `ρ = F(1/2)`. There is none: a functional equation of
-   Mahler type forces the coefficient sequence to be "`d`-regular" in the sense of
-   Allouche–Shallit, hence of polynomial growth of complexity; nobody expects that of the
-   prime residues, and no such equation is known.
+   `F(z) = Σ_{k≥2} b_k z^{k-1}`, with `ρ = F(1/2)`. None is known. Every known example of a
+   Mahler function with coefficients in a finite set comes from a highly structured coefficient
+   sequence (`d`-automatic or `d`-regular in the sense of Allouche–Shallit). Nobody expects that
+   kind of structure from the prime residues. Whether a Mahler equation *forces* automaticity in
+   general is not settled in these notes.
    What *is* true is that `F` has the unit circle as a natural boundary (Pólya–Carlson: a
    power series with integer coefficients and radius `1` is rational or has a natural boundary;
-   `F` is not rational since `(b_k)` is not eventually periodic). This is a mild indication that
+   Szegő: the same for finitely many distinct coefficients; `F` is not rational since `(b_k)` is
+   not eventually periodic). Neither theorem is formalized here. A Lean formalization of Szegő's
+   theorem exists in `WolframInstitute/Rule30PrizeKit` (revision
+   `fe21c6e1d73fe7cc27072bdd764d0242c99fb727`); no licence permitting reuse has been verified,
+   and no code is ported from it. This is a mild indication that
    `F` is "wild", but natural boundaries are compatible with both algebraic and transcendental
    values at `1/2`.
 
 4. **Diophantine approximation: Liouville and Roth.** If `|ρ - a/q| < q^{-μ}` infinitely often
    with `μ > 2`, Roth's theorem gives transcendence. Good rational approximations correspond to
    long stretches of the binary expansion that are periodic with the period of `1/q`. The
-   dyadic case `q = 2^m` is exactly a long run of equal digits after position `m`; §4 shows
-   runs are far too short. For general `q` the needed periodic stretch has period
+   dyadic case `q = 2^m` is exactly a long run of equal digits after position `m`; runs are
+   `o(m)` unconditionally, and §4 gives the sharper conditional bound. For general `q` the needed periodic stretch has period
    `ord_2(q)`, which can exceed its length, so there is no constraint from digits alone. The
    expectation (and the evidence in `transcendence-evidence.md`) is `μ(ρ) = 2`, i.e. Roth gives
    nothing. A proof of `μ(ρ) = 2` would be a real theorem about primes.
@@ -89,16 +106,19 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
 7. **Normality and the Borel conjecture.** Algebraic irrationals are conjectured normal. `ρ`
    is also expected to be normal (§1), so normality tests cannot separate the two
    possibilities even in principle. Two biases are present at finite range and vanish in the
-   limit: the Chebyshev bias (`S(n) < 0` for `99.8%` of `n ≤ 1.5·10^7`, a drift of order
-   `√x/log x` in a sum of `π(x)` terms) and the Lemke Oliver–Soundararajan bias (consecutive
-   primes avoid repeating a residue class, an effect of order `1/log x`). Neither is the kind of
-   structure a transcendence criterion can use, but the second one is a real, provable-in-principle
-   deviation from randomness in the first million digits of `ρ`.
+   limit. The first is the Chebyshev bias: `Σ_{p≤x} χ₄(p) < 0` for `99.78%` of integers
+   `x ≤ 1.55·10^7`, a drift of order `√x/log x` in a sum of `π(x)` terms. The second is the Lemke
+   Oliver–Soundararajan bias: consecutive primes avoid repeating a residue class, an effect
+   conjectured to be of relative order `(log log x)/log x`. Neither is the kind of structure a
+   transcendence criterion can use. The second is a measured, finite-range deviation from
+   randomness in the first million digits of `ρ`. Its asymptotic form is conjectural.
 
 **Summary of the obstruction.** Transcendence proofs for digit expansions exploit *structure*
-(automata, repetitions, functional equations, exceptional approximations). The prime residues
-have, provably, none of the structures any existing criterion can use, and heuristically none at
-all beyond the density-`1/2` and Chebyshev-bias statistics. A transcendence proof for `ρ` would
+(automata, repetitions, functional equations, exceptional approximations). No one can prove
+that the prime residues have any of these structures, and only some are provably absent: runs
+are short compared with their position, and the sequence is not eventually periodic. It is not even proved that the residues
+are not automatic. Heuristically they have no structure at all beyond the density-`1/2`
+statistics and the slowly vanishing biases. A transcendence proof for `ρ` would
 need a genuinely new idea: a criterion that works for "random-like" sequences, which currently
 does not exist for any explicit example.
 
@@ -114,27 +134,32 @@ does not exist for any explicit example.
 
 The Copeland–Erdős constant is the closest relative: also built from the primes, also normal
 (by a counting argument), also not known to be transcendental. Its normality proof uses only
-the prime number theorem with a weak error term; the analogous statement for `ρ` (normality in
+that the `n`-th prime is `n^{1+o(1)}` (Copeland–Erdős prove normality for every increasing
+sequence of that growth). The analogous statement for `ρ` (normality in
 base `2`) would need equidistribution of residue *patterns* of consecutive primes, which is a
 Hardy–Littlewood-type conjecture, so `ρ` is in this respect harder than Copeland–Erdős.
 
 ## 4. A rigorous bound on dyadic approximations
 
-**Proposition** (not formalized; depends on primes in short intervals in arithmetic
-progressions). For every `ε > 0` there is `m_0` such that for all `m ≥ m_0` and all integers `a`,
+**Hypothesis SI(θ).** For every `ε > 0` and all large `x`, each of the classes `1, 3 (mod 4)`
+contains a prime in `[x, x + x^{θ+ε}]`.
+
+The inherited notes attribute SI(`7/12`) to Huxley's zero-density estimates for Dirichlet
+`L`-functions. No source stating the fixed-modulus
+version has been compared, so everything below is conditional on SI(θ).
+
+**Proposition** (conditional on SI(θ); not formalized). For every `ε > 0` there is `m_0` such
+that for all `m ≥ m_0` and all integers `a`,
 ```
-| ρ - a / 2^m | ≥ 2^{-(m + m^{7/12 + ε})}.
+| ρ - a / 2^m | ≥ 2^{-(m + m^{θ + ε})}.
 ```
 
 *Proof sketch.* If `|ρ - a/2^m| < 2^{-(m+L)}` then the digits `b` in positions `m+1, …, m+L-1`
 are all equal (all `0` or all `1`): a run of `L - 1` consecutive primes in one residue class,
-starting at the prime `p ≈ m log m`. By the short-interval prime number theorem in arithmetic
-progressions (for fixed modulus `4`, valid for intervals `[x, x + x^{7/12+ε}]`, a consequence of
-Huxley's zero-density estimates for Dirichlet `L`-functions), the interval
-`[p, p + p^{7/12+ε}]` contains primes of both classes, so the run has length
-`≤ π(p + p^{7/12+ε}) - π(p) ≪ p^{7/12+ε}/log p ≤ m^{7/12+2ε}`. ∎
+starting at the prime `p ≈ m log m`. By SI(θ) the interval `[p, p + p^{θ+ε}]` contains primes of
+both classes, so the run has length `≤ π(p + p^{θ+ε}) - π(p) ≪ p^{θ+ε}/log p ≤ m^{θ+2ε}`. ∎
 
-This is far from an irrationality measure (it only controls denominators `2^m`), but it is the
+With `θ = 7/12` this is the exponent quoted in §1. This is far from an irrationality measure (it only controls denominators `2^m`), but it is the
 kind of statement the framework can actually deliver, and it rules out "dyadic Liouville"
 behaviour. The elementary Bertrand-type theorem for primes `≡ 3 (mod 4)` (Breusch 1932) gives the
 much weaker `L ≤ C m`, i.e. `|ρ - a/2^m| ≥ 2^{-Cm}`, which is already enough to exclude Liouville
@@ -149,12 +174,16 @@ Ranked by plausibility.
 1. **Computational evidence** (done, see `transcendence-evidence.md`): no algebraic relation of
    small degree and height; continued fraction statistics of a generic number; digit statistics
    consistent with normality.
-2. **Dyadic approximation exponent** (§4): rigorous, citing short-interval results; the
-   Breusch-based weak form is formalizable with moderate effort.
-3. **Conditional normality.** Assuming the Hardy–Littlewood prime `k`-tuples conjecture in the
-   form used by Lemke Oliver–Soundararajan (2016), every residue pattern of length `L` occurs with
-   the expected frequency `2^{-L}` among consecutive primes, which gives normality of `ρ` in base
-   `2`. A clean conditional theorem; still says nothing about transcendence.
+2. **Dyadic approximation exponent** (§4): conditional on the short-interval hypothesis SI(θ);
+   the Breusch-based weak form is formalized conditionally on `BreuschFour`, and Breusch's
+   theorem itself is a formalization target.
+3. **Conditional normality** (formalized as an implication:
+   `Real.isNormal_rokickiConstant_of_consecutivePrimesEquidistributed`). If every residue pattern
+   of length `L` occurs with frequency `2^{-L}` among consecutive primes, then `ρ` is normal in
+   base `2`. That hypothesis is expected from the Hardy–Littlewood prime `k`-tuples conjecture
+   with the uniformity in the tuple that Lemke Oliver–Soundararajan (2016) use heuristically. A
+   derivation from a precisely stated form of the conjecture is not written down here. It still
+   says nothing about transcendence.
 4. **Irrationality measure `μ(ρ) = 2`.** Would need that no periodic residue pattern persists
    over a stretch of consecutive primes comparable to its position, for *all* periods. Not
    provable with current sieve technology beyond period `1`, but it is the natural next
@@ -175,7 +204,7 @@ Full details, parameters and the script are in `transcendence-evidence.md` and
 | Any sign of irrationality exponent `> 2`? | `μ_n = ln q_{n+1}/ln q_n` | max `1.027` at `n = 101`, then `1.0005` for `n ≥ 10^4`: none |
 | Are the digits fair coin flips? | block frequencies, `L ≤ 12`, `10^6` digits | **no**: consecutive digits repeat with probability `0.437` (Lemke Oliver–Soundararajan), decaying slowly; order-1 Markov explains pairs but not triples |
 | Do all words occur? | subword complexity | `p(L) = 2^L` for `L ≤ 14`; eight words of length `15` missing, all with long runs, consistent with the repetition bias |
-| Chebyshev bias | sign of `S(n)` | `S(n) < 0` for `99.78%` of `n ≤ 1.5·10^7`; first `S > 0` at `26861`; `124` sign changes |
+| Chebyshev bias | sign of `S*(x) = Σ_{p≤x} χ₄(p)` over integers `x ≤ 15485867` | `S* < 0` for `99.78%` of `x`; first `S* > 0` at `x = 26861` (index `n = 2946`); `124` sign changes |
 
 Reading: nothing points at algebraicity; the Diophantine side (continued fraction, exponent
 proxies) is exactly generic; the digit statistics are *not* generic at this range, but the
@@ -199,16 +228,23 @@ concrete: the only structure present is a slowly vanishing Markov-type correlati
 * J. Hartmanis, R. E. Stearns, *On the computational complexity of algorithms*, Trans. Amer. Math.
   Soc. 117 (1965), 285–306.
 * M. N. Huxley, *On the difference between consecutive primes*, Invent. Math. 15 (1972), 164–170.
+  Cited in the inherited notes for SI(`7/12`); not compared with the statement used in §4.
+* C. F. Lau, *Residue class patterns of consecutive primes*, arXiv:2409.12819 v2,
+  <https://arxiv.org/abs/2409.12819>.
 * R. J. Lemke Oliver, K. Soundararajan, *Unexpected biases in the distribution of consecutive
-  primes*, Proc. Natl. Acad. Sci. USA 113 (2016), 4446–4454.
+  primes*, Proc. Natl. Acad. Sci. USA 113 (2016), E4446–E4454, <https://arxiv.org/pdf/1603.03720>.
 * J. E. Littlewood, *Sur la distribution des nombres premiers*, C. R. Acad. Sci. Paris 158 (1914),
   1869–1872.
 * K. Mahler, *Arithmetische Eigenschaften der Lösungen einer Klasse von Funktionalgleichungen*,
   Math. Ann. 101 (1929), 342–366.
-* J. Maynard, *Dense clusters of primes in subsets*, Compos. Math. 152 (2016), 1517–1554.
-* *Residue class patterns of consecutive primes*, arXiv:2409.12819 (2024): proving that any single
-  non-constant residue pattern occurs infinitely often among consecutive primes is beyond current
-  methods; partial results count how many patterns of a given length do occur.
+* J. Maynard, *Dense clusters of primes in subsets*, Compos. Math. 152 (2016), 1517–1554,
+  <https://arxiv.org/abs/1405.2593>.
+* W. D. Banks, T. Freiberg, C. L. Turnage-Butterbaugh, *Consecutive primes in tuples*, Acta
+  Arith. 167 (2015), 261–266.
 * M. Minsky, S. Papert, *Unrecognizable sets of numbers*, J. ACM 13 (1966), 281–286.
 * M. Rubinstein, P. Sarnak, *Chebyshev's bias*, Experiment. Math. 3 (1994), 173–197.
-* D. K. L. Shiu, *Strings of congruent primes*, J. London Math. Soc. 61 (2000), 359–373.
+* D. K. L. Shiu, *Strings of congruent primes*, J. London Math. Soc. 61 (2000), 359–373,
+  <https://doi.org/10.1112/S0024610799007863>.
+* G. Szegő (1922), the natural-boundary theorem for power series with finitely many distinct
+  coefficients. Cited from the classical literature; bibliographic details not compared with
+  the source.

@@ -1,115 +1,70 @@
-# Research fork: beyond χ₄
+# Research fork: coverage map
 
 This branch (`research/general-character`) extends the development on `main` without changing
-it: everything new lives under `RokickiConstant/General/`, and `main`'s files are untouched.
+its statements. New Lean code lives under `RokickiConstant/General/`, and the notes live under
+`research/`. This file maps the approved research topics to what the branch covers.
 
-## 1. The general theorem
+## Status labels
 
-**Theorem.** Let `q ≥ 1` and let `χ` be a Dirichlet character modulo `q` that is *quadratic*
-(takes values in `{0, 1, -1}`) and nonprincipal. Write `p_0 = 2 < p_1 = 3 < …` for the primes and
-`S(n) = Σ_{k<n} χ(p_k)`. Then
+* **Checked.** One of the 13 declarations listed in `research/AuditInherited.lean`. At commit
+  `ed87f4e`, built locally with Lean 4.34.1, `#print axioms` reported exactly `propext`,
+  `Classical.choice` and `Quot.sound` for each of them.
+* **Inherited.** Lean declarations, scripts and notes present at `ed87f4e` from earlier rounds.
+  The project records the Lean declarations as sorry-free. Only the 13 checked names had their
+  axioms printed. Literature statements in the notes carry their own source status
+  (`research/verified-program.md`).
+* **Forthcoming.** Approved work that is not yet in commit `ed87f4e`.
 
-* `S` is not bounded, and
-* `S(n)` is not of the form `c·n + O(1)` with `c ≠ 0`.
+## The 13 checked declarations
 
-Equivalently, `Σ_{p ≤ x} χ(p)` is unbounded and is not `c·π(x) + O(1)` with `c ≠ 0`.
+| Declaration | File | Content |
+|---|---|---|
+| `rho_irrational` | `Comparator/Solution.lean` | Rokicki's constant is irrational |
+| `Real.irrational_rokickiConstantBase` | `General/Irrational.lean` | the same digits read in any base `b ≥ 2` |
+| `DirichletCharacter.IsQuadratic.not_exists_norm_sum_le` | `General/CharacterSums.lean` | `Σ_{k<n} χ(p_k)` is unbounded, quadratic nonprincipal `χ` |
+| `DirichletCharacter.IsQuadratic.not_exists_norm_sum_sub_mul_le` | `General/CharacterSums.lean` | that sum is not `c·n + O(1)` with `c ≠ 0` |
+| `DirichletCharacter.IsQuadratic.irrational_tsum` | `General/Irrational.lean` | `Σ f(χ(p_k))/b^{k+1}` is irrational for an encoding with `f(1) ≠ f(-1)` |
+| `Real.irrational_legendreConstant` | `General/Irrational.lean` | Legendre-symbol constants are irrational |
+| `DirichletCharacter.irrational_tsum_of_pow_three` | `General/HigherOrder.lean` | cubic-character digit constants are irrational |
+| `DirichletCharacter.not_isBigO_rpow_one_third_sub_of_pow_three` | `General/HigherOrder.lean` | order 3: the sum is not `O(n^{1/3-ε})` |
+| `Real.irrational_classConstant` | `General/SingleClass.lean` | the digit `[p_k ≡ a (mod q)]`, `q ≥ 3`, gives an irrational constant |
+| `Real.irrational_unionConstant_of_odd` | `General/Unions.lean` | the same for a union of an odd number of unit classes |
+| `Real.irrational_unionConstant_of_chowla` | `General/Unions.lean` | even unions with `ν(A) ≠ |A|`, assuming `ChowlaHypothesis q` |
+| `Real.isNormal_rokickiConstant_of_consecutivePrimesEquidistributed` | `General/Normal.lean` | `ρ` is normal in base 2 if consecutive-prime residue patterns mod 4 are equidistributed |
+| `exists_abs_tsum_sub_div_le_of_periodic` | `General/Diophantine.lean` | a periodic stretch of digits gives a rational approximation |
 
-The proof is the one on `main` with `χ₄` replaced by `χ`: the Euler product
-`L(s, χ) = exp(primePart + primePowerPart)` on `re s > 1`, the prime-power part holomorphic on
-`re s > 1/2` and bounded on `re s ≥ 1`, its real part blowing up as `s → 1/2⁺` (this is where
-`χ(p)² = 1` for all but finitely many primes is used: the finitely many primes dividing `q` only
-shift the lower bound by a constant), and the identity theorem for the bounded case. Nothing
-about `4` was ever used except `χ₄(p)² = 1`.
+Conditional statements are checked as implications. The two hypotheses (`ChowlaHypothesis`,
+`ConsecutivePrimesEquidistributed 4`) are open.
 
-What is *not* covered: complex characters of order `> 2`. For those the `m = 2` terms of the
-prime-power part involve `χ²`, a nontrivial character, whose Dirichlet series over primes does
-not blow up at `1/2`; the bounded-partial-sum argument then only shows `L(s, χ) ≠ 0` on
-`re s > 1/2`, which is consistent with GRH. Unboundedness of `Σ_{p≤x} χ(p)` for complex `χ` is
-still true (Littlewood-type oscillation results) but needs genuinely more analytic input.
+## Coverage by topic
 
-## 2. Corollaries: other bases, other moduli
+| Topic | Inherited coverage | Checked | Forthcoming |
+|---|---|---|---|
+| Core theorem | `General/EulerProduct.lean`, `General/CharacterSums.lean`: for quadratic nonprincipal `χ` the prime sum is neither bounded nor linear. `General/HigherOrder.lean`: linear case for every nonprincipal `χ`, unboundedness for order 3 | `rho_irrational`, both `IsQuadratic` sum theorems | — |
+| Decoding | `Real.rokickiDigit` (`Defs.lean`); `Real.irrational_residueConstant` (digits recording `p_k mod q`); `scripts/rho.py` (the integers of OEIS A362583 and certified decimal enclosures of `ρ`) | — | approved, not yet present |
+| Bit coordinates | `binaryTail` and its recursion (`BinaryExpansion.lean`); base-`b` expansions (`General/Expansion.lean`); digit constants for classes, unions, Beatty, squarefree and two-squares sequences | base-`b`, quadratic, Legendre, cubic, single-class, odd-union and Chowla-conditional constants | approved, not yet present |
+| Tails and error limits | `binaryTail_mem_Icc`; `one_div_two_pow_le_abs_tsum_sub_div_two_pow` and the `BreuschFour`-conditional dyadic bound (`General/Diophantine.lean`); enclosures in `scripts/rho.py`; `research/diophantine.md` | `exists_abs_tsum_sub_div_le_of_periodic` | approved, not yet present |
+| Weighted sums | summation by parts and the Abel series (`PartialSums.lean`); polynomial and log-power rates (`General/Oscillation.lean`, `General/SingleClassRate.lean`) | order-3 rate | approved, not yet present |
+| Quartic | `research/higher-order.md`: for order `m ≥ 4` unboundedness is not proved by this method; a conditional theorem for squarefree `m`; the cancellation for `m = 4`. The linear case covers quartic `χ` | — | approved, not yet present |
+| Generating series | the Euler product and Abel series (`General/EulerProduct.lean`, `PartialSums.lean`); the natural boundary of `Σ b_k z^{k-1}` (cited, `research/transcendence.md` §2) | — | approved, not yet present |
+| Normality | `General/Normal.lean`; `research/transcendence.md` §1, §5 | the conditional normality theorem | approved, not yet present |
+| Biases | one-sided Chebyshev bias `Ω₋` via Landau's theorem (`General/Landau.lean`, `research/landau.md`); `research/oscillation.md`; finite-range statistics (`research/transcendence-evidence.md`) | — | approved, not yet present; `scripts/consecutive_primes.py` and `tests/test_cli.py` are in the working tree, outside `ed87f4e` |
+| Transcendence | `research/transcendence.md`; Liouville variant at factorial positions (`General/Lacunary.lean`) | — | approved, not yet present |
 
-**Digits are the invariant, the base is a reading.** If `d : ℕ → {0, …, b-1}` is not eventually
-periodic then `Σ_k d_k / b^{k+1}` is irrational for every base `b ≥ 2`
-(`irrational_tsum_div_pow` in `General/Expansion.lean`, the base-`b` version of the binary
-lemma on `main`). The irrationality of Rokicki's constant is really the statement that the
-*digit sequence* `[p_k ≡ 3 (mod 4)]` is not eventually periodic, which has nothing to do with
-`2`. So:
+An external Lean formalization of Szegő's theorem (a power series with finitely many distinct
+coefficients is rational or has the unit circle as natural boundary) exists in
+`WolframInstitute/Rule30PrizeKit` at revision `fe21c6e1d73fe7cc27072bdd764d0242c99fb727`. No
+licence permitting reuse has been verified, so no code is ported from it.
 
-* **Ternary, or any base.** `ρ_b = Σ_k [p_{k+2} ≡ 3 (mod 4)] / b^{k+1}` is irrational for every
-  `b ≥ 2` (`Real.irrational_rokickiConstantBase`). These are different numbers for different
-  `b` (`ρ_2 = 0.70040…`, `ρ_3 = 0.38334…`, `ρ_10 = 0.10110…`; see `scripts/constants.py`), not affine images of one another: the map
-  "same digits, different base" is highly nonlinear (it is not even continuous in the usual
-  topology). The question is uninteresting only in the sense that it is *free*: the proof is the
-  same, because it was never about the base.
-
-* **Other moduli, Legendre constants.** For any quadratic nonprincipal `χ` mod `q` and any
-  encoding `f` of the values of `χ` as digits `< b` with `f(1) ≠ f(-1)`, the number
-  `Σ_k f(χ(p_k)) / b^{k+1}` is irrational (`DirichletCharacter.IsQuadratic.irrational_tsum`).
-  For an odd prime `ℓ`, taking `χ = (·/ℓ)` the Legendre symbol gives: the number whose `k`-th
-  digit records whether `p_k` is a quadratic non-residue modulo `ℓ` is irrational
-  (`Real.irrational_legendreConstant`); numerically `λ_(3,2) = 0.66716…`, `λ_(5,2) = 0.83824…`,
-  `λ_(7,2) = 0.40299…`. Modulo `4` this recovers Rokicki's constant, modulo `8` there are two
-  more such constants (`χ₈`, `χ₈'`), and so on.
-
-* **Encoding the full residue `p mod q`.** For `q ≥ 3` the number
-  `Σ_k (p_k mod q) / b^{k+1}` (any `b > q`) is irrational (`Real.irrational_residueConstant`):
-  its digits determine the residues, hence the values of any quadratic character mod `q`, and
-  every `q ≥ 3` carries a nonprincipal quadratic character
-  (`DirichletCharacter.exists_isQuadratic_ne_one`: the Legendre symbol of an odd prime factor,
-  or `χ₄` for powers of `2`, lifted to level `q`).
-
-* **Conditional normality.** `Real.isNormal_rokickiConstant_of_consecutivePrimesEquidistributed`:
-  if residue patterns of consecutive primes modulo `4` are equidistributed
-  (`ConsecutivePrimesEquidistributed 4`, a consequence of the Hardy–Littlewood prime tuples
-  conjecture), then `ρ` is normal in base `2`. The implication is unconditional; the hypothesis
-  is open. See `research/transcendence.md` §5.
-
-## 3. Transcendence
-
-Is `ρ` transcendental? Almost certainly, but this looks out of reach.
-
-* The available transcendence criteria for digit expansions all require the digit sequence to
-  be *simple* in some sense: automatic sequences (Adamczewski–Bugeaud, 2007), sequences of
-  sublinear subword complexity, or Mahler-type functional equations. The sequence
-  `[p_k ≡ 3 (mod 4)]` is expected to be the opposite: every finite `0/1` pattern should occur
-  among consecutive primes (this is known: Shiu's theorem gives arbitrarily long constant
-  strings, and Maynard–Tao type results give every pattern), so its subword complexity is
-  maximal, `2^n`. Those criteria say nothing.
-
-* Conversely, proving algebraicity is hopeless too: an algebraic irrational is conjectured to
-  be normal in every base, and the Chebyshev bias says the digits `1` of `ρ` are "ahead" of the
-  digits `0` for most `n`, although both have density `1/2`.
-
-* What *can* be said with the present framework: the digit sequence is not eventually periodic
-  (done), and, with more work, quantitative irrationality measures could follow from
-  quantitative versions of the character-sum oscillation (how often and how far `S(n)` moves).
-  Likewise, normality of `ρ` in base `2` would follow from a strong form of equidistribution of
-  consecutive-prime residue patterns, which is far beyond current technology.
-
-So the honest status: `ρ` is irrational (proved here, with the mechanism identified), its
-transcendence is open and no current method applies, and the natural next theorems in this
-framework are about the oscillation of `S(n)` rather than about the arithmetic nature of `ρ`.
-
-A detailed treatment is in `research/transcendence.md` (the criteria, what each would need
-from the primes, what is known about residues of consecutive primes, a rigorous bound on dyadic
-approximations, and the ranked research directions) and `research/transcendence-evidence.md`
-(computational evidence: PSLQ algebraicity tests, certified continued fraction statistics, digit
-statistics; reproduced by `scripts/transcendence_evidence.py`).
-
-## 4. Files
+## Notes
 
 | File | Contents |
 |---|---|
-| `RokickiConstant/General/Expansion.lean` | base-`b` expansions: rationals have eventually periodic digits |
-| `RokickiConstant/General/EulerProduct.lean` | `primeTerm`, `primePart`, `primePowerPart` for any Dirichlet character; Euler product; analytic properties; blow-up for quadratic characters |
-| `RokickiConstant/General/CharacterSums.lean` | the general theorem: `Σ χ(p_k)` neither bounded nor linear |
-| `RokickiConstant/General/Irrational.lean` | irrationality of `Σ f(χ(p_k)) / b^{k+1}`; Rokicki's constant in every base; Legendre constants |
-| `RokickiConstant/General/ResidueConstant.lean` | a nonprincipal quadratic character exists for every `q ≥ 3`; the residue constants are irrational |
-| `RokickiConstant/General/Normal.lean` | normality definitions; `ρ` is normal in base 2 if consecutive-prime residue patterns mod 4 are equidistributed |
-| `research/PROGRAM.md` | the four-direction research program and its outcomes |
-| `research/transcendence.md` | the transcendence question: criteria, obstructions, directions |
-| `research/higher-order.md`, `research/oscillation.md`, `research/diophantine.md`, `research/sequences.md` | notes of the four directions |
-| `RokickiConstant/General/HigherOrder.lean`, `Oscillation.lean`, `Diophantine.lean`, `Lacunary.lean` | their formalizations |
-| `research/transcendence-evidence.md` | computational evidence (PSLQ, continued fractions, digits) |
-| `scripts/transcendence_evidence.py` | reproduces the evidence |
+| `research/verified-program.md` | inventory of theorems, conditional inputs and literature claims, with source and axiom status |
+| `research/transcendence.md` | transcendence criteria, what is known about the digit sequence, dyadic approximation |
+| `research/transcendence-evidence.md` | computational evidence, reproduced by `scripts/transcendence_evidence.py` |
+| `research/PROGRAM.md` | the earlier rounds and their outcomes |
+| `research/higher-order.md`, `oscillation.md`, `landau.md`, `diophantine.md`, `sequences.md` | the four directions and the Landau round |
+| `research/single-class.md`, `single-class-rate.md`, `unions.md` | single classes, rates, unions |
+| `research/beatty.md`, `two-squares-squarefree.md`, `gaussian-primes.md`, `elliptic.md` | other sequences |
+| `research/AuditInherited.lean` | the 13 `#print axioms` checks |
