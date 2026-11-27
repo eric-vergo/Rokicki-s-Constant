@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import research.external.Shiu
 import research.CommonModulusFourFive
-import research.CommonModulusQuadratic
+import research.CommonModulusQuadraticFamily
 
 /-! # Rational relations across native prime moduli -/
 
@@ -19,18 +19,20 @@ theorem exists_sum_nativePrimeReadings_eq_ratCast_iff {ι : Type*} [Fintype ι]
       ∀ u v, commonPrimeWeight hq b c w u = commonPrimeWeight hq b c w v :=
   (shiuHypothesis (NeZero.pos Q)).exists_sum_nativePrimeReadings_eq_ratCast_iff hq hb c w
 
-/-- One and the native signed prime readings of any finite family of pairwise distinct
+/-- One and the native signed prime readings of any family of pairwise distinct
 primitive nonprincipal rational characters are independent. -/
-theorem nativeQuadraticRank {ι : Type*} [Finite ι] {q : ι → ℕ} [∀ i, NeZero (q i)]
+theorem nativeQuadraticRank {ι : Type*} {q : ι → ℕ} [∀ i, NeZero (q i)]
     {χ : ∀ i, DirichletCharacter ℚ (q i)} {b : ℕ} (hb : 2 ≤ b)
     (hprim : ∀ i, (χ i).IsPrimitive) (hne : ∀ i, χ i ≠ 1)
     (hinj : Function.Injective (fun i ↦ (⟨q i, χ i⟩ : Σ p : ℕ, DirichletCharacter ℚ p))) :
-    NativeQuadraticRank q χ b := by
-  let : Fintype ι := Fintype.ofFinite ι
-  let Q := ∏ i, q i
-  let : NeZero Q := ⟨Finset.prod_ne_zero_iff.mpr (fun i _ ↦ NeZero.ne (q i))⟩
-  exact (shiuHypothesis (NeZero.pos Q)).commonModulusQuadratic hb
-    (fun i ↦ Finset.dvd_prod_of_mem q (Finset.mem_univ i)) hprim hne hinj
+    NativeQuadraticRank q χ b :=
+  nativeQuadraticRank_of_forall_shiu (fun _ h ↦ shiuHypothesis h) hb hprim hne hinj
+
+/-- One together with all primitive nonprincipal rational characters' native signed readings
+forms a single rationally linearly independent family. -/
+theorem allPrimitiveRationalCharacter_nativeQuadraticRank {b : ℕ} (hb : 2 ≤ b) :
+    NativeQuadraticRank (fun i : PrimitiveRationalCharacter ↦ i.val.1) (fun i ↦ i.val.2) b :=
+  nativeQuadraticRank hb (fun i ↦ i.property.2.1) (fun i ↦ i.property.2.2) Subtype.val_injective
 
 /-- The original constant and the native reading of nonsquare residues modulo five are
 independent over the rationals together with one. -/
@@ -45,3 +47,4 @@ end RokickiConstant.External
 #print axioms RokickiConstant.commonModulusTransfer
 #print axioms RokickiConstant.External.linearIndependent_rokickiConstant_fiveNonsquare
 #print axioms RokickiConstant.fourFive_commonOffsets
+#print axioms RokickiConstant.External.allPrimitiveRationalCharacter_nativeQuadraticRank
