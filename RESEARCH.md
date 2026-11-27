@@ -13,10 +13,11 @@ lake build RokickiConstant Comparator RokickiConstantPNT
 lake env lean research/AuditInherited.lean
 lake env lean research/AuditExtensions.lean
 lake env lean research/independent-check.lean
+lake env lean -j1 -M 4200 research/FirstMeanCrossing.lean
 python3 -B -m unittest discover -s tests
 ```
 
-Set `ROKICKI_SLOW_TESTS=1` on the Python test command to include the exact sixteen-cell transition census below one billion. The `predict` command reproduces the model columns without sieving.
+Set `ROKICKI_SLOW_TESTS=1` on the Python test command to include the transition census and finite-discrepancy certificate below one billion. The `predict` command reproduces the model columns without sieving.
 
 The full natural-boundary theorem uses an optional external proof. To check the combined theorem against Lean 4.36, run `python3 -B research/external/check-szego.py`. It retrieves twelve original source files at a fixed revision into the ignored build directory, checks their digests and compiles them unchanged. The script prints the axiom report for the theorem about the original F.
 

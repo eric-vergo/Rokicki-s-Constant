@@ -21,6 +21,7 @@ import RokickiConstant.General.ErrorDistribution
 import RokickiConstant.General.ErrorRate
 import RokickiConstant.General.EulerProduct
 import RokickiConstant.General.Expansion
+import RokickiConstant.General.FiniteErrorSample
 import RokickiConstant.General.GeneratingSeries
 import RokickiConstant.General.GridApproximation
 import RokickiConstant.General.HigherOrder
