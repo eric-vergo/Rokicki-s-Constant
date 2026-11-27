@@ -60,7 +60,8 @@ private theorem prefix_div_pow (m : ℕ) :
     push_cast
     field_simp
 
-private theorem primeTail_le (i : ℕ) :
+/-- A quadratic upper bound for the tail at a zero-based prime index. -/
+theorem primeTail_le (i : ℕ) :
     primeTail i ≤ 16 * (((i : ℝ) + 4) ^ 2 + 2 * (i + 4) + 3) := by
   rcases i with _ | k
   · rw [primeTail_zero]

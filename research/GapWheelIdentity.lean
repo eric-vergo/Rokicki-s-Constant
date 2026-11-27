@@ -89,6 +89,16 @@ theorem wheelValue_bounds {W p : ℕ} (hW : 0 < W) (hp : p.Coprime W) :
     rw [pow_succ, div_div, mul_comm]
     exact div_le_div_of_nonneg_right (by exact_mod_cast (step_bounds hW hp j).2) (by positivity)
 
+/-- Every successor gap is at least one, so its discounted average is also at least one. -/
+theorem one_le_wheelValue {W p : ℕ} (hW : 0 < W) (hp : p.Coprime W) :
+    1 ≤ wheelValue W p := by
+  have hs := wheel_hasSum hW hp
+  rw [← hs.tsum_eq, ← tsum_geometric_two' (1 : ℝ)]
+  apply (summable_geometric_two' 1).tsum_le_tsum _ hs.summable
+  intro j
+  rw [pow_succ, div_div, mul_comm]
+  exact div_le_div_of_nonneg_right (by exact_mod_cast (step_bounds hW hp j).1) (by positivity)
+
 /-- Doubling the walk value removes its first discounted gap. -/
 theorem wheelValue_succ {W p : ℕ} (hW : 0 < W) (hp : p.Coprime W) :
     2 * wheelValue W p = (coprimeSuccessor W p 0 : ℝ) - p +
