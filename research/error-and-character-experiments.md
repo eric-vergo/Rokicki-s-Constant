@@ -260,3 +260,14 @@ One unknown frequency determines all four possible limits. Write U for the numbe
     N − 2U + B + e,    U − B − e,    U − B,    B.
 
 The number of 10 pairs minus the number of 01 pairs telescopes to e. The two pairs beginning with one sum to U. Since U/N tends to 1/2, proving B/N → 1/4 would give frequency 1/4 for all four pairs. Equivalently, it suffices to prove that half of the adjacent prime gaps are 2 modulo 4. This would settle the length-two case of normality. The limiting frequency remains open. [Prime digit density](../RokickiConstantPNT/DigitDensity.lean) · [Published bounds and the mixed-word count](transcendence.md#how-many-mixed-words-can-be-proved-to-occur)
+
+### Absolute odd-prime index of a run boundary
+
+Run `python3 scripts/consecutive_primes.py runs --start-index-mod 2 --range 0:1000000 --range 1000000:2000000 --json`. Each cell gives the longest maximal run and its earliest start index (m) in that height range. Odd primes start at index zero for 3. In one-based numbering the start is (m+1). For length (L), the preceding opposite digit has index (m-1), and the next opposite digit has index (m+L). The JSON records both adjacent primes. A run belongs to the interval containing its first prime and is followed past the upper endpoint until its next change. The initial run has no preceding digit and is excluded from phase records.
+
+| Prime heights | Odd primes | even index, bit 0 | even index, bit 1 | odd index, bit 0 | odd index, bit 1 |
+|---|---:|---:|---:|---:|---:|
+| [0, 1000000) | 78497 | 10 at 31796 | 10 at 59312 | 11 at 61455 | 13 at 21353 |
+| [1000000, 2000000) | 70435 | 11 at 138070 | 10 at 87350 | 11 at 116381 | 10 at 131491 |
+
+Residue 1 modulo 4 gives bit 0 and residue 3 gives bit 1. For a small hand check, the two primes 7 and 11 form a run of ones at (m=2), between 5 and 13. The records witness finite lengths in both phases. Unbounded lengths at arbitrarily late genuine boundaries in two distinct phases remain a separate hypothesis. Under binary normality, among all positions in a fixed index class the predicted proportion beginning with a change into a specified bit and at least (L≥1) copies is (2^{-(L+1)}). Allowing either bit doubles the proportion. Requiring exactly (L) halves it.

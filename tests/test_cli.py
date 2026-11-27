@@ -185,6 +185,32 @@ class TestSieveAgainstOracle(unittest.TestCase):
             self.assertEqual(got, {w: want[w] for w in got})
             self.assertEqual(len(got), 8)
 
+    def test_run_start_index_phases(self):
+        primes = ORACLE[1:]
+        groups = [(label, list(group)) for label, group in itertools.groupby(
+            enumerate(primes), key=lambda pair: str(pair[1] % 4))]
+        ranges = [(0, 4), (7, 8), (8, 12), (100, 300), (305, 850)]
+        args = list(itertools.chain.from_iterable(("--range", f"{lo}:{hi}") for lo, hi in ranges))
+        report = run_json(CP, "runs", "--start-index-mod", 3, "--segment-size", 7, *args)
+        for block, intervals in [*zip(report["ranges"], ([r] for r in ranges)),
+                                 (report["total"], ranges)]:
+            records = {}
+            for label, group in groups[1:-1]:
+                m, p = group[0]
+                if not any(lo <= p < hi for lo, hi in intervals):
+                    continue
+                key = (m % 3, label)
+                if key in records and records[key]["length"] >= len(group):
+                    continue
+                records[key] = dict(phase=m % 3, label=label, length=len(group),
+                                    start_index=m, preceding_index=m - 1,
+                                    next_change_index=m + len(group), preceding_prime=primes[m - 1],
+                                    first_prime=p, last_prime=group[-1][1],
+                                    next_prime=primes[m + len(group)])
+            self.assertEqual(block["phase_records"], [records[k] for k in sorted(records)])
+            self.assertEqual(block["odd_primes_in_range"],
+                             sum(any(lo <= p < hi for lo, hi in intervals) for p in primes))
+
     def test_runs_mod4(self):
         seq = labelled(4, MOD4)
         runs = [(g[0][0], g[-1][0], x, len(g)) for x, grp in

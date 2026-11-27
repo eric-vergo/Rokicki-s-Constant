@@ -840,14 +840,21 @@ def run_words(lab, lo, hi, args, length):
             "_exact": (ll, il, cumulative)}
 
 
-def run_runs(lab, lo, hi, args):
+def run_runs(lab, lo, hi, args, first_index=0):
     hist = {x: Counter() for x in lab.labels}
     longest = {x: None for x in lab.labels}
     before = previous_prime(lo, lambda p: lab.label_of(p) is not None, args.segment_size)
     prev_label = lab.label_of(before) if before is not None else None
     cur, cur_start, cur_end, cur_len, counted = None, None, None, 0, False
 
-    def close():
+    modulus = args.start_index_mod
+    records = {}
+    range_primes = 0
+    start_index = first_index
+    predecessor = before
+    previous = before
+
+    def close(next_prime):
         if counted:
             hist[cur][cur_len] += 1
             best = longest[cur]
@@ -855,23 +862,40 @@ def run_runs(lab, lo, hi, args):
                 longest[cur] = {"length": cur_len, "first_prime": cur_start,
                                 "last_prime": cur_end}
 
-    for p, x in labelled_primes(lab, lo, args.segment_size):
+            if modulus and start_index > 0:
+                key = (start_index % modulus, cur)
+                old = records.get(key)
+                if old is None or cur_len > old["length"]:
+                    records[key] = dict(phase=key[0], label=cur, length=cur_len,
+                                        start_index=start_index, preceding_index=start_index - 1,
+                                        next_change_index=start_index + cur_len,
+                                        preceding_prime=predecessor, first_prime=cur_start,
+                                        last_prime=cur_end, next_prime=next_prime)
+
+    for index, (p, x) in enumerate(labelled_primes(lab, lo, args.segment_size), first_index):
+        range_primes += p < hi
         if x == cur:
             cur_len += 1
             cur_end = p
+            previous = p
             continue
         if cur is not None:
-            close()
+            close(p)
         if p >= hi:
             break
         # A run belongs to this range iff its first prime does; the run at lo began
         # earlier when the previous labelled prime carries the same label.
         counted = not (cur is None and x == prev_label)
+        start_index, predecessor, previous = index, previous, p
         cur, cur_start, cur_end, cur_len = x, p, p, 1
-    return {"histogram": {x: {str(k): v for k, v in sorted(hist[x].items())}
+    result = {"histogram": {x: {str(k): v for k, v in sorted(hist[x].items())}
                           for x in lab.labels},
             "runs": {x: sum(hist[x].values()) for x in lab.labels},
             "longest": longest}
+    if modulus:
+        result["phase_records"] = [records[key] for key in sorted(records)]
+        result["odd_primes_in_range"] = range_primes
+    return result
 
 
 def run_errors(lab, lo, hi, args):
@@ -934,9 +958,19 @@ def total_block(command, lab, results, args):
         hist = {x: dict(sorted(add_counters(r["histogram"][x] for r in results).items(),
                                key=lambda kv: int(kv[0])))
                 for x in lab.labels}
-        return {"histogram": hist,
+        result = {"histogram": hist,
                 "runs": {x: sum(r["runs"][x] for r in results) for x in lab.labels},
                 "longest": longest}
+        if args.start_index_mod:
+            records = {}
+            for r in results:
+                for rec in r["phase_records"]:
+                    key = (rec["phase"], rec["label"])
+                    if key not in records or rec["length"] > records[key]["length"]:
+                        records[key] = rec
+            result["phase_records"] = [records[key] for key in sorted(records)]
+            result["odd_primes_in_range"] = sum(r["odd_primes_in_range"] for r in results)
+        return result
     if command == "errors":
         hist = add_counters(dict(r["bins"]) for r in results)
         return {"samples": sum(r["samples"] for r in results),
@@ -1044,6 +1078,12 @@ def print_block(command, lab, block, args):
         for k in lengths:
             print(f"| {k} | " + " | ".join(str(block["histogram"][x].get(str(k), 0))
                                            for x in lab.labels) + " |")
+        if args.start_index_mod:
+            print("\n| start phase | label | length | preceding index | start index | next change index |")
+            print("|---|---|---|---|---|---|")
+            for r in block["phase_records"]:
+                print(f"| {r['phase']} | {r['label']} | {r['length']} | {r['preceding_index']} | "
+                      f"{r['start_index']} | {r['next_change_index']} |")
     elif command == "errors":
         k = args.length
         print(f"{block['samples']} samples E_N; bin i is [i/2^{k}, (i+1)/2^{k})\n")
@@ -1169,7 +1209,9 @@ def build_parser():
     sub.add_parser("transitions", parents=[common, tuples], help="consecutive label pairs")
     w = sub.add_parser("words", parents=[common, tuples], help="label words of a given length")
     w.add_argument("--length", type=int, default=3, help="word length (default 3)")
-    sub.add_parser("runs", parents=[common], help="maximal runs of equal labels")
+    runs = sub.add_parser("runs", parents=[common], help="maximal runs of equal labels")
+    runs.add_argument("--start-index-mod", type=int, metavar="K",
+                      help="record longest genuine runs by zero-based odd-prime index modulo K (q=4)")
     e = sub.add_parser("errors", parents=[common, tuples],
                        help="histogram of the normalised errors 2^N (rho - S_N); q = 4 only")
     e.add_argument("--bits", dest="length", type=int, default=1, metavar="K",
@@ -1239,9 +1281,20 @@ def main(argv=None):
     runner = {"count": run_count, "runs": run_runs, "errors": run_errors,
               "transitions": lambda *a: run_words(*a, 2),
               "words": lambda *a: run_words(*a, args.length)}[args.command]
+    phase_mode = args.command == "runs" and args.start_index_mod is not None
+    if phase_mode and (args.start_index_mod < 1 or lab.q != 4 or args.partition is not None
+                       or args.classes != "residue"):
+        ap.error("--start-index-mod requires positive K and --mod 4 with residue classes")
     results = []
+    index, previous_hi = 0, 3
     for lo, hi in ranges:
-        block = runner(lab, lo, hi, args)
+        if phase_mode:
+            index += sum(1 for _ in primes_from(max(3, previous_hi), lo, args.segment_size))
+            block = run_runs(lab, lo, hi, args, index)
+            index += block["odd_primes_in_range"]
+            previous_hi = hi
+        else:
+            block = runner(lab, lo, hi, args)
         results.append({"lo": lo, "hi": hi, **block})
     total = total_block(args.command, lab, results, args)
     for r in results:
@@ -1251,6 +1304,8 @@ def main(argv=None):
         out = {"command": args.command, "modulus": lab.q, "labelling": lab.name,
                "labels": lab.labels, "classes": lab.classes, "ranges": results,
                "total": total}
+        if phase_mode:
+            out["start_index_mod"] = args.start_index_mod
         if args.command in ("transitions", "words", "errors"):
             out["whole"] = args.whole
         if args.command in ("transitions", "words"):
