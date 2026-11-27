@@ -91,3 +91,8 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.PNT.eventually_lt_abs_rokickiConstant_sub_div_mul_two_pow
 #audit_research RokickiConstant.PNT.tendsto_abs_rokickiConstant_sub_round_div_mul_two_pow_rpow_inv
 #audit_research RokickiConstant.PNT.eventually_lt_abs_rokickiConstant_sub_div_seven_mul_two_pow
+
+#audit_research RokickiConstant.farey_cylinder_bound
+#audit_research RokickiConstant.farey_exclusion_of_growth
+#audit_research RokickiConstant.exists_tail_of_mem_cylinder
+#audit_research RokickiConstant.farey_rokicki_26

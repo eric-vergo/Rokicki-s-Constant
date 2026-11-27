@@ -106,3 +106,12 @@ The full CLI and figure suite passes 24 tests. It regenerates both PNGs and the 
 The integrated Lean 4.36 build checks the original thirteen declarations and 64 research declarations. The Lean 4.33 block-complexity adapter checks the two-step growth bound, the linear lower bound, and the limit of p(L) − 2L against the prime-run proof. The moved definitions of the prime blocks and their cardinality are unchanged. The finite-field theorem, its underlying finite-state obstruction and the upstream Christol theorem also passed a kernel replay of each module against its imports.
 
 The independent continued-fraction checker uses a segmented prime sieve and tests containment in a rational continued-fraction cylinder. The producer instead uses a full sieve and Euclidean division at both endpoints of the open enclosure. At 400000 bits the two methods agree on all 116441 certified quotients. A separate 30-bit command-line test checks the inferred separation bound against every denominator in its test interval using trial-division prime digits and exact integer arithmetic. [Checker](check-cf.py) · [Commands and bounds](error-and-character-experiments.md#certified-approximations)
+
+For the 26-bit continued-fraction bound, trial division of successive odd integers gives
+the prefix 10110011010011010110110001. Independently of the continued-fraction proof,
+one can test every Q from 247 through 1748 with integer arithmetic. Set d = 2²⁶ and
+P = 47003057. For A on either side of the interval [QP/d, Q(P+1)/d], put
+Δ = max(QP − Ad, Ad − Q(P+1), 0). The minimum of Q⁴Δ³/d³ across denominators and
+numerators occurs at A = 173, Q = 247 and exceeds 5. This proves the strict bound
+for every real in the enclosure. Lean separately checks the prime prefix and the
+two cylinder arguments for ρ. [Formal theorem](../RokickiConstant/General/ContinuedFractionBounds.lean)
