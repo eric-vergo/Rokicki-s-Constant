@@ -2,9 +2,21 @@
 
 Authors: Eric Vergo, OpenAI Codex.
 
-**For every k ≥ 2 and every integer v, both ρ + 2ᵛF(2⁻ᵏ) and ρ − 2ᵛF(2⁻ᵏ) are irrational.** Here the coefficient of degree j + 1 in F is one exactly when the j-th odd prime, starting at three, is congruent to three modulo four. Thus F(1/2) = ρ and F(1/4) reads the same digits in base four. The Lean 4.36 theorem holds for any zero-one word with arbitrarily long runs of each digit. For primes these runs come from the two odd residue classes modulo four. The Lean 4.33 adapter discharges both hypotheses from the pinned consecutive-prime theorem. [Exact target](CrossBaseIrrationalityTargets.lean) · [All power-of-two slopes](CrossBasePowerSlopes.lean) · [Prime-run adapter](external/CrossBaseIrrationality.lean) · [Generating-series evaluation](../RokickiConstant/General/GeneratingSeries.lean)
+**For every integer k ≥ 2, every positive integer m and every integer v, both ρ + m2ᵛF(2⁻ᵏ) and ρ − m2ᵛF(2⁻ᵏ) are irrational.** The coefficient of degree j + 1 in F is one exactly when the j-th odd prime, starting at three, is congruent to three modulo four. Thus F(1/2) = ρ and F(1/4) reads the same digits in base four. The generic digit sequence needs only a zero-one alphabet, arbitrarily long zero runs and a positive limiting mean. For the original odd primes the mean is 1/2, and the consecutive-prime theorem supplies the zero runs. The unconditional Lean 4.33 adapter states both the generating-series form and the original integer-form target. [Generic theorem and integer target](CrossBaseSignedDyadic.lean) · [Prime adapter](external/CrossBaseIrrationality.lean) · [Prime inputs](external/PrimeDigitInputs.lean)
 
-## General signed dyadic coefficients
+## Why the odd-coefficient proof covers every signed dyadic coefficient
+
+Absorb the powers of two in m into v. Removing n leading digits raises the sparse coefficient in the resulting irrationality statement by a factor of 2^((k−1)n); prepending n zeros supplies its inverse. Both preserve long zero runs and limiting digit mean. The difference between the two prefix digit sums at length N is at most n, so their means differ by at most n/N. Hence an arbitrary exponent v reduces to the remainder u modulo k−1, including when v is negative. [Prefix shift and padding](CrossBaseShiftedSlopes.lean) · [Preservation of digit mean](CrossBaseMeanShifts.lean)
+
+For the remaining multiplier m2ᵘ with m odd and 0 ≤ u < k−1, choose H such that m divides M = 2ᴴ−1. A sparse predecessor y lies on the grid of denominator 2ᵘmM. One digit in base b = 2ᵏ clears 2ᵘ. The modular orbit argument then forces the shifted word to be H-periodic. To see why the initial digit already belongs to that period, put V = w₀ − w_H, J = bᴴ−1, P equal to the initial H-digit base-b integer, and A = 2ᵘTy for T = mM. The two tail identities give
+
+$$
+T V = 2^{k-u}(2^u T P - J A).
+$$
+
+The right side is even, T is odd and V belongs to {−1, 0, 1}. Thus V = 0. This proves that the original sparse word has period H and puts its binary reading back on the same M-grid. Either constant endpoint satisfies the same identity. The hypothesis only requires integral A on the specified grid; the numerator and grid denominator may have common factors. The finite one-sided cycle and digit-growth contradiction below now apply with slope ±m2ᵘ without further changes. [Denominator and parity lemma](CrossBaseSparseDenominator.lean) · [Residual slope assembly](CrossBaseOddSlopes.lean)
+
+## Power-of-two coefficients from runs alone
 
 Removing t common leading digits multiplies the binary and sparse readings by 2ᵗ and (2ᵏ)ᵗ up to integer prefixes. Prepending t zeros divides them by those factors. Either operation preserves arbitrarily long runs of both digits. It suffices to prove the result for the least nonnegative remainder r of v modulo k−1, including when v is negative. [Shift and padding proof](CrossBaseShiftedSlopes.lean)
 
@@ -20,8 +32,6 @@ Put b = 2ᵏ and m = b−1. The interval of possible signed sparse readings has 
 
 Let N be the least positive common grid period of the state set, so multiplication by 2ᴺ−1 makes every state integral. For an interior edge the normalized sparse value (b−1)Y is on this same grid. Its binary expansion repeats each original digit k times. A nonconstant periodic stretched word has a transition, and every transition in it occurs at a block boundary. Hence k divides N and the original word has period N/k. If c were nonintegral, the edge into zero would be interior, forcing k to divide N. Surjectivity would put every predecessor on the grid of period N/k, including the exceptional predecessor zero. This contradicts minimality of N. Thus the phase is integral and the intercept is dyadic. The prime-digit mean and long zero runs then rule out each sign of this dyadic intercept. [Digit repetition and period descent](CrossBaseRepeatedDigits.lean) · [Prime obstructions](CrossBaseBoundaryPrimes.lean)
 
-Multiples of 2ᵏ−1 by powers of two can be studied by shifting or padding. For positive residual exponent r < k−1, the first k repeated digits place (b−1)Y in [0,1/b] or [1−1/b,1]. Translating the upper interval after multiplication by 2ʳ gives a single interval of width 2ʳ⁺¹/b < 1 around zero. A proof along these lines would also need period descent for a stretched word with its first r digits removed.
-
 ## Odd coefficients of arbitrary size
 
 For every k ≥ 2 and positive odd integer m, both ρ + mF(2⁻ᵏ) and ρ − mF(2⁻ᵏ) are irrational. At base four this includes ρ ± 5F(1/4). More generally the digits may be any zero-one sequence with arbitrarily long zero runs and a positive limiting mean. The mean ensures a one occurs after every cutoff. No run of consecutive ones is required. [Generic odd slopes](CrossBaseOddSlopes.lean) · [Prime statements](external/CrossBaseIrrationality.lean)
@@ -30,11 +40,9 @@ Choose a phase period H so that m divides M = 2ᴴ−1. States record a point on
 
 Each predecessor determines its target, including its side. Finite surjectivity gives a cycle that returns to the zero word. A sufficiently long actual zero run at an H-aligned start follows the cycle with prefix agreement increasing from C+kᵗ to C+kᵗ⁺¹ as the start index is multiplied by k. Indeed sparse readings of words with L equal initial digits differ by at most b⁻ᴸ. Away from the endpoints the binary M-grid supplies the necessary separation from each binary digit boundary. At zero or one the prescribed side determines the correct representative. On every return to zero, all digits in a block of length at least kᵗ are zero. Positive limiting mean forces a one in such blocks for large t. [Finite return](CrossBaseWideCycle.lean) · [Quantitative transport and density contradiction](CrossBaseCycleGrowth.lean)
 
-The remaining signed dyadic cases have multiplier m·2ᵛ with m odd and v an arbitrary integer. Removing or prepending finite prefixes changes v by a multiple of k−1. For 0 ≤ u < k−1, use a grid of denominator 2M. Removing one sparse digit clears 2ᵘ⁺¹ from its enlarged denominator. This suggests a one-digit transient before a periodic word, with the additional interior binary boundary at one half. At that boundary the two sides give .1000… or .0111…, respectively.
+## A direct phase-cycle argument on paper
 
-## General dyadic coefficients on paper
-
-The following argument on paper treats every k ≥ 2 and every nonzero dyadic rational c in ρ − cF(2⁻ᵏ). Its general conversion from realized periodic states to growing blocks in the actual digits remains to be formalized. The shorter bilateral argument below proves both unit-slope signs for all k without a digit-mean hypothesis.
+An alternative proof carries the signed exponent through the index map n ↦ kn−v. The formal proof above reduces the exponent before constructing the finite cycle and then uses n ↦ kn. The following description records the direct phase-cycle argument separately.
 
 The proof uses only a binary sequence with arbitrarily long zero runs and an asymptotic digit mean δ > 0. Such a sequence is not eventually periodic. Its binary tails Xₙ and its base-b tails Yₙ are therefore irrational. The index n counts digits removed. For any infinite binary word W let x(W) and y(W) denote its values after the binary point in bases two and b respectively. For periodic words keep the all-zero and all-one words distinct.
 
@@ -98,10 +106,11 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseRunGrowthTargets CrossBaseBoundaryPrimes CrossBaseFullWidth \
     CrossBaseRepeatedDigits CrossBaseBoundarySlopes CrossBaseRunGrowth \
     CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
-    CrossBaseCycleGrowth CrossBaseWideCycle CrossBaseOddSlopes; do
+    CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
+    CrossBaseMeanShifts CrossBaseSignedDyadic; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
 ```
 
-In a separate shell with the prepared Lean 4.33 checkout, run `bash research/external/check-shiu.sh`. The declaration `RokickiConstant.External.crossBase_binaryBaseFourIrrationality` has no prime-run premises. The companion `irrational_sum_and_difference_digitSeries_inv_pow` states both signs for the real part of the generating series evaluated at every 2⁻ᵏ, k ≥ 2. Its base-four specialization is `irrational_sum_and_difference_digitSeries_fourth`. The unrestricted power-of-two slope is stated by `irrational_signed_power_mul_digitSeries_inv_pow`, including all negative v. The axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.
+In a separate shell with the prepared Lean 4.33 checkout, run `bash research/external/check-shiu.sh`. The declaration `RokickiConstant.External.crossBase_binaryBaseFourIrrationality` has no prime-run premises. The companion `irrational_sum_and_difference_digitSeries_inv_pow` states both signs for the real part of the generating series evaluated at every 2⁻ᵏ, k ≥ 2. Its base-four specialization is `irrational_sum_and_difference_digitSeries_fourth`. The unrestricted power-of-two slope is stated by `irrational_signed_power_mul_digitSeries_inv_pow`, including all negative v. The general signed dyadic declaration is `irrational_signed_dyadic_mul_digitSeries_inv_pow`; `crossBase_signedDyadicIrrationality` closes the integer-form target. The axiom reports contain only `propext`, `Classical.choice` and `Quot.sound`.

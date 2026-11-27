@@ -33,27 +33,41 @@ theorem rationalPhase_of_odd (r : ℚ) {m : ℕ} (hm : Odd m) : ∃ H > 0, ∃ c
     exact hd.trans (two_pow_sub_one_dvd_mul_period _ _)
   · exact hc i ((dvd_mul_right _ _).trans hi) ((Nat.le_mul_of_pos_right _ htm).trans hle)
 
+/-- The cycle proof also applies when the odd multiplier has a residual power of two
+of exponent strictly less than the place-value exponent. -/
+theorem residualSlopeIrrationality_of_cycleGrowth (growth : cycleGrowthObstruction)
+    {d : ℕ → ℕ} {k m u : ℕ} (hk : 2 ≤ k) (hm : Odd m) (hu : u < k)
+    (hd : ∀ j, d j ≤ 1) (h₀ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0)
+    {δ : ℝ} (hδ : 0 < δ)
+    (hmean : Tendsto (fun N : ℕ ↦ (∑ j ∈ Finset.range N, (d j : ℝ)) / N) atTop (𝓝 δ)) :
+    Irrational (binaryTail d 0 + (m * 2 ^ u : ℕ) * expansionTail (2 ^ k) d 0) ∧
+    Irrational (binaryTail d 0 - (m * 2 ^ u : ℕ) * expansionTail (2 ^ k) d 0) := by
+  have hm' : 0 < m := by obtain ⟨u, hu⟩ := hm; omega
+  have hint := interior_of_zero_runs_and_mean hd hδ h₀ hmean
+  have no (r : ℚ) (s : ℤ) (hs : s = (m : ℤ) * 2 ^ u ∨ s = -((m : ℤ) * 2 ^ u))
+      (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0) : False := by
+    obtain ⟨H, hH, c, hM, hg, hc⟩ := rationalPhase_of_odd r hm
+    obtain ⟨p, hp, ⟨cycle⟩⟩ :=
+      Wide.exists_signedPrefixCycle_residual hd hint h₀ hk hH hm' hu hs hM hg hc hr
+    have hmn : (m : ℤ) * 2 ^ u ≠ 0 := by positivity
+    have hs' : s ≠ 0 := hs.elim (fun h ↦ h ▸ hmn) (fun h ↦ h ▸ neg_ne_zero.mpr hmn)
+    exact growth hd hk hH hp hs' hδ h₀ hmean hc hr cycle
+  constructor
+  · rintro ⟨r, hr⟩
+    apply no r (-((m : ℤ) * 2 ^ u)) (.inr rfl)
+    push_cast at *
+    linarith
+  · rintro ⟨r, hr⟩
+    apply no r ((m : ℤ) * 2 ^ u) (.inl rfl)
+    push_cast at *
+    linarith
+
 /-- The finite-state cycle and the growth obstruction together rule out signed odd slopes. -/
 theorem oddSlopeIrrationality_of_cycleGrowth (growth : cycleGrowthObstruction) :
     oddSlopeIrrationality := by
   intro d k m hk hm hd h₀ δ hδ hmean
-  have hm' : 0 < m := by obtain ⟨u, hu⟩ := hm; omega
-  have hint := interior_of_zero_runs_and_mean hd hδ h₀ hmean
-  have no (r : ℚ) (s : ℤ) (hs : s = m ∨ s = -(m : ℤ))
-      (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0) : False := by
-    obtain ⟨H, hH, c, hM, hg, hc⟩ := rationalPhase_of_odd r hm
-    obtain ⟨p, hp, ⟨cycle⟩⟩ := Wide.exists_signedPrefixCycle hd hint h₀ hk hH hm' hs hM hg hc hr
-    have hs' : s ≠ 0 := hs.elim (fun h ↦ by omega) (fun h ↦ by omega)
-    exact growth hd hk hH hp hs' hδ h₀ hmean hc hr cycle
-  constructor
-  · rintro ⟨r, hr⟩
-    apply no r (-m) (.inr rfl)
-    push_cast
-    linarith
-  · rintro ⟨r, hr⟩
-    apply no r m (.inl rfl)
-    push_cast
-    linarith
+  simpa using residualSlopeIrrationality_of_cycleGrowth growth hk hm (u := 0) (by omega)
+    hd h₀ hδ hmean
 
 /-- Both signed combinations are irrational for every odd coefficient. -/
 theorem oddSlopeIrrationality_proof : oddSlopeIrrationality :=

@@ -26,7 +26,8 @@ def fixedSlopeIrrationality (k m : ℕ) : Prop :=
       Irrational (binaryTail d 0 + (m : ℝ) * expansionTail (2 ^ k) d 0) ∧
       Irrational (binaryTail d 0 - (m : ℝ) * expansionTail (2 ^ k) d 0)
 
-private theorem runs_shift {d : ℕ → ℕ} {c : ℕ}
+/-- Long constant runs persist after deleting any finite prefix. -/
+theorem runs_shift {d : ℕ → ℕ} {c : ℕ}
     (h : ∀ L, ∃ n, ∀ j < L, d (n + j) = c) (t : ℕ) :
     ∀ L, ∃ n, ∀ j < L, d (t + (n + j)) = c := by
   intro L
@@ -44,16 +45,27 @@ private theorem binary_scale_factor {k : ℕ} (hk : 2 ≤ k) (n : ℕ) :
     k * n = (k - 1 + 1) * n := congrArg (· * n) (by omega)
     _ = n + (k - 1) * n := by rw [Nat.add_mul, one_mul, add_comm]
 
-private theorem irrational_after_shift {d : ℕ → ℕ} {k m : ℕ}
-    (h : fixedSlopeIrrationality k m) (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1)
-    (h₀ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0)
-    (h₁ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 1) (n : ℕ) :
+/-- Long constant runs persist after adding an initial zero prefix. -/
+theorem runs_padding {d : ℕ → ℕ} {c : ℕ}
+    (h : ∀ L, ∃ i, ∀ j < L, d (i + j) = c) (n : ℕ) (L : ℕ) :
+    ∃ i, ∀ j < L, (if n ≤ i + j then d (i + j - n) else 0) = c := by
+  obtain ⟨i, hi⟩ := h L
+  refine ⟨n + i, fun j hj ↦ ?_⟩
+  simp [show n ≤ n + i + j by omega, show n + i + j - n = i + j by omega, hi j hj]
+
+/-- Irrationality on the word after deleting a prefix implies the appropriately scaled
+irrationality statement on the original word. -/
+theorem irrational_after_shift {d : ℕ → ℕ} {k m : ℕ}
+    (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1) (n : ℕ)
+    (h : let f := fun j ↦ d (n + j)
+      Irrational (binaryTail f 0 + m * expansionTail (2 ^ k) f 0) ∧
+      Irrational (binaryTail f 0 - m * expansionTail (2 ^ k) f 0)) :
     Irrational (binaryTail d 0 + (2 : ℝ) ^ ((k - 1) * n) * (m * expansionTail (2 ^ k) d 0)) ∧
     Irrational (binaryTail d 0 - (2 : ℝ) ^ ((k - 1) * n) * (m * expansionTail (2 ^ k) d 0)) := by
   let b := (2 : ℕ) ^ k
   have hb : 2 ≤ b := Nat.le_self_pow (by omega) 2
   have hdb (j : ℕ) : d j < b := (hd j).trans_lt (by omega)
-  obtain ⟨hp, hm⟩ := h (fun j ↦ d (n + j)) (fun j ↦ hd _) (runs_shift h₀ n) (runs_shift h₁ n)
+  obtain ⟨hp, hm⟩ := h
   have hx : binaryTail (fun j ↦ d (n + j)) 0 = binaryTail d n := by
     simpa using binaryTail_add_left d n 0
   have hy : expansionTail b (fun j ↦ d (n + j)) 0 = expansionTail b d n := by
@@ -82,10 +94,13 @@ private theorem irrational_after_shift {d : ℕ → ℕ} {k m : ℕ}
   rw [hminus'] at hminus
   exact ⟨hplus.of_natCast_mul _, hminus.of_natCast_mul _⟩
 
-private theorem irrational_after_padding {d : ℕ → ℕ} {k m : ℕ}
-    (h : fixedSlopeIrrationality k m) (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1)
-    (h₀ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0)
-    (h₁ : ∀ L, ∃ n, ∀ j < L, d (n + j) = 1) (n : ℕ) :
+/-- Irrationality on the word with an initial zero prefix yields the inverse scaling
+of the original sparse coefficient. -/
+theorem irrational_after_padding {d : ℕ → ℕ} {k m : ℕ}
+    (hk : 2 ≤ k) (hd : ∀ j, d j ≤ 1) (n : ℕ)
+    (h : let f := fun j ↦ if n ≤ j then d (j - n) else 0
+      Irrational (binaryTail f 0 + m * expansionTail (2 ^ k) f 0) ∧
+      Irrational (binaryTail f 0 - m * expansionTail (2 ^ k) f 0)) :
     Irrational (binaryTail d 0 + ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * (m * expansionTail (2 ^ k) d 0)) ∧
       Irrational (binaryTail d 0 -
         ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * (m * expansionTail (2 ^ k) d 0)) := by
@@ -96,11 +111,6 @@ private theorem irrational_after_padding {d : ℕ → ℕ} {k m : ℕ}
     split <;> first | exact hd _ | omega
   have hb : 2 ≤ b := Nat.le_self_pow (by omega) 2
   have hfb (j : ℕ) : f j < b := (hf j).trans_lt (by omega)
-  have hr {c : ℕ} (hh : ∀ L, ∃ i, ∀ j < L, d (i + j) = c) (L : ℕ) :
-      ∃ i, ∀ j < L, f (i + j) = c := by
-    obtain ⟨i, hi⟩ := hh L
-    refine ⟨n + i, fun j hj ↦ ?_⟩
-    simp [f, show n ≤ n + i + j by omega, show n + i + j - n = i + j by omega, hi j hj]
   have hx : binaryTail f n = binaryTail d 0 := by
     simp [binaryTail, f]
   have hy : expansionTail b f n = expansionTail b d 0 := by
@@ -118,7 +128,7 @@ private theorem irrational_after_padding {d : ℕ → ℕ} {k m : ℕ}
       ((2 : ℝ) ^ ((k - 1) * n))⁻¹ * expansionTail b d 0 := by
     apply (eq_inv_mul_iff_mul_eq₀ (by positivity : (2 : ℝ) ^ ((k - 1) * n) ≠ 0)).mpr
     linear_combination hY
-  obtain ⟨hp, hm⟩ := h f hf (hr h₀) (hr h₁)
+  obtain ⟨hp, hm⟩ := h
   change Irrational (_ + (m : ℝ) * expansionTail b _ _) at hp
   change Irrational (_ - (m : ℝ) * expansionTail b _ _) at hm
   have hn : (2 ^ n : ℕ) ≠ 0 := by positivity
@@ -149,14 +159,17 @@ theorem shiftedSlopeIrrationality_of_fixed {k m : ℕ} (hk : 2 ≤ k)
       push_cast
       rfl
     rw [he, zpow_natCast]
-    exact irrational_after_shift h hk hd h₀ h₁ n
+    exact irrational_after_shift hk hd n (h _ (fun j ↦ hd _) (runs_shift h₀ n) (runs_shift h₁ n))
   | negSucc n =>
     have he : (↑(k - 1) : ℤ) * Int.negSucc n = -(↑((k - 1) * (n + 1)) : ℤ) := by
       rw [Int.negSucc_eq]
       push_cast
       ring
     rw [he, zpow_neg, zpow_natCast]
-    exact irrational_after_padding h hk hd h₀ h₁ (n + 1)
+    apply irrational_after_padding hk hd (n + 1)
+    let f (j : ℕ) := if n + 1 ≤ j then d (j - (n + 1)) else 0
+    have hf (j : ℕ) : f j ≤ 1 := by dsimp [f]; split <;> first | exact hd _ | omega
+    exact h f hf (runs_padding h₀ _) (runs_padding h₁ _)
 
 /-- Slopes from the least nonnegative exponent in each residue class suffice for all
 integer exponents, including the negative ones. -/

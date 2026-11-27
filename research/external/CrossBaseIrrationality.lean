@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import research.CrossBaseOddSlopes
+import research.CrossBaseSignedDyadic
 import research.CrossBaseBoundarySlopes
 import research.external.CrossBaseRunGrowth
 import research.CrossBaseIrrationality
@@ -104,6 +104,28 @@ theorem irrational_five_mul_digitSeries_fourth :
   simpa only [show (2 : ℂ) ^ 2 = 4 by norm_num, Nat.cast_ofNat]
     using irrational_odd_mul_digitSeries_inv_pow (k := 2) (m := 5) (by decide) (by decide)
 
+/-- For the original prime digit series, both signs of every nonzero dyadic multiplier
+are irrational at every sparse power-of-two base. -/
+theorem irrational_signed_dyadic_mul_digitSeries_inv_pow {k m : ℕ} (hk : 2 ≤ k) (hm : 0 < m)
+    (v : ℤ) :
+    Irrational (Real.rokickiConstant + m * (2 : ℝ) ^ v * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) ∧
+      Irrational (Real.rokickiConstant - m * (2 : ℝ) ^ v * (digitSeries (((2 : ℂ) ^ k)⁻¹)).re) := by
+  have he := digitSeries_inv_natCast (2 ^ k)
+  push_cast at he
+  rw [he, Complex.ofReal_re]
+  have h := CrossBase.signedDyadicIrrationalityOfMean_proof Real.rokickiDigit k m v hk hm
+    Real.rokickiDigit_le_one rokickiDigit_mean_and_zero_runs.2 (1 / 2) (by norm_num)
+    rokickiDigit_mean_and_zero_runs.1
+  simpa only [binaryTail_zero, expansionTail_zero, Real.rokickiConstant, Real.rokickiConstantBase]
+    using h
+
+/-- The signed-dyadic target in integer form, with both prime inputs discharged. -/
+theorem crossBase_signedDyadicIrrationality : CrossBase.signedDyadicIrrationality :=
+  CrossBase.signedDyadicIrrationality_of_mean (by norm_num : (0 : ℝ) < 1 / 2)
+    rokickiDigit_mean_and_zero_runs.1 rokickiDigit_mean_and_zero_runs.2
+
+#print axioms irrational_signed_dyadic_mul_digitSeries_inv_pow
+#print axioms crossBase_signedDyadicIrrationality
 #print axioms irrational_odd_mul_digitSeries_inv_pow
 #print axioms irrational_five_mul_digitSeries_fourth
 #print axioms irrational_fullWidth_mul_digitSeries_inv_pow

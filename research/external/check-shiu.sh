@@ -125,8 +125,11 @@ research/CrossBaseOneSidedLift.lean
 research/CrossBaseWideCoding.lean
 research/CrossBaseWidePredecessor.lean
 research/CrossBaseCycleGrowth.lean
+research/CrossBaseSparseDenominator.lean
 research/CrossBaseWideCycle.lean
 research/CrossBaseOddSlopes.lean
+research/CrossBaseMeanShifts.lean
+research/CrossBaseSignedDyadic.lean
 RokickiConstant/General/GeneratingSeries.lean
 "
 
@@ -182,7 +185,7 @@ audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDig
   audit_adapter ReplacementSections 3 && audit_adapter ReplacementSectionFamily 6 &&
   audit_adapter ReplacementSectionThresholds 2 && audit_adapter PrescribedSections 1 &&
   audit_adapter CrossBaseRelations 5 && audit_adapter CrossBaseRunGrowth 2 &&
-  audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseIrrationality 10 || exit 1
+  audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseIrrationality 12 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

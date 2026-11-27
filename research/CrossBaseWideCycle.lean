@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
+import research.CrossBaseSparseDenominator
 import research.CrossBaseWidePredecessor
 import research.CrossBaseCycleGrowth
 import research.CrossBaseFiniteStates
@@ -38,15 +39,17 @@ private def Edge (k H : ℕ) (s : ℤ) (c : ℝ) (v x : ℝ × Bool) : Prop :=
     IntCongr x.1 (c + s * expansionTail (2 ^ k) w 0) ∧
     x.2 = (if 0 < s then v.2 else !v.2)
 
-private theorem exists_edge {d : ℕ → ℕ} {k H m : ℕ} {s : ℤ} {r : ℚ} {c : ℝ}
+private theorem exists_edge {d : ℕ → ℕ} {k H m u : ℕ} {s : ℤ} {r : ℚ} {c : ℝ}
     (hd : ∀ j, d j ≤ 1) (hi : ∀ j, binaryTail d j ∈ Set.Ioo 0 1) (hk : 2 ≤ k)
-    (hH : 0 < H) (hm : 0 < m) (hs : s = m ∨ s = -(m : ℤ)) (hM : m ∣ 2 ^ H - 1)
+    (hH : 0 < H) (hm : 0 < m) (hu : u < k)
+    (hs : s = (m : ℤ) * 2 ^ u ∨ s = -((m : ℤ) * 2 ^ u)) (hM : m ∣ 2 ^ H - 1)
     (hgrid : ∃ a : ℤ, (2 ^ H - 1) * c = a)
     (hc : ∀ i : ℕ, H ∣ i → H ≤ i → IntCongr (2 ^ i * r) c)
     (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0)
     (x : ℝ × Bool) (hx : State d k H x) :
     ∃ v, State d k H v ∧ Edge k H s c v x := by
-  have hs' : s ≠ 0 := hs.elim (fun h ↦ by omega) (fun h ↦ by omega)
+  have hmn : (m : ℤ) * 2 ^ u ≠ 0 := by positivity
+  have hs' : s ≠ 0 := hs.elim (fun h ↦ h ▸ hmn) (fun h ↦ h ▸ neg_ne_zero.mpr hmn)
   have hb : 4 ≤ 2 ^ k := Nat.pow_le_pow_right (by decide : 0 < 2) hk
   have hdeep : deepOneSided x.2 d k H x.1 := by
     intro j
@@ -57,25 +60,21 @@ private theorem exists_edge {d : ℕ → ℕ} {k H m : ℕ} {s : ℤ} {r : ℚ} 
   obtain ⟨w, hw, rfl⟩ :=
     exists_sparseWord_of_mem_closure (by omega : 2 ≤ 2 ^ k) hd (hy 0).mem_closure
   let M := 2 ^ H - 1
-  have hMpos : 0 < M := Nat.sub_pos_of_lt (Nat.one_lt_two_pow hH.ne')
   have hMr : (M : ℝ) = 2 ^ H - 1 := by
     dsimp [M]; rw [Nat.cast_sub Nat.one_le_two_pow]; push_cast; rfl
-  have hMb : M ∣ (2 ^ k) ^ H - 1 := by
-    rw [← pow_mul]
-    rw [Nat.mul_comm k H]
-    exact two_pow_sub_one_dvd_mul_period H k
   obtain ⟨A, hA⟩ := hx.2.1
   obtain ⟨C, hC⟩ := hgrid
   obtain ⟨q, hq⟩ := hxy
-  let u : ℤ := A - C - ((2 : ℤ) ^ H - 1) * q
-  have hU : (M : ℝ) * (s * expansionTail (2 ^ k) w 0) = u := by
-    rw [hMr]; dsimp [u]; push_cast
+  let z : ℤ := A - C - ((2 : ℤ) ^ H - 1) * q
+  have hU : (M : ℝ) * (s * expansionTail (2 ^ k) w 0) = z := by
+    rw [hMr]; dsimp [z]; push_cast
     linear_combination hA - hC - ((2 : ℝ) ^ H - 1) * hq
   have hW : Function.Periodic w H := by
-    apply enlargedGridCoding_proof _ _ m M hb hH hm hMpos hM hMb w hw
+    apply periodic_of_residual_grid hk hH hm hu hM hw
+    rw [hMr] at hU
     rcases hs with rfl | rfl
-    · exact ⟨u, by push_cast at *; linear_combination hU⟩
-    · exact ⟨-u, by push_cast at *; linear_combination -hU⟩
+    · exact ⟨z, by push_cast at *; linear_combination hU⟩
+    · exact ⟨-z, by push_cast at *; linear_combination -hU⟩
   let p := if 0 < (s : ℝ) then x.2 else !x.2
   have hside (j : ℕ) := (hy j).binaryTail_image (by omega : 3 ≤ 2 ^ k) hd hw hi
   have hbounds := binaryTail_mem_Icc hw 0
@@ -149,10 +148,11 @@ private theorem zero_state {d : ℕ → ℕ} {k H : ℕ} (hk : 2 ≤ k) (hH : 0 
 
 /-- Each nonzero signed slope for which the multiplier divides the phase grid has a
 zero-returning cycle of periodic words, assuming a rational intercept relation. -/
-theorem exists_signedPrefixCycle {d : ℕ → ℕ} {k H m : ℕ} {s : ℤ} {r : ℚ} {c : ℝ}
+theorem exists_signedPrefixCycle_residual {d : ℕ → ℕ} {k H m u : ℕ} {s : ℤ} {r : ℚ} {c : ℝ}
     (hd : ∀ j, d j ≤ 1) (hi : ∀ j, binaryTail d j ∈ Set.Ioo 0 1)
     (hrun : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0) (hk : 2 ≤ k)
-    (hH : 0 < H) (hm : 0 < m) (hs : s = m ∨ s = -(m : ℤ)) (hM : m ∣ 2 ^ H - 1)
+    (hH : 0 < H) (hm : 0 < m) (hu : u < k)
+    (hs : s = (m : ℤ) * 2 ^ u ∨ s = -((m : ℤ) * 2 ^ u)) (hM : m ∣ 2 ^ H - 1)
     (hgrid : ∃ a : ℤ, (2 ^ H - 1) * c = a)
     (hc : ∀ i : ℕ, H ∣ i → H ≤ i → IntCongr (2 ^ i * r) c)
     (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0) :
@@ -161,7 +161,7 @@ theorem exists_signedPrefixCycle {d : ℕ → ℕ} {k H m : ℕ} {s : ℤ} {r : 
   let S := {u : ℝ × Bool // State d k H u}
   let _ : Finite S := (finite_states (d := d) (k := k) hH).to_subtype
   have prev (x : S) : ∃ v : S, Edge k H s c v x := by
-    obtain ⟨v, hv, he⟩ := exists_edge hd hi hk hH hm hs hM hgrid hc hr x x.property
+    obtain ⟨v, hv, he⟩ := exists_edge hd hi hk hH hm hu hs hM hgrid hc hr x x.property
     exact ⟨⟨v, hv⟩, he⟩
   let g (x : S) := (prev x).choose
   have hg (x : S) : Edge k H s c (g x) x := (prev x).choose_spec
@@ -202,5 +202,18 @@ theorem exists_signedPrefixCycle {d : ℕ → ℕ} {k H m : ℕ} {s : ℤ} {r : 
   · intro t
     rw [hval]
     exact hstep t
+
+/-- Each nonzero signed slope for which the multiplier divides the phase grid has a
+zero-returning cycle of periodic words, assuming a rational intercept relation. -/
+theorem exists_signedPrefixCycle {d : ℕ → ℕ} {k H m : ℕ} {s : ℤ} {r : ℚ} {c : ℝ}
+    (hd : ∀ j, d j ≤ 1) (hi : ∀ j, binaryTail d j ∈ Set.Ioo 0 1)
+    (hrun : ∀ L, ∃ n, ∀ j < L, d (n + j) = 0) (hk : 2 ≤ k)
+    (hH : 0 < H) (hm : 0 < m) (hs : s = m ∨ s = -(m : ℤ)) (hM : m ∣ 2 ^ H - 1)
+    (hgrid : ∃ a : ℤ, (2 ^ H - 1) * c = a)
+    (hc : ∀ i : ℕ, H ∣ i → H ≤ i → IntCongr (2 ^ i * r) c)
+    (hr : binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0) :
+    ∃ p > 0, Nonempty (SignedPrefixCycle k H p s c) :=
+  exists_signedPrefixCycle_residual hd hi hrun hk hH hm (u := 0) (by omega)
+    (by simpa using hs) hM hgrid hc hr
 
 end RokickiConstant.CrossBase.Wide
