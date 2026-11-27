@@ -163,6 +163,20 @@ numbers of dyadic type and *is* within reach of formalization in principle: Breu
 proved that for `x ≥ 7` each of the classes `1, 3 (mod 4)` contains a prime in `(x, 2x]`, an
 elementary Bertrand postulate in arithmetic progressions that Mathlib does not yet have.
 
+### Fixed odd factors in dyadic denominators
+
+The following deduction on paper concerns the original real value. Fix an odd integer q ≥ 1 and set Dₙ(q) = minₐ |ρ − a/(q·2ⁿ)|, with a ranging over the integers. The short-interval argument below gives, for each ε > 0 and all sufficiently large n,
+
+```
+2^(−n − n^(7/12+ε))/(2q) ≤ Dₙ(q) ≤ 2^(−n)/(2q).
+```
+
+Consequently Dₙ(q)^(1/n) → 1/2. Any fixed even factor reduces to this case by shifting n. The threshold depends on q and ε. Allowing q to grow with n is a separate question.
+
+**Forcing a fixed zero word nearby.** Fix its length L. Apply Maynard’s Theorem 3.4 with m = L and its prescribed tuple size k. Put D = 4k!, and choose k offsets hᵢ = iD, 1 ≤ i ≤ k. For each other integer h between D and kD, choose a distinct prime ℓₕ > kD. Put W = D∏ₕℓₕ. By the Chinese remainder theorem choose 0 ≤ c < W with c ≡ 1 mod D and c ≡ −h mod ℓₕ. The forms Wt+c+hᵢ are admissible. A prime dividing D divides none of the forms. Each ℓₕ also divides none, since hᵢ − h is nonzero of smaller absolute value. Any prime outside W exceeds k and the k forbidden classes leave a permissible class. For large t every unselected offset gives a composite integer. Therefore at least L prime values in the tuple yield L consecutive primes congruent to 1 modulo four. For a fixed tuple, Maynard’s short-interval theorem applies for t in [x,x+y], y ≥ x^(7/12+η), 0 < η < 5/12. Taking x just above the index in this progression corresponding to the nth odd prime rₙ places this group after rₙ and within O(rₙ^(7/12+η)) integers. Since rₙ = O(n log n), its starting digit lies at position n+s+1 with 0 ≤ s ≤ n^(7/12+ε) for all sufficiently large n, on choosing η strictly smaller than ε. For an analogous one word of any fixed length, choose the residue of c modulo D to be −1. [Maynard, Theorem 3.4](https://arxiv.org/pdf/1405.2593)
+
+**Converting a word to a rational-approximation bound.** Choose L with 2⁻ᴸ ≤ 1/(2q). If q does not divide a, the fractional part of 2ˢa/q lies between 1/q and 1−1/q because q is odd. At the start of the zero word the fractional part of 2ⁿ⁺ˢρ lies between 0 and 2⁻ᴸ. Their distance modulo one is at least 1/(2q). Dividing by 2ⁿ⁺ˢ gives the lower bound. If q divides a, the candidate is dyadic. A zero and a one among the next n^(7/12+ε) bits bound the distances to both dyadic endpoints from below; choose a smaller exponent slack to absorb the fixed bit offsets. The upper bound comes from rounding to the nearest lattice point. The formal targets are the elementary rational-grid implication and the short-interval prime-word input. The latter is stronger than existence of arbitrarily long runs somewhere in the sequence.
+
 ## 5. Where progress is possible
 
 Ranked by plausibility.
