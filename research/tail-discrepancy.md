@@ -51,3 +51,16 @@ Reproduce the input with `python3 -B scripts/consecutive_primes.py words --mod 4
 For the entire empirical distribution below 10⁹, a 16-bit histogram leaves 15 candidate bins for the exact maximum. Refining their 12075 points to 64 bits identifies the winning zero-based index 21488264 and its one-based sorted rank 5645904. The star discrepancy is E₂₁₄₈₈₂₆₄ − 5645903/50847533. The 64-bit prefix of that tail is the integer 2614662439321291338, giving a discrepancy of approximately 0.03070520711034318. The 256-bin check above tests the coarse data independently. Exact identification of the maximizing tail uses the finer computation.
 
 A sufficient number-theoretic target for the matching asymptotic Dₙ ∼ (2/15)ηₓ is an aggregate bound on word errors at a slowly growing length L. Take L = ⌈2 log₂(log x)⌉. Suppose that after subtracting both predicted terms, the sum of absolute errors in the 2ᴸ predicted word shares is o(ηₓ). All cumulative errors on this grid are then o(ηₓ). Monotonicity of the empirical distribution bounds Dₙ above by the largest grid discrepancy plus 2⁻ᴸ, and the continuous function J is bounded. This gives the matching upper bound. The fixed-length conjecture by itself provides no such estimate for growing L.
+
+## Nearest-dyadic errors and prime gaps
+
+Write Vₙ = min(Eₙ,1−Eₙ), the distance from 2ⁿρ to the nearest integer. Then 2⁻ⁿVₙ is the distance from ρ to the nearest dyadic rational of denominator 2ⁿ. The least-nonsquare interpretation makes 2⁻ⁿVₙ the best limiting prediction error with n prime tests. The next assertions are on paper. They use the actual binary tails of ρ, which avoid dyadic endpoints by irrationality. [Prime prediction](verified-program.md#what-the-truncation-error-measures-among-prime-moduli)
+
+Let τₙ₊₁ be one if rₙ₊₁ and rₙ₊₂ differ modulo four, and zero otherwise. Put T_N = ∑ₙ₌₀ᴺ⁻¹ τₙ₊₁ and B_N = ∑ₙ₌₀ᴺ⁻¹ Vₙ. For every N ≥ 1,
+
+    (T_N + V₀ − V_N)/3 ≤ B_N ≤ T_N + V_N − V₀,
+    3 B_N = N + V₀ − V_N − ∑ₙ₌₀ᴺ⁻¹ max(1−4Vₙ, 0).
+
+Indeed, 2Eₙ = dₙ₊₁ + Eₙ₊₁. The midpoint test for Eₙ₊₁ reads the next bit dₙ₊₂. Thus 2Vₙ equals Vₙ₊₁ when the two bits agree and 1−Vₙ₊₁ when they differ. In either case τₙ₊₁ ≤ 2Vₙ + Vₙ₊₁ and 2Vₙ − Vₙ₊₁ ≤ τₙ₊₁. Summing gives both bounds with their endpoint terms. Alternatively Vₙ₊₁ = min(2Vₙ, 1−2Vₙ), so 2Vₙ + Vₙ₊₁ = 1 − max(1−4Vₙ,0). Summing this identity gives the displayed equality.
+
+In particular, B_N/N tends to zero exactly when the fraction of adjacent odd-prime gaps congruent to 2 modulo four tends to zero. The known lower bound for mixed pairs implies B_N ≫ N^(14/15−ε) for every fixed ε > 0. The equality above gives an unconditional strict upper bound on the limiting upper mean. Maynard's Theorem 3.3 supplies a positive lower proportion η of starts of the word 000 by taking m = 2 and the residue class 1 modulo 4. At every such start Vₙ < 1/8, so the deficit max(1−4Vₙ,0) exceeds 1/2. Consequently limsup B_N/N ≤ 1/3−η/6. Binary normality would give the sharper limit 1/4 by integrating min(x,1−x) on [0,1]. Whether the actual mean has that limit remains open here. [Mixed-pair lower bound](transcendence.md#how-many-mixed-words-can-be-proved-to-occur) · [Maynard, Theorem 3.3](https://arxiv.org/pdf/1405.2593)
