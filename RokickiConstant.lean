@@ -22,6 +22,7 @@ import RokickiConstant.General.Diophantine
 import RokickiConstant.General.DiscreteLawTransfer
 import RokickiConstant.General.ErdosPrimeSeries
 import RokickiConstant.General.ErdosResidueCountermodel
+import RokickiConstant.General.ErdosTailOrbit
 import RokickiConstant.General.ErrorDistribution
 import RokickiConstant.General.ErrorRate
 import RokickiConstant.General.EulerProduct
