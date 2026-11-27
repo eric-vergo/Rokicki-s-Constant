@@ -23,3 +23,25 @@ The sum terminates for every dyadic t, and the geometric bound gives a continuou
 Put B(t) = ∑ⱼ₌₀³ 2⁻ʲ h(2ʲt). This piecewise linear function has all its knots at multiples of 1/32. Checking the 33 endpoints gives −1/4 ≤ B ≤ 1/4, with the upper bound attained at numerators 4, 5, 8 and 9. Grouping the full series into blocks of four therefore gives |H| ≤ (1/8)/(1−1/16) = 2/15. At t = 2/15, multiplication by 16 returns to t modulo one and B(t) = 1/4. Hence H(2/15) = −2/15, attaining the bound. This also recovers the value from the published global extremum of T̃. [Galkin and Galkina](https://doi.org/10.20537/vm170102)
 
 For each fixed dyadic t, Dₙ ≥ |Gₓ(t)−t|. First take a lower limit in x at that fixed t, then take the supremum over dyadics. Continuity of H yields 2/15. No estimate uniform in the word length is required for this one-sided bound. A matching upper bound, or a normalized distribution limit *at* the nondyadic threshold 2/15, would require control beyond this fixed-threshold argument. At depth eight the fixed threshold 17/128 already gives coefficient −17/128. At x = 10⁶ the scale (2/15)ηₓ is about 0.02534, while the exact finite discrepancy is about 0.04688. The asymptotic lower limit makes no assertion at any one finite cutoff. [Finite sample and exact certificate](error-and-character-experiments.md#what-a-finite-sample-of-normalized-errors-retains)
+
+## The next coefficient and numerical checks
+
+For lag ℓ ≥ 1 put Hℓ(t) = −(1/2)∑ⱼ₌₁^∞ ∫₀ᵗ rⱼ(y)rⱼ₊ℓ(y) dy. Then H₁ = H. The conjectured coefficient multiplying 1/log x in the normalized distribution at a fixed dyadic t is
+
+    J(t) = log(π/2) H₁(t) + ∑ℓ₌₂^∞ Hℓ(t)/(ℓ−1).
+
+For modulus four, the second-order pair coefficient is log(π/2) times its first-order coefficient. Each longer lag ℓ in the Main Conjecture contributes (switches − repeats)/(2(ℓ−1)), now counting pairs separated by ℓ places. Summing over the words below t gives the formula. For a fixed dyadic t, only finitely many terms contribute. For arbitrary t the primitive of rⱼrⱼ₊ℓ has magnitude at most 2⁻⁽ʲ⁺ℓ⁾. Indeed the faster sign completes whole periods before each jump of the slower sign. Consequently |Hℓ| ≤ 2⁻⁽ℓ⁺¹⁾ and the series for J converges uniformly. [Lemke Oliver and Soundararajan, Main Conjecture and equation (5.1)](https://arxiv.org/pdf/1603.03720)
+
+The table gives the root-mean-square error at the 255 interior thresholds m/256. The three models are t, t + ηₓH(t), and t + ηₓH(t) + J(t)/log x. All errors are in units of probability. Two sieves agreed on every one of the 256 word counts at the largest cutoff.
+
+| Prime cutoff x | Uniform | First coefficient | Both coefficients |
+|---:|---:|---:|---:|
+| 10⁶ | 0.028157 | 0.012354 | 0.006707 |
+| 10⁷ | 0.024128 | 0.009772 | 0.004903 |
+| 10⁹ | 0.019009 | 0.006840 | 0.003010 |
+
+Reproduce the input with `python3 -B scripts/consecutive_primes.py words --mod 4 --length 8 --range 0:1000000000 --json`. In binary order take the cumulative sums of `observed/tuples`, `c1_share` and `c2_share` before each word. The last two sums are H and J. For a separate calculation of J, the integral of rⱼrⱼ₊ℓ is rⱼ(t) times the distance of 2ʲ⁺ℓ⁻¹t to the nearest integer, divided by 2ʲ⁺ℓ⁻¹. The two methods agreed within 1.4·10⁻¹⁶ at all thresholds. These finite asymptotic models can assign negative mass to rare individual words.
+
+For the entire empirical distribution below 10⁹, a 16-bit histogram leaves 15 candidate bins for the exact maximum. Refining their 12075 points to 64 bits identifies the winning zero-based index 21488264 and its one-based sorted rank 5645904. The star discrepancy is E₂₁₄₈₈₂₆₄ − 5645903/50847533. The 64-bit prefix of that tail is the integer 2614662439321291338, giving a discrepancy of approximately 0.03070520711034318. The 256-bin check above tests the coarse data independently. Exact identification of the maximizing tail uses the finer computation.
+
+A sufficient number-theoretic target for the matching asymptotic Dₙ ∼ (2/15)ηₓ is an aggregate bound on word errors at a slowly growing length L. Take L = ⌈2 log₂(log x)⌉. Suppose that after subtracting both predicted terms, the sum of absolute errors in the 2ᴸ predicted word shares is o(ηₓ). All cumulative errors on this grid are then o(ηₓ). Monotonicity of the empirical distribution bounds Dₙ above by the largest grid discrepancy plus 2⁻ᴸ, and the continuous function J is bounded. This gives the matching upper bound. The fixed-length conjecture by itself provides no such estimate for growing L.
