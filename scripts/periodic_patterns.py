@@ -14,8 +14,9 @@ T_n = sum_j d_{n+j} 2^{-j-1} the tails and Q = 2^n (2^P - 1),
 so ||Q rho|| <= 2^{-E}, i.e. |rho - a/Q| <= Q^{-(1 + E / log2 Q)} with log2 Q < n + P.
 Conversely a good approximation with denominator 2^s q' (q' odd, P = ord_{q'} 2) produces a
 P-periodic stretch starting at s whose excess is about (mu - 1) log2 q (up to O(P)). So the
-quantity measuring "how Liouville-like" a stretch is is E / (n + P), and mu(rho) = 2 restricted
-to the denominators 2^n (2^P - 1) means E / (n + P) -> 0 along every period P.
+ratio E / (n + P) measures the improvement over exponent 1. For each fixed P the restricted
+exponent is 1 + limsup E_P(n)/n, where E_P(n) is the excess beginning at n. Sublinear excess
+gives restricted exponent 1. The unrestricted irrationality exponent concerns all denominators.
 
 Random model (heuristic). For i.i.d. fair digits and fixed P the indicators e_i are i.i.d. fair
 bits (for fixed d_0..d_{P-1} the map d -> e is a bijection on windows), so the number of maximal
@@ -33,7 +34,7 @@ mod 4 have a prime in (x, 2x]) is exact over the stated range.
 Usage:
     python3 scripts/periodic_patterns.py [--M 10000000] [--Pmax 64] [--nmin 100] [--cache DIR]
 
-Dependencies: Python 3, numpy. Runtime about a minute for M = 10^7.
+Dependencies: Python 3, numpy.
 """
 
 import argparse

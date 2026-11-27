@@ -3,8 +3,8 @@
 **Status.** Direction 3 of `PROGRAM.md`. The dictionary between rational approximations and
 periodic digit stretches (§1) is proved here, one direction of it in Lean. The dyadic theorem
 (§2) is formalized *conditionally on Breusch's theorem* in `RokickiConstant/General/Diophantine.lean`
-(no `sorry`), with an explicit constant obtained from Mathlib's Chebyshev bounds. The statistics
-in §3 are reproduced by `python3 scripts/periodic_patterns.py` (18 s, about 2 GB).
+(no `sorry`), with an explicit constant obtained from Mathlib's Chebyshev bounds. The asymptotic dyadic exponent is exactly one unconditionally by digit density. The statistics
+in §3 are reproduced by `python3 scripts/periodic_patterns.py`. [Dyadic theorem](../RokickiConstantPNT/Errors.lean)
 
 Notation. `p_1 = 2, p_2 = 3, …` are the primes, `d_k = [p_{k+2} ≡ 3 (mod 4)]`, and
 
@@ -317,31 +317,9 @@ exponent. The right model for them is Hardy–Littlewood for prime constellation
 By §1, `μ(ρ) = 2` (the generic value, by Khinchin) is the statement that for every `ε > 0` there
 are only finitely many `q` with `‖qρ‖ < q^{-1-ε}`. In the stretch picture:
 
-* **Visible denominators** (`ord_{q'}(2) = P` small compared with `log q`). For each fixed `P`
-  one needs: every `P`-periodic stretch starting at `n` has excess `E_P(n) = o(n)` (for
-  `μ = 2` along the family) or `≤ C n` (for `μ < ∞`). For `P = 1` this is Theorem 2.2/2.4.
-  For `P ≥ 2` the non-constant `P`-periodic patterns must be broken, and this is a statement
-  about **consecutive** primes, not about counts of primes in intervals. Already for `P = 2`
-  the only non-constant pattern is alternation `1, 3, 1, 3, …`, broken exactly by two
-  consecutive primes in the same class (a gap `≡ 0 (mod 4)`). An alternating stretch over all
-  primes in `(x, 2x]` is compatible with every possible count `π(2x; 4, a) - π(x; 4, a)`, so no
-  Bertrand/Breusch/Huxley-type theorem (which controls counts) can rule it out. What is needed
-  is: *every interval `(x, 2x]` (or `(x, x + h(x)]`) contains `P` consecutive primes in one
-  class* — a non-constant `P`-periodic word contains no constant block of length `P` (otherwise
-  every residue class modulo `P` would carry the same digit). Given that for all `x ≥ x₀(P)`,
-  every non-constant `P`-periodic stretch starting at `p_{n+2} ≥ x₀(P)` has length
-  `≤ π(2p) - π(p) + P`, and Theorem 2.1's argument gives
-  `|ρ - a/(2^n(2^P - 1))| ≥ 2^{-C n}` for `n ≥ n₀(P)` (together with the constant patterns,
-  handled by §2).
+* **Fixed periods.** For fixed P the exponent restricted to 2ⁿ(2ᴾ−1) equals 1 + limsup Eₚ(n)/n by §1, writing Eₚ for the excess at period P. Thus sublinear excess gives exponent one. An upper bound of two for the unrestricted exponent would only require limsup Eₚ(n)/n ≤ 1 for each fixed P, together with control of other denominators. For P odd, digit density 1/2 rules out a proportional-length stretch because any odd-period word has mean separated from one half. For P even a balanced word can occur, as in the alternating period two. The prime counts of a long alternating string differ by at most one; the prime number theorem in progressions alone allows such near-equality.
 
-  *Status.* Strings of `P` consecutive congruent primes exist infinitely often (Shiu 2000, by
-  Maier's matrix method; Banks–Freiberg–Turnage-Butterbaugh 2015, with bounded gaps, by the
-  Maynard–Tao sieve). The Maynard–Tao sieve is a lower bound for a weighted sum over
-  `x ≤ n < 2x` valid for all large `x`, so I expect its proof to give such a string in every
-  dyadic interval `(x, 2x]` for `x ≥ x₀(P)`; I have not checked the published arguments for this
-  form, and `x₀(P)` is not explicit. This would settle each fixed visible family `P`, but not
-  uniformly in `P`: the sieve produces strings of length `P` only once
-  `log log x ≫ P`, so it reaches periods `P ≲ log log n`, a negligible set of denominators.
+  For every fixed P, Maynard’s short-interval theorem applies to a fixed admissible tuple. A Chinese remainder construction makes the intervening offsets composite and forces a word of P consecutive primes in one class inside each sufficiently large short interval. Such a word breaks every nonconstant P-periodic pattern. Together with the bounds for constant runs, this gives sublinear excess for each fixed P on paper. The proof makes no uniform assertion as P grows. [Short-interval argument](transcendence.md#fixed-odd-factors-in-dyadic-denominators) · [Density argument for odd periods](transcendence.md#an-infinite-family-accessible-from-digit-density-alone)
 
 * **Invisible denominators** (`ord_{q'}(2) ≫ log q`, which is the typical case: `ord_{q'}(2)`
   is at least `q'^{1/2}` for almost all primes `q'`). The digits of `a/q'` over the block that
@@ -350,13 +328,7 @@ are only finitely many `q` with `‖qρ‖ < q^{-1-ε}`. In the stretch picture:
   with no structure visible to prime-residue statistics. A theorem here needs control of
   `‖qρ‖` for all `q`, i.e. genuine Diophantine information about the real number `ρ`
   (equivalently its continued fraction), which nothing in the prime-pattern dictionary provides.
-  Note that `μ(ρ) = 2` is the generic behaviour, but no non-trivial upper bound
-  `μ(ρ) < ∞` is known either; `ρ` could a priori be a Liouville number, and only the dyadic part
-  of that possibility is excluded (Theorem 2.4; Theorem 2.2 conditionally and formally).
-
-So the honest summary is: **period 1 is a theorem about primes in progressions; period `P ≥ 2`
-is a theorem about consecutive primes (Maynard–Tao territory, and then only for fixed `P`);
-periods comparable to the denominator are not about primes at all.**
+  Whether μ(ρ) is finite remains open. Any sequence witnessing an exponent greater than one must eventually leave every fixed family of denominators q′·2ⁿ, according to the short-interval argument. In particular, any sequence of distinct reduced fractions witnessing a fixed exponent greater than two must have unbounded odd parts.
 
 ## 5. Mathlib: what is there, and what formalizing Breusch would take
 
