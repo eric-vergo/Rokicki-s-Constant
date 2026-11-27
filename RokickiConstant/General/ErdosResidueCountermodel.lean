@@ -89,8 +89,7 @@ theorem hasSum_delayed {y : ℝ} (hy : HasSum (fun j ↦ (b j : ℝ) / 2 ^ (j + 
   rw [sum_eq_zero fun i hi ↦ by
     rw [Finset.mem_range] at hi
     simp [delayed, show ¬N ≤ i by omega], sub_zero]
-  convert hy.div_const (2 ^ N) using 1
-  funext j
+  refine (hy.div_const (2 ^ N)).congr_fun fun j ↦ ?_
   simp only [delayed, le_add_iff_nonneg_left, zero_le, ↓reduceIte, Nat.add_sub_cancel]
   rw [div_div, ← pow_add]
   ring_nf
@@ -109,14 +108,13 @@ theorem hasSum_cumulative {y : ℝ}
     hg.summable.congr fun m ↦ (Real.norm_of_nonneg (by positivity)).symm
   have h := hasSum_sum_range_mul_of_summable_norm hfn hgn
   rw [hf.tsum_eq, hg.tsum_eq] at h
-  convert h using 1
-  · funext n
-    simp only [cumulative, Nat.cast_sum, sum_div, f, g]
-    refine sum_congr rfl fun k hk ↦ ?_
-    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp (mem_range.mp hk))
-    rw [Nat.add_sub_cancel_left, one_div_pow, show k + t + 1 = k + 1 + t by omega, pow_add]
-    field_simp
-  · ring
+  rw [show 2 * y / 2 ^ N = y / 2 ^ N * 2 by ring]
+  refine h.congr_fun fun n ↦ ?_
+  simp only [cumulative, Nat.cast_sum, sum_div, f, g]
+  refine sum_congr rfl fun k hk ↦ ?_
+  obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le (Nat.lt_succ_iff.mp (mem_range.mp hk))
+  rw [Nat.add_sub_cancel_left, one_div_pow, show k + t + 1 = k + 1 + t by omega, pow_add]
+  field_simp
 
 /-- The value of the replacement series. -/
 theorem hasSum_raised {y : ℝ} (hy : HasSum (fun j ↦ (b j : ℝ) / 2 ^ (j + 1)) y) :

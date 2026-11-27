@@ -99,9 +99,100 @@ theorem boundedRigidity_proof : boundedRigidity := by
   rw [abs_of_nonpos (by exact sub_nonpos.mpr (by exact_mod_cast hlo))]
   omega
 
+open Finset
+
+private theorem prefix_eq_div (a : ℕ → ℕ) (N : ℕ) :
+    ∃ z : ℕ, (∑ n ∈ range N, (a n : ℝ) / 2 ^ (n + 1)) = z / 2 ^ N := by
+  induction N with
+  | zero => exact ⟨0, by simp⟩
+  | succ N ih =>
+    obtain ⟨z, hz⟩ := ih
+    refine ⟨2 * z + a N, ?_⟩
+    rw [sum_range_succ, hz, pow_succ]
+    push_cast
+    field_simp
+
+private theorem mod_summable (x : ℕ → ℕ) (k : ℕ) :
+    Summable fun n : ℕ ↦ ((x (n + 1) % 2 ^ k : ℕ) : ℝ) / 2 ^ (n + 1) := by
+  apply summable_div_pow_of_abs_le (b := 2) (B := (2 ^ k : ℕ)) (by decide)
+  intro n
+  rw [abs_of_nonneg (by positivity)]
+  exact_mod_cast (Nat.mod_lt _ (by positivity : 0 < 2 ^ k)).le
+
+/-- A common tail modulo a power of two leaves only a dyadic difference in that section. -/
+theorem dyadicSectionShift_proof : dyadicSectionShift := by
+  intro x k hx
+  obtain ⟨N, hN⟩ := eventually_atTop.mp hx
+  let a := fun n ↦ x (n + 1) % 2 ^ k
+  let b := fun n ↦ p (n + 1) % 2 ^ k
+  obtain ⟨u, hu⟩ := prefix_eq_div a N
+  obtain ⟨v, hv⟩ := prefix_eq_div b N
+  have ha := (mod_summable x k).sum_add_tsum_nat_add N
+  have hb := (mod_summable p k).sum_add_tsum_nat_add N
+  change (∑ n ∈ range N, (a n : ℝ) / 2 ^ (n + 1)) + _ = _ at ha
+  change (∑ n ∈ range N, (b n : ℝ) / 2 ^ (n + 1)) + _ = _ at hb
+  rw [hu] at ha
+  rw [hv] at hb
+  have ht : (∑' n : ℕ, (a (n + N) : ℝ) / 2 ^ (n + N + 1)) =
+      ∑' n : ℕ, (b (n + N) : ℝ) / 2 ^ (n + N + 1) :=
+    tsum_congr fun n ↦ by rw [show a (n + N) = b (n + N) from hN _ (by omega)]
+  refine ⟨((x 0 : ℤ) - 2) * 2 ^ N + u - v, N + 1, ?_⟩
+  change (x 0 : ℝ) / 2 + (∑' n, (a n : ℝ) / 2 ^ (n + 1)) / 2 =
+    1 + (∑' n, (b n : ℝ) / 2 ^ (n + 1)) / 2 + _
+  rw [← ha, ← hb]
+  change _ + (_ + (∑' n : ℕ, (a (n + N) : ℝ) / 2 ^ (n + N + 1))) / 2 = _
+  rw [ht, pow_succ]
+  push_cast
+  field_simp
+  ring
+
+/-- Bit truncations converge to the weighted sum of any nonnegative integer sequence with a sum. -/
+theorem tendsto_replacementSection {x : ℕ → ℕ} {v : ℝ} (hx : hasValue x v) :
+    Tendsto (replacementSection x) atTop (𝓝 v) := by
+  let f := fun n : ℕ ↦ (x n : ℝ) / 2 ^ (n + 1)
+  have h := ((hasSum_nat_add_iff' 1).mpr (show HasSum f v from hx)).mul_left 2
+  have hs : HasSum (fun n : ℕ ↦ (x (n + 1) : ℝ) / 2 ^ (n + 1)) (2 * v - x 0) := by
+    simp only [sum_range_one, f, zero_add, pow_one, mul_sub] at h
+    rw [show 2 * v - x 0 = 2 * v - 2 * (x 0 / 2) by ring]
+    refine h.congr_fun fun n ↦ ?_
+    rw [pow_succ (2 : ℝ) (n + 1)]
+    ring
+  let t := fun k n : ℕ ↦ ((x (n + 1) % 2 ^ k : ℕ) : ℝ) / 2 ^ (n + 1)
+  have he (n : ℕ) : ∀ᶠ k : ℕ in atTop, t k n = (x (n + 1) : ℝ) / 2 ^ (n + 1) := by
+    filter_upwards [eventually_ge_atTop (x (n + 1))] with k hk
+    simp only [t, Nat.mod_eq_of_lt (hk.trans_lt (Nat.lt_two_pow_self))]
+  have hb : ∀ᶠ k in atTop, ∀ n, ‖t k n‖ ≤ (x (n + 1) : ℝ) / 2 ^ (n + 1) := by
+    exact Eventually.of_forall fun k n ↦ by
+      rw [Real.norm_of_nonneg (by dsimp [t]; positivity)]
+      exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Nat.mod_le ..)) (by positivity)
+  have hlim := tendsto_tsum_of_dominated_convergence (𝓕 := atTop) (f := t)
+    hs.summable (fun n ↦ tendsto_const_nhds.congr' ((he n).mono fun _ e ↦ e.symm)) hb
+  rw [hs.tsum_eq] at hlim
+  have heq : (x 0 : ℝ) / 2 + (2 * v - x 0) / 2 = v := by ring
+  rw [← heq]
+  exact tendsto_const_nhds.add (hlim.div_const 2)
+
+/-- Transfer prime-section irrationality to a single replacement with rational limit. -/
+theorem rationalLimitIrrationalSections_of_primeSections
+    (hprime : ∀ k, 2 ≤ k → Irrational (ErdosPrimeSeries.bitSection k)) :
+    rationalLimitIrrationalSections := by
+  intro N h hh
+  obtain ⟨q, x, hx, hsum⟩ := exists_rational_translate (N := N + 1) (by decide : 0 < 4) hh 0
+  rw [add_zero] at hsum
+  refine ⟨q, x, hx, hsum, ?_, tendsto_replacementSection hsum⟩
+  intro k hk
+  obtain ⟨z, d, he⟩ := dyadicSectionShift_proof x k (hx.2.2 _ (by positivity))
+  rw [he]
+  have hir := (hprime k hk).add_ratCast (z / (2 : ℚ) ^ d)
+  push_cast at hir
+  exact hir
+
 end RokickiConstant.ErdosResidueTargets
 #print axioms RokickiConstant.ErdosResidueTargets.boundedRigidity_proof
 #print axioms RokickiConstant.ErdosResidueTargets.intervalOfValues_proof
 #print axioms RokickiConstant.ErdosResidueTargets.valueFour_of_mem_Ioo
 #print axioms RokickiConstant.ErdosResidueTargets.intervalWithAllResidues_proof
 #print axioms RokickiConstant.ErdosResidueTargets.exists_rational_translate
+#print axioms RokickiConstant.ErdosResidueTargets.dyadicSectionShift_proof
+#print axioms RokickiConstant.ErdosResidueTargets.tendsto_replacementSection
+#print axioms RokickiConstant.ErdosResidueTargets.rationalLimitIrrationalSections_of_primeSections

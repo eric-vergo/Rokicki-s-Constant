@@ -116,8 +116,10 @@ theorem totient_le_mul_prod {n : ℕ} {s : Finset ℕ} (hs : s ⊆ n.primeFactor
     constructor
     · linarith [inv_le_one_of_one_le₀ this]
     · linarith [inv_nonneg.mpr (zero_le_one.trans this)]
-  have h₁ : ∏ p ∈ n.primeFactors \ s, (1 - (p : ℝ)⁻¹) ≤ 1 :=
-    prod_le_one₀ (fun p hm ↦ (hp p (sdiff_subset hm)).1) fun p hm ↦ (hp p (sdiff_subset hm)).2
+  have h₁ : ∏ p ∈ n.primeFactors \ s, (1 - (p : ℝ)⁻¹) ≤ 1 := by
+    first | apply prod_le_one₀ | apply prod_le_one
+    · exact fun p hm ↦ (hp p (sdiff_subset hm)).1
+    · exact fun p hm ↦ (hp p (sdiff_subset hm)).2
   have h₂ : 0 ≤ ∏ p ∈ s, (1 - (p : ℝ)⁻¹) := prod_nonneg fun p hm ↦ (hp p (hs hm)).1
   have h₃ : (0 : ℝ) ≤ n := n.cast_nonneg
   nlinarith [mul_le_mul_of_nonneg_left h₁ (mul_nonneg h₃ h₂)]
@@ -144,9 +146,11 @@ theorem exists_dilute (μ L : ℕ) : ∃ P, L ≤ P ∧ 0 < P ∧ 2 * μ * φ P 
   have hle := totient_le_mul_prod hsub
   have hexp : ∏ p ∈ s, (1 - (p : ℝ)⁻¹) ≤ Real.exp (-∑ p ∈ s, (p : ℝ)⁻¹) := by
     rw [← sum_neg_distrib, Real.exp_sum]
-    exact prod_le_prod₀ (fun p hp ↦ by
+    first | apply Finset.prod_le_prod₀ | apply Finset.prod_le_prod
+    · intro p hp
       have : (1 : ℝ) ≤ p := by exact_mod_cast (hs0 p hp)
-      linarith [inv_le_one_of_one_le₀ this]) fun p _ ↦ by
+      linarith [inv_le_one_of_one_le₀ this]
+    · intro p _
       have := Real.add_one_le_exp (-(p : ℝ)⁻¹)
       linarith
   have hbound : 2 * μ * Real.exp (-∑ p ∈ s, (p : ℝ)⁻¹) ≤ 1 := by
@@ -243,7 +247,7 @@ theorem slot_add_one_le_totient {n : ℕ} (hc : c ≤ Nat.nth Nat.Prime n)
   have hcount := Nat.count_nth_of_infinite Nat.infinite_setOfPred_prime n
   have h₁ := count_add_one_le hc hn hPc
   have h₂ : Nat.count Nat.Prime c ≤ n := hcount ▸ Nat.count_monotone _ hc
-  rw [Nat.count_succ, hcount, ite_eq_left hp] at h₁
+  simp only [Nat.count_succ, hcount, hp, ↓reduceIte] at h₁
   omega
 
 /-! ### Block schedules -/
@@ -322,12 +326,12 @@ noncomputable def seq (s : Set ℕ) (n : ℕ) : ℕ :=
 open scoped Classical in
 theorem seq_of_le {s : Set ℕ} {n : ℕ} (hn : S.c 0 ≤ Nat.nth Nat.Prime n) :
     S.seq s n = place (S.c (S.idx n)) (S.P (S.idx n)) (S.μ (S.idx n)) (Nat.nth Nat.Prime n)
-      (S.slot n) (if n ∈ s then 1 else 0) :=
-  ite_eq_left hn
+      (S.slot n) (if n ∈ s then 1 else 0) := by
+  simp only [seq, hn, ↓reduceIte]
 
 theorem seq_of_lt {s : Set ℕ} {n : ℕ} (hn : Nat.nth Nat.Prime n < S.c 0) :
-    S.seq s n = Nat.nth Nat.Prime n :=
-  ite_eq_right (not_le.mpr hn)
+    S.seq s n = Nat.nth Nat.Prime n := by
+  simp only [seq, not_le.mpr hn, ↓reduceIte]
 
 theorem window {n : ℕ} (hn : S.c 0 ≤ Nat.nth Nat.Prime n) :
     S.c (S.idx n) ≤ Nat.nth Nat.Prime n ∧
