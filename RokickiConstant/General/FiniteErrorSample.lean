@@ -227,9 +227,9 @@ theorem abs_empiricalDistribution_sub_le_starDiscrepancy {t : ℝ} (ht : t ∈ S
   le_csSup (bddAbove_image_abs_empiricalDistribution_sub u N) ⟨t, ht, rfl⟩
 
 /-- **The star discrepancy as a finite maximum.** For `N ≥ 1` points in `[0, 1)`, the star
-discrepancy is the largest of the `2 N` one-sided jumps at the sample points: the limit from the
-right `#{i | u i ≤ u j} / N - u j` of the deviation and its value `u j - #{i | u i < u j} / N`
-at `u j`. -/
+discrepancy is the largest of the `2 N` one-sided values of the deviation at the jumps of the
+empirical distribution function: the limit from the right `#{i | u i ≤ u j} / N - u j` and the
+value `u j - #{i | u i < u j} / N` at `u j`. -/
 theorem starDiscrepancy_eq_sup' (hu : ∀ j < N, u j ∈ Set.Ico 0 1) (hN : (range N).Nonempty) :
     starDiscrepancy u N = (range N).sup' hN fun j ↦
       max (#{i ∈ range N | u i ≤ u j} / N - u j) (u j - #{i ∈ range N | u i < u j} / N) := by

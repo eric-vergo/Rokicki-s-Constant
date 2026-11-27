@@ -11,7 +11,8 @@ Fix a modulus `q ≥ 1`, a base `b ≥ 2`, and let `r₀ < r₁ < ⋯` be the pr
 Dirichlet character `χ` modulo `q` consider the complex number
 `Z χ = ∑ₙ χ(rₙ) / b ^ (n + 1)`.
 
-Let `K ⊆ ℂ` be a subfield of the form `ℚ + ℚθ` with `θ` not real, such as `ℚ(i)` or `ℚ(√-3)`.
+Let `K ⊆ ℂ` be a subfield whose elements all have the form `x + y θ` for rational `x, y` and one
+fixed nonreal `θ`. The fields `ℚ`, `ℚ(i)` and `ℚ(√-3)` satisfy this hypothesis.
 Under Shiu's theorem the values `Z χ` of distinct `K`-valued Dirichlet characters are linearly
 independent over `K`. The principal character gives `1 / (b - 1)`, so every other value lies
 outside `K`. More generally `∑ₙ w(rₙ) / b ^ (n + 1)` lies in `K`, for `K`-valued weights `w` on the
@@ -19,7 +20,7 @@ units, exactly when `w` is constant.
 
 ## The argument
 
-The real unit-class constants `xᵤ = ∑ₙ [rₙ ≡ u] / b ^ (n + 1)` are linearly independent over `ℚ`:
+Under the prime-run hypothesis, the real unit-class constants `xᵤ = ∑ₙ [rₙ ≡ u] / b ^ (n + 1)` are linearly independent over `ℚ`:
 the only rational relations among `1` and the `xᵤ` are multiples of `∑ᵤ xᵤ = 1 / (b - 1)`
 (`RokickiConstant.ShiuHypothesis.ratCast_add_sum_mul_unitClassConstant_eq_zero_iff`), and such a
 relation without constant term is zero. Writing the coefficients of a `K`-linear relation as
@@ -30,7 +31,8 @@ map on the `K`-valued functions on the unit group. Dedekind's theorem
 (`linearIndependent_monoidHom`) makes distinct monoid homomorphisms `(ZMod q)ˣ →* K` independent
 in that space, and `Z χ` is the image of the restriction of `χ` to the units.
 
-The argument uses that the `xᵤ` are real and that `1, θ` is a `ℚ`-basis of `K` with `θ` not real.
+The argument uses that the `xᵤ` are real and that `K` is contained in the rational span of
+`1, θ` for a nonreal `θ`.
 It does not reach real fields other than `ℚ`, nor fields of degree larger than two.
 
 ## Main definitions
