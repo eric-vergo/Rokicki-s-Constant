@@ -9,8 +9,7 @@ beyond the rigorous enclosure and the certified continued fraction. Everything e
 *evidence*.
 
 Rigor model.  If r_N = a / 2^N is the partial sum over d_0..d_{N-1} then exactly
-r_N <= rho < r_N + 2^-N  (the tail is a sum of at most 2^-N, and it is strictly smaller because
-infinitely many digits are 0).  Steps marked "exact" use only integer arithmetic on this
+r_N < rho < r_N + 2^-N (both bits occur infinitely often).  Steps marked "exact" use only integer arithmetic on this
 enclosure; floating steps use mpmath with the stated precision.
 
 Subcommands (each prints a Markdown-ready section; results are also written as JSON to the
@@ -88,7 +87,7 @@ def bits_to_int(bits):
 
 
 def enclosure(N, cache):
-    """(a, N) with a/2^N <= rho < (a+1)/2^N, cached as hex."""
+    """(a, N) with a/2^N < rho < (a+1)/2^N, cached as hex."""
     path = os.path.join(cache, f"rho_enclosure_N{N}.json")
     if os.path.exists(path):
         with open(path) as f:
@@ -98,7 +97,7 @@ def enclosure(N, cache):
     a = bits_to_int(bits)
     with open(path, "w") as f:
         json.dump({"N": N, "last_prime_used": int(odd[-1]),
-                   "statement": "a/2^N <= rho < (a+1)/2^N", "a_hex": format(a, "x")}, f)
+                   "statement": "a/2^N < rho < (a+1)/2^N", "a_hex": format(a, "x")}, f)
     return a, N
 
 
@@ -337,22 +336,20 @@ LEVY = math.pi ** 2 / (12 * math.log(2))
 
 
 def common_cf_prefix(n1, d1, n2, d2):
-    """Common prefix of the CF expansions of n1/d1 and n2/d2 (exact Euclid in lockstep).
+    """Longest simple-CF prefix certified for irrational points in an open rational interval.
 
-    If both expansions continue past the prefix, every real number between the two endpoints
-    has the same leading partial quotients (cylinder sets are intervals and a rational whose
-    expansion is strictly longer than the prefix lies in the interior of the cylinder).
+    A reciprocal reverses the endpoints. An integer upper endpoint is excluded, so its
+    largest attainable floor is one less. A zero lower remainder gives an unbounded
+    reciprocal interval and ends the certificate.
     """
     out = []
-    while d1 and d2:
-        q1, r1 = divmod(n1, d1)
-        q2, r2 = divmod(n2, d2)
-        if q1 != q2:
+    while d2:
+        low, rem_low = divmod(n1, d1)
+        high, rem_high = divmod(n2, d2)
+        if low != high - (rem_high == 0):
             break
-        out.append(q1)
-        n1, d1, n2, d2 = d1, r1, d2, r2
-    else:
-        out.pop()  # one expansion ended: its last quotient is ambiguous, drop it
+        out.append(low)
+        n1, d1, n2, d2 = d2, rem_high or d2, d1, rem_low
     return out
 
 
@@ -388,8 +385,9 @@ def task_cf(args):
     gk.append(1 - sum(gk))
     chi = sum((c - n * p) ** 2 / (n * p) for c, p in zip(counts, gk))
     logs = np.log(np.array(big, dtype=float))
-    geo = {m: math.exp(logs[:m].mean()) for m in (100, 1000, 10000, n)}
-    levy = {m: lnq[m] / m for m in (100, 1000, 10000, n - 1)}
+    samples = sorted({m for m in (100, 1000, 10000, n) if m <= n})
+    geo = {m: math.exp(logs[:m].mean()) for m in samples}
+    levy = {m: lnq[m] / m for m in samples}
     # mu_n = ln q_{n+1} / ln q_n ; mu[k] corresponds to n = k (undefined while q_n = 1)
     with np.errstate(divide="ignore", invalid="ignore"):
         mu = lnq[1:] / lnq[:-1]
@@ -399,6 +397,9 @@ def task_cf(args):
     top10 = [(int(k), float(mu[k]), int(cf[k + 1])) for k in order]
     mu_ranges = {}
     for lo_n, hi_n in ((100, 1000), (1000, 10000), (10000, len(mu))):
+        hi_n = min(hi_n, len(mu))
+        if lo_n >= hi_n:
+            continue
         seg = mu[lo_n:hi_n]
         k = int(np.argmax(seg)) + lo_n
         mu_ranges[f"{lo_n}..{hi_n - 1}"] = (k, float(mu[k]))
@@ -412,7 +413,7 @@ def task_cf(args):
     save(args.cache, "cf.json", out)
 
     print("## 3. Continued fraction (exact)\n")
-    print(f"- endpoints a/2^{N} and (a+1)/2^{N}; common CF prefix = {n_cert} partial quotients "
+    print(f"- endpoints a/2^{N} and (a+1)/2^{N}; open interval certifies {n_cert} partial quotients "
           f"a_0..a_{n_cert - 1} (certified); ln q_{n_cert - 1} = {lnq[-1]:.1f} "
           f"(vs N ln2 / 2 = {N * math.log(2) / 2:.1f})")
     print(f"- first 60: [{cf[0]}; " + ", ".join(map(str, cf[1:60])) + ", ...]")
@@ -670,6 +671,8 @@ def main():
     ap.add_argument("--deep-dps", type=int, default=2500,
                     help="precision of the extra rho-only PSLQ tier (0 = skip)")
     args = ap.parse_args()
+    if args.N < 1:
+        ap.error("--N must be positive")
     os.makedirs(args.cache, exist_ok=True)
     tasks = {"value": task_value, "pslq": task_pslq, "cf": task_cf, "digits": task_digits}
     for name in (tasks if args.task == "all" else [args.task]):

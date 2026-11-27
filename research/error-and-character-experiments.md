@@ -51,6 +51,28 @@ contains 58330 partial quotients including the initial zero. The largest of the 
 partial quotients is 114099, at index 37317. These are finite statements. A transcendence
 criterion based on rational approximations requires an infinite family with a proved exponent.
 
+Doubling the certificate to 400000 prime bits, ending at the prime 5800139, gives **116441 certified partial quotients** indexed from zero. The largest is a₉₉₃₈₉ = 849868. An independent segmented sieve reproduced the binary enclosure. The two endpoints lie strictly inside the continued-fraction cylinder of the reported prefix, and their next complete quotients have integer parts 3 and 2. Thus the interval straddles a boundary for the next digit. [Independent checker](check-cf.py)
+
+For the convergent denominators qₖ > 1, the table counts indices k through 116439 with qₖ₊₁ > qₖ^(1+ε). The comparisons use integer powers. The first 58330 partial quotients match the smaller certificate exactly.
+
+| ε | Count | Last index k |
+|---|---:|---:|
+| 1/2 | 2 | 4 |
+| 1/4 | 2 | 4 |
+| 1/10 | 13 | 27 |
+| 1/20 | 25 | 59 |
+| 1/100 | 86 | 552 |
+
+For 58329 ≤ k ≤ 116439, even the threshold ε = 1/5000 is never exceeded. The integer q₅₈₃₂₉ has 100000 binary digits, while 849869⁵⁰⁰⁰ has 98485. The recurrence gives qₖ₊₁/qₖ ≤ aₖ₊₁ + 1 ≤ 849869 throughout the range. All these bounds concern a finite set of convergents.
+
+This also gives a finite bound for **every** fraction in the denominator interval. For every integer A and every positive integer Q with q₅₈₃₂₉ ≤ Q < q₁₁₆₄₄₀,
+
+```
+|ρ − A/Q| > Q^(−2−1/5000).
+```
+
+The lower and upper cutoff denominators have 100000 and 199999 binary digits, respectively. To check the deduction, choose k with qₖ ≤ Q < qₖ₊₁. Successive convergents form an integer basis because their determinant has absolute value one. Write (A,Q) = u(pₖ,qₖ) + v(pₖ₊₁,qₖ₊₁). If v ≠ 0 then u and v have opposite signs by the bounds on Q. The convergent errors qₖρ−pₖ and qₖ₊₁ρ−pₖ₊₁ also have opposite signs. Thus |Qρ−A| ≥ |qₖρ−pₖ|, including the case v = 0. The next complete quotient lies between aₖ₊₁ and aₖ₊₁+1, giving |qₖρ−pₖ| > 1/(qₖ₊₁+qₖ). Finally qₖ₊₁+qₖ ≤ 849870 qₖ and 849870⁵⁰⁰⁰ < q₅₈₃₂₉. Dividing by Q proves the bound. The numerical inputs are independently checked integers; the deduction here is on paper. The upper cutoff is essential.
+
 ## Reproduction
 
 Run from the research worktree. The continued-fraction program writes regenerable data in the
@@ -62,5 +84,7 @@ python3 -B scripts/consecutive_primes.py errors --bits 2 --whole --range 0:10000
 python3 -B scripts/consecutive_primes.py transitions --mod 5 --classes quadratic --range 0:1000000 --range 1000000:2000000
 python3 -B scripts/consecutive_primes.py transitions --mod 5 --classes quartic --range 0:1000000 --range 1000000:2000000
 python3 -B scripts/transcendence_evidence.py cf --N 200000 --jobs 1 --cache .lake/research-numerics
+python3 -B scripts/transcendence_evidence.py cf --N 400000 --jobs 1 --cache .lake/research-numerics
+python3 -B research/check-cf.py 400000 .lake/research-numerics/rho_cf_N400000.txt --exclude 58329 5000
 python3 -B -m unittest discover -s tests
 ```
