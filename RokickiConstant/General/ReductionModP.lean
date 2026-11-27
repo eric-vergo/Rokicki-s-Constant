@@ -328,4 +328,60 @@ theorem eq_zero_of_mahler_of_zmod (K : Type*) [Field K] [CharZero K] (f : ℤ⟦
 
 end Reduction
 
+section MixedPowers
+
+variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [CharZero K] (f : ℤ⟦X⟧)
+
+/-- Monomials in prime-power dilations are independent when their exponents after Frobenius
+substitution are all distinct. -/
+theorem linearIndependent_dilation_monomials_of_zmod {ι J : Type*} [Fintype J]
+    (e : J → ℕ) (a : ι → J → ℕ)
+    (hinj : Function.Injective (fun i ↦ ∑ j, p ^ (e j) * a i j))
+    (h : Transcendental (RatFunc (ZMod p))
+      ((map (Int.castRingHom (ZMod p)) f : (ZMod p)⟦X⟧) : (ZMod p)⸨X⸩)) :
+    LinearIndependent (RatFunc K) fun i ↦ ∏ j,
+      (((expand (p ^ (e j)) (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
+        (map (Int.castRingHom K) f) : K⟦X⟧) : K⸨X⸩) ^ a i j) := by
+  let v (i : ι) := ∏ j, (expand (p ^ (e j)) (pow_ne_zero _ (Fact.out : p.Prime).ne_zero) f) ^ a i j
+  rw [transcendental_iff_linearIndependent_pow] at h
+  have hh := h.comp _ hinj
+  have hred : LinearIndependent (RatFunc (ZMod p)) fun i ↦
+      ((map (Int.castRingHom (ZMod p)) (v i) : (ZMod p)⟦X⟧) : (ZMod p)⸨X⸩) := by
+    have heq : (fun i ↦
+        ((map (Int.castRingHom (ZMod p)) (v i) : (ZMod p)⟦X⟧) : (ZMod p)⸨X⸩)) =
+        (fun n : ℕ ↦ ((map (Int.castRingHom (ZMod p)) f : (ZMod p)⟦X⟧) : (ZMod p)⸨X⸩) ^ n) ∘
+          (fun i ↦ ∑ j, p ^ (e j) * a i j) := by
+      ext1 i
+      simp [v, Function.comp_apply, expand_prime_pow_eq_pow, ← pow_mul, Finset.prod_pow_eq_pow_sum]
+    rw [heq]
+    exact hh
+  simpa [v] using linearIndependent_ratFunc_of_zmod p K v hred
+/-- For the pair of dilations at exponents one and `p ^ e`, the first degree may range below
+`p ^ e` and the second degree is unrestricted. -/
+theorem linearIndependent_mixed_powers_of_zmod (e : ℕ)
+    (h : Transcendental (RatFunc (ZMod p))
+      ((map (Int.castRingHom (ZMod p)) f : (ZMod p)⟦X⟧) : (ZMod p)⸨X⸩)) :
+    LinearIndependent (RatFunc K) fun ij : Fin (p ^ e) × ℕ ↦
+      (((map (Int.castRingHom K) f : K⟦X⟧) : K⸨X⸩) ^ (ij.1 : ℕ)) *
+      (((expand (p ^ e) (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
+        (map (Int.castRingHom K) f) : K⟦X⟧) : K⸨X⸩) ^ ij.2) := by
+  have hp := (Fact.out : p.Prime).ne_zero
+  have hpe : p ^ e ≠ 0 := pow_ne_zero _ hp
+  let idx (ij : Fin (p ^ e) × ℕ) := (ij.1 : ℕ) + p ^ e * ij.2
+  have hi : Function.Injective idx := by
+    rintro ⟨i, j⟩ ⟨i', j'⟩ he
+    change (i : ℕ) + p ^ e * j = (i' : ℕ) + p ^ e * j' at he
+    have he' := congrArg (fun a ↦ a % p ^ e) he
+    simp [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt i.isLt, Nat.mod_eq_of_lt i'.isLt] at he'
+    obtain rfl : i = i' := Fin.ext he'
+    exact Prod.ext rfl (Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hpe) (Nat.add_left_cancel he))
+  let E : Bool → ℕ := fun t ↦ if t then e else 0
+  let A (ij : Fin (p ^ e) × ℕ) (t : Bool) := if t then ij.2 else (ij.1 : ℕ)
+  have hidx : Function.Injective (fun ij ↦ ∑ t, p ^ E t * A ij t) := by
+    simpa [Fintype.sum_bool, E, A, idx, Nat.add_comm] using hi
+  simpa [Fintype.prod_bool, E, A, mul_comm] using
+    linearIndependent_dilation_monomials_of_zmod p K f E A hidx h
+
+end MixedPowers
+
 end RokickiConstant

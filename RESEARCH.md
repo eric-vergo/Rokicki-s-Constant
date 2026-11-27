@@ -34,3 +34,5 @@ The [magnitude and phase plot](research/figures/digit-series.png) samples the op
 5. All eight three-bit words occur. In lexicographic order their first primes are 89, 13, 29, 5, 11, 3, 7 and 199. For example, 89, 97 and 101 give 000, while 199, 211 and 223 give 111. This checks p(3) = 8 by hand.
 
 6. Start at 1/7 and repeatedly double, keeping the fractional part. The three values 1/7, 2/7 and 4/7 have mean 1/3. The cycle starting at 3/7 has mean 2/3. Neither cycle can shadow the binary tail of ρ for a window proportional to N arbitrarily far out, since the mean of those tails tends to 1/2. [Odd-period proof](RokickiConstantPNT/OddPeriodApproximation.lean)
+
+7. To see the obstruction to writing F(X) as a rational function of F(X²) and X, label a monomial F(X)ⁱF(X²)ʲ by i+2j. With i = 0 its label is even and with i = 1 its label is odd. In characteristic two these are powers of the same transcendental series. The Lean proof transfers their independence to characteristic zero. [Mixed powers](research/external/CharacteristicZero.lean)

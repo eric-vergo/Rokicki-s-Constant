@@ -85,6 +85,17 @@ theorem rokickiSeries_mahler_eq_zero (K : Type*) [Field K] [CharZero K] {k : ℕ
   rw [map_mk_rokickiCoeff]
   exact hrel
 
+/-- No polynomial relation between the two dilations can have first degree below `p ^ e`.
+The degree in the second dilation is unrestricted. -/
+theorem linearIndependent_rokickiSeries_mixed_powers (p : ℕ) [Fact p.Prime]
+    (K : Type*) [Field K] [CharZero K] (e : ℕ) :
+    LinearIndependent (RatFunc K) fun ij : Fin (p ^ e) × ℕ ↦
+      (((mk fun n ↦ (rokickiCoeff n : K)) : K⸨X⸩) ^ (ij.1 : ℕ)) *
+      (((expand (p ^ e) (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)
+        (mk fun n ↦ (rokickiCoeff n : K)) : K⟦X⟧) : K⸨X⸩) ^ ij.2) := by
+  simpa only [map_mk_rokickiCoeff] using
+    linearIndependent_mixed_powers_of_zmod p K _ e (transcendental_rokickiSeries_mod_prime_int p)
+
 end RokickiConstant.External
 
 #print axioms RokickiConstant.External.transcendental_rokickiSeries
@@ -92,3 +103,4 @@ end RokickiConstant.External
 #print axioms RokickiConstant.External.aeval_rokickiSeries_ne_zero
 #print axioms RokickiConstant.External.linearIndependent_rokickiSeries_expand
 #print axioms RokickiConstant.External.rokickiSeries_mahler_eq_zero
+#print axioms RokickiConstant.External.linearIndependent_rokickiSeries_mixed_powers

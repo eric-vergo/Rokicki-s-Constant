@@ -130,5 +130,5 @@ if [ "${1-}" = "--with-christol" ]; then
   python3 -B research/external/build-christol.py || exit 1
   audit_adapter Christol 3 || exit 1
   compile RokickiConstant/General/ReductionModP.lean || exit 1
-  audit_adapter CharacteristicZero 5 || exit 1
+  audit_adapter CharacteristicZero 6 || exit 1
 fi

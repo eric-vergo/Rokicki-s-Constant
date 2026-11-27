@@ -120,6 +120,12 @@ Reduce the resulting equation modulo p. At least one scalar survives since the v
 For polynomial relations over the integers, one can choose p after seeing the coefficients. Select any prime that fails to divide one nonzero coefficient of the proposed polynomial. The reduced polynomial stays nonzero, contradicting finite-field transcendence. For Mahler equations in a prescribed prime-power base, p is fixed in advance and primitive normalization ensures survival. [Finite-field proof](external/Christol.lean)
 
 
+#### Nonlinear relations between dilations
+
+Let k = pᵉ for a prime p and e ≥ 1. A polynomial relation over K(X) between U = F(X) and V = F(Xᵏ) must have degree at least k in U. The degree in V is unrestricted. Thus F(X) cannot be expressed as a rational function of X and F(X²), for example. These statements concern formal functions. Substitution of X = 1/2 leads to a separate question about the two individual numbers ρ and F(1/4).
+
+The reason for the degree threshold is visible in base k. Modulo p a monomial UⁱVʲ becomes F(X)^(i+kj). The exponents i+kj are all distinct for 0 ≤ i < k and j ≥ 0. Transcendence of the reduced F makes these powers linearly independent over 𝔽ₚ(X), and the finite-matrix argument transfers independence to K(X). More generally, a family of products ∏ⱼF(X^(p^eⱼ))^aⱼ is independent when the integers ∑ⱼaⱼp^eⱼ are distinct across the family. The first collision at i = k is between Uᵏ and V. It marks the limit of this test. Whether any higher-degree relation holds for this pair remains open here. [Mixed-monomial proof](../RokickiConstant/General/ReductionModP.lean) · [Actual prime series](external/CharacteristicZero.lean)
+
 ## 3. Formal comparison with the closest solved cases
 
 | Number | Digits | Transcendental? | Mechanism |

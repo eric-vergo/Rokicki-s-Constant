@@ -110,3 +110,5 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.expand_prime_pow_eq_pow
 #audit_research RokickiConstant.linearIndependent_expand_of_zmod
 #audit_research RokickiConstant.eq_zero_of_mahler_of_zmod
+#audit_research RokickiConstant.linearIndependent_dilation_monomials_of_zmod
+#audit_research RokickiConstant.linearIndependent_mixed_powers_of_zmod
