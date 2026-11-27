@@ -50,13 +50,13 @@ set_option maxHeartbeats 2000000 in
 /-- The seven successive odd primes from 769 through 821 give the word 0010010
 starting at zero-based index 134. -/
 theorem rokickiDigit_has0010010 : has0010010 Real.rokickiDigit 134 := by
-  have h0 := primeDigitAt 134 769 (by norm_num) (by rw [count_short (by decide)]; decide + kernel)
-  have h1 := primeDigitAt 135 773 (by norm_num) (by rw [count_short (by decide)]; decide + kernel)
-  have h2 := primeDigitAt 136 787 (by norm_num) (by rw [count_short (by decide)]; decide + kernel)
-  have h3 := primeDigitAt 137 797 (by norm_num) (by rw [count_short (by decide)]; decide + kernel)
-  have h4 := primeDigitAt 138 809 (by norm_num) (by rw [count_short (by decide)]; decide + kernel)
-  have h5 := primeDigitAt 139 811 (by norm_num) (by rw [count_short (by decide)]; decide + kernel)
-  have h6 := primeDigitAt 140 821 (by norm_num) (by rw [count_short (by decide)]; decide + kernel)
+  have h0 := primeDigitAt 134 769 (by norm_num) (by rw [count_short (by decide)]; decide +kernel)
+  have h1 := primeDigitAt 135 773 (by norm_num) (by rw [count_short (by decide)]; decide +kernel)
+  have h2 := primeDigitAt 136 787 (by norm_num) (by rw [count_short (by decide)]; decide +kernel)
+  have h3 := primeDigitAt 137 797 (by norm_num) (by rw [count_short (by decide)]; decide +kernel)
+  have h4 := primeDigitAt 138 809 (by norm_num) (by rw [count_short (by decide)]; decide +kernel)
+  have h5 := primeDigitAt 139 811 (by norm_num) (by rw [count_short (by decide)]; decide +kernel)
+  have h6 := primeDigitAt 140 821 (by norm_num) (by rw [count_short (by decide)]; decide +kernel)
   exact ⟨⟨h0, h1, h2, h3⟩, h3, h4, h5, h6⟩
 
 end RokickiConstant.CrossBase
