@@ -60,8 +60,8 @@ def render(output):
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.unicode_minus": True})
     fig = plt.figure(figsize=(12, 7.55), facecolor="#faf9f5")
-    fig.text(.075, .939, "The prime-residue generating function", fontsize=25, fontweight="medium")
-    fig.text(.075, .884, r"$F(z)=\sum_{n\geq 1} d_nz^n$     •     "
+    fig.text(.075, .956, "The prime-residue generating function", fontsize=25, fontweight="medium")
+    fig.text(.075, .902, r"$F(z)=\sum_{n\geq 1} d_nz^n$     •     "
              r"$d_n=1$ when the $n$th odd prime is $3$ modulo $4$, and $0$ otherwise.",
              fontsize=13, color="#3f464a")
     magnitude = np.abs(values)

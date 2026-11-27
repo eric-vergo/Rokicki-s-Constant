@@ -1,0 +1,539 @@
+<!doctype html>
+<!-- Template for scripts/interactive_digit_surface.py, which replaces the DATA placeholder.
+     Released under Apache 2.0 license as described in the file LICENSE.
+     Authors: Eric Vergo, Claude Opus 5.5 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The prime-residue generating function: ln|F(z)| over the unit disk</title>
+<style>
+  :root { --bg: #faf9f5; --ink: #24292c; --muted: #5b6266; --line: #d9d7cf; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { padding: 16px 24px 4px; }
+  h1 { font-size: clamp(19px, 2.6vw, 26px); font-weight: 560; margin: 0 0 4px; }
+  header p, footer p { margin: 0; color: var(--muted); max-width: 72em; }
+  main { position: relative; flex: 1; min-height: 380px; overflow: hidden; }
+  #view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none;
+    cursor: grab; outline: none; }
+  #view.dragging { cursor: grabbing; }
+  #view:focus-visible { box-shadow: inset 0 0 0 2px #6b7fc9; }
+  #labels { position: absolute; inset: 0; pointer-events: none; font-size: 12px; color: #474e52; }
+  #labels span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+  #labels .axis { font-size: 14px; color: var(--ink); }
+  #marker { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+    border: 2px solid #fff; box-shadow: 0 0 0 1px #24292c; pointer-events: none; display: none; }
+  .panel { position: absolute; background: rgba(250, 249, 245, .9); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 12px; font-size: 13px; }
+  #legend { left: 14px; bottom: 14px; width: 260px; }
+  #legend canvas { display: block; width: 100%; height: 14px; border-radius: 3px; }
+  #ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  #controls { right: 14px; top: 12px; display: flex; gap: 8px; padding: 7px; }
+  #readout { right: 14px; bottom: 14px; min-width: 16em; font-variant-numeric: tabular-nums; }
+  #readout dl { display: grid; grid-template-columns: auto auto; gap: 1px 12px; margin: 0; }
+  #readout dt { color: var(--muted); }
+  #readout dd { margin: 0; text-align: right; }
+  button { font: inherit; padding: 4px 12px; border-radius: 7px; border: 1px solid #b9bbb5;
+    background: #fff; color: var(--ink); cursor: pointer; }
+  button[aria-pressed="false"] { background: #eeede8; color: var(--muted); }
+  button:focus-visible { outline: 2px solid #6b7fc9; outline-offset: 1px; }
+  footer { padding: 6px 24px 12px; font-size: 12.5px; }
+  .hint { color: var(--muted); }
+  #fallback { position: absolute; inset: 0; display: none; place-items: center; padding: 24px; }
+  @media (max-width: 680px) {
+    header { padding: 12px 14px 2px; }
+    footer { padding: 4px 14px 10px; }
+    #legend { width: 170px; }
+    #readout { top: 58px; bottom: auto; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>The prime-residue generating function as a surface</h1>
+  <p id="description">
+    Height is ln|F(<i>z</i>)| and colour is arg F(<i>z</i>) for
+    F(<i>z</i>) = &Sigma;<sub><i>n</i>&ge;1</sub> <i>d<sub>n</sub></i> <i>z<sup>n</sup></i>,
+    where <i>d<sub>n</sub></i> = 1 when the <i>n</i>th odd prime is 3 modulo 4 and 0 otherwise,
+    over the open unit disk |<i>z</i>| &lt; 1. Every vertex is a sample of F; the centre
+    <i>z</i> = 0, where F vanishes and ln|F| tends to &minus;&infin;, is left open, as is any sample where F is zero.
+  </p>
+</header>
+<main>
+  <canvas id="view" tabindex="0" role="img"
+    aria-label="Rotatable 3D surface of ln|F(z)| over the unit disk, coloured by the phase of F(z)"
+    aria-describedby="description keys"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="marker" aria-hidden="true"></div>
+  <div id="controls" class="panel">
+    <button id="reset" type="button">Reset view</button>
+    <button id="shade" type="button" aria-pressed="true">Shading</button>
+  </div>
+  <div id="legend" class="panel">
+    <div>Phase arg F(<i>z</i>) <span class="hint">&middot; cyclic, the ends meet</span></div>
+    <canvas id="bar" width="256" height="1" aria-hidden="true"></canvas>
+    <div id="ticks" aria-hidden="true"><span>&minus;&pi;</span><span>&minus;&pi;/2</span>
+      <span>0</span><span>&pi;/2</span><span>&pi;</span></div>
+  </div>
+  <div id="readout" class="panel" aria-live="polite">
+    <span class="hint">Hover, tap or click the surface to read a sample.</span>
+  </div>
+  <div id="fallback" role="alert">This view needs WebGL 2, which this browser has not provided.</div>
+</main>
+<footer>
+  <p id="keys">Drag to rotate, scroll or pinch to zoom. With the view focused: arrow keys rotate,
+    + and &minus; zoom, R resets. The vertical axis is scaled for display; its labels are true
+    values of ln|F|.</p>
+  <p id="meta"></p>
+<details><summary>Palette licence</summary><pre style="white-space:pre-wrap">The twilight palette by Bastian Bechtold is sampled at 256 positions and rounded to 8-bit RGB.
+Copyright (c) 2012- Matplotlib Development Team; All Rights Reserved
+
+License agreement for matplotlib versions 1.3.0 and later
+=========================================================
+
+1. This LICENSE AGREEMENT is between the Matplotlib Development Team
+("MDT"), and the Individual or Organization ("Licensee") accessing and
+otherwise using matplotlib software in source or binary form and its
+associated documentation.
+
+2. Subject to the terms and conditions of this License Agreement, MDT
+hereby grants Licensee a nonexclusive, royalty-free, world-wide license
+to reproduce, analyze, test, perform and/or display publicly, prepare
+derivative works, distribute, and otherwise use matplotlib
+alone or in any derivative version, provided, however, that MDT's
+License Agreement and MDT's notice of copyright, i.e., "Copyright (c)
+2012- Matplotlib Development Team; All Rights Reserved" are retained in
+matplotlib  alone or in any derivative version prepared by
+Licensee.
+
+3. In the event Licensee prepares a derivative work that is based on or
+incorporates matplotlib or any part thereof, and wants to
+make the derivative work available to others as provided herein, then
+Licensee hereby agrees to include in any such work a brief summary of
+the changes made to matplotlib .
+
+4. MDT is making matplotlib available to Licensee on an "AS
+IS" basis.  MDT MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, MDT MAKES NO AND
+DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
+FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF MATPLOTLIB
+WILL NOT INFRINGE ANY THIRD PARTY RIGHTS.
+
+5. MDT SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF MATPLOTLIB
+ FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR
+LOSS AS A RESULT OF MODIFYING, DISTRIBUTING, OR OTHERWISE USING
+MATPLOTLIB , OR ANY DERIVATIVE THEREOF, EVEN IF ADVISED OF
+THE POSSIBILITY THEREOF.
+
+6. This License Agreement will automatically terminate upon a material
+breach of its terms and conditions.
+
+7. Nothing in this License Agreement shall be deemed to create any
+relationship of agency, partnership, or joint venture between MDT and
+Licensee.  This License Agreement does not grant permission to use MDT
+trademarks or trade name in a trademark sense to endorse or promote
+products or services of Licensee, or any third party.
+
+8. By copying, installing or otherwise using matplotlib ,
+Licensee agrees to be bound by the terms and conditions of this License
+Agreement.</pre></details>
+</footer>
+<script>
+"use strict";
+const DATA = /*DATA*/null;
+const TAU = 2 * Math.PI;
+const MISSING = 0xffff;
+const RINGS = DATA.radii.length, COLS = DATA.columns, COUNT = RINGS * COLS;
+const bytes = Uint8Array.from(atob(DATA.data), (c) => c.charCodeAt(0));
+const words = new Uint16Array(bytes.buffer);
+const hq = words.subarray(0, COUNT), pq = words.subarray(COUNT, 2 * COUNT);
+const height = (i) => DATA.low + hq[i] * ((DATA.high - DATA.low) / (MISSING - 1));
+const phase = (i) => pq[i] * (TAU / 65536) - Math.PI;
+const theta = (k) => TAU * ((k * DATA.step) / DATA.angles);
+// Display height: ln|F| scaled into a box of height SPAN centred at the origin.
+const SPAN = 1.6, MID = (DATA.low + DATA.high) / 2, SCALE = SPAN / (DATA.high - DATA.low);
+const lift = (h) => (h - MID) * SCALE;
+
+function vertex(j, k) {
+  const i = j * COLS + k, r = DATA.radii[j], t = theta(k);
+  const sample = { ring: DATA.rows[j], angle: k * DATA.step, re: r * Math.cos(t), im: r * Math.sin(t) };
+  return hq[i] === MISSING ? { ...sample, missing: true }
+    : { ...sample, missing: false, lnAbs: height(i), arg: phase(i) };
+}
+
+// Positions and unit phase vectors; the fragment shader takes atan2 of the interpolated
+// vector, so colours blend around the circle and show no seam where arg F wraps past ±π.
+const pos = new Float32Array(COUNT * 3), dir = new Float32Array(COUNT * 2);
+for (let j = 0; j < RINGS; j++) {
+  for (let k = 0; k < COLS; k++) {
+    const i = j * COLS + k, r = DATA.radii[j], t = theta(k);
+    pos[3 * i] = r * Math.cos(t);
+    pos[3 * i + 1] = r * Math.sin(t);
+    pos[3 * i + 2] = hq[i] === MISSING ? 0 : lift(height(i));
+    dir[2 * i] = Math.cos(phase(i));
+    dir[2 * i + 1] = Math.sin(phase(i));
+  }
+}
+const tris = [];
+for (let j = 0; j + 1 < RINGS; j++) {
+  for (let k = 0; k < COLS; k++) {
+    const a = j * COLS + k, b = j * COLS + (k + 1) % COLS, c = a + COLS, d = b + COLS;
+    for (const [u, v, w] of [[a, c, d], [a, d, b]]) {
+      if (hq[u] !== MISSING && hq[v] !== MISSING && hq[w] !== MISSING) tris.push(u, v, w);
+    }
+  }
+}
+const index = new Uint32Array(tris);
+
+const canvas = document.getElementById("view");
+const gl = canvas.getContext("webgl2", { antialias: true });
+const labels = document.getElementById("labels");
+const marker = document.getElementById("marker");
+const readout = document.getElementById("readout");
+
+function compile(vs, fs) {
+  const program = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, "#version 300 es\nprecision highp float;\n" + src);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  return program;
+}
+
+function buffer(target, data, usage = gl.STATIC_DRAW) {
+  const b = gl.createBuffer();
+  gl.bindBuffer(target, b);
+  gl.bufferData(target, data, usage);
+  return b;
+}
+
+let surface, guides, surfaceVao, guideVao, guideBuffer, guideCount = 0;
+if (gl) {
+  surface = compile(`
+    in vec3 aPos; in vec2 aDir; uniform mat4 uMVP; out vec2 vDir; out vec3 vPos;
+    void main() { vDir = aDir; vPos = aPos; gl_Position = uMVP * vec4(aPos, 1.0); }`, `
+    in vec2 vDir; in vec3 vPos; uniform sampler2D uMap; uniform float uShade; out vec4 colour;
+    void main() {
+      float t = atan(vDir.y, vDir.x) / 6.283185307179586 + 0.5;
+      vec3 c = texture(uMap, vec2(t, 0.5)).rgb;
+      vec3 n = normalize(cross(dFdx(vPos), dFdy(vPos)));
+      float light = abs(dot(n, normalize(vec3(-0.35, -0.45, 0.82))));
+      colour = vec4(c * mix(1.0, 0.6 + 0.4 * light, uShade), 1.0);
+    }`);
+  guides = compile(`
+    in vec3 aPos; uniform mat4 uMVP;
+    void main() { gl_Position = uMVP * vec4(aPos, 1.0); }`, `
+    out vec4 colour; void main() { colour = vec4(0.48, 0.51, 0.52, 1.0); }`);
+
+  surfaceVao = gl.createVertexArray();
+  gl.bindVertexArray(surfaceVao);
+  buffer(gl.ARRAY_BUFFER, pos);
+  gl.enableVertexAttribArray(gl.getAttribLocation(surface, "aPos"));
+  gl.vertexAttribPointer(gl.getAttribLocation(surface, "aPos"), 3, gl.FLOAT, false, 0, 0);
+  buffer(gl.ARRAY_BUFFER, dir);
+  gl.enableVertexAttribArray(gl.getAttribLocation(surface, "aDir"));
+  gl.vertexAttribPointer(gl.getAttribLocation(surface, "aDir"), 2, gl.FLOAT, false, 0, 0);
+  buffer(gl.ELEMENT_ARRAY_BUFFER, index);
+
+  guideVao = gl.createVertexArray();
+  gl.bindVertexArray(guideVao);
+  guideBuffer = buffer(gl.ARRAY_BUFFER, new Float32Array(0), gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(gl.getAttribLocation(guides, "aPos"));
+  gl.vertexAttribPointer(gl.getAttribLocation(guides, "aPos"), 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+
+  const rgba = new Uint8Array(4 * 256);
+  for (let i = 0; i < 256; i++) {
+    for (let c = 0; c < 3; c++) rgba[4 * i + c] = parseInt(DATA.colours.substr(6 * i + 2 * c, 2), 16);
+    rgba[4 * i + 3] = 255;
+  }
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clearColor(0.98, 0.976, 0.961, 1);
+} else {
+  document.getElementById("fallback").style.display = "grid";
+}
+
+// The legend bar is painted from the same 256 colours as the surface.
+{
+  const bar = document.getElementById("bar").getContext("2d");
+  for (let i = 0; i < 256; i++) {
+    bar.fillStyle = "#" + DATA.colours.substr(6 * i, 6);
+    bar.fillRect(i, 0, 1, 1);
+  }
+}
+
+// Column-major 4x4 matrices.
+function perspective(fov, aspect, near, far) {
+  const f = 1 / Math.tan(fov / 2), d = 1 / (near - far);
+  return [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * d, -1, 0, 0, 2 * far * near * d, 0];
+}
+function lookAt(eye) {
+  const n = Math.hypot(...eye), z = eye.map((e) => e / n);
+  let x = [-z[1], z[0], 0];
+  const xn = Math.hypot(...x) || 1;
+  x = x.map((e) => e / xn);
+  const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+  const dot = (a) => a[0] * eye[0] + a[1] * eye[1] + a[2] * eye[2];
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x), -dot(y), -dot(z), 1];
+}
+function multiply(a, b) {
+  const out = new Array(16).fill(0);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) {
+    out[4 * c + r] += a[4 * k + r] * b[4 * c + k];
+  }
+  return out;
+}
+
+const HOME = { yaw: -2.2, pitch: 0.5, distance: 5.2 };
+const view = { ...HOME };
+let mvp = null, width = 1, viewHeight = 1, picked = null, shading = 1, frame = 0;
+
+function eye() {
+  const c = Math.cos(view.pitch);
+  return [view.distance * c * Math.cos(view.yaw), view.distance * c * Math.sin(view.yaw),
+          view.distance * Math.sin(view.pitch)];
+}
+function project(p) {
+  const m = mvp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+  if (w <= 0) return null;
+  return [(1 + (m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w) * width / 2,
+          (1 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w) * viewHeight / 2,
+          (m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]) / w];
+}
+
+const FLOOR = -SPAN / 2, TOP = SPAN / 2, TICKS = [-1, -0.5, 0, 0.5, 1];
+function heightTicks() {
+  const out = [];
+  for (let v = Math.ceil(DATA.low / 2) * 2; v <= DATA.high; v += 2) out.push(v);
+  return out;
+}
+
+// The ln|F| axis stands at the floor corner drawn furthest left.
+function axisCorner() {
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const left = (c) => (project([...c, FLOOR]) || [Infinity])[0];
+  return corners.reduce((best, c) => (left(c) < left(best) ? c : best));
+}
+
+// Floor frame, grid, unit circle and the ln|F| axis with its ticks.
+function drawGuides(corner) {
+  const lines = [];
+  const seg = (a, b) => lines.push(...a, ...b);
+  for (const t of TICKS) {
+    seg([t, -1, FLOOR], [t, 1, FLOOR]);
+    seg([-1, t, FLOOR], [1, t, FLOOR]);
+  }
+  for (let i = 0; i < 128; i++) {
+    const a = TAU * i / 128, b = TAU * (i + 1) / 128;
+    seg([Math.cos(a), Math.sin(a), FLOOR], [Math.cos(b), Math.sin(b), FLOOR]);
+  }
+  seg([...corner, FLOOR], [...corner, TOP]);
+  for (const v of heightTicks()) {
+    seg([...corner, lift(v)], [corner[0] * 1.04, corner[1] * 1.04, lift(v)]);
+  }
+  guideCount = lines.length / 3;
+  gl.bindBuffer(gl.ARRAY_BUFFER, guideBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lines), gl.DYNAMIC_DRAW);
+}
+
+function drawLabels(corner) {
+  const e = eye(), sy = e[1] >= 0 ? 1 : -1, sx = e[0] >= 0 ? 1 : -1;
+  const items = [];
+  for (const t of TICKS) {
+    items.push([String(t).replace("-", "−"), [t, sy * 1.13, FLOOR], ""]);
+    items.push([String(t).replace("-", "−"), [sx * 1.13, t, FLOOR], ""]);
+  }
+  items.push(["Re z", [0, sy * 1.32, FLOOR], "axis"], ["Im z", [sx * 1.32, 0, FLOOR], "axis"]);
+  for (const v of heightTicks()) {
+    items.push([String(v).replace("-", "−"), [corner[0] * 1.13, corner[1] * 1.13, lift(v)], ""]);
+  }
+  items.push(["ln|F|", [corner[0] * 1.13, corner[1] * 1.13, TOP + 0.16], "axis"]);
+  labels.replaceChildren(...items.flatMap(([text, p, cls]) => {
+    const s = project(p);
+    if (!s) return [];
+    const span = document.createElement("span");
+    span.textContent = text;
+    span.className = cls;
+    if (cls) span.innerHTML = text.replace(/z$/, "<i>z</i>");
+    span.style.left = s[0] + "px";
+    span.style.top = s[1] + "px";
+    return [span];
+  }));
+}
+
+function render() {
+  frame = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = canvas.clientWidth;
+  viewHeight = canvas.clientHeight;
+  if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(viewHeight * dpr)) {
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(viewHeight * dpr);
+  }
+  mvp = multiply(perspective(2 * Math.atan(Math.tan(0.3) * Math.max(1, viewHeight / width)), width / Math.max(viewHeight, 1), 0.05, 50), lookAt(eye()));
+  const corner = axisCorner();
+  drawLabels(corner);
+  placeMarker();
+  if (!gl) return;
+  drawGuides(corner);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(guides);
+  gl.uniformMatrix4fv(gl.getUniformLocation(guides, "uMVP"), false, mvp);
+  gl.bindVertexArray(guideVao);
+  gl.drawArrays(gl.LINES, 0, guideCount);
+  gl.useProgram(surface);
+  gl.uniformMatrix4fv(gl.getUniformLocation(surface, "uMVP"), false, mvp);
+  gl.uniform1f(gl.getUniformLocation(surface, "uShade"), shading);
+  gl.bindVertexArray(surfaceVao);
+  gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_INT, 0);
+  gl.bindVertexArray(null);
+}
+function requestRender() { if (!frame) frame = requestAnimationFrame(render); }
+
+// Picking: the front-most drawn vertex within a few pixels of the pointer.
+function pick(x, y) {
+  const m = mvp, radius2 = 64;
+  let best = -1, depth = Infinity;
+  for (let i = 0; i < COUNT; i++) {
+    if (hq[i] === MISSING) continue;
+    const px = pos[3 * i], py = pos[3 * i + 1], pz = pos[3 * i + 2];
+    const w = m[3] * px + m[7] * py + m[11] * pz + m[15];
+    if (w <= 0) continue;
+    const sx = (1 + (m[0] * px + m[4] * py + m[8] * pz + m[12]) / w) * width / 2 - x;
+    const sy = (1 - (m[1] * px + m[5] * py + m[9] * pz + m[13]) / w) * viewHeight / 2 - y;
+    if (sx * sx + sy * sy > radius2) continue;
+    const z = (m[2] * px + m[6] * py + m[10] * pz + m[14]) / w;
+    if (z < depth) { depth = z; best = i; }
+  }
+  picked = best < 0 ? null : best;
+  showReadout();
+  placeMarker();
+}
+
+const fmt = (v, d = 4) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+function showReadout() {
+  if (picked === null) {
+    readout.innerHTML = '<span class="hint">Hover, tap or click the surface to read a sample.</span>';
+    return;
+  }
+  const s = vertex(Math.floor(picked / COLS), picked % COLS);
+  const rows = [["Re z", fmt(s.re)], ["Im z", fmt(s.im)], ["|z|", fmt(Math.hypot(s.re, s.im), 6)],
+    ["ln|F|", fmt(s.lnAbs)], ["|F|", Math.exp(s.lnAbs).toPrecision(5)], ["arg F", fmt(s.arg) + " rad"]];
+  readout.innerHTML = "<dl>" + rows.map(([k, v]) =>
+    `<dt>${k.replace(/z/, "<i>z</i>")}</dt><dd>${v}</dd>`).join("") + "</dl>";
+}
+function placeMarker() {
+  const s = picked === null || !mvp ? null : project([pos[3 * picked], pos[3 * picked + 1], pos[3 * picked + 2]]);
+  marker.style.display = s ? "block" : "none";
+  if (!s) return;
+  marker.style.left = s[0] + "px";
+  marker.style.top = s[1] + "px";
+  const c = vertex(Math.floor(picked / COLS), picked % COLS);
+  const t = Math.round(((c.arg + Math.PI) / TAU) * 256 - 0.5);
+  marker.style.background = "#" + DATA.colours.substr(6 * ((t % 256 + 256) % 256), 6);
+}
+
+function rotate(dyaw, dpitch) {
+  view.yaw += dyaw;
+  view.pitch = Math.max(-1.45, Math.min(1.5, view.pitch + dpitch));
+  requestRender();
+}
+function zoom(factor) {
+  view.distance = Math.max(1.4, Math.min(14, view.distance * factor));
+  requestRender();
+}
+function reset() { Object.assign(view, HOME); picked = null; showReadout(); requestRender(); }
+
+const pointers = new Map();
+let pinch = 0, travel = 0, hoverFrame = 0;
+const local = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+canvas.addEventListener("pointerdown", (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, local(e));
+  canvas.classList.add("dragging");
+  travel = 0;
+  if (pointers.size === 2) pinch = spread();
+});
+canvas.addEventListener("pointermove", (e) => {
+  const p = local(e);
+  if (!pointers.has(e.pointerId)) {
+    if (e.pointerType === "mouse" && !hoverFrame) {
+      hoverFrame = requestAnimationFrame(() => { hoverFrame = 0; if (mvp) pick(...p); });
+    }
+    return;
+  }
+  const q = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, p);
+  travel += Math.hypot(p[0] - q[0], p[1] - q[1]);
+  if (pointers.size === 1) {
+    rotate(-(p[0] - q[0]) * 0.008, (p[1] - q[1]) * 0.008);
+  } else if (pointers.size === 2) {
+    const now = spread();
+    if (pinch > 0 && now > 0) zoom(pinch / now);
+    pinch = now;
+  }
+});
+function release(e) {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.delete(e.pointerId);
+  if (pointers.size === 0) {
+    canvas.classList.remove("dragging");
+    if (travel < 5 && e.type === "pointerup") pick(...local(e));
+  }
+  pinch = pointers.size === 2 ? spread() : 0;
+}
+canvas.addEventListener("pointerup", release);
+canvas.addEventListener("pointercancel", release);
+canvas.addEventListener("pointerleave", (e) => {
+  if (e.pointerType === "mouse" && !pointers.size && picked !== null) { picked = null; showReadout(); placeMarker(); }
+});
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  zoom(Math.exp(e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015)));
+}, { passive: false });
+canvas.addEventListener("keydown", (e) => {
+  const step = 0.08;
+  const actions = {
+    ArrowLeft: () => rotate(step, 0), ArrowRight: () => rotate(-step, 0),
+    ArrowUp: () => rotate(0, step), ArrowDown: () => rotate(0, -step),
+    "+": () => zoom(0.9), "=": () => zoom(0.9), "-": () => zoom(1 / 0.9), r: reset, R: reset,
+  };
+  if (actions[e.key]) { e.preventDefault(); actions[e.key](); }
+});
+document.getElementById("reset").addEventListener("click", reset);
+document.getElementById("shade").addEventListener("click", (e) => {
+  shading = shading ? 0 : 1;
+  e.currentTarget.setAttribute("aria-pressed", String(Boolean(shading)));
+  requestRender();
+});
+new ResizeObserver(requestRender).observe(canvas);
+
+document.getElementById("meta").textContent =
+  `Mesh of ${RINGS} rings × ${COLS} angles taken directly from ${DATA.sampledRings} × ` +
+  `${DATA.angles} samples at angles 2πk/${DATA.angles}, radii ${DATA.radii[0].toPrecision(4)} to ` +
+  `${DATA.radii[RINGS - 1].toPrecision(6)}; ${DATA.missing} sampled zeros left open. ` +
+  `Palette: Bastian Bechtold’s twilight, sampled from Matplotlib. Authors: Eric Vergo, Claude Opus 5.5, OpenAI Codex.`;
+
+// Read-only access for checks: a mesh vertex by ring and angle index, and the drawn sizes.
+window.digitSurface = { vertex, rings: RINGS, columns: COLS, triangles: index.length / 3,
+  view, webgl: Boolean(gl) };
+requestRender();
+</script>
+</body>
+</html>
