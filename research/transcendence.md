@@ -286,3 +286,25 @@ concrete: the only structure present is a slowly vanishing Markov-type correlati
 * G. Szegő (1922), the natural-boundary theorem for power series with finitely many distinct
   coefficients. Cited from the classical literature; bibliographic details not compared with
   the source.
+
+### How many mixed words can be proved to occur?
+
+Write C(w,X) for the number of starting odd primes at most X whose consecutive modulo-four digits spell w. Fix L ≥ 1 and a bit a. For each ε > 0 and all sufficiently large X, the following lower bounds follow on paper:
+
+    C(aᴸ(1−a), X) ≫ X^(14/15−ε),        C((1−a)aᴸ, X) ≫ X^(14/15−ε).
+
+The constants may depend on L and ε. This includes both directed changes of residue, 01 and 10, when L = 1. The result allows the proportion among prime starts to tend to zero. The conjectured count of either word is asymptotic to π(X)/2^(L+1). [Lemke Oliver and Soundararajan, Main Conjecture](https://arxiv.org/pdf/1603.03720)
+
+**Almost every short interval meets both classes.** Choose a small δ > 0 and take H = ⌈16 X^(1/15+δ)⌉. Theorem 1.3 of Koukoulopoulos applies with Q = 4, h = H and parameter δ, since Q² ≤ H/X^(1/15+δ) and H ≤ X for large X. Its exceptional set of pairs (q,n), q ≤ 4 and n ≤ X, has size O(X/(log X)³) on taking A = 3. This also bounds the exceptions for the particular modulus 4. For every other integer n in [1,X], the theorem gives positive prime weight in each of classes 1 and 3 modulo 4 in (n,n+H]. This bound on *integer* starts is o(π(X)), so it can be used even when the starts of interest are primes. [Koukoulopoulos, *Primes in short arithmetic progressions*, Theorem 1.3](https://arxiv.org/pdf/1405.6592)
+
+**Counting at the ends of runs.** For L ≥ 2 apply Maynard's Theorem 3.3 with m = L−1, q = 4, prescribed class, fixed parameter 1/2 and cutoff X/2. It gives at least a positive constant times π(X) occurrences of aᴸ whose last prime is at most X/2 + log X. Here the implied constant depends on L. For L = 1 the prime number theorem in arithmetic progressions gives the same count. Last primes v of different occurrences are distinct, including overlapping occurrences. Discard the exceptional starts v from the preceding paragraph. The first opposite-class prime after v lies at some p in (v,v+H]. The final L primes before p all have bit a. Any p can receive at most H different integer anchors v. This yields ≫ π(X)/H occurrences of aᴸ(1−a) by X. [Maynard, *Dense clusters of primes in subsets*, Theorem 3.3](https://arxiv.org/pdf/1405.2593)
+
+For the other direction take the first prime u of an occurrence of aᴸ. Discard u ≤ H and those u for which u−H is exceptional. The last opposite-class prime in (u−H,u) is followed by at least L primes of class a. Once again at most H distinct u yield the same prime. Since H = o(π(X)) and π(X) is asymptotic to X/log X, choosing δ smaller than ε gives the stated power for each direction. The two short-interval inputs and their combination remain outside the current Lean proof. The existing kernel theorem establishes infinite recurrence of these boundary words given arbitrarily late constant runs. [Checked recurrence theorem](../RokickiConstant/General/PrimeWords.lean)
+
+For L = 1 a direct double count avoids the loss of a logarithm. Take the good integer starts in [X/3, 2X/3]. Each interval (n,n+H] contains two classes, and therefore contains both endpoints of an adjacent change. At most H such starts can witness a given change. There are consequently ≫ X/H changes by X. Their two directions alternate, so their counts through X differ by at most one.
+
+The short-interval theorem also bounds exceptionally good dyadic approximations to the original ρ. Fix ε > 0 and A > 0. For all sufficiently large N, all but O(N/(log N)ᴬ) indices n in [N,2N) satisfy, simultaneously for all integers k,
+
+    |ρ − k/2ⁿ| > 2^(−n − n^(1/15+ε)).
+
+Indeed, the first unused prime for Eₙ is the (n+1)st odd prime. For the indicated indices these distinct primes are at most X = O(N log N) by the prime number theorem. Apply Theorem 1.3 with H = ⌈16 X^(1/15+δ)⌉, where 0 < δ < min(ε,1/3), and with logarithmic saving A+2. There are O(N/(log N)ᴬ) exceptional first primes. At each good prime the next H integer positions include both classes. A differing digit occurs at index distance at most H. The dyadic distance is therefore at least 2^(−n−H−1), and H+1 < n^(1/15+ε) for large N. Lean checks the finite implication at every good prime and the interval-counting inequality for adjacent transitions. The almost-all estimate uses the cited analytic input on paper. [Finite Lean transfers](../RokickiConstant/General/PrimeTransitions.lean) · [Koukoulopoulos, Theorem 1.3](https://arxiv.org/pdf/1405.6592)

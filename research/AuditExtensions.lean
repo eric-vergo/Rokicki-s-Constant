@@ -154,3 +154,7 @@ elab "#audit_research " id:ident : command => do
 #audit_research RokickiConstant.not_isBigO_starDiscrepancy_rokickiConstant
 #audit_research RokickiConstant.not_isBigO_mean_sub_half_rokickiConstant
 #audit_research RokickiConstant.starDiscrepancy_rokickiConstant_three
+
+#audit_research RokickiConstant.mixedWindow_of_primes
+#audit_research RokickiConstant.card_le_mul_transitionStarts
+#audit_research RokickiConstant.le_abs_rokickiConstant_sub_dyadic_of_mixedWindow

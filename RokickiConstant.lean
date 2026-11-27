@@ -34,6 +34,7 @@ import RokickiConstant.General.Normal
 import RokickiConstant.General.OddPeriodApproximation
 import RokickiConstant.General.Oscillation
 import RokickiConstant.General.PrimeRuns
+import RokickiConstant.General.PrimeTransitions
 import RokickiConstant.General.PrimeWords
 import RokickiConstant.General.Quartic
 import RokickiConstant.General.ReductionModP

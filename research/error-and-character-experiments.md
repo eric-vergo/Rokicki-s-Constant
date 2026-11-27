@@ -250,3 +250,13 @@ python3 -B scripts/error_discrepancy.py --primes 3
 python3 -B scripts/error_discrepancy.py --cutoff 1000000 --bits 48
 python3 -B scripts/error_discrepancy.py --cutoff 1000000000 --bits 64 --histogram 8 --json
 ```
+
+## The first open word-frequency question
+
+Among the N = 50847533 starting odd primes below one billion, the two-digit counts in binary order are 11413177, 14010314, 14010314 and 11413728. In particular the observed frequency of 11 is approximately 0.224469651. All successors are included, even when they cross the cutoff. The eight-bit histogram above gives each pair count by summing its 64 extensions.
+
+One unknown frequency determines all four possible limits. Write U for the number of ones among digits d₁ through dₙ, B for the number of 11 pairs starting there, and e = d₁ − dₙ₊₁. In the order 00, 01, 10, 11 the counts are
+
+    N − 2U + B + e,    U − B − e,    U − B,    B.
+
+The number of 10 pairs minus the number of 01 pairs telescopes to e. The two pairs beginning with one sum to U. Since U/N tends to 1/2, proving B/N → 1/4 would give frequency 1/4 for all four pairs. Equivalently, it suffices to prove that half of the adjacent prime gaps are 2 modulo 4. This would settle the length-two case of normality. The limiting frequency remains open. [Prime digit density](../RokickiConstantPNT/DigitDensity.lean) · [Published bounds and the mixed-word count](transcendence.md#how-many-mixed-words-can-be-proved-to-occur)
