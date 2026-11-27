@@ -52,7 +52,7 @@ To see this, absorb a power of two from the proposed rational denominator into u
 
 When T is odd every possible period has a proportion of ones differing from one half by at least 1/(2T), contradicting density on the magnified intervals. For even T use Maynard's Theorem 3.4 with a fixed admissible tuple and the CRT construction in the approximation note. For each fixed T it puts a run of T zero digits in every sufficiently large prime interval of length x^(7/12+ε), for a fixed 0 < ε < 5/12 (with a constant-factor enlargement). The prime number theorem places such an interval inside the primes indexed by [jkᵉ,(j+1)kᵉ) for all large e. A T-periodic word containing T consecutive zeros is identically zero, whereas the density on these same index intervals tends to one half. [Maynard, Theorem 3.4](https://arxiv.org/pdf/1405.2593) · [Fixed tuple, consecutive primes and interval length](transcendence.md)
 
-For k = T = 2 the grid is {0,1/3,2/3} modulo one and J = 5. For example the odd coefficient 85 passes the older modular test using the cycle 7,28,27,23 modulo 85. The periodic-word argument excludes a relation 2ᵘρ ± 85·2ᵛF(1/4) = a/q whenever the odd part of q divides three. Formalizing the local prime-run input and this periodic-word deduction remains open in the project.
+For k = T = 2 the grid is {0,1/3,2/3} modulo one and J = 5. For example the odd coefficient 85 passes the older modular test using the cycle 7,28,27,23 modulo 85. The periodic-word argument excludes a relation 2ᵘρ ± 85·2ᵛF(1/4) = a/q whenever the odd part of q divides three. Formalizing the local prime-run input and this periodic-word deduction remains open in the project. [Exact signed offset targets](PeriodicRunGrowthTargets.lean)
 
 ## A complexity test for rational independence
 
