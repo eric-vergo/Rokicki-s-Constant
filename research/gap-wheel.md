@@ -32,7 +32,7 @@ For a hand check, a prime in class 199 cannot have its next three primes earlier
 
 ## How much does sieving leave unexplained?
 
-For a fixed modulus W, visit every integer coprime to W in increasing order, starting at a coprime p. Let f(p) be the discounted average of this walk's successive gaps. It depends only on p modulo W. A full period has h = φ(W) gaps d₀,…,dₕ₋₁, starting at p, and
+For a fixed positive modulus W, visit every integer coprime to W in increasing order, starting at a coprime p. Let f(p) be the discounted average of this walk's successive gaps. It depends only on p modulo W. A full period has h = φ(W) gaps d₀,…,dₕ₋₁, starting at p, and
 
 $$
 f(p)=\frac{\sum_{i=0}^{h-1}2^{h-1-i}d_i}{2^h-1}.
@@ -44,14 +44,16 @@ $$
 q-p+f(q)-2f(p)=\sum_{p<x<q,\ (x,W)=1}f(x).
 $$
 
-In particular the surplus on the left counts only skipped composites, with their weights. Across successive prime gaps this identity telescopes after multiplication by 1/2, 1/4, … . The terminal f term tends to zero because f is periodic. The discounted gap sum converges. Consequently, on paper,
+In particular the surplus on the left counts only skipped composites, with their weights. Across successive prime gaps this identity telescopes after multiplication by 1/2, 1/4, … . Every step of the coprime walk from a surviving integer has length between 1 and W, since adding W gives another surviving integer. Thus 0 < f ≤ W. The geometrically weighted series of walk values converges, so subtracting its shifted sum cancels all terms except the first. The resulting identity includes convergence of the series on the right:
 
 $$
 G_n-f(p_n)=\sum_{j\ge0}2^{-j-1}
   \sum_{p_{n+j}<x<p_{n+j+1},\ (x,W)=1}f(x)>0.
 $$
 
-Strictness follows because a square of an integer of the form 1+tW eventually lies beyond pₙ, between two primes. The general identity and strictness are staged Lean targets. For W = 6 the periodic lower bounds are 8/3 in class 5 and 10/3 in class 1. A further test is whether small observed excesses over six cluster by the first skipped composites after a start has passed the residue filter. The identity alone gives no existence theorem for such starts. [General targets](GapWheelTargets.lean)
+Strictness follows at every starting prime beyond the prime divisors of W. For every index n choose an integer a = 1+tW large enough that a² > pₙ and a > 1. The composite a² is coprime to W and lies strictly between consecutive primes. The sum for this gap includes f(a²) > 0. This also proves that positive terms occur at arbitrarily late indices. Lean verifies the finite interval identity, the convergent infinite identity and strictness. [Lean proofs](GapWheelIdentity.lean)
+
+For a hand check with W = 6, the alternating coprime gaps give f(5 mod 6) = 8/3 and f(1 mod 6) = 10/3. The prime gap from 23 to 29 skips exactly one surviving integer, 25. Both endpoint values are 8/3, so the surplus is 6 + 8/3 − 2(8/3) = 10/3 = f(25). The complete modulus-six evaluation remains a separate Lean target. Proving that the actual prime tails approach six from above at arbitrarily small distance remains open. [Modulus-six target](GapWheelTargets.lean)
 
 ## Local verification
 
@@ -65,7 +67,9 @@ lake env lean -o "$out/research/PrimeSeriesCertificate.olean" research/PrimeSeri
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
 lean -o "$out/research/GapTailWitness.olean" research/GapTailWitness.lean
 lean -o "$out/research/GapWheelTargets.olean" research/GapWheelTargets.lean
+lean -o "$out/research/GapWheelIdentity.olean" research/GapWheelIdentity.lean
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapTailWitness
 "$(lean --print-prefix)/bin/leanchecker" -v research.GapWheelTargets
+"$(lean --print-prefix)/bin/leanchecker" -v research.GapWheelIdentity
 python3 -I -B research/check-gap-tails.py --full
 ```
