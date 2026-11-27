@@ -21,4 +21,10 @@ def HasNormalizedMahlerEquation (K : Type*) [CommRing K] (b : ℕ) (hb : b ≠ 0
   ∃ (d : ℕ) (P : Fin d → K[X]), F = ∑ i,
     ((P i : K[X]) : PowerSeries K) * expand (b ^ (i.val + 1)) (pow_ne_zero _ hb) F
 
+/-- A normalized polynomial Mahler recurrence allowing a polynomial forcing term. -/
+def HasAffineMahlerEquation (K : Type*) [CommRing K] (b : ℕ) (hb : b ≠ 0)
+    (F : PowerSeries K) : Prop :=
+  ∃ (d : ℕ) (Q : K[X]) (P : Fin d → K[X]), F = (Q : PowerSeries K) + ∑ i,
+    ((P i : K[X]) : PowerSeries K) * expand (b ^ (i.val + 1)) (pow_ne_zero _ hb) F
+
 end RokickiConstant
