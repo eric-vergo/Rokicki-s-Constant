@@ -89,6 +89,9 @@ RokickiConstant/General/BitCoordinates.lean
 RokickiConstant/General/CoordinateIndependence.lean
 RokickiConstant/General/Diophantine.lean
 RokickiConstant/General/ErdosPrimeSeries.lean
+RokickiConstant/General/CoordinateSize.lean
+research/PrimeCountThresholdTargets.lean
+research/PrimeCountThresholds.lean
 RokickiConstant/General/ErdosSectionIndependence.lean
 RokickiConstant/General/ErdosResidueCountermodel.lean
 RokickiConstant/General/ErdosMultiscaleCountermodel.lean

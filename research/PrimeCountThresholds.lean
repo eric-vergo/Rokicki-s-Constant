@@ -46,7 +46,7 @@ private theorem column (k m : ℕ) (hk : 1 ≤ k) :
   have tail : HasSum (fun n ↦ cell k (n + a) m) (thresholdMass k m) := by
     convert hasSum_geometric_two' (1 / (2 : ℝ) ^ (a + 1)) using 1
     · funext n
-      rw [cell, ite_eq_left ((he _).mpr (by omega))]
+      simp only [cell, (he (n + a)).mpr (by omega), if_true]
       rw [show n + a + 2 = (a + 1) + n + 1 by omega, pow_succ, pow_add]
       ring
     · simp only [thresholdMass]
@@ -54,7 +54,8 @@ private theorem column (k m : ℕ) (hk : 1 ≤ k) :
       have haa : a + 1 = x.primeCounting := by dsimp [a]; omega
       rw [haa]
   have hz : ∑ n ∈ range a, cell k n m = 0 := sum_eq_zero fun n hn ↦ by
-    rw [cell, ite_eq_right (fun h ↦ (not_le_of_gt (mem_range.mp hn)) ((he _).mp h))]
+    have hx : ¬ m < oddPrime n / 2 ^ k := fun h ↦ (not_le_of_gt (mem_range.mp hn)) ((he _).mp h)
+    simp [cell, hx]
   have h := (hasSum_nat_add_iff (f := fun n ↦ cell k n m) a).mp tail
   simpa [hz] using h
 
@@ -97,8 +98,9 @@ theorem positiveThresholdIdentity : PositiveThresholdIdentity := by
     intro n
     rw [show n + 2 = n + 1 + 1 by omega, pow_succ]
     have hh : ((oddPrime n % 2 ^ k : ℕ) : ℝ) ≤ oddPrime n := by exact_mod_cast Nat.mod_le _ _
-    convert div_le_div_of_nonneg_right hh (by positivity : 0 ≤ (2 : ℝ) ^ (n + 1)) using 1 <;>
-      simp only [pow_succ]; ring
+    apply le_trans (div_le_div_of_nonneg_right hh (by positivity)) (le_of_eq ?_)
+    simp only [pow_succ]
+    ring
   rw [full_mass, bitSection, hq, ← tsum_div_const, ← tsum_mul_left]
   have hd := summable_oddMass.tsum_sub (hmod.div_const 2)
   calc
