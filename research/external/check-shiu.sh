@@ -124,6 +124,8 @@ research/CrossBaseIrrationality.lean
 research/CrossBaseBiasTargets.lean
 research/CrossBaseBias.lean
 research/CrossBaseBiasLimit.lean
+research/CrossBaseErrorCurveTargets.lean
+research/CrossBaseErrorCurve.lean
 research/CrossBaseShiftedSlopes.lean
 research/CrossBaseDeepPredecessor.lean
 research/CrossBaseTransientCoding.lean
