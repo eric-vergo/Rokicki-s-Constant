@@ -510,3 +510,7 @@ Theorem `strict_class_three_limit` gives the conditional ratio 3(ρ−2F(1/4)) o
 The complex-character Mahler law and algebraic-weight Mahler law have independent replays on both pins, including the principal character geometric identity. The general sparse-repunit family also has independent dual-pin replay, with 127 dividing the binary coefficient at k = 2, L = 7, m = 5461. [Mahler theorem](external/MahlerAlgebraicWeights.lean) · [Repunit obstruction](external/CrossBaseRepunit.lean)
 
 The real error curve, the decoder for the prime digits from a single radix, and the asymptotically optimal precision ratio for a single fixed seed passed independent verification on both pins. [Statements and precision conventions](cross-base-bias.md)
+
+The octic-eligible population has absolute natural prime density 1/16. Its field has degree 16 because the class of 2 has order four in the eighth-power quotient of ℚ(ζ₈). The genuine prime count and canonical degree passed independent 4.33 replay, and the power class and abelian fourth-root exclusion passed both pins. [Octic density](external/OcticEligibility.lean) · [Field calculation](DyadicTwoKernel.lean)
+
+For every integer radix b ≥ 3 there is one fixed seed for which the ratio of the measurement gap to the optimal prediction error tends to 2(b−1)/(b−2). The seeded gap is eventually positive. Both pins have independent replay. [Statement and finite fixtures](cross-base-bias.md)
