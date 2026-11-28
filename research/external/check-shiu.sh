@@ -126,6 +126,11 @@ research/CrossBaseBias.lean
 research/CrossBaseBiasLimit.lean
 research/CrossBaseErrorCurveTargets.lean
 research/CrossBaseErrorCurve.lean
+RokickiConstant/General/OddPeriodApproximation.lean
+research/CrossBaseBiasDecodingTargets.lean
+research/CrossBaseBiasSeparation.lean
+research/CrossBaseBiasDecoding.lean
+research/CrossBaseBiasPrimeDecoding.lean
 research/CrossBaseShiftedSlopes.lean
 research/CrossBaseDeepPredecessor.lean
 research/CrossBaseTransientCoding.lean
