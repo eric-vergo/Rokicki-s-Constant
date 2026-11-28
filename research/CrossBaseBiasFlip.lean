@@ -22,7 +22,7 @@ private theorem read_sub_of_single {b m : ℕ} (hb : 2 ≤ b) {f g : ℕ → ℕ
     simp [he j hj]
 
 /-- Changing one bit changes the bias by its exact linear coefficient. At index zero
-the coefficient vanishes. At subsequent indices it is positive. -/
+the coefficient vanishes. At subsequent indices it is positive for radices at least three. -/
 theorem streamBias_sub_of_single {b m : ℕ} (hb : 2 ≤ b) {f g : ℕ → ℕ}
     (hf : ∀ j, f j ≤ 1) (hg : ∀ j, g j ≤ 1) (he : ∀ j, j ≠ m → f j = g j) :
     streamBias b f - streamBias b g = 2*((b:ℝ)-1)/(b-2:ℝ) * ((f m:ℝ)-g m) *

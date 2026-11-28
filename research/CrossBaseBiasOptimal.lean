@@ -76,7 +76,7 @@ theorem biasBitCostLimit_proof : biasBitCostLimit := by
   · have h := (div_lt_iff₀ hN₀).mpr (show (p:ℝ) < (1+ε)*N by nlinarith)
     linarith
 
-/-- With seed 10, the measured rational interval [12/25,49/100] already forces
+/-- With seed 10, the measured rational interval `[12/25,49/100]` already forces
 the next bit to be one. This is a finite certificate at N=3. -/
 theorem quartic_seed_ten_forces_third :
     distinctFailureBias 4 ∈ Set.Icc (12/25 : ℝ) (49/100) ∧
