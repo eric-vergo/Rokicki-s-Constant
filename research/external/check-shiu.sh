@@ -218,6 +218,13 @@ research/MahlerAlgebraicNormalization.lean
 research/MahlerResidueTransfer.lean
 research/MahlerResidueWeights.lean
 research/MahlerAlgebraicWeights.lean
+research/CrossBaseBiasExcessTargets.lean
+research/CrossBaseBiasLongRuns.lean
+research/CrossBaseBiasRunEndTargets.lean
+research/CrossBaseBiasRunEnds.lean
+research/CrossBaseBiasBinaryGap.lean
+research/CrossBaseBiasComparison.lean
+research/CrossBaseBiasRunEndCost.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -274,7 +281,7 @@ audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDig
   audit_adapter ReplacementSections 3 && audit_adapter ReplacementSectionFamily 6 &&
   audit_adapter ReplacementSectionThresholds 2 && audit_adapter PrescribedSections 1 &&
   audit_adapter CrossBaseRelations 5 && audit_adapter CrossBaseRunGrowth 2 &&
-  audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseRepunit 1 && audit_adapter CrossBaseIrrationality 12 && audit_adapter CrossBaseBias 1 &&
+  audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseRepunit 1 && audit_adapter CrossBaseIrrationality 12 && audit_adapter CrossBaseBias 1 && audit_adapter CrossBaseBiasExcess 2 && audit_adapter CrossBaseBiasRunEnd 1 &&
   audit_adapter CrossBaseCoprimeGrid 7 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
