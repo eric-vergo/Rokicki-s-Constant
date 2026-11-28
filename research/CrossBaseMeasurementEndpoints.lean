@@ -11,7 +11,7 @@ open Filter Real Finset Topology
 
 namespace RokickiConstant.CrossBase
 
-private theorem real_grid_min {u : ℝ} (hu : u ∈ Set.Ioo (0:ℝ) 1) (k : ℤ) :
+private theorem real_grid_min {u : ℝ} (hu : u ∈ Set.Ioo (0 : ℝ) 1) (k : ℤ) :
     min u (1-u) ≤ |u-k| ∧ (|u-k| ≤ 1/2 → min u (1-u) = |u-k|) := by
   rcases le_or_gt k 0 with hk | hk
   · have hk' : (k:ℝ) ≤ 0 := by exact_mod_cast hk
@@ -44,7 +44,10 @@ private theorem optimal_grid_error (N : ℕ) (a : ℤ) :
   have hq : (0:ℝ) < 2^N := by positivity
   let k : ℤ := a-P
   have he : (2:ℝ)^N * (rokickiConstant-a/2^N) = binaryTail rokickiDigit N - k := by
-    dsimp [k]; push_cast; rw [mul_sub, mul_comm ((2:ℝ)^N) ((a:ℝ)/2^N),div_mul_cancel₀ _ hq.ne',hp]; ring
+    dsimp [k]
+    push_cast
+    rw [mul_sub, mul_comm ((2 : ℝ) ^ N) ((a : ℝ) / 2 ^ N), div_mul_cancel₀ _ hq.ne', hp]
+    ring
   have hab := congrArg abs he
   rw [abs_mul,abs_of_pos hq] at hab
   have H := real_grid_min (binaryTail_rokickiDigit_mem_Ioo N) k

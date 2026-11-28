@@ -45,7 +45,8 @@ private theorem folded_uniform_of_normal {d : ℕ → ℕ} (hd : ∀ n, d n ≤ 
   rw [sub_mul,div_mul_cancel₀ _ hz,one_mul]
   apply sub_eq_iff_eq_add.mpr
   norm_cast
-  convert (show N = ((range N).filter fun n ↦ ¬ P n).card + ((range N).filter P).card by omega) using 1
+  have hcard : N = ((range N).filter fun n ↦ ¬ P n).card + ((range N).filter P).card := by omega
+  convert hcard using 1
   congr!
 
 private theorem folded_mem {d : ℕ → ℕ} (hd : ∀ n, d n ≤ 1) (n : ℕ) :
@@ -57,7 +58,7 @@ private theorem folded_mem {d : ℕ → ℕ} (hd : ∀ n, d n ≤ 1) (n : ℕ) :
   · rw [min_eq_right H]; constructor <;> linarith [h.1,h.2]
 
 private theorem folded_near_of_block {d : ℕ → ℕ} (hd : ∀ n, d n ≤ 1) {n m K : ℕ}
-    (hw : ∀ i < K, d (n+i) = d (m+i)) :
+    (hw : ∀ i < K, d (n + i) = d (m + i)) :
     |foldedTail d n-foldedTail d m| ≤ 2/2^K := by
   have HH (a b : ℕ) (hab : a ≤ b) (H : ∀ i < K, d (a+i) = d (b+i)) :
       |binaryTail d a-binaryTail d b| ≤ 1/2^K := by

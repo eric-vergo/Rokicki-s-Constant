@@ -53,7 +53,7 @@ theorem frequency_le_of_tail {P Q : ℕ → Prop} {K : ℕ} (h : ∀ n ≥ K, P 
 
 /-- The uniform real distribution is unchanged by a perturbation tending to zero. -/
 theorem UnitUniform.of_sub_tendsto_zero {u v : ℕ → ℝ} (hu : UnitUniform u)
-    (h : Tendsto (fun n ↦ v n-u n) atTop (𝓝 0)) : UnitUniform v := by
+    (h : Tendsto (fun n ↦ v n - u n) atTop (𝓝 0)) : UnitUniform v := by
   intro t ht ht'
   change Tendsto (frequency fun n ↦ v n < t) _ _
   apply tendsto_order.2
@@ -91,15 +91,15 @@ theorem UnitUniform.threshold {u : ℕ → ℝ} (hu : UnitUniform u) {t : ℝ}
     by_cases ha' : a < 0
     · exact .of_forall fun N ↦ ha'.trans_le (frequency_nonneg _ N)
     obtain ⟨l,hal,hlt⟩ := exists_between ha
-    filter_upwards [(tendsto_order.mp (hu l (lt_of_le_of_lt (le_of_not_gt ha') hal) (hlt.trans_le ht'))).1 _ hal]
-      with N hN
+    have hlim := hu l (lt_of_le_of_lt (le_of_not_gt ha') hal) (hlt.trans_le ht')
+    filter_upwards [(tendsto_order.mp hlim).1 _ hal] with N hN
     exact hN.trans_le (frequency_mono (fun n hn ↦ hl n (lt_trans hn hlt)) N)
   · intro a ha
     by_cases ha' : 1 < a
     · exact .of_forall fun N ↦ (frequency_le_one _ N).trans_lt ha'
     obtain ⟨l,htl,hla⟩ := exists_between ha
-    filter_upwards [(hu l (ht.trans_lt htl) (hla.trans_le (le_of_not_gt ha'))).eventually_lt_const hla]
-      with N hN
+    have hlim := hu l (ht.trans_lt htl) (hla.trans_le (le_of_not_gt ha'))
+    filter_upwards [hlim.eventually_lt_const hla] with N hN
     exact (frequency_mono (fun n hn ↦ (hr n hn).trans_lt htl) N).trans_lt hN
 
 /-- A closed interval has its length as limiting frequency under the uniform law. -/
