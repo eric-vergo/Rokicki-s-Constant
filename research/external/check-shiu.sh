@@ -98,6 +98,8 @@ RokickiConstant/General/ErdosMultiscaleCountermodel.lean
 research/ErdosResidueTargets.lean
 research/ReplacementSectionFamily.lean
 research/ReplacementSectionThresholds.lean
+research/PrimeThresholdRemainderTargets.lean
+research/PrimeThresholdRemainders.lean
 research/PrescribedSections.lean
 research/CrossBaseRelations.lean
 research/CrossBaseRunGrowthTargets.lean

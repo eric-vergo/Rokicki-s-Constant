@@ -54,7 +54,7 @@ theorem count_le_threshold {x : ℕ → ℕ} (hx : StrictMono x) (hb : ∀ n, x 
   omega
 
 /-- The prime number theorem for the count of primes below `X`: `π(X) log X / X → 1`. -/
-private theorem tendsto_count_mul_log_div :
+theorem tendsto_count_mul_log_div :
     Tendsto (fun X : ℕ ↦ (Nat.count Nat.Prime X : ℝ) * log X / X) atTop (𝓝 1) := by
   have h := PNT.tendsto_classCount_mul_log_div (q := 1) (a := 0) le_rfl
     (Nat.coprime_zero_left 1 |>.mpr rfl) one_pos
@@ -63,7 +63,8 @@ private theorem tendsto_count_mul_log_div :
   rw [Nat.count_eq_card_filter_range, PNT.classCount]
   simp [Nat.mod_one]
 
-private theorem tendsto_count_div :
+/-- The primes have zero natural density. -/
+theorem tendsto_count_div :
     Tendsto (fun X : ℕ ↦ (Nat.count Nat.Prime X : ℝ) / X) atTop (𝓝 0) := by
   have hl : Tendsto (fun X : ℕ ↦ log (X : ℝ)) atTop atTop :=
     tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
