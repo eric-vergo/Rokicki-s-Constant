@@ -6,7 +6,7 @@ import research.CrossBaseBiasDecodingTargets
 
 /-! # Sharp absolute-error precision for decoding one bias value -/
 
-open Filter Real
+open Filter Real Topology
 
 namespace RokickiConstant.CrossBase
 
@@ -22,5 +22,15 @@ def biasOptimalPrecisionLaw : Prop :=
     (∃ S : ℕ, ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop,
       biasIsolates b S N ((1/2 : ℝ)^((1+ε)*N))) ∧
     (∀ S : ℕ, ∀ N > S, ¬ biasIsolates b S N (4 * (1/2 : ℝ)^N))
+
+/-- Least integer precision in the absolute-error criterion for a fixed seed and depth. -/
+noncomputable def biasBitCost (b S N : ℕ) : ℕ :=
+  sInf {p : ℕ | biasIsolates b S N ((1/2 : ℝ)^p)}
+
+/-- For one finite seed, a precision test succeeds at every sufficiently large depth,
+and the least sufficient number of bits per recovered bit tends to one. -/
+def biasBitCostLimit : Prop := ∀ b : ℕ, 3 ≤ b → ∃ S : ℕ,
+  (∀ᶠ N : ℕ in atTop, biasIsolates b S N ((1/2 : ℝ)^(biasBitCost b S N))) ∧
+  Tendsto (fun N : ℕ ↦ (biasBitCost b S N : ℝ)/N) atTop (𝓝 1)
 
 end RokickiConstant.CrossBase
