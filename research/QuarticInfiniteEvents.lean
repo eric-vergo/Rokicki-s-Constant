@@ -6,6 +6,8 @@ import research.QuarticCoincidence
 
 /-! # Infinite unions of quartic coincidence events -/
 
+set_option maxHeartbeats 1000000
+
 open Filter Finset
 open scoped Topology
 
@@ -32,7 +34,7 @@ private theorem count_or {A B : ℕ → Prop} (X : ℕ) :
       tauto
     _ ≤ _ := card_union_le _ _
 
-private theorem density_or {A B : ℕ → Prop} {a b : ℝ}
+theorem density_or {A B : ℕ → Prop} {a b : ℝ}
     (h : ∀ P, A P → B P → False) (ha : HasDensity A a) (hb : HasDensity B b) :
     HasDensity (fun P ↦ A P ∨ B P) (a+b) := by
   classical
@@ -49,8 +51,6 @@ private theorem density_or {A B : ℕ → Prop} {a b : ℝ}
   simp only [mem_filter, mem_union]
   tauto
 
-private def head (A : ℕ → Prop) (N P : ℕ) := ∃ t < N, A t ∧ coincidenceAt t P
-
 private def survives (N P : ℕ) := ∀ i : Fin N, HasStatus P (oddPrime i) .fourth
 
 private theorem before {t P i : ℕ} (h : coincidenceAt t P) (hi : i < t) :
@@ -65,18 +65,23 @@ private theorem exclusive {r t P : ℕ} (hr : coincidenceAt r P) (ht : coinciden
   obtain ⟨a, ha⟩ := hb.2
   exact he.2 ⟨a^2, by simpa [← pow_mul] using ha⟩
 
-private theorem head_density (h : FiniteSplittingLaw) (A : ℕ → Prop) [DecidablePred A] (N : ℕ) :
-    HasDensity (head A N) (∑ t ∈ range N, if A t then (1/4 : ℝ)^t*(1/2) else 0) := by
+private def finiteHead (atom : ℕ → ℕ → Prop) (A : ℕ → Prop) (N P : ℕ) :=
+  ∃ t < N, A t ∧ atom t P
+
+private theorem finiteHead_density {atom : ℕ → ℕ → Prop} {mass : ℕ → ℝ}
+    (disj : ∀ {r t P}, atom r P → atom t P → r < t → False)
+    (atoms : ∀ t, HasDensity (atom t) (mass t)) (A : ℕ → Prop) [DecidablePred A] (N : ℕ) :
+    HasDensity (finiteHead atom A N) (∑ t ∈ range N, if A t then mass t else 0) := by
   classical
   induction N with
   | zero =>
-    simp [HasDensity, head, count]
+    simp [HasDensity, finiteHead, count]
   | succ N ih =>
     rw [Finset.sum_range_succ]
     by_cases hA : A N
     · simp only [ite_eq_left hA]
-      have H := density_or (A := head A N) (B := coincidenceAt N)
-        (fun _ ⟨t,ht,_,hc⟩ hN ↦ exclusive hc hN ht) ih (coincidenceAt_density h N)
+      have H := density_or (A := finiteHead atom A N) (B := atom N)
+        (fun _ ⟨t,ht,_,hc⟩ hN ↦ disj hc hN ht) ih (atoms N)
       convert H using 1
       ext P
       constructor
@@ -96,46 +101,60 @@ private theorem head_density (h : FiniteSplittingLaw) (A : ℕ → Prop) [Decida
       · rintro ⟨t,ht,ha,hc⟩
         exact ⟨t,by omega,ha,hc⟩
 
-set_option maxHeartbeats 1000000 in
-/-- Conditional density of coincidences in an arbitrary set of odd-prime ranks. -/
-theorem coincidence_density (h : FiniteSplittingLaw) (A : ℕ → Prop) [DecidablePred A] :
-    HasDensity (fun P ↦ ∃ t, A t ∧ coincidenceAt t P)
-      (∑' t, if A t then (1/4 : ℝ)^t*(1/2) else 0) := by
-  let w : ℕ → ℝ := fun t ↦ if A t then (1/4 : ℝ)^t*(1/2) else 0
-  have hs : Summable w := Summable.of_nonneg_of_le (g := w) (f := fun i : ℕ ↦ (1/4 : ℝ)^i*(1/2))
-    (fun i ↦ by dsimp [w]; split <;> positivity)
-
-    (fun i ↦ by dsimp [w]; split <;> first | rfl | positivity)
-    ((summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/4) (by norm_num)).mul_right _)
-  have hpow := tendsto_pow_atTop_nhds_zero_of_lt_one
-    (by norm_num : (0:ℝ) ≤ 1/4) (by norm_num)
-  let E := fun P ↦ ∃ t, A t ∧ coincidenceAt t P
+/-- Transfer disjoint rank events with a common vanishing bound for the untested tail. -/
+theorem density_rank_union {atom survivor : ℕ → ℕ → Prop} {mass error : ℕ → ℝ}
+    (disj : ∀ {r t P}, atom r P → atom t P → r < t → False)
+    (pending : ∀ {N t P}, N ≤ t → atom t P → survivor N P)
+    (atoms : ∀ t, HasDensity (atom t) (mass t))
+    (tails : ∀ N, HasDensity (survivor N) (error N))
+    (lim : Filter.Tendsto error atTop (𝓝 0))
+    (positive : ∀ t, 0 ≤ mass t) (summable : Summable mass)
+    (A : ℕ → Prop) [DecidablePred A] :
+    HasDensity (fun P ↦ ∃ t, A t ∧ atom t P) (∑' t, if A t then mass t else 0) := by
+  let w : ℕ → ℝ := fun t ↦ if A t then mass t else 0
+  have hs : Summable w := Summable.of_nonneg_of_le (g := w)
+    (fun i ↦ by unfold w; split <;> simp [positive])
+    (fun i ↦ by unfold w; split <;> simp [positive]) summable
+  let E := fun P ↦ ∃ t, A t ∧ atom t P
   change Tendsto (fun X ↦ (count E X : ℝ) / count (fun _ ↦ True) X) atTop (𝓝 (∑' t, w t))
   apply tendsto_order.mpr
   constructor
   · intro a ha
     obtain ⟨N,hN⟩ := (hs.hasSum.tendsto_sum_nat.eventually_const_lt ha).exists
-    filter_upwards [(head_density h A N).eventually_const_lt hN] with X hx
+    filter_upwards [(finiteHead_density (atom := atom) (mass := mass) (@disj) atoms A N).eventually_const_lt hN] with X hx
     apply hx.trans_le
     apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
-    exact_mod_cast count_le (A := head A N) (B := E) (fun _ ⟨t,_,hc⟩ ↦ ⟨t,hc⟩) X
+    exact_mod_cast count_le (A := finiteHead atom A N) (B := E) (fun _ ⟨t,_,hc⟩ ↦ ⟨t,hc⟩) X
   · intro b hb
-    have hlim := hs.hasSum.tendsto_sum_nat.add hpow
+    have hlim := hs.hasSum.tendsto_sum_nat.add lim
     rw [add_zero] at hlim
     obtain ⟨N,hN⟩ := (hlim.eventually_lt_const hb).exists
-    have hS : HasDensity (survives N) ((1/4 : ℝ)^N) := by
-      unfold survives
-      simpa [HasDensity] using h N (fun _ ↦ .fourth)
-    filter_upwards [((head_density h A N).add hS).eventually_lt_const hN] with X hx
+    have hS := tails N
+    filter_upwards [((finiteHead_density (atom := atom) (mass := mass) (@disj) atoms A N).add hS).eventually_lt_const hN] with X hx
     apply lt_of_le_of_lt _ hx
     rw [← add_div, ← Nat.cast_add]
     apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
-    exact_mod_cast (count_le (A := E) (B := fun P ↦ head A N P ∨ survives N P)
+    exact_mod_cast (count_le (A := E) (B := fun P ↦ finiteHead atom A N P ∨ survivor N P)
       (by
         rintro P ⟨t,ha,hc⟩
         by_cases ht : t < N
         · exact Or.inl ⟨t,ht,ha,hc⟩
-        · exact Or.inr fun i ↦ before hc (by have := i.isLt; omega)) X).trans (count_or X)
+        · exact Or.inr (pending (by omega) hc)) X).trans (count_or X)
+
+/-- Conditional density of coincidences in an arbitrary set of odd-prime ranks. -/
+theorem coincidence_density (h : FiniteSplittingLaw) (A : ℕ → Prop) [DecidablePred A] :
+    HasDensity (fun P ↦ ∃ t, A t ∧ coincidenceAt t P)
+      (∑' t, if A t then (1/4 : ℝ)^t*(1/2) else 0) := by
+  apply density_rank_union (atom := coincidenceAt) (mass := fun t ↦ (1/4 : ℝ)^t*(1/2)) (survivor := survives) (error := fun N ↦ (1/4 : ℝ)^N)
+    (fun hr ht hlt ↦ exclusive hr ht hlt) (fun hN hc i ↦ before hc (i.isLt.trans_le hN))
+    (coincidenceAt_density h)
+  · intro N
+    unfold survives
+    simpa [HasDensity] using h N (fun _ ↦ .fourth)
+  · exact tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+  · intro t
+    positivity
+  · exact (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/4) (by norm_num)).mul_right _
 
 /-- The coincidence of the two first failures has conditional relative density two thirds. -/
 theorem total_coincidence_density (h : FiniteSplittingLaw) :
