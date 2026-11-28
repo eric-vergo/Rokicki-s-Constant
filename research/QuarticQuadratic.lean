@@ -123,7 +123,7 @@ private theorem coincidence_quadratic {t P : ℕ} (h : coincidenceAt t P) :
   · simpa [squareStatus, show i.castSucc ≠ Fin.last t from Fin.castSucc_ne_last i] using h i.castSucc
   · simpa using h (Fin.last t)
 
-private theorem density_diff {A B : ℕ → Prop} {a b : ℝ} (sub : ∀ P, B P → A P)
+theorem density_diff {A B : ℕ → Prop} {a b : ℝ} (sub : ∀ P, B P → A P)
     (ha : HasDensity A a) (hb : HasDensity B b) :
     HasDensity (fun P ↦ A P ∧ ¬ B P) (a-b) := by
   classical
