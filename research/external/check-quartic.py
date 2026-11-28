@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Build and replay the quartic algebra and complete-splitting inputs on prepared Lean 4.33.
+
+Sources are read in place from the pinned checkout and AINTLIB. Run from any
+directory after preparing the normal external verifier. No network access is needed.
+
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI Codex
+"""
+
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+PROJECT = Path(__file__).resolve().parents[2]
+PREPARED = PROJECT / '.lake/shiu-check'
+UPSTREAM = PREPARED / 'source/src/latest'
+AINTLIB = UPSTREAM / '.lake/packages/AINTLIB'
+BIN = PREPARED / 'elan/toolchains/leanprover--lean4---v4.33.0/bin'
+INPUTS = {
+    'ErdosProblems.Erdos980.NaturalChebotarev.SplitTransfer.Transfer':
+        'Erdos980.NaturalChebotarev.SplitTransfer.splitPrimeCount_isEquivalent',
+    'research.external.IntegralPolynomialSplitting':
+        'RokickiConstant.IntegralSplitting.exists_finite_badPrimes_split_iff',
+    'research.QuarticRadicalIndependence':
+        'RokickiConstant.QuarticNonresidue.four_dvd_exponents_of_gaussian_fourth',
+    'research.external.QuarticMixedDegree':
+        'RokickiConstant.QuarticNonresidue.mixed_radical_degree',
+    'research.external.QuarticPolynomialDegree':
+        'RokickiConstant.QuarticNonresidue.absolute_mixed_degree',
+    'research.external.QuarticSplittingLaw':
+        'RokickiConstant.QuarticNonresidue.finiteSplittingLaw',
+    'research.external.QuarticLeastValues':
+        'RokickiConstant.QuarticNonresidue.leastValues_bias_reversal',
+}
+
+
+def check_revision(directory, expected):
+    actual = subprocess.check_output(
+        ['git', '-C', directory, 'rev-parse', 'HEAD'], text=True).strip()
+    if actual != expected:
+        raise RuntimeError(f'{directory} is at {actual}, expected {expected}')
+
+
+def imports(source):
+    for line in source.read_text().splitlines():
+        match = re.match(r'^(?:(?:public|private|meta) )*import ([\w.]+)', line)
+        if match:
+            yield match[1]
+
+
+def main():
+    check_revision(PREPARED / 'source', '8822f7ddef30fadbd92e1c6ab4ed897af356af5e')
+    check_revision(AINTLIB, '1c1c74664e40071c2c2165bc55ca2616a67ccd6b')
+    sources = [PROJECT, UPSTREAM, UPSTREAM / 'ErdosProblems/Erdos980/External',
+               *sorted((AINTLIB / 'projects').iterdir())]
+    libs = sorted((UPSTREAM / '.lake/packages').glob('*/.lake/build/lib/lean'))
+    libs.extend(sorted((UPSTREAM / '.lake/packages').glob('*/*/.lake/build/lib/lean')))
+    libs.append(UPSTREAM / '.lake/build/lib/lean')
+    adapter = PREPARED / 'adapter/build'
+    scratch = PROJECT / '.lake/scratch'
+    scratch.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch, prefix='quartic-replay-') as tmp:
+        out = Path(tmp)
+        env = dict(os.environ, LEAN_SYSROOT=str(BIN.parent),
+                   PATH=f'{BIN}:{os.environ["PATH"]}',
+                   LEAN_PATH=os.pathsep.join(map(str, [out, *libs])))
+        # Lean resolves a namespace from the first root containing that directory.
+        # The external irrationality adapter reuses the pinned Erdős 6 objects.
+        erdos = out / 'ErdosProblems'
+        erdos.mkdir()
+        (erdos / 'Erdos6').symlink_to(libs[-1] / 'ErdosProblems/Erdos6')
+        done = set()
+
+        def build(module):
+            if module in done:
+                return
+            rel = Path(*module.split('.'))
+            obj = rel.with_suffix('.olean')
+            quartic = module.startswith(('research.Quartic', 'research.external.Quartic',
+                                         'research.external.IntegralPolynomialSplitting'))
+            if not quartic and (adapter / obj).is_file():
+                # Cached project modules share a Lean namespace with our fresh results.
+                # Mirror their object files into the overlay so package resolution finds both.
+                for sibling in (adapter / obj).parent.glob(f'{obj.stem}.*'):
+                    target = (out / obj).parent / sibling.name
+                    if not target.exists():
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.symlink_to(sibling)
+                src = PROJECT / rel.with_suffix('.lean')
+                if src.is_file():
+                    for dep in imports(src):
+                        build(dep)
+                done.add(module)
+                return
+            if any((root / obj).is_file() for root in libs):
+                return
+            src = next((root / rel.with_suffix('.lean') for root in sources
+                        if (root / rel.with_suffix('.lean')).is_file()), None)
+            if src is None:
+                raise FileNotFoundError(f'Prepared dependencies lack module {module}')
+            for dep in imports(src):
+                build(dep)
+            (out / obj).parent.mkdir(parents=True, exist_ok=True)
+            print(f'Checking {module}', flush=True)
+            subprocess.run([BIN / 'lean', '-o', out / obj, src],
+                           cwd=PROJECT, env=env, check=True)
+            done.add(module)
+
+        for module, theorem in INPUTS.items():
+            build(module)
+            caller = out / 'AxiomCheck.lean'
+            caller.write_text(f'import {module}\n#print axioms {theorem}\n')
+            report = subprocess.check_output([BIN / 'lean', caller], cwd=PROJECT,
+                                             env=env, text=True)
+            print(report, end='', flush=True)
+            expected = f"'{theorem}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            if ' '.join(report.split()) != expected:
+                raise RuntimeError(f'Unexpected axiom report for {theorem}')
+            subprocess.run([BIN / 'leanchecker', '-v', module], cwd=PROJECT,
+                           env=env, check=True)
+
+
+if __name__ == '__main__':
+    main()
