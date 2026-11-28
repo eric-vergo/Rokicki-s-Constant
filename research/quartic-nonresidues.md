@@ -1,0 +1,19 @@
+# Joint least quadratic and quartic nonresidues
+
+Use the same primes P throughout: P ≡ 1 modulo 4 and 2 is a fourth power modulo P. Write T₄ for the least positive nonfourth power and T₂ for the least positive nonsquare. Both are odd primes below P. Indeed each proper subgroup misses a unit represented in [1,P), and a composite least exception would factor into smaller positive integers in the subgroup. Every fourth power is a square, so T₄ ≤ T₂.
+
+### Splitting input
+
+Eligibility means complete splitting in E = ℚ(i, ⁴√2), apart from the ramified prime 2. For distinct odd primes q₁,…,qₙ, adjoining their fourth roots to E gives relative Galois group (ℤ/4)ⁿ. At each prime above qⱼ, the valuation of qⱼ is one (E is unramified there), while the other qᵢ have valuation zero. Thus any product of powers that is a fourth power in E has all exponents divisible by four. Kummer duality supplies the group. Conjugation in the full splitting field either preserves all exponent coordinates or negates all of them, since it acts on i by the same sign in every coordinate. Relative to eligible rational primes, Chebotarev therefore gives independent statuses fourth, square only, and nonsquare with probabilities 1/4, 1/4 and 1/2. The excluded primes dividing the finite radicands have zero density. This derivation uses the paper theorems; the Lean results take the [finite splitting statement](QuarticNonresidueTargets.lean) as a hypothesis. [Kummer duality, Theorem 5.28](https://www.jmilne.org/math/CourseNotes/FT421.pdf) · [Chebotarev and natural density](https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf)
+
+Elliott studied least power nonresidues over prime moduli. His corrigendum restricts the use of the prime 2 in the auxiliary-prime argument. The conditioning above puts its fourth root in the base field before testing any odd primes. [Elliott (1967)](https://doi.org/10.4064/aa-13-2-131-149) · [Corrigendum (1968)](https://doi.org/10.4064/aa-14-4-437)
+
+### Densities on the eligible population
+
+Index odd primes by t ≥ 0, starting at 3, and write dₜ = 1 when the t-th odd prime is 3 modulo 4. At rank t the quadratic failure has mass 2⁻⁽ᵗ⁺¹⁾, the quartic failure has mass (3/4)4⁻ᵗ, and a simultaneous first failure has mass (1/2)4⁻ᵗ. These follow by testing each preceding prime for squareness, fourth power, or fourth power respectively, and testing the final prime for nonsquareness, nonfourth power, or nonsquareness. For any set of ranks the finite partial sums approximate the event with error at most the density of surviving the first N tests. These bounds are 2⁻ᴺ for quadratic failure and 4⁻ᴺ for quartic or simultaneous first failure. The [Lean infinite-union theorem](QuarticInfiniteEvents.lean) proves this transfer for simultaneous failures, including their total mass 2/3.
+
+With F(z) = Σ dₜ zᵗ⁺¹, the class-three probabilities for T₂, T₄, and simultaneous first failure are ρ, 3F(1/4), and 2F(1/4). Subtraction gives probability ρ−2F(1/4) for T₄<T₂ with T₂ ≡ 3 modulo 4. Conditioning again on T₄<T₂ gives 3(ρ−2F(1/4)). The signed-dyadic theorem proves irrationality of this number. [Cross-base theorem](external/CrossBaseIrrationality.lean)
+
+The first 24 odd primes enclose that last probability between 68053505983247/140737488355328 and 4253345696817/8796093022208, both below 1/2. The unconditional-on-order quadratic probability on the same eligible population exceeds 2937691/4194304, above 1/2. The interval calculation sums the matching digits exactly and bounds each remaining geometric tail by the entire unused mass.
+
+Run `python3 research/check-quartic-nonresidues.py --limit 1000000 --prefix 24`. Among 9769 eligible primes, 6836 have T₂ ≡ 3 modulo 4. Among the 3234 with T₄<T₂, 1554 have that residue. A separate direct-power oracle below 200 gives (P,T₄,T₂) = (73,3,5), (89,3,3), (113,3,3). [Census and interval arithmetic](check-quartic-nonresidues.py)

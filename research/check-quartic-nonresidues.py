@@ -123,6 +123,13 @@ def main():
         bounds = prefix_interval(primes[1:args.prefix + 1], base, first_weight)
         print(f'  {name}: [{bounds[0]}, {bounds[1]}]')
 
+    prefix = primes[1:args.prefix + 1]
+    quadratic = prefix_interval(prefix, 2, Fraction(1, 2))
+    coincident = prefix_interval(prefix, 4, Fraction(1, 2))
+    lower = 3 * (quadratic[0] - coincident[1])
+    upper = 3 * (quadratic[1] - coincident[0])
+    print(f'  quadratic class 3 given distinct failures: [{lower}, {upper}]')
+
     pairs, first_statuses = census(primes)
     eligible = sum(pairs.values())
     print(f'P < {args.limit}: {len(primes)} primes, {eligible} eligible')
@@ -135,6 +142,10 @@ def main():
     report('quartic class 3', sum(c for (q, _), c in pairs.items() if q % 4 == 3))
     report('coincident', sum(c for (r, q), c in pairs.items() if r == q))
     report('coincident class 3', sum(c for (r, q), c in pairs.items() if r == q and q % 4 == 3))
+    distinct = sum(c for (r, q), c in pairs.items() if r != q)
+    distinct_three = sum(c for (r, q), c in pairs.items() if r != q and q % 4 == 3)
+    if distinct:
+        print(f'  quadratic class 3 given distinct failures: {distinct_three}/{distinct}')
     print(f'First two status counts for q = 3, 5: {sorted(first_statuses.items())}')
     print(f'Most frequent (least quartic, least quadratic) pairs: {pairs.most_common(8)}')
 
