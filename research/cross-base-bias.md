@@ -81,12 +81,12 @@ A separate exact-rational check encloses the actual bias with the first 200 prim
 
 Fix an integer radix $b\ge3$. Among all binary streams that agree with the
 first $S$ prime digits and disagree at some index strictly below $N$, let
-(g_{b,S}$N$) be the infimum of their absolute bias differences from $D_b$.
+$g_{b,S}(N)$ be the infimum of their absolute bias differences from $D_b$.
 Constant tails are admissible. For each radix there is one finite seed length
 $S$ for which the competing set is eventually nonempty, its gap is positive,
 and
 \[
- \lim_{N\to\infty}\frac{g_{b,S}$N$}{\operatorname{optimalError}$N$}
+ \lim_{N\to\infty}\frac{g_{b,S}(N)}{\operatorname{optimalError}(N)}
  =\frac{2(b-1)}{b-2}.
 \]
 Here the denominator is the original least-nonresidue prediction error
