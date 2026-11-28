@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.Tactic.NormNum
 
 /-! # Separating rational prime radicals by unramified valuations -/
@@ -41,12 +41,14 @@ theorem exists_prime_valuation (K : Type*) [Field K] [NumberField K]
   rw [← map_natCast (algebraMap (𝓞 K) K),w.valuation_of_algebraMap]
   by_cases h : q = p
   · subst q
-    rw [if_pos rfl,w.intValuation_eq_exp_neg_multiplicity (by exact_mod_cast hp.ne_zero)]
+    simp only [ite_true, eq_self]
+    rw [w.intValuation_eq_exp_neg_multiplicity (by exact_mod_cast hp.ne_zero)]
     rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity I P hm0,hm] at e
     change WithZero.exp (-((multiplicity P (Ideal.span {(p : 𝓞 K)}) : ℕ) : ℤ)) = _
     rw [e]
     rfl
-  · rw [if_neg h,HeightOneSpectrum.intValuation_eq_one_iff]
+  · simp only [h, if_false]
+    rw [HeightOneSpectrum.intValuation_eq_one_iff]
     intro hm
     have H : (q : ℤ) ∈ I := (Ideal.mem_of_liesOver P I (q : ℤ)).mpr (by simpa [w] using hm)
     have hdvd : p ∣ q := by exact_mod_cast Ideal.mem_span_singleton.mp H
@@ -63,12 +65,13 @@ theorem dvd_exponent_of_unramified_prime {K ι : Type*} [Field K] [NumberField K
   have h := congrArg v hx
   simp only [map_pow,map_prod] at h
   rw [Finset.prod_eq_single i] at h
-  · rw [hv (p i) (hp i),if_pos rfl] at h
+  · rw [hv (p i) (hp i)] at h
+    simp only [ite_true, eq_self] at h
     have H := congrArg WithZero.log h
     simp [WithZero.log_pow] at H
     exact_mod_cast (show (d : ℤ) ∣ (e i : ℤ) from ⟨-WithZero.log (v x),by linarith⟩)
   · intro j _ hj
-    rw [hv _ (hp j),if_neg (hinj.ne hj),one_pow]
+    simp [hv _ (hp j),hinj.ne hj]
   · simp
 
 set_option backward.isDefEq.respectTransparency false in

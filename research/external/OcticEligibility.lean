@@ -91,7 +91,8 @@ theorem octic_kummerDegree_one : kummerDegree 8 1 = 16 := by
 
 open Erdos980.NaturalChebotarev RokickiConstant.IntegralSplitting
 
-private theorem all_primes_scaled :
+/-- Prime counts with the strict height cutoff are asymptotic to X/log X. -/
+theorem all_primes_scaled :
     Tendsto (fun X ↦ (((Finset.range X).filter Nat.Prime).card : ℝ) / erdos980Scale X)
       atTop (𝓝 1) := by
   have h := ratio_tendsto_of_isEquivalent_const_mul (scale := erdos980Scale)
