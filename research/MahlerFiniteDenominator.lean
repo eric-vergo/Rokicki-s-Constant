@@ -45,29 +45,36 @@ theorem exists_dvd_one_sub_X_pow {K : Type*} [Field K] [Finite K] {D : K[X]}
 
 /-- In characteristic `p` dividing the radix, every positive dilation carries the
 factor `H` to a polynomial divisible by `D * H`. -/
-theorem finiteMahlerDenominator {p b : ℕ} (hp : p.Prime) (hpb : p ∣ b) (_hb : 2 ≤ b)
-    {D : (ZMod p)[X]} (hD : D.coeff 0 ≠ 0) : FiniteMahlerDenominator p b D := by
+theorem finiteMahlerDenominator_of_charP {K : Type*} [Field K] [Finite K] {p b : ℕ}
+    [CharP K p] (hp : p.Prime) (hpb : p ∣ b) {D : K[X]} (hD : D.coeff 0 ≠ 0) :
+    ∃ H : K[X], H.coeff 0 ≠ 0 ∧ ∀ j, D * H ∣ expand K (b ^ (j + 1)) H := by
   have : Fact p.Prime := ⟨hp⟩
-  obtain ⟨N, hN, hdiv⟩ := exists_dvd_one_sub_X_pow (K := ZMod p) (D := D) hD
-  let H : (ZMod p)[X] := 1 - X ^ N
+  obtain ⟨N, hN, hdiv⟩ := exists_dvd_one_sub_X_pow (K := K) (D := D) hD
+  let H : K[X] := 1 - X ^ N
   refine ⟨H, by simp [H, coeff_X_pow, hN.ne], ?_⟩
   intro j
   have hpdiv : p ∣ b ^ (j + 1) := by rw [pow_succ]; exact dvd_mul_of_dvd_right hpb _
   obtain ⟨m, hm⟩ := hpdiv
   have hDH : D ∣ H := hdiv
-  have hH : H ^ p = 1 - (X : (ZMod p)[X]) ^ (N * p) := by
-    change (1 - (X : (ZMod p)[X]) ^ N) ^ p = _
+  have hH : H ^ p = 1 - (X : K[X]) ^ (N * p) := by
+    change (1 - (X : K[X]) ^ N) ^ p = _
     rw [sub_pow_char, one_pow, ← pow_mul]
-  have he : expand (ZMod p) (b ^ (j + 1)) H = 1 - ((X : (ZMod p)[X]) ^ (N * p)) ^ m := by
-    change expand (ZMod p) (b ^ (j + 1)) (1 - X ^ N) = _
+  have he : expand K (b ^ (j + 1)) H = 1 - ((X : K[X]) ^ (N * p)) ^ m := by
+    change expand K (b ^ (j + 1)) (1 - X ^ N) = _
     rw [map_sub, map_one, map_pow, expand_X, hm, ← pow_mul, ← pow_mul]
     rw [show p * m * N = N * p * m by ac_rfl]
   calc
     D * H ∣ H ^ 2 := by rw [pow_two]; exact mul_dvd_mul hDH (dvd_refl H)
     _ ∣ H ^ p := pow_dvd_pow _ hp.two_le
-    _ ∣ expand (ZMod p) (b ^ (j + 1)) H := by
+    _ ∣ expand K (b ^ (j + 1)) H := by
       rw [hH, he]
       exact one_sub_dvd_one_sub_pow _ _
+
+/-- The denominator theorem for the prime field. -/
+theorem finiteMahlerDenominator {p b : ℕ} (hp : p.Prime) (hpb : p ∣ b) (_hb : 2 ≤ b)
+    {D : (ZMod p)[X]} (hD : D.coeff 0 ≠ 0) : FiniteMahlerDenominator p b D := by
+  have : Fact p.Prime := ⟨hp⟩
+  exact finiteMahlerDenominator_of_charP hp hpb hD
 
 end RokickiConstant
 

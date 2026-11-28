@@ -112,6 +112,7 @@ research/PeriodicRunGrowthTargets.lean
 research/CrossBaseGridCoverageTargets.lean
 research/CrossBaseGridCoverage.lean
 research/CrossBaseTwoScale.lean
+research/CrossBaseRepunitTwoScale.lean
 research/CrossBaseIrrationalityTargets.lean
 research/CrossBaseBilateral.lean
 research/CrossBaseBilateralPhase.lean
@@ -199,6 +200,11 @@ research/MahlerNativeWeights.lean
 research/MahlerWeightAffine.lean
 research/MahlerWeightPrimitive.lean
 research/MahlerRationalWeights.lean
+research/MahlerAlgebraicWeightTargets.lean
+research/MahlerAlgebraicNormalization.lean
+research/MahlerResidueTransfer.lean
+research/MahlerResidueWeights.lean
+research/MahlerAlgebraicWeights.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -247,7 +253,7 @@ audit_adapter() {
 }
 
 audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
-  audit_adapter Nonautomatic 6 && audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter MahlerRationalWeights 1 && audit_adapter BlockComplexity 3 &&
+  audit_adapter Nonautomatic 6 && audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter MahlerRationalWeights 1 && audit_adapter MahlerAlgebraicWeights 2 && audit_adapter BlockComplexity 3 &&
   audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 && audit_adapter CharacterCoordinateRank 4 &&
   audit_adapter CharacterOrbitRank 3 && audit_adapter CharacterSubgroupRank 2 &&
   audit_adapter CommonModulusRelations 6 && audit_adapter CommonModulusGenerators 2 &&
@@ -255,7 +261,7 @@ audit_adapter Shiu 9 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDig
   audit_adapter ReplacementSections 3 && audit_adapter ReplacementSectionFamily 6 &&
   audit_adapter ReplacementSectionThresholds 2 && audit_adapter PrescribedSections 1 &&
   audit_adapter CrossBaseRelations 5 && audit_adapter CrossBaseRunGrowth 2 &&
-  audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseIrrationality 12 &&
+  audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseRepunit 1 && audit_adapter CrossBaseIrrationality 12 &&
   audit_adapter CrossBaseCoprimeGrid 7 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
