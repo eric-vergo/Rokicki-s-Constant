@@ -444,9 +444,9 @@ An exact finite check used the 11,520 eligible units modulo 8·3·5·7·11·13, 
 
 ### Prediction when the size of the modulus is limited
 
-For a modulus budget B, let D₀ = 1 and Dₖ = 4r₁⋯rₖ for k ≥ 1. Let K be the greatest k with Dₖ ≤ B. The verified arbitrary-modulus classification gives sharp disagreement e_K by the following arithmetic argument. The budget corollaries are staged Lean targets. Indeed, any modulus revealing the first k signs must be divisible by four and by all k distinct odd primes when k ≥ 1. The product Dₖ suffices. Errors eₖ decrease weakly with k, so the most signs one can afford give an optimum, possibly shared with cheaper moduli. The least modulus attaining a newly improved error is Dₖ exactly when the kth and (k+1)st odd-prime digits differ. At the initial rate the least modulus is one. [Formal targets](PredictionBudgetTargets.lean)
+For a modulus budget B, let D₀ = 1 and Dₖ = 4r₁⋯rₖ for k ≥ 1. Let K be the greatest k with Dₖ ≤ B. The verified arbitrary-modulus classification gives sharp disagreement e_K by the following arithmetic argument. Lean proves the exact finite budget frontier and the least modulus at every strict decrease. The logarithmic asymptotic remains a staged target. [Finite budget and strict drops](PredictionBudget.lean) Indeed, any modulus revealing the first k signs must be divisible by four and by all k distinct odd primes when k ≥ 1. The product Dₖ suffices. Errors eₖ decrease weakly with k, so the most signs one can afford give an optimum, possibly shared with cheaper moduli. The least modulus attaining a newly improved error is Dₖ exactly when the kth and (k+1)st odd-prime digits differ. At the initial rate the least modulus is one. [Formal targets](PredictionBudgetTargets.lean)
 
-| Available modulus m | Largest affordable K | Least depth with the same error | Exact sharp error on paper |
+| Available modulus m | Largest affordable K | Least depth with the same error | Exact sharp error |
 |---|---:|---:|---|
 | 1 ≤ m < 2⁸ | 2 | 2 | abs(ρ−3/4) |
 | 1 ≤ m < 2¹⁶ | 5 | 4 | abs(ρ−11/16) |
