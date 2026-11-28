@@ -225,6 +225,18 @@ research/CrossBaseBiasRunEnds.lean
 research/CrossBaseBiasBinaryGap.lean
 research/CrossBaseBiasComparison.lean
 research/CrossBaseBiasRunEndCost.lean
+RokickiConstant/General/LeastNonresidue.lean
+RokickiConstant/General/DiscreteLawTransfer.lean
+RokickiConstantPNT/LeastNonresidue.lean
+RokickiConstantPNT/LeastNonresiduePrediction.lean
+research/CrossBaseMeasurementGapTargets.lean
+research/CrossBaseMeasurementEndpoints.lean
+research/CrossBaseMeasurementGap.lean
+research/GapWordNormality.lean
+research/FoldedErrorNormalityTargets.lean
+research/FoldedErrorDistribution.lean
+research/FoldedErrorNormality.lean
+research/MeasurementGapNormality.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a

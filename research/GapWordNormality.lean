@@ -11,6 +11,8 @@ import Mathlib.Algebra.Order.Chebyshev
 open Real Filter Topology Finset
 namespace RokickiConstant.GapWords
 
+variable {K L : ℕ}
+
 abbrev Bit := ZMod 2
 abbrev Word (L : ℕ) := Fin L → Bit
 
@@ -243,8 +245,8 @@ theorem finite_transfer (d : ℕ → Bit) (a : Word L) {N M : ℕ} (hN : 0 < N) 
   have hB : |B| ≤ N * M * Real.sqrt (C / M) := by
     apply le_of_sq_le_sq _ (by positivity)
     rw [sq_abs, mul_pow, hroot]
-    convert hsq using 1
-    field_simp
+    apply hsq.trans_eq
+    field_simp [hm.ne']
   have hf (m) : |f m| ≤ 1 := by
     have hcard : (1 : ℝ) ≤ Fintype.card (Word L) := by exact_mod_cast Fintype.card_pos
     have h₁ : (1 : ℝ) / Fintype.card (Word L) ≤ 1 := by rwa [div_le_one (by positivity)]
@@ -295,8 +297,11 @@ theorem finite_transfer_of_gap_counts (d : ℕ → Bit) (a : Word L) {N M : ℕ}
       (Nat.cast_nonneg N)).trans (h (diff w))
   exact hdom _ (Nat.mul_pos hM hL) hg
 
-/-- Normality of the gap stream forces normality of each individual lift. -/
-theorem normal_of_delta {d : ℕ → Bit} (h : Normal (delta d)) : Normal d := by
+/-- A fixed positive multiple of the uniform cylinder frequencies as eventual upper bounds
+at every word length suffices for binary normality. -/
+theorem normal_of_eventual_domination {d : ℕ → Bit} {C : ℝ} (hC : 0 < C)
+    (h : ∀ K : ℕ, 0 < K → ∀ᶠ N : ℕ in atTop, ∀ w : Word K,
+      (count d w N : ℝ) / N ≤ C / 2^K) : Normal d := by
   intro L a
   by_cases hL : L = 0
   · subst L
@@ -306,20 +311,24 @@ theorem normal_of_delta {d : ℕ → Bit} (h : Normal (delta d)) : Normal d := b
     simp [count, Subsingleton.elim (block d 0 _) a, hn]
   rw [Metric.tendsto_nhds]
   intro ε hε
-  obtain ⟨M, hM⟩ := exists_nat_gt (12 / ε ^ 2)
+  obtain ⟨M, hM⟩ := exists_nat_gt ((4*C) / ε ^ 2)
   have hm : (0 : ℝ) < M := lt_trans (by positivity) hM
   have hmn : 0 < M := by exact_mod_cast hm
-  have hroot : Real.sqrt (3 / M) < ε / 2 := by
+  have hroot : Real.sqrt (C / M) < ε / 2 := by
     apply (Real.sqrt_lt' (by positivity)).mpr
     rw [div_lt_iff₀ hm]
     have := (div_lt_iff₀ (by positivity : 0 < ε ^ 2)).mp hM
     nlinarith
-  have hd := eventual_domination h (Nat.mul_pos hmn (Nat.pos_of_ne_zero hL))
+  have hd := h _ (Nat.mul_pos hmn (Nat.pos_of_ne_zero hL))
   have hb := (tendsto_order.mp (tendsto_const_div_atTop_nhds_zero_nat (2 * L * M : ℝ))).2
     (ε / 2) (by positivity)
   filter_upwards [hd, hb, eventually_ge_atTop 1] with N hdom hbN hN
   rw [Real.dist_eq]
-  exact (finite_transfer d a hN hmn (by norm_num : (0 : ℝ) ≤ 3) hdom).trans_lt (by linarith)
+  exact (finite_transfer d a hN hmn hC.le hdom).trans_lt (by linarith)
+
+/-- Normality of the gap stream forces normality of each individual lift. -/
+theorem normal_of_delta {d : ℕ → Bit} (h : Normal (delta d)) : Normal d :=
+  normal_of_eventual_domination (by norm_num : (0 : ℝ) < 3) fun _ hk ↦ eventual_domination h hk
 
 /-- Binary normality is invariant under taking adjacent differences. -/
 theorem normal_delta_iff (d : ℕ → Bit) : Normal (delta d) ↔ Normal d :=

@@ -7,7 +7,7 @@ import RokickiConstant.General.ErrorDistribution
 
 /-! # Normality tested by folded prediction errors -/
 
-open Filter Topology Finset
+open Real Filter Topology Finset
 
 namespace RokickiConstant.CrossBase
 
@@ -28,6 +28,6 @@ def foldedTailNormalityLaw : Prop := ∀ d : ℕ → ℕ, (∀ j, d j ≤ 1) →
 /-- The actual seeded gap gives an observable equivalent to normality of the original number. -/
 def measurementNormalityLaw : Prop := ∀ b : ℕ, 3 ≤ b → ∃ S : ℕ,
   (UnitUniform (fun N ↦ ((b:ℝ)-2)/(b-1) * 2^N * measurementGap b S N) ↔
-    rokickiConstant.IsNormal 2)
+    Real.IsNormal rokickiConstant 2)
 
 end RokickiConstant.CrossBase

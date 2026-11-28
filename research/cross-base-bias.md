@@ -114,3 +114,35 @@ $3-2^{-60}$ and $3+2^{-60}$. The first unused digit is the zero at prime
 reaches the lower binary endpoint. The fixture encloses the actual reading
 using 200 prime digits and checks the extrema at every first mismatch from
 20 through 74. This finite instance does not provide a uniform seed cutoff.
+
+### Testing binary normality with folded errors
+
+Write $E_N$ for the binary tail starting at the first unused digit. For
+**every** binary stream, the real readings $2\min(E_N,1-E_N)$ are uniformly
+distributed on the unit interval exactly when the digits are normal in base
+two. Uniformity here counts readings strictly below each interior threshold
+$t$ and requires the proportion to approach $t$. The corresponding closed
+interval frequencies approach their lengths, including intervals touching
+zero or one. Both binary expansions of dyadic endpoints are covered.
+
+In one direction the complement of the folded lower threshold is the closed
+central interval $[t/2,1-t/2]$, of length $1-t$. In the other direction, two
+windows spelling the same length-$K$ word have binary tails within
+$2^{-K}$. Folding multiplies distances by at most two. Around one occurrence
+all the others therefore occupy an interval of length at most $4\cdot2^{-K}$.
+Uniformity eventually bounds every word frequency by $5\cdot2^{-K}$ for
+each fixed $K$. The finite word variance estimate in `GapWordNormality.lean`
+then forces the exact normal frequencies at all shorter lengths.
+For a hand check, the periodic stream $0101\ldots$ alternates between tails
+$1/3$ and $2/3$. Both fold to $2/3$, giving proportion zero below $1/2$.
+
+For each integer $b\ge3$ there exists a fixed seed for which the actual real
+readings $((b-2)/(b-1))\,2^N g_{b,S}(N)$ differ from the folded prime tails
+by a quantity tending to zero. They are uniformly distributed exactly when
+Rokicki's constant is normal in base two. The uniformity criterion uses the
+readings themselves without taking fractional parts, so it also handles
+finite readings outside the unit interval. Normality of the constant
+remains open. The generic theorem is `CrossBase.foldedTailNormalityLaw_proof`
+in `FoldedErrorNormality.lean`; the prime results are
+`CrossBase.unitUniform_folded_rokicki_iff_isNormal` and
+`CrossBase.measurementNormalityLaw_proof` in `MeasurementGapNormality.lean`.
