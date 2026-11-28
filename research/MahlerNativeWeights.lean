@@ -72,7 +72,7 @@ theorem ShiuHypothesis.independentNativeWeightDilates_of_mod {p b : ℕ} [Fact p
     (w : (ZMod q)ˣ → ℤ) {u v : (ZMod q)ˣ} (huv : (w u : ZMod p) ≠ (w v : ZMod p))
     (K : Type*) [Field K] [CharZero K] :
     IndependentNativeWeightDilates K b (by omega) (fun x ↦ (w x : K)) := by
-  let f : PowerSeries ℤ := X * mk (w ∘ coprimePrimeUnit q)
+  let f : PowerSeries ℤ := X * PowerSeries.mk (w ∘ coprimePrimeUnit q)
   let V (i : Option ℕ) := i.elim 1 fun j ↦ expand (b ^ j) (pow_ne_zero _ (by omega)) f
   have hz := linearIndependent_dilates_zmod (F := nativeWeightSeries (fun x ↦ (w x : ZMod p)))
     hb hpb (h.not_fg_nativeWeightSeries _ huv hb)
