@@ -10,7 +10,9 @@ open Real Finset
 
 namespace RokickiConstant.CrossBase
 
-private theorem common_prefix_scale {b m : ℕ} {f g : ℕ → ℕ} (hb : 2 ≤ b)
+/-- After a common prefix, multiplying the difference by the appropriate radix power
+removes that prefix exactly. -/
+theorem common_prefix_scale {b m : ℕ} {f g : ℕ → ℕ} (hb : 2 ≤ b)
     (hf : ∀ j, f j ≤ 1) (hg : ∀ j, g j ≤ 1) (hp : ∀ j < m, f j = g j) :
     (b : ℝ)^m * (expansionTail b f 0 - expansionTail b g 0) =
       expansionTail b f m - expansionTail b g m := by
@@ -22,7 +24,9 @@ private theorem common_prefix_scale {b m : ℕ} {f g : ℕ → ℕ} (hb : 2 ≤ 
   rw [expansionTail_zero, expansionTail_zero, mul_sub]
   linarith [h₁,h₂,hs]
 
-private theorem sparse_prefix_error {b m : ℕ} {f g : ℕ → ℕ} (hb : 2 ≤ b)
+/-- Two binary words with a common length-m prefix have sparse readings within one
+unit of the last retained base-b place. -/
+theorem sparse_prefix_error {b m : ℕ} {f g : ℕ → ℕ} (hb : 2 ≤ b)
     (hf : ∀ j, f j ≤ 1) (hg : ∀ j, g j ≤ 1) (hp : ∀ j < m, f j = g j) :
     |expansionTail b f 0 - expansionTail b g 0| ≤ (1 / (b : ℝ))^m := by
   have h := congrArg abs (common_prefix_scale hb hf hg hp)

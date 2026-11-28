@@ -40,3 +40,15 @@ The seed can be chosen once for each radix, independently of ε. For this fixed 
 Thus measurement radius 4·2^(−N) already permits a wrong Nth bit. The upper bound follows because 1/b≤1/3<1/√8, allowing the sparse reading to be separated from the nearest dyadic boundary. This cost measures the precision needed to distinguish the true prefix among *all binary candidates* using the observed bias and the seed. Computing prime residues directly supplies independent arithmetic information. [Minimum integer bit cost](CrossBaseBiasOptimal.lean) · [Exact one-bit change](CrossBaseBiasFlip.lean)
 
 A finite test uses b=4, seed 10, and the interval [12/25,49/100]. The 24-prime certificate puts D(4) in the interval. Any candidate beginning 100 has binary reading at most 5/8 and base-four reading at least 1/4, hence bias at most 3(5/8−2/4)=3/8. The candidate therefore cannot lie in the interval. This recovers the bit at prime 7 and makes no claim about how long a seed suffices for all later bits.
+
+### Additive excess over one bit per digit
+
+For every integer radix b≥3, every finite seed S, and every fixed C≥0, arbitrarily large N admit a wrong N-bit prefix within absolute distance 2^(−N−C) of the true bias. For the fixed seed giving p(N)/N→1, this says p(N)>N+C arbitrarily late for every C. Thus the excess is unbounded even though it is sublinear.
+
+Take a digit one at zero-based index m followed by L zeros and put N=m+1. Keep the digits below m, flip the one to zero, and continue with ones forever. This is the other binary representation of the dyadic boundary. Its binary distance from ρ is at most 2^(−N−L). The sparse readings agree through their first m digits, giving the following bound for the bias difference:
+
+4 · [2^(−N−L)+(b/2)b^(−m)].
+
+Taking L=C+3 and then m sufficiently large makes this at most 2^(−N−C). The prime density input yields the first-order limit via dyadic approximation. For the unbounded excess, Shiu’s prime-run conclusion supplies arbitrarily long zero runs, while infinitely many ones allow their preceding boundary to be taken arbitrarily late. The argument needs no quantitative frequency of long runs. [Run and endpoint argument](CrossBaseBiasLongRuns.lean) · [Closed original-prime statements](external/CrossBaseBiasExcess.lean)
+
+At b=4 the odd prime of index 74 is 383, followed by 389, 397, 401 and 409. Their bits are 10000, so N=75 and L=4. The boundary candidate shares the 74-bit seed, has the wrong 75th bit, and lies within 4(2⁻⁷⁹+2·4⁻⁷⁴)<2⁻⁷⁶ of the actual bias. Even 76 bits of absolute precision fail this 75-bit test.
