@@ -81,7 +81,28 @@ theorem mixedClasses_card {ι κ : Type} [Fintype ι] [Fintype κ]
       rw [Nat.card_eq_fintype_card]
       simp
 
-private theorem gaussian_fourth_roots : (primitiveRoots 4 GaussianRat).Nonempty := by
+/-- Any subgroup containing the indicated full and squared classes contains the mixed subgroup. -/
+theorem mixedClasses_le {ι κ : Type} [Fintype ι] [Fintype κ]
+    (p : ι ⊕ κ → ℕ) (hp : ∀ i, (p i).Prime)
+    (B : Subgroup (PowerClassGroup GaussianRat 4))
+    (hfull : ∀ i, powerClass 4 (primeUnit (K := GaussianRat) (p (.inl i)) (hp _)) ∈ B)
+    (hsquare : ∀ j, (powerClass 4 (primeUnit (K := GaussianRat) (p (.inr j)) (hp _)))^2 ∈ B) :
+    (mixedClasses p hp).carrier ≤ B := by
+  classical
+  rintro _ ⟨v,rfl⟩
+  change primeClassFamilyHom (K := GaussianRat) 4 p hp _ ∈ B
+  rw [primeClassFamilyHom_apply]
+  apply B.prod_mem
+  intro i _
+  cases i with
+  | inl i => exact B.pow_mem (hfull i) _
+  | inr j =>
+    change _ ^ (twice (v.toAdd.2 j)).val ∈ B
+    have hv (a : ZMod 2) : (twice a).val = 2*a.val := by revert a; decide
+    rw [hv,pow_mul]
+    exact B.pow_mem (hsquare j) _
+
+theorem gaussian_fourth_roots : (primitiveRoots 4 GaussianRat).Nonempty := by
   let i : GaussianRat := QuadraticAlgebra.omega
   have hre : (1 : GaussianRat).re = 1 := rfl
   have him : (1 : GaussianRat).im = 0 := rfl
