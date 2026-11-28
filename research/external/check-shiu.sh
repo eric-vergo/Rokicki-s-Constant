@@ -94,6 +94,8 @@ research/PrimeCountThresholdTargets.lean
 research/PrimeCountThresholds.lean
 research/PrimePowerSectionTargets.lean
 research/PrimePowerSections.lean
+research/PrimeExponentFunctionTargets.lean
+research/PrimeExponentFunction.lean
 RokickiConstant/General/ErdosSectionIndependence.lean
 RokickiConstant/General/ErdosResidueCountermodel.lean
 RokickiConstant/General/ErdosMultiscaleCountermodel.lean

@@ -22,3 +22,9 @@ For positive exponent \(t\), the section keeps \(2^t/2\) and retains \(k\) bits 
 For instance, squaring the odd classes 1, 3, 5, 7 gives 1, 9, 9, 1 modulo 16. Raising to the fourth power gives 1, 17, 17, 1 modulo 32. Each successive squaring shifts the first variable bit up one place. Raising to an odd power preserves this bit. The formal arguments take residues on all odd inputs. The weights at 1 and 3 differ at the threshold and therefore differ at every higher depth. Shiu's classification gives irrationality for those finite sections. The full prime-power series still has open arithmetic status.
 
 The exact first-section formulas are `powerSection_two_of_odd` and `powerSection_even_threshold` in `research/PrimePowerSections.lean`. The closed prime theorem is `RokickiConstant.External.powerSectionIrrationality` in `research/external/PrimePowerSections.lean`.
+
+## Reading the prime-exponent function at the boundary
+
+For \(H(z)=\sum_{n\ge1} z^{p_n}/2^n\), the imaginary-unit value is \(H(i)=-1/2+i(1/2-\rho)\). The first prime contributes \(-1/2\). Every odd prime in class 1 modulo 4 contributes a positive imaginary term, and every prime in class 3 contributes a negative one.
+
+Along real radii \(r\uparrow1\), the quotient \((H(1)-H(r))/(1-r)\) tends to \(S\). Each term is a geometric sum with \(p_n\) terms divided by \(2^n\). On \(0\le r<1\) it is bounded by \(p_n/2^n\), and these bounds sum to \(S\). Dominated convergence gives the radial derivative. Through the first five primes 2, 3, 5, 7, 11, the two finite quantities at the boundary are \(-1/2-7i/32\) and \(101/32\). The exact infinite statements are `primeExponentAtI` and `primeExponentRadialDerivative` in `research/PrimeExponentFunction.lean`.
