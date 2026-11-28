@@ -69,10 +69,10 @@ theorem card_resolvedClasses_add (N : ℕ) :
   rw [add_comm, unresolvedClasses, resolvedClasses]
   exact card_filter_add_card_filter_not _
 
-/-- **The error of every rule given by a set of eligible classes modulo `Q_N`.** -/
-theorem canonicalRate_proof : canonicalRate := by
-  intro N
-  refine ⟨two_mul_card_eligibleClasses N, two_pow_mul_card_unresolvedClasses N, fun S _ ↦ ?_⟩
+/-- Error formula for a set of residue classes, including sets containing ineligible classes. -/
+theorem tendsto_disagreement_canonical (N : ℕ) (S : Finset ℕ) :
+    Tendsto (disagreement (predictionModulus N) (· ∈ S)) atTop
+      (𝓝 (canonicalError N (resolvedWrong N S) (unresolvedYes N S))) := by
   classical
   set Q := predictionModulus N
   have hQ := IsSignModulus.predictionModulus N
@@ -121,6 +121,11 @@ theorem canonicalRate_proof : canonicalRate := by
   · rw [canonicalError, he]
     field_simp
     ring
+
+/-- Error formula and normalization for the eligible classes. -/
+theorem canonicalRate_proof : canonicalRate := fun N ↦
+  ⟨two_mul_card_eligibleClasses N, two_pow_mul_card_unresolvedClasses N,
+    fun S _ ↦ tendsto_disagreement_canonical N S⟩
 
 /-- The fractional part `{2ᴺρ}` is irrational. -/
 theorem irrational_binaryTail_rokickiDigit (N : ℕ) : Irrational (binaryTail rokickiDigit N) := by
