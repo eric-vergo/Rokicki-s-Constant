@@ -501,3 +501,12 @@ The native-modulus coefficient criterion groups characters by their lifted cycli
 The original prime series of digits admits no affine polynomial identity $F(z)=Q(z)+\sum_{i>0}P_i(z)F(z^{k^i})$ for any integer $k\ge2$ over any field. The closed declaration is `External.not_hasAffineMahlerEquation`. [Formal target and hypotheses](transcendence.md)
 
 For every nonconstant rational weight on the reduced residue classes, the original native prime readings and their radix dilates are independent together with 1 over the characteristic-zero rational function field. [Full statement and hypotheses](external/MahlerRationalWeights.lean)
+
+
+### Joint quartic and quadratic first failures
+
+Theorem `strict_class_three_limit` gives the conditional ratio 3(ρ−2F(1/4)) on quartic-eligible primes whose first quadratic and quartic failures differ. Infinite rank transfers, event subtraction and the reduction to positive splitting passed independent 4.36 replay. The Gaussian fourth-power kernel passed both pins; the exact mixed Kummer-subgroup field degree and unconditional complete-splitting asymptotic separately passed 4.33. The explicit mixed polynomial has absolute degree 8·4ᶠ·2ˢ. Its reduction detects complete splitting outside a finite exceptional set, giving the closed 4.33 theorem `finiteSplittingLaw`. The closed [genuine least-value theorem](external/QuarticLeastValues.lean) compares the eligible class-three density ρ to the irrational class-three density 3(ρ−2F(1/4)) among eligible primes with T₄<T₂. The 24-prime interval and the closed original-digit real law for all dyadic radices at least four passed independent review. The finite census uses P < 1,000,000. [Density and hand checks](quartic-nonresidues.md) · [Original real bias law](external/CrossBaseBias.lean)
+
+The complex-character Mahler law and algebraic-weight Mahler law have independent replays on both pins, including the principal character geometric identity. The general sparse-repunit family also has independent dual-pin replay, with 127 dividing the binary coefficient at k = 2, L = 7, m = 5461. [Mahler theorem](external/MahlerAlgebraicWeights.lean) · [Repunit obstruction](external/CrossBaseRepunit.lean)
+
+The real error curve, the decoder for the prime digits from a single radix, and the asymptotically optimal precision ratio for a single fixed seed passed independent verification on both pins. [Statements and precision conventions](cross-base-bias.md)

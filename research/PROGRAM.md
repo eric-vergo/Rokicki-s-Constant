@@ -47,6 +47,8 @@ normal in base `2` if and only if all consecutive odd-prime residue words modulo
 The question "is `ρ` transcendental" has four independent axes along which the framework can
 still be pushed. Each is a separate line of work with its own deliverable.
 
+The quartic least-nonresidue extension uses one shared prime population. The class-three probability for the first nonsquare falls below one half when the quadratic and quartic failures differ. Lean 4.36 proves the event transfer from finite splitting. The prepared 4.33 pin proves finite splitting and the genuine least-value density reversal unconditionally, with an exact rational interval. [Density, arithmetic input and census](quartic-nonresidues.md)
+
 ## Direction 1: the character. Characters of higher order
 
 The two contradictions used `χ(p)² = 1`. For a character `χ` of order `m`, the logarithm of the
@@ -203,6 +205,6 @@ The higher-character target has rational rank $1+φ(h)$ for one and the coeffici
 
 A follow-on to the least-nonresidue mean is the moment of order $1+ε$ for $0<ε<1/99$. The verified individual exponent gives $(33/100)(1+ε)<1/3$ in this range. Extending the three tail estimates to the weighted statistic remains a separate target.
 
-Investigate least higher-power nonresidues among prime moduli splitting in a cyclotomic field. Start with fourth powers after conditioning on 2 being a fourth power, test the candidate class-three density $3F(1/4)$, and isolate the necessary finite Kummer splitting law. For other bases account for ramification, conditioning and deleted primes before identifying the series.
+Investigate least higher-power nonresidues among prime moduli splitting in a cyclotomic field. Start with fourth powers after conditioning on 2 being a fourth power, test the candidate class-three density $3F(1/4)$, and isolate the necessary finite Kummer splitting law. For radix eight the eligible absolute degree is 16 on paper. The [octic and higher dyadic target](DyadicSplittingTargets.lean) records the corrected denominator before conditioning. For other bases account for ramification, conditioning and deleted primes before identifying the series.
 
 On Lean 4.33 the original generating series and its iterated dilates, together with 1, are independent over the rational function field in every integer radix at least two and every characteristic-zero coefficient field. [Actual prime theorem](external/MahlerAllBases.lean)
