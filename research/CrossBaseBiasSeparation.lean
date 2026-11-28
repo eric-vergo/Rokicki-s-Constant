@@ -36,7 +36,8 @@ theorem sparse_prefix_error {b m : ℕ} {f g : ℕ → ℕ} (hb : 2 ≤ b)
   rw [one_div_pow, le_div_iff₀ (by positivity : 0 < (b : ℝ)^m), mul_comm, h, abs_le]
   exact ⟨by linarith [hF.1,hG.2], by linarith [hF.2,hG.1]⟩
 
-private theorem dyadic_between_first_difference {m : ℕ} {d : ℕ → ℕ}
+/-- Opposite binary choices straddle one grid point, including either endpoint. -/
+theorem dyadic_between_first_difference {m : ℕ} {d : ℕ → ℕ}
     (hd : ∀ j, d j ≤ 1) (hp : ∀ j < m, d j = rokickiDigit j) (hm : d m ≠ rokickiDigit m) :
     ∃ a : ℤ, |rokickiConstant - a / 2 ^ (m+1)| ≤ |binaryTail d 0 - rokickiConstant| := by
   let P := ∑ j ∈ range m, d j * 2^(m-1-j)

@@ -52,3 +52,27 @@ Take a digit one at zero-based index m followed by L zeros and put N=m+1. Keep t
 Taking L=C+3 and then m sufficiently large makes this at most 2^(−N−C). The prime density input yields the first-order limit via dyadic approximation. For the unbounded excess, Shiu’s prime-run conclusion supplies arbitrarily long zero runs, while infinitely many ones allow their preceding boundary to be taken arbitrarily late. The argument needs no quantitative frequency of long runs. [Run and endpoint argument](CrossBaseBiasLongRuns.lean) · [Closed original-prime statements](external/CrossBaseBiasExcess.lean)
 
 At b=4 the odd prime of index 74 is 383, followed by 389, 397, 401 and 409. Their bits are 10000, so N=75 and L=4. The boundary candidate shares the 74-bit seed, has the wrong 75th bit, and lies within 4(2⁻⁷⁹+2·4⁻⁷⁴)<2⁻⁷⁶ of the actual bias. Even 76 bits of absolute precision fail this 75-bit test.
+
+### Which prime run determines the bit cost?
+
+Let R(N) be the least index j≥N with d(j)≠d(N). The target prefix consists of d(0),…,d(N−1). Thus the run starts at or before the **first unused digit** d(N) and ends immediately before R(N). Both real prime digit values occur infinitely often.
+
+For each integer b≥3 there is one finite seed for which, eventually at every depth N,
+
+R(N)−3 ≤ p(N) ≤ R(N)+2.
+
+At the same seed p(N)/N→1, p(N)≤N+3 arbitrarily late, and p(N)>N+C arbitrarily late for every fixed C. The small-excess subsequence takes N just before a change, where R(N)=N+1. The upper and lower run-end bounds and the small-excess conclusion use the prime-digit mean through the dyadic approximation bound; the unbounded-excess conclusion additionally uses long prime runs. [Run-end cost](CrossBaseBiasRunEndCost.lean) · [Joint theorem at one seed](external/CrossBaseBiasRunEnd.lean)
+
+For a hand proof, the nearest-dyadic estimate shows that for any sufficiently late first differing index m and any competing stream with binary value X, its bias difference is between |X−ρ| and 6|X−ρ|. Indeed the sparse correction is at most half the binary gap. For m<N, some original digit at j between m+1 and R(N), inclusive, matches the digit at m: one of the two indices N and R(N) has that value. Its binary place forces a gap of at least 2⁻⁽ᴿ⁽ᴺ⁾⁺¹⁾. Conversely, choose m as the last digit before N opposite d(N). Flip it and continue at the opposite dyadic endpoint. This candidate attains a binary gap at most 2⁻ᴿ⁽ᴺ⁾. For sufficiently late N this m lies beyond the seed because both digits have already appeared beyond it. [Uniform bias comparison](CrossBaseBiasComparison.lean) · [Endpoint inequalities](CrossBaseBiasBinaryGap.lean)
+
+At indices 74 through 80 the odd primes are 383, 389, 397, 401, 409, 419 and 421. Their bits are 1000010. Consequently R(74)=75, R(75)=R(77)=79 and R(79)=80. At N=75 the last target digit is the one at 383, while the first unused digit is the zero at 389. At N=79 the long preceding zero run is already complete; the first unused digit begins the short one run. A seed of length 76 would cut through the four zeros and so excludes the candidate obtained by changing index 74. The lower bound applies once a subsequent change puts the relevant predecessor beyond the fixed seed. [Prime indices and fixtures](CrossBaseBiasRunEnds.lean)
+
+A separate exact-rational check encloses the actual bias with the first 200 prime digits. For each possible first mismatch from S through N−1 it computes the least and greatest candidate biases using all subsequent zeros or all subsequent ones. The actual-value interval separates from every candidate interval in these examples, so those attained endpoints certify the least successful precision, including failure one bit below it. Run `python3 -B scripts/bias_cost_fixture.py`. The table is a finite calculation distinct from the Lean proof of the eventual theorem.
+
+| Seed S | Depth N | R(N) | p at b=3 | p at b=4 | p at b=8 |
+|---:|---:|---:|---:|---:|---:|
+| 20 | 74 | 75 | 74 | 74 | 74 |
+| 20 | 75 | 79 | 78 | 78 | 79 |
+| 20 | 77 | 79 | 78 | 78 | 79 |
+| 20 | 79 | 80 | 79 | 80 | 80 |
+| 76 | 77 | 79 | 76 | 76 | 77 |
