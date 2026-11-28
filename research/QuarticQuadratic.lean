@@ -98,6 +98,21 @@ private theorem squarePrefix_isSquare {n P : ℕ} {v : Fin n → Bool} (hv : squ
     rw [e] at h
     exact h.2.1
 
+/-- Literal square tests for the prefix of a quadratic rank event. -/
+theorem quadraticAt_iff (t P : ℕ) : quadraticAt t P ↔
+    (∀ i : Fin t, (¬ P ∣ oddPrime i) ∧ ∃ a : ZMod P, a^2 = oddPrime i) ∧
+    HasStatus P (oddPrime t) .nonsquare := by
+  classical
+  constructor
+  · rintro ⟨⟨v,hv⟩,h⟩
+    exact ⟨fun i ↦ ⟨(hv i).1,squarePrefix_isSquare hv i⟩,h⟩
+  · rintro ⟨hs,h⟩
+    refine ⟨⟨fun i ↦ decide (¬ ∃ a : ZMod P, a^4 = oddPrime i),?_⟩,h⟩
+    intro i
+    by_cases he : ∃ a : ZMod P, a^4 = oddPrime i
+    · simpa [he,squareStatus,HasStatus] using (hs i).1
+    · simpa [he,squareStatus,HasStatus] using hs i
+
 /-- Quadratic failures on the very same eligible population have the binary rank law. -/
 theorem quadratic_density (h : FiniteSplittingLaw) (A : ℕ → Prop) [DecidablePred A] :
     HasDensity (fun P ↦ ∃ t, A t ∧ quadraticAt t P)
