@@ -60,7 +60,9 @@ private theorem tendsto_height_div (N : ℕ) {c : ℝ} (hc : 0 ≤ c) :
     filter_upwards [eventually_ge_atTop (max N 1)] with n hn
     have hn' : 0 < (n:ℝ) := by exact_mod_cast (show 0<n by omega)
     have he := Nat.cast_sub (R := ℝ) (Nat.sqrt_le_self n)
-    simp only [height,ite_eq_right (show ¬n<N by omega),he]
+    have hheight : height N c n = ⌊c*((n-n.sqrt:ℕ):ℝ)⌋₊ := by
+      simp [height,show ¬n<N by omega]
+    rw [hheight,he]
   · have hf := Nat.lt_floor_add_one (c*((n:ℝ)-n.sqrt))
     field_simp
     linarith

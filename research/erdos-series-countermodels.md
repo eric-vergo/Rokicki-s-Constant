@@ -82,7 +82,9 @@ $$
 
 In particular this holds at t = 2ᵏ. The input is the unconditional bound on |π(t)−li(t)| in Trudgian’s Theorem 2 for t ≥ 229. It implies an error o(t/log²t). Changing the convention at an integer prime costs at most one. For each fixed a ≥ 0, integration over [t−at/log t,t] gives π(t)−π(t−at/log t) = (a+o(1))t/log²t. Both counts are asymptotic to t/log t. Fix ε > 0. At the last prime index before t−(c+ε)t/log t, the displacement is (c+o(1))t/log t, so that term of x is below t. At the first prime index at or above t−(c−ε)t/log t it is at least t if c > ε. The upper bound m(t) ≤ π(t) suffices when c ≤ ε. Squeeze and let ε decrease to zero. [Trudgian, Theorem 2](https://arxiv.org/pdf/1401.2689)
 
-Each c in [0,1] can be realized on paper even with a rational full sum, any prescribed finite prime prefix and termwise agreement modulo any fixed M ≥ 1. To see this, apply the checked interval construction to base sequences y with 0 ≤ yₙ−pₙ ≤ ⌊√n⌋. Add the same nondecreasing offset fₙ to each such sequence. For all n after the prescribed prefix put tₙ = ⌊c(n−⌊√n⌋)⌋. Set Lⱼ = Mj! for j ≥ 2. When Lⱼ² ≤ tₙ < Lⱼ₊₁² put fₙ = Lⱼ⌊tₙ/Lⱼ⌋. Set fₙ = 0 on the prefix and before the first threshold. This offset is nondecreasing even across a threshold, which is a multiple of both successive Lⱼ. We have fₙ ≤ n−⌊√n⌋ and fₙ/n → c since the rounding loss is at most √tₙ after the first threshold. Every fixed modulus eventually divides fₙ, also when c = 0. The translated sums still fill an interval, so one is rational. For c > 0 the difference π(2ᵏ)−m(2ᵏ) tends to infinity, although the two counts have ratio tending to one. Thus using the prime count in place of the replacement count can change the leading approximation by an unbounded factor. The prime-count transfer and the simultaneous rational witness remain Lean targets. [Target statements](SectionDisplacementTargets.lean)
+For every c in [0,1], Lean 4.36 constructs a strictly increasing replacement with rational full sum, any prescribed prime prefix, every prime residue modulo M at its own position, eventual agreement modulo each positive modulus, and (xₙ−pₙ)/n → c. Start with the translated-interval theorem using allowance ⌊√n⌋. Above the prescribed prefix set tₙ = ⌊c(n−⌊√n⌋)⌋. Round this down to the greatest v ≤ tₙ divisible by M and by every M(j+1)! ≤ √v. Maximizing a fixed predicate gives a nondecreasing offset. Once tₙ ≥ M², the rounding loss is at most √tₙ. Adding this common offset leaves room for the interval construction inside pₙ ≤ xₙ ≤ pₙ+n and gives a rational translated sum. [Rounding](DisplacementRounding.lean) · [Rational witness](ProportionalDisplacement.lean)
+
+At c=1/2 a hand check for the threshold formula uses xₙ=pₙ+⌊n/2⌋. At 2⁸=256, x₄₉=229+24=253 and x₅₀=233+25=258. Thus m₈=50 while π₍<₎(256)=54. This example checks indexing and cutoff conventions. The rational witness is supplied by the interval construction.
 
 
 ### Reproduce the section and endpoint checks
@@ -94,8 +96,15 @@ lake build
 out="$PWD/.lake/scratch/section-check"
 mkdir -p "$out/research"
 export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
-for m in ErdosResidueTargets ReplacementSectionFamily ReplacementSectionThresholds PrescribedSections SectionDisplacementTargets; do
+for m in ErdosResidueTargets ReplacementSectionFamily ReplacementSectionThresholds PrescribedSections SectionDisplacementTargets DisplacementRounding ProportionalDisplacement ThresholdWindowTargets ThresholdDisplacement ThresholdPrimeWindow; do
   lean -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done
 ```
+
+
+### Dyadic threshold verification
+
+For a strictly increasing replacement satisfying $p_n≤x_n≤p_n+n$ and $(x_n-p_n)/n→c$, put $m_k=#\{n:x_n<2^k\}$. Then $(π_{<}(2^k)-m_k)(k\log 2)^2/2^k→c$. On Lean 4.36 the proof uses the prime-window estimate at each fixed positive window parameter. The prepared 4.33 adapter derives that estimate from its strong Chebyshev theorem. The reduction and closed adapter passed independent stock kernel replay. [Reduction](ThresholdDisplacement.lean) · [Window estimate](ThresholdPrimeWindow.lean) · [Closed adapter](external/ThresholdDisplacement.lean)
+
+At $T=32$ and $a=3/11$, the window begins at $32-\lfloor (3/11)·11\rfloor=29$. The strict counts below 32 and below 29 are 11 and 9. Their difference counts 29 and 31.
