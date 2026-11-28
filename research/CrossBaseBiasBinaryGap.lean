@@ -57,21 +57,22 @@ theorem binary_gap_ge_runEnd {m N : ℕ} (hmN : m < N) {d : ℕ → ℕ} (hd : �
 
 /-- A candidate on the opposite binary endpoint realizes a gap of at most 2^(-R)
 whenever the next R-m-1 digits are opposite the original digit at m. -/
-theorem exists_binary_boundary_candidate {m R : ℕ} (hR : m < R)
+theorem exists_binary_boundary_candidate_with_tail {m R : ℕ} (hR : m < R)
     (hopp : ∀ j, m < j → j < R → rokickiDigit j ≠ rokickiDigit m) :
     ∃ d : ℕ → ℕ, (∀ j, d j ≤ 1) ∧ (∀ j < m, d j = rokickiDigit j) ∧
-      d m ≠ rokickiDigit m ∧ |binaryTail d 0-rokickiConstant| ≤ (1/2:ℝ)^R := by
+      d m ≠ rokickiDigit m ∧ (∀ j, d (m+1+j) = rokickiDigit m) ∧
+      |binaryTail d 0-rokickiConstant| ≤ (1/2:ℝ)^R := by
   let d j := if j < m then rokickiDigit j else if j=m then 1-rokickiDigit m else rokickiDigit m
   have hd j : d j ≤ 1 := by
     simp only [d]; split <;> first | exact rokickiDigit_le_one j | split <;> first | omega | exact rokickiDigit_le_one m
   have hp j (hj:j<m) : d j = rokickiDigit j := by simp [d,hj]
   have hdm : d m = 1-rokickiDigit m := by simp [d]
-  refine ⟨d,hd,hp,by rw [hdm]; have := rokickiDigit_le_one m; omega,?_⟩
+  have htail (j : ℕ) : d (m+1+j) = rokickiDigit m := by
+    simp [d,show ¬m+1+j<m by omega,show m+1+j≠m by omega]
+  refine ⟨d,hd,hp,by rw [hdm]; have := rokickiDigit_le_one m; omega,htail,?_⟩
   let L := R-(m+1)
   have hL : R=L+(m+1) := by dsimp [L]; omega
   have he := scaled_binary_difference hd hp
-  have htail (j : ℕ) : d (m+1+j) = rokickiDigit m := by
-    simp [d,show ¬m+1+j<m by omega,show m+1+j≠m by omega]
   have ha : (2:ℝ)^(m+1)*|binaryTail d 0-rokickiConstant| ≤ 1/2^L := by
     rw [← abs_of_pos (pow_pos (by norm_num : (0:ℝ)<2) (m+1)),← abs_mul,he]
     have hT := binaryTail_mem_Icc rokickiDigit_le_one (m+1)
@@ -94,5 +95,13 @@ theorem exists_binary_boundary_candidate {m R : ℕ} (hR : m < R)
       simpa [abs_of_nonneg hT.1] using hhi
   rw [hL,pow_add,one_div_pow,one_div_pow,← div_eq_mul_one_div,le_div_iff₀ (by positivity),mul_comm]
   exact ha
+
+/-- The binary separation bound without recording the endpoint representation. -/
+theorem exists_binary_boundary_candidate {m R : ℕ} (hR : m < R)
+    (hopp : ∀ j, m < j → j < R → rokickiDigit j ≠ rokickiDigit m) :
+    ∃ d : ℕ → ℕ, (∀ j, d j ≤ 1) ∧ (∀ j < m, d j = rokickiDigit j) ∧
+      d m ≠ rokickiDigit m ∧ |binaryTail d 0-rokickiConstant| ≤ (1/2:ℝ)^R := by
+  obtain ⟨d,hd,hp,hn,_,hg⟩ := exists_binary_boundary_candidate_with_tail hR hopp
+  exact ⟨d,hd,hp,hn,hg⟩
 
 end RokickiConstant.CrossBase

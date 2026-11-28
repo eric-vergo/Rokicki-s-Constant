@@ -8,8 +8,8 @@ from fractions import Fraction
 from consecutive_primes import is_prime, small_primes
 
 
-def certified_cost(radix, bits, seed, depth):
-    """Enclose all first-mismatch distances and certify the least sufficient precision."""
+def gap_bounds(radix, bits, seed, depth):
+    """Enclose the least distance across all first-mismatch positions."""
     scale = Fraction(2 * (radix - 1), radix - 2)
 
     def weight(index):
@@ -38,6 +38,12 @@ def certified_cost(radix, bits, seed, depth):
 
     lower_gap = min(low for low, _ in gaps)
     upper_gap = min(high for _, high in gaps)
+    return lower_gap, upper_gap
+
+
+def certified_cost(radix, bits, seed, depth):
+    """Certify the least sufficient binary precision."""
+    lower_gap, upper_gap = gap_bounds(radix, bits, seed, depth)
     precision = 0
     while Fraction(1, 2**precision) >= lower_gap:
         precision += 1
@@ -59,6 +65,16 @@ def main():
         costs = [certified_cost(b, bits, seed, depth) for b in expected]
         assert costs == [row[index] for row in expected.values()]
         print(seed, depth, end, *costs)
+
+    # The next unused bit is zero. The nearer level-75 endpoint is the left one.
+    depth = 75
+    binary_low = sum(Fraction(bit, 2**(j + 1)) for j, bit in enumerate(bits) if j >= depth)
+    binary_high = binary_low + Fraction(1, 2**len(bits))
+    assert 0 < binary_low <= binary_high < Fraction(1, 2**(depth + 1))
+    gap_low, gap_high = gap_bounds(4, bits, 20, depth)
+    tolerance = Fraction(1, 2**60)
+    assert 3 - tolerance < gap_low / binary_high <= gap_high / binary_low < 3 + tolerance
+    print("At radix 4, seed 20, depth 75, the gap/prediction-error ratio lies within 2^-60 of 3.")
 
 
 if __name__ == "__main__":

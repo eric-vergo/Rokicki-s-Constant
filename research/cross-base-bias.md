@@ -76,3 +76,41 @@ A separate exact-rational check encloses the actual bias with the first 200 prim
 | 20 | 77 | 79 | 78 | 78 | 79 |
 | 20 | 79 | 80 | 79 | 80 | 80 |
 | 76 | 77 | 79 | 76 | 76 | 77 |
+
+### The measurement gap and the original prediction error
+
+Fix an integer radix $b\ge3$. Among all binary streams that agree with the
+first $S$ prime digits and disagree at some index strictly below $N$, let
+(g_{b,S}$N$) be the infimum of their absolute bias differences from $D_b$.
+Constant tails are admissible. For each radix there is one finite seed length
+$S$ for which the competing set is eventually nonempty, its gap is positive,
+and
+\[
+ \lim_{N\to\infty}\frac{g_{b,S}$N$}{\operatorname{optimalError}$N$}
+ =\frac{2(b-1)}{b-2}.
+\]
+Here the denominator is the original least-nonresidue prediction error
+$2^{-N}\min(E_N,1-E_N)$, with $E_N$ the actual binary tail. The
+existence proof supplies no explicit cutoff for $S$.
+
+The infimum for the *binary reading* equals the distance to the nearest
+level-$N$ endpoint once both endpoints can be reached after the seed. If
+the first unused digit is zero, the lower endpoint is closer. Change the
+last one before that run to zero and continue with ones. If the first unused
+digit is one, change the last zero before that run to one and continue with
+zeros to reach the upper endpoint. Both representations disagree within
+the target prefix. Every competing binary reading has a dyadic boundary
+between it and the actual reading. For late first differences the sparse
+reading contributes a uniformly vanishing fraction of that binary gap.
+Earlier differences after the fixed seed stay a positive distance away.
+
+The statements and proofs are in `CrossBaseMeasurementGapTargets.lean`,
+`CrossBaseMeasurementEndpoints.lean`, and `CrossBaseMeasurementGap.lean`
+(`CrossBase.measurementGapLaw_proof`). Run
+`python3 -B scripts/bias_cost_fixture.py` for a finite interval check. At
+radix four, seed length 20, and depth 75, the ratio lies strictly between
+$3-2^{-60}$ and $3+2^{-60}$. The first unused digit is the zero at prime
+389. Flipping the preceding one at prime 383 and continuing with ones
+reaches the lower binary endpoint. The fixture encloses the actual reading
+using 200 prime digits and checks the extrema at every first mismatch from
+20 through 74. This finite instance does not provide a uniform seed cutoff.
