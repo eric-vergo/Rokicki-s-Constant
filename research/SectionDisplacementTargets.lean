@@ -83,10 +83,10 @@ theorem lt_displacementEndpoint {e : ℝ} {D : ℕ} (hD : 0 < D) (he : e ∈ att
   obtain ⟨x, hx, hval⟩ := he
   have hv := hval.sub ErdosPrimeSeries.hasSum_primeSeries
   have hs : HasSum (fun n ↦ ((x n - p n : ℕ) : ℝ) / 2 ^ (n + 1)) e := by
-    convert hv using 1
-    · funext n
-      rw [Nat.cast_sub (hx.2.1 n).1, sub_div]
-    · ring
+    rw [show e = ErdosPrimeSeries.primeSeries + e - ErdosPrimeSeries.primeSeries by ring]
+    apply hv.congr_fun
+    intro n
+    rw [Nat.cast_sub (hx.2.1 n).1, sub_div]
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hx.2.2 (D * 2) (by positivity))
   let i := D * (2 * N + 1)
   have hi : N ≤ i := by dsimp [i]; nlinarith
@@ -101,7 +101,7 @@ theorem lt_displacementEndpoint {e : ℝ} {D : ℕ} (hD : 0 < D) (he : e ∈ att
     have := Nat.eq_of_mul_eq_mul_left hD ha
     omega
   exact hasSum_lt (fun n ↦ div_le_div_of_nonneg_right
-    (by exact_mod_cast displacement_le_step hD hx n) (by positivity))
+    (Nat.cast_le.mpr (displacement_le_step hD hx n) : ((x n - p n : ℕ) : ℝ) ≤ stepExcess D n) (by positivity))
     (div_lt_div_of_pos_right (by exact_mod_cast hlt) (by positivity)) hs (hasSum_stepExcess hD)
 
 /-- Past any prime there is a consecutive prime gap exceeding any prescribed width. -/
