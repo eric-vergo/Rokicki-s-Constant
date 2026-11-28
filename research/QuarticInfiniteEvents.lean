@@ -79,7 +79,7 @@ private theorem finiteHead_density {atom : ℕ → ℕ → Prop} {mass : ℕ →
   | succ N ih =>
     rw [Finset.sum_range_succ]
     by_cases hA : A N
-    · simp only [ite_eq_left hA]
+    · simp only [hA, ite_true]
       have H := density_or (A := finiteHead atom A N) (B := atom N)
         (fun _ ⟨t,ht,_,hc⟩ hN ↦ disj hc hN ht) ih (atoms N)
       convert H using 1
@@ -92,7 +92,7 @@ private theorem finiteHead_density {atom : ℕ → ℕ → Prop} {mass : ℕ →
       · rintro (⟨t,ht,ha,hc⟩ | hc)
         · exact ⟨t,by omega,ha,hc⟩
         · exact ⟨N,by omega,hA,hc⟩
-    · simp only [ite_eq_right hA, add_zero]
+    · simp only [hA, ite_false, add_zero]
       convert ih using 1
       ext P
       constructor

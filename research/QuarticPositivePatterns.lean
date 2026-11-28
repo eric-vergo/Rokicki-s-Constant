@@ -57,7 +57,7 @@ private noncomputable def weight (s : Status) : ℝ := if s = .nonsquare then 1/
 
 private theorem difference {s : Status} (h : s ≠ .fourth) :
     weight s = (largeTest s).weight - (smallTest s).weight := by
-  cases s <;> norm_num [weight, largeTest, smallTest, RadicalTest.weight] at *
+  cases s <;> norm_num [weight, largeTest, smallTest, RadicalTest.weight] at * <;> decide
 
 private def mixed {n : ℕ} (I : Finset (Fin n)) (s : Fin n → Status)
     (r : Fin n → RadicalTest) (P : ℕ) : Prop :=

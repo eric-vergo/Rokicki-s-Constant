@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import RokickiConstantPNT.LeastNonresidue
+import RokickiConstant.Defs
 
 /-! # Joint quadratic and quartic tests over the same eligible prime moduli -/
 
