@@ -365,7 +365,7 @@ On Lean 4.36 the empirical rank distribution converges in total variation weight
 
 ### Prime counts at evenly spaced thresholds
 
-Write M = 2ᵏ with k ≥ 1 and aₘ = π(mM) for m ≥ 1. Two on-paper identities express the bit-section remainder and the individual coordinate using exactly the same counts.
+Write M = 2ᵏ with k ≥ 1 and aₘ = π(mM) for m ≥ 1. [Proofs and hand check](prime-count-thresholds.md) Two identities checked on Lean 4.36 and 4.33 express the bit-section remainder and the individual coordinate using exactly the same counts.
 
     S − Sₖ = M ∑ₘ≥₁ 2^(−aₘ),        ρₖ = 2 ∑ₘ≥₁ (−1)^(m+1) 2^(−aₘ).
 
@@ -458,6 +458,8 @@ The budget has a different scale from the number of square tests. Since rₖ ∼
 
 ### Which error rates can occur?
 
+Every admissible rate occurs at all sufficiently large canonical levels. A finite test using the counts of wrong resolved classes and positive unresolved classes characterizes its first level. [Eventual and first-level proof](CanonicalEventual.lean)
+
 Across all deterministic congruence rules and positive moduli, the Lean-verified range of limiting errors is exactly the values a+bρ strictly between zero and one with rational a,b and |b| ≤ 1. Lean proves both directions for the actual prime counts, constructs deterministic rules realizing every admissible value, and checks the rule with limiting error 1/4 modulo 24. [Exact prime-count theorem](SpectrumTransfer.lean) Lean also verifies the binomial multiplicity of each canonical rate for every depth. [Multiplicity theorem](SpectrumTransferMultiplicity.lean) All 65,536 yes/no rules on the eligible classes modulo 120 were enumerated, giving 65 distinct symbolic limiting errors with the predicted multiplicities. [Proof, examples and reproduction commands](prediction-spectrum.md) · [Lean targets](PredictionSpectrumTargets.lean)
 
 [Recurrent prime words](RecurrentPrimeWords.lean) gives at least 2L recurrent length-L words for L ≥ 1 under Shiu modulo four on 4.36. [The local 4.33 adapter](external/RecurrentPrimeWords.lean) closes this premise. [Increasing-run words](IncreasingRunWords.lean) proves quadratic bounds and bounded doubling for Lau’s binary example. [Exact counting proof](IncreasingRunExact.lean) gives 1+L(L+1)/2 for all observed words, exactly 2L recurrent words for L ≥ 1, and a unique occurrence for every word containing two switches. The counting argument and the limitations of projection from a squarefree modulus are given in [the cross-base research note](cross-base-relations.md#what-survives-a-projection-to-the-prime-digits).
@@ -484,3 +486,5 @@ Across the full character group, summing the readings over all generators of eac
 The native-modulus coefficient criterion groups characters by their lifted cyclic subgroup, with the phase correction for each omitted prime. It gives independence of 1, the original $\rho$, and the native mod-five nonsquare reading. More generally, 1 and the native signed series of all primitive nonprincipal rational-valued characters form a rationally independent family. Every finite support can be lifted to a common modulus. [Verified native character results and hand fixtures](higher-order.md)
 
 The original prime series of digits admits no affine polynomial identity $F(z)=Q(z)+\sum_{i>0}P_i(z)F(z^{k^i})$ for any integer $k\ge2$ over any field. The closed declaration is `External.not_hasAffineMahlerEquation`. [Formal target and hypotheses](transcendence.md)
+
+For every nonconstant rational weight on the reduced residue classes, the original native prime readings and their radix dilates are independent together with 1 over the characteristic-zero rational function field. [Full statement and hypotheses](external/MahlerRationalWeights.lean)

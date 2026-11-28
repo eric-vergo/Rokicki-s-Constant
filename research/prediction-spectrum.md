@@ -44,7 +44,7 @@ Run the symbolic enumeration and the prime census locally with `python3 -I -B re
 
 ## Can the canonical moduli alone realize every rate?
 
-On paper **every admissible rate occurs at every sufficiently large canonical modulus** Q_N. This is stronger than realization at some freely chosen modulus. Write the rate v = a+bρ in its unique rational representation and put A_N = ⌊2ᴺρ⌋. There are H = 2ᴺU eligible classes and U = 2∏ᵢ₌₁ᴺ((rᵢ−1)/2) unresolved classes. Choose
+**Every admissible rate occurs at every sufficiently large canonical modulus** Q_N. This is stronger than realization at some freely chosen modulus. Write the rate v = a+bρ in its unique rational representation and put A_N = ⌊2ᴺρ⌋. There are H = 2ᴺU eligible classes and U = 2∏ᵢ₌₁ᴺ((rᵢ−1)/2) unresolved classes. Choose
 
 $$
  k=(1-b)U/2,\qquad j=Ha-k+bUA_N .
@@ -56,7 +56,7 @@ For example, at any fixed level the rational rates alone are precisely (j+U/2)/H
 
 The first canonical modulus can exceed the smallest unrestricted modulus. For example, on eligible primes the rule answering yes on 1, 5, 7 modulo 12 agrees with the quarter-error rule modulo 24. Every positive m < 12 misses the first required sign in the sharp minimum-error theorem, so its minimum is min(ρ,1−ρ) > 1/4, as follows from the prefix 1011 and the strict binary tail bound. Hence 12 is the least positive modulus for error 1/4. This minimality argument is on paper. [Sharp minimum for arbitrary moduli](PredictionModulusTargets.lean)
 
-The eventual realization proof awaits Lean verification. [Staged Lean statement](CanonicalAttainmentTargets.lean) A further question is the *first* canonical modulus attaining a specified a+bρ. The integrality of the displayed k,j together with the two count bounds gives an exact test for each N.
+Lean proves eventual realization and characterizes the *first* canonical modulus attaining a specified a+bρ by a finite search over count pairs at and below that level. [Eventual and first-level theorems](CanonicalEventual.lean) The integrality of the displayed k,j together with the two count bounds gives an exact test for each N.
 
 ## How closely can a fixed modulus approximate an arbitrary target rate?
 
