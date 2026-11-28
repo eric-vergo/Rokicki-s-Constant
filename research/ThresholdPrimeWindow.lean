@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import research.ThresholdWindowTargets
-import RokickiConstantPNT.CoordinateSize
+import research.ReplacementSectionThresholds
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-! # Prime counts in backward windows of length comparable to the strict prime count -/
@@ -79,15 +79,8 @@ theorem primeWindowLaw_of_thetaLogSaving : thetaLogSaving → primeWindowLaw := 
   have hL : Tendsto L atTop atTop := tendsto_log_atTop.comp hT
   have hL₀ : Tendsto (fun k ↦ L k / T k) atTop (𝓝 0) := by
     simpa [L, Function.comp_def] using (Real.tendsto_pow_log_div_mul_add_atTop 1 0 1 one_ne_zero).comp hT
-  have hP : Tendsto (fun k ↦ (dyadicCount k : ℝ) * L k / T k) atTop (𝓝 1) := by
-    refine RokickiConstant.PNT.tendsto_primeCounting_two_pow_mul_div.congr' ?_
-    filter_upwards [eventually_ge_atTop 2] with k hk
-    have hnp : ¬ (T k).Prime := Nat.Prime.not_prime_pow' (by omega)
-    have heq : (T k).primeCounting = dyadicCount k := by
-      change Nat.count Nat.Prime (T k+1) = Nat.count Nat.Prime (T k)
-      simp [Nat.count_succ,hnp]
-    rw [heq]
-    simp [L,T,log_pow,mul_assoc]
+  have hP : Tendsto (fun k ↦ (dyadicCount k : ℝ) * L k / T k) atTop (𝓝 1) :=
+    tendsto_count_mul_log_div.comp hTn
   have hLn (k : ℕ) : 0 ≤ L k := log_nonneg (by
     change (1 : ℝ) ≤ ((2 ^ k : ℕ) : ℝ)
     push_cast
