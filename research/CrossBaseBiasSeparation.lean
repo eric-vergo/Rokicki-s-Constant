@@ -80,7 +80,7 @@ private theorem dyadic_between_first_difference {m : ℕ} {d : ℕ → ℕ}
 
 /-- If the first differing bit is at zero-based index m, a genuine (m+1)-bit dyadic
 boundary lies within the bias discrepancy plus the geometric sparse ambiguity. -/
-theorem dyadic_error_le_bias_error {b m : ℕ} (hb : 4 ≤ b) {d : ℕ → ℕ}
+theorem dyadic_error_le_bias_error {b m : ℕ} (hb : 3 ≤ b) {d : ℕ → ℕ}
     (hd : ∀ j, d j ≤ 1) (hp : ∀ j < m, d j = rokickiDigit j) (hm : d m ≠ rokickiDigit m) :
     ∃ a : ℤ, |rokickiConstant - a / 2^(m+1)| ≤
       |streamBias b d - distinctFailureBias b| + (b : ℝ) / 2 * (1 / (b : ℝ))^m := by
@@ -89,7 +89,7 @@ theorem dyadic_error_le_bias_error {b m : ℕ} (hb : 4 ≤ b) {d : ℕ → ℕ}
   have hy := sparse_prefix_error (b := b) (by omega) hd rokickiDigit_le_one hp
   rw [show expansionTail b rokickiDigit 0 = rokickiConstantBase b from expansionTail_zero] at hy
   let c := 2*((b:ℝ)-1)/(b-2:ℝ)
-  have hb' : (4:ℝ) ≤ b := by exact_mod_cast hb
+  have hb' : (3:ℝ) ≤ b := by exact_mod_cast hb
   have hc : 1 ≤ c := (le_div_iff₀ (by linarith)).mpr (by linarith)
   let x := binaryTail d 0 - rokickiConstant
   let y := expansionTail b d 0 - rokickiConstantBase b

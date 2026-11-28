@@ -13,14 +13,21 @@ namespace RokickiConstant.CrossBase
 
 /-- Any fixed bias radix at least four allows seed-assisted recovery with asymptotically
 one binary precision bit per decoded prime digit. -/
-theorem biasPrecisionLaw_proof : biasPrecisionLaw := by
-  apply biasPrecisionLaw_of_dyadic_lower
+theorem biasPrecision_from_three {b : ℕ} (hb : 3 ≤ b) {ε : ℝ} (hε : 0 < ε) :
+    ∃ S : ℕ, ∀ N ≥ S, ∀ d : ℕ → ℕ, (∀ j, d j ≤ 1) → (∀ j < S, d j = rokickiDigit j) →
+      |streamBias b d - distinctFailureBias b| ≤ (1/2 : ℝ)^((1+ε)*N) →
+      ∀ j < N, d j = rokickiDigit j := by
+  apply biasPrecision_from_three_of_dyadic_lower _ hb hε
   intro δ hδ
   have h : Tendsto (fun N : ℕ ↦ (∑ n ∈ range N, Int.fract (2^n * rokickiConstant))/N)
       atTop (𝓝 (1/2)) := by
     simp only [fract_two_pow_mul_rokickiConstant]
     exact tendsto_sum_binaryTail_rokickiDigit_div PNT.tendsto_rokickiDigit_mean
   simpa using eventually_lt_abs_sub_div_mul_two_pow (q := 1) (m := 1) h (by decide) (by decide) hδ
+
+/-- The precision law for the radices of the original bias problem. -/
+theorem biasPrecisionLaw_proof : biasPrecisionLaw :=
+  fun _ hb _ hε ↦ biasPrecision_from_three (by omega) hε
 
 /-- Equality of bias values determines all original bits in a sufficiently small
 prefix cylinder around the actual prime stream. -/

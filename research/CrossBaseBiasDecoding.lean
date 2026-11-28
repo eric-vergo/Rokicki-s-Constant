@@ -18,14 +18,16 @@ private theorem eventually_pow_le_scaled {x y c : ℝ} (hx : 0 ≤ x) (hxy : x <
 
 /-- Subexponential dyadic approximation losses allow a separate geometric precision
 budget for both the observed bias and the uncertain sparse reading. -/
-theorem biasPrecisionLaw_of_dyadic_lower
+theorem biasPrecision_from_three_of_dyadic_lower
     (hρ : ∀ δ : ℝ, 0 < δ → ∀ᶠ m : ℕ in atTop, ∀ a : ℤ,
-      (1/2 : ℝ)^((1+δ)*m) < |rokickiConstant - a/2^m|) : biasPrecisionLaw := by
-  intro b hb ε hε
+      (1/2 : ℝ)^((1+δ)*m) < |rokickiConstant - a/2^m|) {b : ℕ} (hb : 3 ≤ b) {ε : ℝ} (hε : 0 < ε) :
+    ∃ S : ℕ, ∀ N ≥ S, ∀ d : ℕ → ℕ, (∀ j, d j ≤ 1) → (∀ j < S, d j = rokickiDigit j) →
+      |streamBias b d - distinctFailureBias b| ≤ (1/2 : ℝ)^((1+ε)*N) →
+      ∀ j < N, d j = rokickiDigit j := by
   let δ := min (ε/2) (1/2)
   have hδ : 0 < δ := lt_min (by positivity) (by norm_num)
   have hδε : δ < ε := (min_le_left _ _).trans_lt (by linarith)
-  have hδ₁ : δ < 1 := (min_le_right _ _).trans_lt (by norm_num)
+  have hδ₁ : δ ≤ 1/2 := min_le_right _ _
   let s := (1/2 : ℝ)^(1+δ)
   let t := (1/2 : ℝ)^(1+ε)
   have hs : 0 < s := Real.rpow_pos_of_pos (by norm_num) _
@@ -33,11 +35,15 @@ theorem biasPrecisionLaw_of_dyadic_lower
   have hts : t < s := Real.rpow_lt_rpow_of_exponent_gt (by norm_num) (by norm_num) (by linarith)
   have ht₁ : t ≤ 1 := Real.rpow_le_one (by norm_num) (by norm_num) (by linarith)
   have hbs : 1 / (b : ℝ) < s := by
-    have hb' : (4:ℝ) ≤ b := by exact_mod_cast hb
+    have hb' : (3:ℝ) ≤ b := by exact_mod_cast hb
     calc
-      _ ≤ 1/4 := one_div_le_one_div_of_le (by norm_num) hb'
-      _ = (1/2 : ℝ)^(2:ℝ) := by norm_num
-      _ < s := Real.rpow_lt_rpow_of_exponent_gt (by norm_num) (by norm_num) (by linarith)
+      _ ≤ 1/3 := one_div_le_one_div_of_le (by norm_num) hb'
+      _ < (1/2 : ℝ)^((1:ℝ)+1/2) := by
+        have H : ((1/2 : ℝ)^((1:ℝ)+1/2))^2 = 1/8 := by
+          rw [← Real.rpow_mul_natCast (by norm_num)]
+          norm_num
+        nlinarith [Real.rpow_pos_of_pos (by norm_num : (0:ℝ)<1/2) ((1:ℝ)+1/2)]
+      _ ≤ s := Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num) (by linarith)
   obtain ⟨S, hS⟩ := eventually_atTop.mp (((hρ δ hδ).and
     (eventually_pow_le_scaled ht.le hts (show 0 < s/2 by positivity))).and
     (eventually_pow_le_scaled (by positivity) hbs (show 0 < s/(b:ℝ) by positivity)))
@@ -67,6 +73,12 @@ theorem biasPrecisionLaw_of_dyadic_lower
       _ = _ := by field_simp
   rw [pow_succ] at hlow
   linarith
+
+/-- The staged radix-four-and-higher precision law follows from the sharper radix-three bound. -/
+theorem biasPrecisionLaw_of_dyadic_lower
+    (hρ : ∀ δ : ℝ, 0 < δ → ∀ᶠ m : ℕ in atTop, ∀ a : ℤ,
+      (1/2 : ℝ)^((1+δ)*m) < |rokickiConstant - a/2^m|) : biasPrecisionLaw :=
+  fun _ hb _ hε ↦ biasPrecision_from_three_of_dyadic_lower hρ (by omega) hε
 
 /-- Exact recovery after a seed follows by using any positive precision allowance. -/
 theorem biasSeedUniqueness_of_precision (h : biasPrecisionLaw) : biasSeedUniqueness := by

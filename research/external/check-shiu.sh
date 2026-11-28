@@ -131,6 +131,9 @@ research/CrossBaseBiasDecodingTargets.lean
 research/CrossBaseBiasSeparation.lean
 research/CrossBaseBiasDecoding.lean
 research/CrossBaseBiasPrimeDecoding.lean
+research/CrossBaseBiasOptimalTargets.lean
+research/CrossBaseBiasFlip.lean
+research/CrossBaseBiasOptimal.lean
 research/CrossBaseShiftedSlopes.lean
 research/CrossBaseDeepPredecessor.lean
 research/CrossBaseTransientCoding.lean
