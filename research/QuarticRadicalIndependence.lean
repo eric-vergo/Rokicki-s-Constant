@@ -59,7 +59,9 @@ theorem four_dvd_exponents_of_gaussian_fourth {ι : Type*} [Fintype ι] (p : ι 
     · simp
   let _ : Fact (p i).Prime := ⟨hp i⟩
   have H := congrArg (padicValRat (p i)) ha
-  rw [padicValRat.pow, padicValRat.of_nat, Nat.multiplicity_eq_factorization (hp i)] at H
+  rw [padicValRat.pow, padicValRat.of_nat] at H
+  first | rw [Nat.multiplicity_eq_factorization (hp i)] at H
+        | rw [padicValNat_def hN.ne', Nat.multiplicity_eq_factorization (hp i) hN.ne'] at H
   change (4:ℤ) * padicValRat (p i) a = (N.factorization (p i) : ℤ) at H
   rw [hfac] at H
   exact_mod_cast (show (4:ℤ) ∣ (e i:ℤ) from ⟨_,H.symm⟩)
