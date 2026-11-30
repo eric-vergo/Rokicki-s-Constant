@@ -519,6 +519,8 @@ The first 65,536 odd primes, from 3 through 821,647, supply the digits. For ever
 
 The largest observed exponent was **7/3** at U=3, P=6, L=8. The largest qualifying period was **47**, at U=44 with L=14 (exponent 61/47). Qualifying periods were 1 through 20, then 22, 23, 24, 26, 32, 42 and 47. At U=0 the five (P,L) pairs were (2,1), (3,2), (7,3), (15,5) and (18,6). Every permitted U for P≤12,483 has enough observed digits to decide the threshold. Hence no period between 48 and 12,483 can supply a 5/4 prefix at U≤4P for the true word. Beyond this fully covered range, some allowed starts or comparisons extend past the data. Growing periods remain open.
 
+A finite comparison tests how much information digit counts preserve. Over the first 65,536 digits, U≤4P and 1≤P≤1,024 yield 2,100,224 fully observed pairs. The two length-ceil(P/4) windows had equal numbers of ones at 178,869 pairs. Only 133 had identical ordered digits. Of these, 32 had a balanced full period and 101 had nonzero excess. The largest P=47 has excess +1 and only 14 matching extra digits: the complete-copy bound then compares a single period, independently of the extra digits. At U=11 and P=5 the word 01101 occurs twice, so the signed excess is 1 per copy and 2 across the ten digits. The asymptotic theorem supplies no numerical cutoff for this census. Reproduce all four comparison counts with `python3 scripts/transcendence_evidence.py stammer --N 65536 --max-period 1024 --preperiod-factor 4 --overlap-denominator 4 --balance-screen --summary`.
+
 To reproduce the summary, run:
 
 ```sh

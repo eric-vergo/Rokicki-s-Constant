@@ -679,11 +679,13 @@ def main():
     ap.add_argument("--max-period", type=int, help="largest period for the stammer census (default N−1)")
     ap.add_argument("--preperiod-factor", type=int, default=4, help="test starts U ≤ this factor times P")
     ap.add_argument("--overlap-denominator", type=int, default=4, help="require overlap at least P/D")
+    ap.add_argument("--balance-screen", action="store_true",
+                    help="count fully observed pairs with equal overlap digit counts (linear in pairs)")
     args = ap.parse_args()
     if args.N < 1:
         ap.error("--N must be positive")
     if args.task == "stammer":
-        from prime_stammering import census
+        from prime_stammering import balance_screen, census
 
         max_period = args.N - 1 if args.max_period is None else args.max_period
         if not 1 <= max_period < args.N:
@@ -694,6 +696,9 @@ def main():
         result = census(digits, max_period, args.preperiod_factor, args.overlap_denominator)
         result["first_prime"] = int(primes[0])
         result["last_prime"] = int(primes[-1])
+        if args.balance_screen:
+            result["balance_screen"] = balance_screen(
+                digits, result["periods"], args.preperiod_factor, args.overlap_denominator)
         if args.summary:
             del result["periods"]
         print(json.dumps(result, separators=(",", ":")))

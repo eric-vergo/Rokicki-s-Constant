@@ -31,7 +31,7 @@ def repeatedExcessLaw : Prop :=
 have period at least exponential in the square root of its logarithmic length. -/
 def macroscopicPeriodLaw : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ᶠ N : ℕ in Filter.atTop, ∀ U P R : ℕ,
-    U + R * P ≤ N → δ * N ≤ (R : ℝ) * P → 1 ≤ |excess U P| →
+    U + R * P ≤ N → δ * N ≤ (R : ℝ) * P → excess U P ≠ 0 →
     (∀ j < R, ∀ i < P, Real.rokickiDigit (U + j * P + i) = Real.rokickiDigit (U + i)) →
       Real.exp (c * Real.sqrt (Real.log N)) ≤ P
 

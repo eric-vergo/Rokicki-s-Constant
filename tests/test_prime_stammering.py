@@ -58,7 +58,7 @@ class PrimeStammeringTest(unittest.TestCase):
                     command = [sys.executable, "-B", str(SCRIPT), "stammer",
                                "--N", str(length), "--max-period", str(max_period),
                                "--preperiod-factor", str(factor),
-                               "--overlap-denominator", str(denominator), "--cache", cache]
+                               "--overlap-denominator", str(denominator), "--cache", cache, "--balance-screen"]
                     result = run(command, capture_output=True, text=True, check=True)
                     census = json.loads(result.stdout)
                 metadata = dict(digits=length, max_period=max_period, preperiod_factor=factor,
@@ -68,10 +68,20 @@ class PrimeStammeringTest(unittest.TestCase):
                 records = census["periods"]
                 self.assertEqual([record["period"] for record in records],
                                  list(range(1, max_period + 1)))
+                balance = dict(fully_observed=0, equal_overlap_counts=0,
+                               exact_matches=0, exact_balanced_period=0)
                 totals = {}
                 for record in records:
                     period = record["period"]
                     counts, expected_matches = brute_period(bits, period, factor, denominator)
+                    h = (period + denominator - 1) // denominator
+                    for u in range(min(factor * period, length - period - h) + 1):
+                        left, right = bits[u:u+h], bits[u+period:u+period+h]
+                        balance["fully_observed"] += 1
+                        balance["equal_overlap_counts"] += sum(left) == sum(right)
+                        balance["exact_matches"] += left == right
+                        balance["exact_balanced_period"] += (
+                            left == right and 2 * sum(bits[u:u+period]) == period)
                     actual_counts = {key: record[key] for key in counts}
                     self.assertEqual(actual_counts, counts, f"period {period}")
                     for key, count in counts.items():
@@ -96,6 +106,7 @@ class PrimeStammeringTest(unittest.TestCase):
                             matches[start] = (end - start, censored)
                         last_range = segment
                     self.assertEqual(matches, expected_matches, f"period {period}")
+                self.assertEqual(census["balance_screen"], balance)
                 self.assertEqual({key: census["totals"][key] for key in totals}, totals)
         for key, count in corner_counts.items():
             self.assertGreater(count, 0, key)
@@ -104,7 +115,7 @@ class PrimeStammeringTest(unittest.TestCase):
         for length, period in [(1, 1), (5, 5), (5, 6)]:
             with self.subTest(N=length, P=period), tempfile.TemporaryDirectory() as cache:
                 result = run([sys.executable, "-B", str(SCRIPT), "stammer",
-                              "--N", str(length), "--max-period", str(period), "--cache", cache],
+                              "--N", str(length), "--max-period", str(period), "--cache", cache, "--balance-screen"],
                              capture_output=True, text=True)
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("stammer requires 1 ≤ max-period < N", result.stderr)

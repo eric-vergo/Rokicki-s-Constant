@@ -111,3 +111,29 @@ def census(digits, max_period, factor, denominator):
             "largest_observed_exponent_witness": largest_exponent,
             "qualifying_periods": [row["period"] for row in periods if row["qualifying"]],
             "periods": periods}
+
+
+def balance_screen(digits, periods, factor, denominator):
+    """Compare overlap counts before comparing words, on fully observed pairs."""
+    prefix = np.empty(len(digits) + 1, dtype=np.int64)
+    prefix[0] = 0
+    np.cumsum(digits, dtype=np.int64, out=prefix[1:])
+    totals = dict(fully_observed=0, equal_overlap_counts=0,
+                  exact_matches=0, exact_balanced_period=0)
+    for row in periods:
+        p = row["period"]
+        h = (p + denominator - 1) // denominator
+        last = min(factor * p, len(digits) - p - h)
+        if last < 0:
+            continue
+        count = last + 1
+        left = prefix[h:h+count] - prefix[:count]
+        right = prefix[p+h:p+h+count] - prefix[p:p+count]
+        totals["fully_observed"] += count
+        totals["equal_overlap_counts"] += int(np.count_nonzero(left == right))
+        for span in row["matches"]:
+            u, v = span["first_start"], span["last_start"] + 1
+            totals["exact_matches"] += v - u
+            ones = prefix[u+p:v+p] - prefix[u:v]
+            totals["exact_balanced_period"] += int(np.count_nonzero(2 * ones == p))
+    return totals
