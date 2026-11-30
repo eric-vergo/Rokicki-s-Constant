@@ -56,6 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--octic', action='store_true', help='also rebuild and replay the octic least-value law')
     parser.add_argument('--dyadic', action='store_true', help='also rebuild and replay the all-dyadic family')
+    parser.add_argument('--sextic', action='store_true', help='also rebuild and replay the sixth-power family')
     args = parser.parse_args()
     inputs = dict(INPUTS)
     if args.octic or args.dyadic:
@@ -65,6 +66,11 @@ def main():
         inputs['research.external.DyadicPositiveDegree'] = 'RokickiConstant.DyadicNonresidue.dyadic_positive_degree'
         inputs['research.external.DyadicPositiveSplitting'] = 'RokickiConstant.DyadicNonresidue.dyadicSplitting'
         inputs['research.external.DyadicLeastValueFamily'] = 'RokickiConstant.DyadicNonresidue.dyadic_leastValueBiasLaw'
+    if args.sextic:
+        inputs['research.SexticRadicals'] = 'RokickiConstant.SexticNonresidue.six_dvd_exponent_of_cyclotomic'
+        inputs['research.external.SexticEligibility'] = 'RokickiConstant.SexticNonresidue.sextic_eligibility_density'
+        inputs['research.external.SexticPositiveSplitting'] = 'RokickiConstant.SexticNonresidue.sexticSplitting'
+        inputs['research.external.SexticLeastValues'] = 'RokickiConstant.SexticNonresidue.leastValueBiasLaw_proof'
     check_revision(PREPARED / 'source', '8822f7ddef30fadbd92e1c6ab4ed897af356af5e')
     check_revision(AINTLIB, '1c1c74664e40071c2c2165bc55ca2616a67ccd6b')
     sources = [PROJECT, UPSTREAM, UPSTREAM / 'ErdosProblems/Erdos980/External',
@@ -96,7 +102,8 @@ def main():
                                          'research.external.IntegralPolynomialSplitting',
                                          'research.Dyadic', 'research.Octic', 'research.RelativePrimeDensity',
                                          'research.external.Octic', 'research.external.Dyadic',
-                                         'research.external.LeastOddPrimeRank'))
+                                         'research.external.LeastOddPrimeRank', 'research.Sextic',
+                                         'research.external.Sextic', 'research.external.EvenFailureRanks'))
             if not quartic and (adapter / obj).is_file():
                 # Cached project modules share a Lean namespace with our fresh results.
                 # Mirror their object files into the overlay so package resolution finds both.

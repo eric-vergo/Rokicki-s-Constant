@@ -13,7 +13,8 @@ namespace RokickiConstant.SexticNonresidue
 local notation "K₆" => CyclotomicField 6 ℚ
 local notation "twoUnit" => Units.mk0 (2 : K₆) (by norm_num)
 
-private theorem orderOf_two_sextic_powerClass : orderOf (powerClass 6 twoUnit) = 6 := by
+/-- The sixth-power class of two has full order over the sixth cyclotomic field. -/
+theorem orderOf_two_sextic_powerClass : orderOf (powerClass 6 twoUnit) = 6 := by
   apply Nat.dvd_antisymm
   · apply orderOf_dvd_of_pow_eq_one
     rw [← map_pow]

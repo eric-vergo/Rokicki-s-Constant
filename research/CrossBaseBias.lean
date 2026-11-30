@@ -80,4 +80,38 @@ theorem distinctFailureOcticInterval :
   norm_num [distinctFailureBias, Set.mem_Icc] at *
   constructor <;> linarith
 
+/-- Exact binary and sextic geometric-tail enclosures after the first 24 odd primes. -/
+theorem distinctFailureSexticInterval :
+    distinctFailureBias 6 ∈ Set.Icc (1454555589566581799 / 3158920892214411264 : ℝ)
+      (161617340031386215 / 350991210246045696) := by
+  obtain ⟨hl, hu, _⟩ := primePrefix_bounds
+  have hc : (∑ j ∈ Finset.range 24, prefixDigit j * 6 ^ (24 - 1 - j)) = 815343158692557468 := by
+    decide +kernel
+  have h := prefix_eq 6 (by decide)
+  rw [hc] at h
+  have ht := (expansionTail_mem_Icc (by decide : 2 ≤ 6)
+    (fun j ↦ (rokickiDigit_le_one j).trans_lt (by decide : 1 < 6)) 24).1
+  have hm := sub_one_mul_expansionTail_le_one (by decide : 2 ≤ 6) rokickiDigit_le_one 24
+  norm_num [distinctFailureBias, Set.mem_Icc] at *
+  constructor <;> linarith
+
+/-- Strict ordering of the three genuine conditional probabilities follows
+already from the first 24 original odd-prime digits. -/
+theorem octic_lt_sextic_lt_quartic :
+    distinctFailureBias 8 < distinctFailureBias 6 ∧ distinctFailureBias 6 < distinctFailureBias 4 := by
+  have h₄ := distinctFailureQuarticInterval_proof
+  change distinctFailureBias 4 ∈ Set.Icc _ _ at h₄
+  exact ⟨lt_of_le_of_lt distinctFailureOcticInterval.2
+      (lt_of_lt_of_le (by norm_num) distinctFailureSexticInterval.1),
+    lt_of_le_of_lt distinctFailureSexticInterval.2 (lt_of_lt_of_le (by norm_num) h₄.1)⟩
+
+/-- Irrationality at six reduces to a mixed-base relation involving the
+original constant and its radix-six reading. -/
+theorem irrational_sextic_bias_iff :
+    Irrational (distinctFailureBias 6) ↔ Irrational (rokickiConstant - 3 * rokickiConstantBase 6) := by
+  have he : distinctFailureBias 6 = ((5 / 2 : ℚ) : ℝ) * (rokickiConstant - 3 * rokickiConstantBase 6) := by
+    norm_num [distinctFailureBias]
+  rw [he,irrational_ratCast_mul_iff]
+  norm_num
+
 end RokickiConstant.CrossBase
