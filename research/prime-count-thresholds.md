@@ -90,3 +90,15 @@ exponents strictly above $7/12$ already yield every $\alpha<5/7$.
 For a local kernel replay on the prepared 4.33 pin, run
 `bash research/check-stammer-discrepancy.sh` after
 `bash research/external/check-shiu.sh`.
+
+At every fixed depth $k$, let $T_k$ count the consecutive initial markers
+decoded exactly, so all prefixes with zero-based endpoint $j<T_k$ pass
+and the prefix ending at $T_k$ fails. Write $M=2^k$ and let $P$ be the
+product of all primes at most $2M$. Every integer $PM+t$ with $M<t\le 2M$
+has a prime factor of $t$ dividing $P$. This factor is strictly smaller
+than $PM+t$, so the aligned bin $((P+1)M,(P+2)M]$ contains no prime.
+The two predicted marker positions coincide. Thus $T_k\le P+1\le
+4^{2M}+1$ for every $k$. A carry can cause earlier failure, as the
+$k=3$ fixture shows. The closed 4.33 lower bound gives one $d>0$ with
+$\exp(d\sqrt{k})<T_k$ for all sufficiently large $k$.
+[Finite horizon](ThresholdHorizon.lean) · [Growing lower bound](external/ThresholdHorizon.lean).
