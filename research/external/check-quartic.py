@@ -109,8 +109,9 @@ def main():
                                          'research.Dyadic', 'research.Octic', 'research.RelativePrimeDensity',
                                          'research.external.Octic', 'research.external.Dyadic',
                                          'research.external.LeastOddPrimeRank', 'research.Sextic',
-                                         'research.external.Sextic', 'research.external.EvenFailureRanks'))
-            rebuild = quartic or (args.sextic and module == 'research.CrossBaseBias')
+                                         'research.external.Sextic', 'research.Tenth', 'research.external.Tenth',
+                                         'research.external.EvenFailureRanks'))
+            rebuild = quartic or ((args.sextic or args.tenth) and module == 'research.CrossBaseBias')
             if not rebuild and (adapter / obj).is_file():
                 # Cached project modules share a Lean namespace with our fresh results.
                 # Mirror their object files into the overlay so package resolution finds both.
