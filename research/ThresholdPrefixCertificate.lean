@@ -99,4 +99,20 @@ theorem threshold_prefix_eight :
   norm_num at hl hu ⊢
   constructor <;> linarith
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+/-- At depth three, height multipliers 25 and 26 share position 46 and the actual digit
+there is zero. The exact floor uses all 62 primes below the strict cutoff 300. -/
+theorem threshold_collision_eight :
+    (200 : ℕ).primeCounting = 46 ∧ (208 : ℕ).primeCounting = 46 ∧
+    ⌊(2 : ℝ)^46 * ((primeSeries - bitSection 3) / 8)⌋ = 5690123605722 := by
+  have hh : Nat.count Nat.Prime 300 = 62 ∧ quotientPrefix 3 300 = 372907940624652086 := by
+    decide +kernel
+  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
+  obtain ⟨hl,hu⟩ := quotientPrefix_enclosure (k := 3) (N := 61) (by decide) hh.1
+  rw [hh.2] at hl hu
+  apply Int.floor_eq_iff.mpr
+  norm_num at hl hu ⊢
+  constructor <;> linarith
+
 end RokickiConstant.ErdosPrimeSeries

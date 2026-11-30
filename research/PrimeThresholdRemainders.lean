@@ -124,6 +124,15 @@ private theorem eventually_mass_doubling :
   norm_num at hpow ⊢
   exact hpow
 
+/-- A uniform tail bound, simultaneous in the first omitted threshold. -/
+theorem eventually_threshold_tsum_le : ∀ᶠ k : ℕ in atTop, ∀ h : ℕ,
+    (∑' n, thresholdMass k (h + n)) ≤ 2 * (h + 1 : ℕ) * thresholdMass k h := by
+  filter_upwards [eventually_ge_atTop 1, eventually_mass_doubling] with k hk hd
+  intro h
+  have ht := tail_le_of_doubling (mass_summable hk) (mass_antitone k)
+    (h := h + 1) (fun j hj ↦ hd j (by omega))
+  simpa only [thresholdMass, mass, show ∀ n, h + n + 1 = n + (h + 1) by omega] using ht
+
 private theorem tendsto_relative_tail_zero {a : ℕ} (ha : 0 < a) :
     Tendsto (fun k ↦ (∑' n, mass k (n + (a + 1))) / mass k a) atTop (𝓝 0) := by
   have h := (tendsto_mass_ratio ha).const_mul (2 * (a + 1 : ℕ) : ℝ)

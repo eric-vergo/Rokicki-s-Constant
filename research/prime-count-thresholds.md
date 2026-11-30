@@ -52,3 +52,19 @@ give $Q=339147$. Consequently $512 V_3$ lies in
 $[339147/8192,340503/8192]$, strictly between 41 and 42. The nine-bit prefix
 is 000101001, with its ones at positions 4, 6 and 9, exactly
 $\pi(8),\pi(16),\pi(24)$. [Certified interval and example](ThresholdPrefixCertificate.lean).
+
+At the same depth $k=3$, the multipliers 25 and 26 give
+$\pi(200)=\pi(208)=46$. Their two contributions of weight $2^{-46}$
+carry into the preceding position. The 62 primes below 300 certify
+$\lfloor 2^{46} V_3\rfloor=5690123605722$. Its even parity shows that
+the actual 46th bit is zero. [Collision certificate](ThresholdPrefixCertificate.lean).
+
+On the prepared 4.33 pin, one constant $d>0$ works for all sufficiently
+large $k$ and all $h\le\exp(d\sqrt{k})$ simultaneously, decoding through
+multiplier $h+1$. The prime-count remainder in the Siegel–Walfisz estimate
+gives at least $k+4$ primes in each required interval of length $2^k$.
+The uniform bound on the threshold sum beyond a multiplier $m$ is
+$2m\,2^{-\pi(m2^k)}$. These two estimates prevent a carry from any later
+threshold into the indicated prefix. [Uniform tail and carry criterion](UniformThresholdDecoding.lean) ·
+[Prime-bin proof](external/ThresholdPrimeBins.lean) ·
+[Closed growing-prefix theorem](external/GrowingThresholdDecoding.lean).

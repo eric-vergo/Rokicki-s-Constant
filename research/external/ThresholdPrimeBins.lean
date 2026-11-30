@@ -26,7 +26,7 @@ private theorem li_sub_lower {a b D : ℝ} (ha : 2 ≤ a) (hab : a ≤ b)
   linarith
 
 private theorem sw_bin_bound {c d k M y : ℝ} (hc : 0 < c) (hM : 0 < M)
-    (hd : c * sqrt (log 2) = 2*d) (hk : 0 ≤ k)
+    (hd : c * sqrt (log 2) = 2 * d) (hk : 0 ≤ k)
     (hl : k * log 2 ≤ log y) (hu : y ≤ 5 * exp (d * sqrt k) * M) :
     swError c y ≤ 5 * M * exp (-d * sqrt k) := by
   have hs := sqrt_le_sqrt hl
@@ -45,7 +45,7 @@ private theorem sw_bin_bound {c d k M y : ℝ} (hc : 0 < c) (hM : 0 < M)
         _ = _ := by rw [← exp_add, show d * sqrt k + -(2*d) * sqrt k = -d * sqrt k by ring]
 
 /-- An exponentially growing range of consecutive dyadic height bins contains
-at least k+4 primes in every bin. The count is for the half-open bin (j M, (j+1) M]. -/
+at least k+4 primes in every bin. The count is for the half-open bin `(j M, (j+1) M]`. -/
 theorem eventually_primeCounting_dyadic_bins :
     ∃ d : ℝ, 0 < d ∧ ∀ᶠ k : ℕ in atTop, ∀ j : ℕ, 1 ≤ j →
       (j : ℝ) ≤ 4 * exp (d * sqrt k) →
