@@ -37,7 +37,7 @@ for module in research/StammerDiscrepancyTargets research/StammerDiscrepancy res
     research/PrimeSeriesTailBound research/ThresholdPrefixCertificate research/UniformThresholdDecoding \
     research/GrowingThresholdTargets research/GrowingThresholdDecoding research/PowerThresholdDecoding \
     research/external/ThresholdPrimeBins research/external/GrowingThresholdDecoding \
-    research/ThresholdHorizonTargets research/ThresholdHorizon research/external/ThresholdHorizon \
+    research/ThresholdHorizonTargets research/ThresholdHorizon research/ThresholdHorizonEight research/external/ThresholdHorizon \
     research/BaseGridEscapeTargets research/BaseGridEscape research/BaseGridDenominators \
     research/BaseGridDensity research/PrimePowerGridEscape research/external/BaseGridEscape \
     research/PureDyadicApproximation research/BaseSixResidues research/BaseSixHandCheck; do
