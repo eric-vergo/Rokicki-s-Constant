@@ -19,7 +19,7 @@ export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix"
 ln -s "$up/.lake/build/lib/lean/ErdosProblems/Erdos6" "$out/ErdosProblems/Erdos6"
 for module in "$v"/adapter/build/research/*.olean; do
   name=${module##*/}
-  case "$name" in StammerDiscrepancy*.olean|DyadicPrimeDeficit*.olean|DyadicGridEscape.olean|ConvergentError.olean|FixedGridLoss.olean|GrowingGrid*.olean|BaseGrid*.olean|PrimePowerGridEscape.olean|PrimeThresholdRemainders.olean|ThresholdDecoding*.olean|ThresholdPrefixCertificate.olean|ThresholdHorizon*.olean|GrowingThreshold*.olean|UniformThresholdDecoding.olean|PowerThresholdDecoding.olean|PrimeSeriesTailBound.olean) continue;; esac
+  case "$name" in StammerDiscrepancy*.olean|DyadicPrimeDeficit*.olean|DyadicGridEscape.olean|ConvergentError.olean|FixedGridLoss.olean|GrowingGrid*.olean|BaseGrid*.olean|PrimePowerGridEscape.olean|BaseSix*.olean|PureDyadicApproximation.olean|PrimeThresholdRemainders.olean|ThresholdDecoding*.olean|ThresholdPrefixCertificate.olean|ThresholdHorizon*.olean|GrowingThreshold*.olean|UniformThresholdDecoding.olean|PowerThresholdDecoding.olean|PrimeSeriesTailBound.olean) continue;; esac
   ln -s "$module" "$out/research/$name"
 done
 ln -s "$v/adapter/build/research/external/DyadicPrimeRuns.olean" "$out/research/external/DyadicPrimeRuns.olean"
@@ -39,7 +39,8 @@ for module in research/StammerDiscrepancyTargets research/StammerDiscrepancy res
     research/external/ThresholdPrimeBins research/external/GrowingThresholdDecoding \
     research/ThresholdHorizonTargets research/ThresholdHorizon research/external/ThresholdHorizon \
     research/BaseGridEscapeTargets research/BaseGridEscape research/BaseGridDenominators \
-    research/BaseGridDensity research/PrimePowerGridEscape research/external/BaseGridEscape; do
+    research/BaseGridDensity research/PrimePowerGridEscape research/external/BaseGridEscape \
+    research/PureDyadicApproximation research/BaseSixResidues research/BaseSixHandCheck; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/$module.olean" "$module.lean"
   "$prefix/bin/leanchecker" -v "${module//\//.}"
 done

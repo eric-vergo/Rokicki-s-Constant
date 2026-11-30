@@ -329,6 +329,38 @@ to the boundary from either side. For D=2ᵘ the exponent ratio is log₆4<1 and
 to hold. Whether it diverges on the actual convergents in base six remains open.
 [Base-six cone](BaseGridDensity.lean) · [Pure-power stress test](PrimePowerGridEscape.lean)
 
+#### Pure powers of two in base six
+
+For u≥1 let A be the integer formed by the first u base-six prime digits, R=A mod 3ᵘ,
+Q=⌊A/3ᵘ⌋, and T the remaining base-six fraction. Then
+2ᵘX₆=Q+(R+T)/3ᵘ with 0<T<1/5. Only Q and Q+1 can be candidate numerators.
+The lower endpoint requires 2ᵘR<3ᵘ; the upper endpoint requires
+2ᵘ(5(3ᵘ−R)−1)<5·3ᵘ. Equality in either integer comparison is impossible by parity.
+[Kernel-checked identity and inequalities](BaseSixResidues.lean)
+
+The exact scan over 1≤u≤65,536 reaches the odd prime 821647 and uses 24 additional
+prime digits through 821971 to classify candidates. There are precisely two endpoint
+hits. The fraction 0/2 is unreduced. The reduced fraction 11/64 satisfies the strict
+quadratic error bound and is an intermediate fraction between ordinary convergents.
+There is no ordinary convergent with reduced denominator 2ᵘ in this finite range.
+The full census uses exact integer computations; Lean separately proves the
+nonconvergence and quadratic accuracy of 11/64 using six actual primes.
+[Command-line census](../scripts/base_six_dyadic.py) · [Formal six-prime certificate](BaseSixHandCheck.lean)
+
+For a hand check, the digits at 3,5,7,11,13,17 give A=8028 and R=9 modulo 729.
+Thus 64X₆ lies between 11+9/729 and 11+(9+1/5)/729, both within 1/64 of 11.
+The first five ordinary partial quotients are 0,5,1,4,3. Their denominators are
+1,5,6,29,93, already past 64. To reproduce from the project root, run
+`python3 -B scripts/base_six_dyadic.py --max-exponent 65536 --guard-digits 24` and
+`python3 -B -m unittest discover -s tests -p test_base_six_dyadic.py`.
+
+For all depths there is a separate necessary spacing bound: two quadratic-quality
+reduced dyadic fractions at depths u<v must satisfy 2u≤v. Their centers are separated
+by at least 2⁻ᵛ, which cannot fit inside the sum 2⁻²ᵘ+2⁻²ᵛ when v<2u.
+This applies to every real target and allows arbitrarily sparse infinite sets.
+Whether the base-six prime reading has any ordinary convergent with positive
+pure-two exponent beyond the checked range remains open. [Spacing theorem](PureDyadicApproximation.lean)
+
 #### A two-adic test at the ordinary convergents
 
 Let pₙ/dₙ denote the nth reduced convergent with n = 0 for the integer part. A sufficient condition for transcendence of ρ is that, for some fixed ε > 0, infinitely many n with pₙ ≠ 0 and dₙ > 1 satisfy 2^v₂(pₙdₙ) ≥ dₙ^ε. The valuation v₂ counts factors of two. Reducedness puts all of them on one side. Ridout's theorem applied to the numerator alone or to the denominator alone gives two finite exceptional sets for each real algebraic number. Its normalized absolute value is |a|₂ = 2^(−v₂(a)) for nonzero integers. The ordinary convergent error is at most dₙ⁻². Multiplying by the two-adic norm bounds the weighted error by dₙ⁻⁽²⁺ᵋ⁾, strictly below the Ridout threshold with exponent 2+ε/2. The convergents tend to irrational ρ, so infinitely many qualifying indices escape the two finite sets. Lean checks this deduction from the explicit one-place Ridout theorem and the infinite-occurrence premise. The latter is open for ρ. [Formal criterion](RidoutConvergents.lean) · [Ridout's original paper](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C) · [Product formulation, §3](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf)
