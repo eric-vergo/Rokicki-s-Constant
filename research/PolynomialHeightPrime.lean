@@ -20,7 +20,8 @@ theorem excludesHeight_rokickiConstant_two : ExcludesHeight rokickiConstant 2 11
   apply rowCertificateLaw_proof rokickiConstant 2 110 A
   · change A.det ≠ 0
     rw [Matrix.det_fin_three]
-    norm_num [A]
+    dsimp only [A]
+    decide +kernel
   have h := CrossBase.primePrefix_bounds
   let x := rokickiConstant
   have lo : (11750764 : ℝ) / 16777216 ≤ x := by dsimp [x]; linarith [h.1]
