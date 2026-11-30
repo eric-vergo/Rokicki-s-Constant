@@ -56,10 +56,11 @@ theorem grid_bound_of_two_runs {n s t L q : ℕ} (hq : 0 < q) (hL : 2*q ≤ 2^L)
     linear_combination ((q:ℝ)*2^n)*hsum
   rwa [hdiff,abs_neg] at hh
 
-private theorem farthest_prime {n L b : ℕ} (hL : 0<L) (hb : b≤1)
+/-- Convert consecutive primes in a value window into digits at the corresponding indices. -/
+theorem run_indices_of_prime_window {n L b Y : ℕ} (hL : 0<L) (hb : b≤1)
     (hr : ∃ r : ℕ, ∀ j < L, let p := Nat.nth Nat.Prime (r+j)
-      oddPrime n ≤ p ∧ p ≤ 2*oddPrime n ∧ p ≡ (if b=0 then 1 else 3) [MOD 4]) :
-    ∃ s, n+s+1 ≤ (2*oddPrime n).primeCounting ∧ ∀ j < L, rokickiDigit (n+s+j)=b := by
+      oddPrime n ≤ p ∧ p ≤ Y ∧ p ≡ (if b=0 then 1 else 3) [MOD 4]) :
+    ∃ s, n+s+1 ≤ (Y).primeCounting ∧ ∀ j < L, rokickiDigit (n+s+j)=b := by
   obtain ⟨r,hr⟩ := hr
   have hh := hr 0 hL
   cases r with
@@ -71,7 +72,7 @@ private theorem farthest_prime {n L b : ℕ} (hL : 0<L) (hb : b≤1)
     omega
   | succ k =>
     have hh₁ : oddPrime n ≤ oddPrime k := by simpa [oddPrime] using hh.1
-    have hh₂ : oddPrime k ≤ 2*oddPrime n := by simpa [oddPrime] using hh.2.1
+    have hh₂ : oddPrime k ≤ Y := by simpa [oddPrime] using hh.2.1
     have hk := oddPrime_strictMono.le_iff_le.mp hh₁
     have hπ := Nat.monotone_primeCounting hh₂
     rw [primeCounting_oddPrime] at hπ
@@ -94,9 +95,9 @@ theorem eventually_grid_bound_primeCounting (hr : dyadicPrimeRunLaw) {q L : ℕ}
     oddPrime_strictMono.tendsto_atTop.eventually (h 4 (by decide) 3 (by decide))] with n hz ho a
   obtain ⟨rz,hz⟩ := hz
   obtain ⟨ro,ho⟩ := ho
-  obtain ⟨s,hs,hs₀⟩ := farthest_prime hp (by decide : 0≤1) ⟨rz,fun j hj ↦
+  obtain ⟨s,hs,hs₀⟩ := run_indices_of_prime_window hp (by decide : 0≤1) ⟨rz,fun j hj ↦
     ⟨(hz j hj).1,(hz j hj).2.1,(hz j hj).2.2.2⟩⟩
-  obtain ⟨t,ht,ht₁⟩ := farthest_prime hp (by decide : 1≤1) ⟨ro,fun j hj ↦
+  obtain ⟨t,ht,ht₁⟩ := run_indices_of_prime_window hp (by decide : 1≤1) ⟨ro,fun j hj ↦
     ⟨(ho j hj).1,(ho j hj).2.1,(ho j hj).2.2.2⟩⟩
   exact (one_div_pow_le_one_div_pow_of_le (by norm_num : (1:ℝ)≤2) (by omega :
     n+max s t+1 ≤ (2*oddPrime n).primeCounting)).trans (grid_bound_of_two_runs hq hL hp hs₀ ht₁ a)

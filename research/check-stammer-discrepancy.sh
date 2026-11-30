@@ -19,7 +19,7 @@ export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix"
 ln -s "$up/.lake/build/lib/lean/ErdosProblems/Erdos6" "$out/ErdosProblems/Erdos6"
 for module in "$v"/adapter/build/research/*.olean; do
   name=${module##*/}
-  case "$name" in StammerDiscrepancy*.olean|DyadicPrimeDeficit*.olean|DyadicGridEscape.olean|ConvergentError.olean) continue;; esac
+  case "$name" in StammerDiscrepancy*.olean|DyadicPrimeDeficit*.olean|DyadicGridEscape.olean|ConvergentError.olean|FixedGridLoss.olean|GrowingGrid*.olean) continue;; esac
   ln -s "$module" "$out/research/$name"
 done
 ln -s "$v/adapter/build/research/external/DyadicPrimeRuns.olean" "$out/research/external/DyadicPrimeRuns.olean"
@@ -31,7 +31,8 @@ for m in AnalyticDefinitions SiegelWalfiszScales PrimeCounting SiegelWalfisz; do
 done
 for module in research/StammerDiscrepancyTargets research/StammerDiscrepancy research/external/StammerDiscrepancy \
     research/DyadicPrimeDeficitTargets research/external/DyadicPrimeDeficit \
-    research/ConvergentError research/DyadicGridEscape research/external/DyadicGridEscape; do
+    research/ConvergentError research/FixedGridLoss research/DyadicGridEscape research/external/DyadicGridEscape \
+    research/GrowingGridTargets research/GrowingGrid research/external/GrowingGrid; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/$module.olean" "$module.lean"
   "$prefix/bin/leanchecker" -v "${module//\//.}"
 done

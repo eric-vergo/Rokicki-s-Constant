@@ -280,6 +280,26 @@ opposite triples give a lower bound of 2⁻⁸² for q=3, already 2304 times the
 of 3·2⁴⁵. On the prepared 4.33 pin, run `bash research/check-stammer-discrepancy.sh`.
 [Prime-count proof](external/DyadicPrimeDeficit.lean) · [Closed grid and convergent theorems](external/DyadicGridEscape.lean)
 
+**A quantitative extension from uniform prime runs.** There exists c > 0 such that the
+odd part of every sufficiently late convergent denominator D exceeds (log log D)ᶜ, assuming the
+localized uniform cluster estimate stated in [GrowingGridTargets.lean](GrowingGridTargets.lean).
+For fixed ε=1/2 and prime residue modulus 4, the proof of Maynard’s Theorem 3.3 counts
+sieve parameters y in [x,2x] with consecutive primes of one prescribed class in
+[4y,4y+η log x], where η≤ε. Its equation (6.26) gives a positive count uniformly for run
+lengths up to a positive constant times log log x. Set x=X/4 and decrease the constant to
+account for rounding. Both reduced classes then have runs of a common length ≥c₀ log log X
+in [X,2X+⌈log X⌉]. The cached BFT excess theorem fixes the tuple before the eventual
+threshold and supplies no comparable uniform rate.
+[Maynard, proof of Theorem 3.3](https://arxiv.org/pdf/1405.2593#page=12)
+
+On taking X=pₙ, the second-order prime-count deficit absorbs the extra ⌈log X⌉ primes
+allowed by the window. Both runs start before binary index 2n−1. The two-run lower bound
+then forces 2q>2ᴸ for any quadratic-quality approximation on the q·2ⁿ grid. In particular
+2q>(log n)ᵉ for some fixed e>0. Writing D=q·2ⁿ and separating q≤n from n<q gives the
+stated bound in terms of D. The closed 4.33 theorem above supplies qualitative escape in
+this deduction. The remaining uniform-cluster input is explicit in the Lean statement.
+[Transfer proof](GrowingGrid.lean) · [Prime specialization](external/GrowingGrid.lean)
+
 #### A two-adic test at the ordinary convergents
 
 Let pₙ/dₙ denote the nth reduced convergent with n = 0 for the integer part. A sufficient condition for transcendence of ρ is that, for some fixed ε > 0, infinitely many n with pₙ ≠ 0 and dₙ > 1 satisfy 2^v₂(pₙdₙ) ≥ dₙ^ε. The valuation v₂ counts factors of two. Reducedness puts all of them on one side. Ridout's theorem applied to the numerator alone or to the denominator alone gives two finite exceptional sets for each real algebraic number. Its normalized absolute value is |a|₂ = 2^(−v₂(a)) for nonzero integers. The ordinary convergent error is at most dₙ⁻². Multiplying by the two-adic norm bounds the weighted error by dₙ⁻⁽²⁺ᵋ⁾, strictly below the Ridout threshold with exponent 2+ε/2. The convergents tend to irrational ρ, so infinitely many qualifying indices escape the two finite sets. Lean checks this deduction from the explicit one-place Ridout theorem and the infinite-occurrence premise. The latter is open for ρ. [Formal criterion](RidoutConvergents.lean) · [Ridout's original paper](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C) · [Product formulation, §3](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf)
