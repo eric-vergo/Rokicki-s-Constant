@@ -101,25 +101,25 @@ def census(primes):
     return pairs, first_statuses
 
 
-def octic_census(primes, direct=False):
-    """Count both genuine least values on moduli with two an eighth power."""
+def higher_census(primes, radix, direct=False):
+    """Count both genuine least values on moduli with two a power of the specified even radix."""
     pairs = Counter()
     for p in primes:
-        if p % 8 != 1:
+        if p % radix != 1:
             continue
         if direct:
-            eighths = {pow(r, 8, p) for r in range(1, p)}
+            powers = {pow(r, radix, p) for r in range(1, p)}
             squares = {r * r % p for r in range(1, p)}
-            if 2 not in eighths:
+            if 2 not in powers:
                 continue
-            least_eighth = next(a for a in range(1, p) if a not in eighths)
+            least_higher = next(a for a in range(1, p) if a not in powers)
             least_square = next(a for a in range(1, p) if a not in squares)
         else:
-            if pow(2, (p - 1) // 8, p) != 1:
+            if pow(2, (p - 1) // radix, p) != 1:
                 continue
-            least_eighth = next(q for q in primes if pow(q, (p - 1) // 8, p) != 1)
+            least_higher = next(q for q in primes if pow(q, (p - 1) // radix, p) != 1)
             least_square = next(q for q in primes if pow(q, (p - 1) // 2, p) != 1)
-        pairs[least_eighth, least_square] += 1
+        pairs[least_higher, least_square] += 1
     return pairs
 
 
@@ -128,6 +128,7 @@ def main():
     parser.add_argument('--limit', type=int, default=1_000_000)
     parser.add_argument('--oracle-limit', type=int, default=200)
     parser.add_argument('--prefix', type=int, default=24)
+    parser.add_argument('--sextic', action='store_true', help='also count sixth-power eligible prime moduli')
     parser.add_argument('--octic', action='store_true', help='also compare the octic-eligible prime population')
     args = parser.parse_args()
     if min(args.limit, args.oracle_limit) < 8 or args.prefix < 1:
@@ -171,17 +172,19 @@ def main():
         print(f'  quadratic class 3 given distinct failures: {distinct_three}/{distinct}')
     print(f'First two status counts for q = 3, 5: {sorted(first_statuses.items())}')
     print(f'Most frequent (least quartic, least quadratic) pairs: {pairs.most_common(8)}')
-    if args.octic:
+    for enabled, radix, label in [(args.octic, 8, 'Octic'), (args.sextic, 6, 'Sextic')]:
+        if not enabled:
+            continue
         small = trial_primes(args.oracle_limit)
-        assert octic_census(small) == octic_census(small, direct=True)
-        octic = octic_census(primes)
-        octic_distinct = sum(c for (r, q), c in octic.items() if r < q)
-        octic_three = sum(c for (r, q), c in octic.items() if r < q and q % 4 == 3)
-        quadratic_three = sum(c for (_, q), c in octic.items() if q % 4 == 3)
-        matched = prefix_interval(prefix, 8, Fraction(1, 2))
-        scale = Fraction(7, 3)
-        print(f'Octic-eligible P < {args.limit}: {sum(octic.values())}, quadratic class 3: {quadratic_three}')
-        print(f'  quadratic class 3 given distinct failures: {octic_three}/{octic_distinct}')
+        assert higher_census(small, radix) == higher_census(small, radix, direct=True)
+        pairs = higher_census(primes, radix)
+        distinct = sum(c for (r, q), c in pairs.items() if r < q)
+        distinct_three = sum(c for (r, q), c in pairs.items() if r < q and q % 4 == 3)
+        quadratic_three = sum(c for (_, q), c in pairs.items() if q % 4 == 3)
+        matched = prefix_interval(prefix, radix, Fraction(1, 2))
+        scale = Fraction(2 * (radix - 1), radix - 2)
+        print(f'{label}-eligible P < {args.limit}: {sum(pairs.values())}, quadratic class 3: {quadratic_three}')
+        print(f'  quadratic class 3 given distinct failures: {distinct_three}/{distinct}')
         print(f'  limiting interval: [{scale * (quadratic[0] - matched[1])}, '
               f'{scale * (quadratic[1] - matched[0])}]')
 
