@@ -95,3 +95,44 @@ The complete prepared 4.33 offline checks
 `python3 research/external/check-quartic.py --dyadic` and
 `python3 research/external/check-quartic.py --sextic` both exit zero.
 The latter includes kernel replay of the literal least-value bias law.
+
+### The ramified test at five for tenth powers
+
+For a prime $P\equiv1\pmod {10}$ with 2 a tenth power, write $T_s$ for
+the least positive integer outside the $s$th powers mod $P$. Five is
+always square: quadratic reciprocity gives $(5/P)=(P/5)=1$.
+Over $K=\mathbf Q(\zeta_5)=\mathbf Q(\zeta_{10})$, every rational
+prime other than 5 has ramification index one, including 2. At 5 the
+ramification index is four. Therefore a product of distinct rational
+primes raised to exponents $a_q$ can be a tenth power in $K$ only if
+$10\mid a_q$ for $q\ne5$ and $5\mid a_5$. These conditions suffice
+because $\sqrt5\in K$ and $(\sqrt5)^{10}=5^5$. This rules out any mixed
+relation between 2 and 5. Kummer theory gives the baseline degree
+$[K:\mathbf Q]\cdot10=40$. With exponents $e_q\mid10$ at additional
+odd primes the relative degree gains a factor $e_q$ for $q\ne5$ and
+$e_5/\gcd(e_5,2)$ at 5. Complete splitting gives the reciprocal of this
+degree as the prime density, after excluding the finitely many ramified
+and tested moduli. This field-degree and splitting argument is on paper.
+[Kummer correspondence, Theorem 5.30](https://www.jmilne.org/math/CourseNotes/FT.pdf) ·
+[Complete-splitting theorem on the prepared pin](external/check-quartic.py) ·
+[Formal tenth-power targets](external/TenthLeastValuesTargets.lean).
+
+Index the odd primes starting with $t=0$ at 3. For $s=2,10$, the mass
+of passing the first $t$ tests at order $s$ and then failing the square
+test is $1/2$ at 3, zero at 5, and $s^{-t}$ thereafter. Summing over
+class-three ranks gives $sF(1/s)-1/2$. For $s=10$, summing over all ranks
+gives $1/2+\sum_{t\ge2}10^{-t}=23/45$. Thus on the eligible population
+the baseline class-three probability is $2\rho-1/2$, the strict event
+$T_{10}<T_2$ has probability $22/45$, and conditional on that strict
+event the class-three probability is $(45/11)(\rho-5F(1/10))$. The
+24-prime enclosures put the baseline between 0.9008002 and 0.9008004
+and the strict probability between 0.7973163 and 0.7973167. Both exceed
+one half. Lean proves the actual least-value law from the single finite
+positive splitting premise on 4.33. [Literal density implication](external/TenthLeastValues.lean) ·
+[Exact real enclosures](CrossBaseBias.lean).
+
+For $P<10^6$, 1,948 of 78,498 prime moduli are eligible. Among these
+1,776 have class-three least nonsquare, 928 have distinct failures, and
+756 satisfy both. The direct power-set oracle checks all eligible primes
+below 2,000. Run
+`python3 -B research/check-quartic-nonresidues.py --tenth --oracle-limit 2000`.

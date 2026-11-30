@@ -130,6 +130,7 @@ def main():
     parser.add_argument('--prefix', type=int, default=24)
     parser.add_argument('--sextic', action='store_true', help='also count sixth-power eligible prime moduli')
     parser.add_argument('--octic', action='store_true', help='also compare the octic-eligible prime population')
+    parser.add_argument('--tenth', action='store_true', help='include tenth powers and the ramified test at five')
     args = parser.parse_args()
     if min(args.limit, args.oracle_limit) < 8 or args.prefix < 1:
         parser.error('both cutoffs must be at least 8 and the prefix must be positive')
@@ -172,7 +173,8 @@ def main():
         print(f'  quadratic class 3 given distinct failures: {distinct_three}/{distinct}')
     print(f'First two status counts for q = 3, 5: {sorted(first_statuses.items())}')
     print(f'Most frequent (least quartic, least quadratic) pairs: {pairs.most_common(8)}')
-    for enabled, radix, label in [(args.octic, 8, 'Octic'), (args.sextic, 6, 'Sextic')]:
+    for enabled, radix, label in [(args.octic, 8, 'Octic'), (args.sextic, 6, 'Sextic'),
+                                  (args.tenth, 10, 'Tenth-power')]:
         if not enabled:
             continue
         small = trial_primes(args.oracle_limit)
@@ -183,6 +185,11 @@ def main():
         quadratic_three = sum(c for (_, q), c in pairs.items() if q % 4 == 3)
         matched = prefix_interval(prefix, radix, Fraction(1, 2))
         scale = Fraction(2 * (radix - 1), radix - 2)
+        if radix == 10:
+            scale = Fraction(45, 11)
+            assert all(q != 5 for _, q in pairs)
+            print(f'  limiting quadratic class 3: [{2 * quadratic[0] - Fraction(1, 2)}, '
+                  f'{2 * quadratic[1] - Fraction(1, 2)}]')
         print(f'{label}-eligible P < {args.limit}: {sum(pairs.values())}, quadratic class 3: {quadratic_three}')
         print(f'  quadratic class 3 given distinct failures: {distinct_three}/{distinct}')
         print(f'  limiting interval: [{scale * (quadratic[0] - matched[1])}, '

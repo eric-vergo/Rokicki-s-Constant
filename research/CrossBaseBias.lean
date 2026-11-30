@@ -95,6 +95,25 @@ theorem distinctFailureSexticInterval :
   norm_num [distinctFailureBias, Set.mem_Icc] at *
   constructor <;> linarith
 
+/-- Exact enclosures for the baseline and the strict conditional expression
+on tenth-power eligible primes, accounting for the square class of five. -/
+theorem correctedTenthIntervals :
+    2 * rokickiConstant - 1 / 2 ∈
+      Set.Icc (1889115 / 2097152 : ℝ) (7556461 / 8388608) ∧
+    45 / 11 * (rokickiConstant - 5 * rokickiConstantBase 10) ∈
+      Set.Icc (350819214406015926027599 / 440000000000000000000000 : ℝ)
+        (14032772867775060869229 / 17600000000000000000000) := by
+  obtain ⟨hl, hu, _⟩ := primePrefix_bounds
+  have hc : (∑ j ∈ Finset.range 24, prefixDigit j * 10 ^ (24 - 1 - j)) =
+      101100110100110101101100 := by decide +kernel
+  have h := prefix_eq 10 (by decide)
+  rw [hc] at h
+  have ht := (expansionTail_mem_Icc (by decide : 2 ≤ 10)
+    (fun j ↦ (rokickiDigit_le_one j).trans_lt (by decide : 1 < 10)) 24).1
+  have hm := sub_one_mul_expansionTail_le_one (by decide : 2 ≤ 10) rokickiDigit_le_one 24
+  norm_num [Set.mem_Icc] at *
+  exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+
 /-- Strict ordering of the three genuine conditional probabilities follows
 already from the first 24 original odd-prime digits. -/
 theorem octic_lt_sextic_lt_quartic :
