@@ -74,3 +74,11 @@ abelian, so every conjugate is real and is either the positive root or its
 negative. Its square is therefore rational. This reduces the possible
 positive-rational power-class correction to the quadratic subfields, whose
 conductors may divide b.
+
+On the prepared Lean 4.33 pin, the [sixth-power descent](SexticRadicals.lean)
+also proves mixed independence in the canonical field, and
+[the eligibility theorem](external/SexticEligibility.lean) gives the absolute
+natural prime density 1/12. The finite local comparison excludes 2 and 3.
+The command `python3 research/check-quartic-nonresidues.py --sextic` found
+6,485 eligible primes below one million and a class-three least nonsquare for
+1,197 of the 2,569 with distinct failures. [Joint-density target](external/SexticLeastValuesTargets.lean).
