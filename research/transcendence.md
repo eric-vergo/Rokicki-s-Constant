@@ -300,6 +300,35 @@ stated bound in terms of D. The closed 4.33 theorem above supplies qualitative e
 this deduction. The remaining uniform-cluster input is explicit in the Lean statement.
 [Transfer proof](GrowingGrid.lean) · [Prime specialization](external/GrowingGrid.lean)
 
+#### Reading the original prime digits in other integer bases
+
+Write X_b=Σ d_j/b^(j+1), with d₀ from the prime 3. For every integer b≥2, fixed q≥1
+and K>0, all sufficiently late n and every numerator a satisfy
+|X_b−a/(q bⁿ)|>K/(q bⁿ)². Scaling the 0/1 digits by b−1 makes two complementary readings
+sum to one. Opposite runs therefore work in either order. For b=pʰ, h≥1 and p prime,
+the prime-to-p factor of the ordinary convergent denominators diverges: write the p-adic
+exponent as hn+r with 0≤r<h and absorb pʳ into the bounded grid multiplier.
+[Closed prime-digit theorems](external/BaseGridEscape.lean)
+
+For a composite base, place a reduced denominator D on a grid by taking any n with D∣q bⁿ.
+Uniformly over those divisors, quadratic-quality fractions must have
+D²≤(b−1)b^π(2pₙ) for all large n. This gives an unconditional exclusion near the full
+embedding depth, since 2n−π(2pₙ) tends to infinity. Under the fixed short-window cluster
+hypothesis at length L with 2q≤bᴸ, the upper bound improves to (b−1)b^(n+n^β), where
+β can be any exponent above the window exponent. In particular every fixed fractional
+margin 2 log_b D ≥ (1+δ)n is excluded for all sufficiently large n when the window
+exponent is below one. If 2q≤b, positive limiting densities of the individual bits suffice
+unconditionally, since L=1. [Embedding bounds](BaseGridDenominators.lean) · [Density transfer](BaseGridDensity.lean)
+
+For b=6 and D=2ᵘ3ᵛ the least embedding depth is max(u,v). All v≥u are excluded once
+v is sufficiently large. If v≤u, every ε>0 eventually forces
+v/u < log(3/2)/(2 log 3)+ε, since 2 log₆ D/u = 2(log 2+(v/u)log 3)/log 6.
+The critical slope is approximately 0.184535. This necessary condition allows approach
+to the boundary from either side. For D=2ᵘ the exponent ratio is log₆4<1 and
+6ᵘ/4ᵘ→∞. Thus the factor coprime to 6 need not be large for the embedding inequalities
+to hold. Whether it diverges on the actual convergents in base six remains open.
+[Base-six cone](BaseGridDensity.lean) · [Pure-power stress test](PrimePowerGridEscape.lean)
+
 #### A two-adic test at the ordinary convergents
 
 Let pₙ/dₙ denote the nth reduced convergent with n = 0 for the integer part. A sufficient condition for transcendence of ρ is that, for some fixed ε > 0, infinitely many n with pₙ ≠ 0 and dₙ > 1 satisfy 2^v₂(pₙdₙ) ≥ dₙ^ε. The valuation v₂ counts factors of two. Reducedness puts all of them on one side. Ridout's theorem applied to the numerator alone or to the denominator alone gives two finite exceptional sets for each real algebraic number. Its normalized absolute value is |a|₂ = 2^(−v₂(a)) for nonzero integers. The ordinary convergent error is at most dₙ⁻². Multiplying by the two-adic norm bounds the weighted error by dₙ⁻⁽²⁺ᵋ⁾, strictly below the Ridout threshold with exponent 2+ε/2. The convergents tend to irrational ρ, so infinitely many qualifying indices escape the two finite sets. Lean checks this deduction from the explicit one-place Ridout theorem and the infinite-occurrence premise. The latter is open for ρ. [Formal criterion](RidoutConvergents.lean) · [Ridout's original paper](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C) · [Product formulation, §3](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf)

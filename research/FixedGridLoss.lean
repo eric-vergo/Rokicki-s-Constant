@@ -220,10 +220,11 @@ theorem finite_fixed_grid_superquadratic (hr : dyadicPrimeRunLaw) {q : ℕ} (hq 
   have hab : |a| ≤ B := by exact_mod_cast hb
   exact ⟨hn,abs_le.mp hab⟩
 
-/-- One fixed cluster size L with 2q≤2ᴸ gives a simultaneous subexponential loss bound. -/
-theorem gridPowerLoss_of_clusterSizeAt {L q : ℕ} (hL : 0<L) (hq : 0<q)
-    (hsize : 2*q ≤ 2^L) {θ β : ℝ} (hθ : 0≤θ) (hlt : θ<β)
-    (ha : ThirdGrid.ClusterSizeAt L θ) : gridPowerLoss q β := by
+/-- Opposite runs of the prescribed length start within the indicated power of the index. -/
+theorem eventually_two_runs_of_clusterSizeAt {L : ℕ} (hL : 0<L) {θ β : ℝ}
+    (hθ : 0≤θ) (hlt : θ<β) (ha : ThirdGrid.ClusterSizeAt L θ) :
+    ∀ᶠ n : ℕ in atTop, ∃ s t : ℕ, ((n+max s t+1 : ℕ):ℝ) ≤ n+(n:ℝ)^β ∧
+      (∀ i<L, rokickiDigit (n+s+i)=0) ∧ ∀ i<L, rokickiDigit (n+t+i)=1 := by
   let γ := (θ+β)/2
   have hg : θ<γ := by dsimp [γ]; linarith
   have hgb : γ<β := by dsimp [γ]; linarith
@@ -232,7 +233,7 @@ theorem gridPowerLoss_of_clusterSizeAt {L q : ℕ} (hL : 0<L) (hq : 0<q)
   let K : ℕ := 2*(W+V)+C+D+1
   have hK := ((tendsto_rpow_atTop (sub_pos.mpr hgb)).comp tendsto_natCast_atTop_atTop).eventually_ge_atTop (K:ℝ)
   filter_upwards [hzero,hone,ThirdGrid.eventually_prime_pow_le_index (hθ.trans_lt hg) hg,
-    hK,eventually_ge_atTop 1] with n hz ho hh hk hn a
+    hK,eventually_ge_atTop 1] with n hz ho hh hk hn
   obtain ⟨s,hs,hs₀⟩ := hz
   obtain ⟨t,ht,ht₁⟩ := ho
   have hn' : (0:ℝ)<n := by exact_mod_cast (by omega : 0<n)
@@ -256,6 +257,14 @@ theorem gridPowerLoss_of_clusterSizeAt {L q : ℕ} (hL : 0<L) (hq : 0<q)
     have := h₁.trans h₂
     push_cast at *
     linarith
+  exact ⟨s,t,h₃,hs₀,ht₁⟩
+
+/-- One fixed cluster size L with 2q≤2ᴸ gives a simultaneous subexponential loss bound. -/
+theorem gridPowerLoss_of_clusterSizeAt {L q : ℕ} (hL : 0<L) (hq : 0<q)
+    (hsize : 2*q ≤ 2^L) {θ β : ℝ} (hθ : 0≤θ) (hlt : θ<β)
+    (ha : ThirdGrid.ClusterSizeAt L θ) : gridPowerLoss q β := by
+  filter_upwards [eventually_two_runs_of_clusterSizeAt hL hθ hlt ha] with n hn a
+  obtain ⟨s,t,h₃,hs₀,ht₁⟩ := hn
   apply le_trans (Real.rpow_le_rpow_of_exponent_ge (by norm_num : (0:ℝ)<1/2) (by norm_num) h₃)
   rw [Real.rpow_natCast,div_pow,one_pow]
   exact grid_bound_of_two_runs hq hsize hL hs₀ ht₁ a
