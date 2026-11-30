@@ -268,6 +268,14 @@ python3 -I -B research/check-cf.py 400000 .lake/cf-400000-rerun/rho_cf_N400000.t
 
 At n = 2 the convergent is 2/3, so t = 2 gives 4 ≥ 3 on the numerator side. At n = 343 the denominator has 560 bits and exactly seven factors of two, giving 2⁷⁰⁰ ≥ d₃₄₃. The finite window leaves the infinite-occurrence premise undecided.
 
+A further two-adic test would keep one integer shift $s$ fixed and look for
+large valuations of $p_n+s d_n$ along infinitely many original convergents.
+Translation preserves both the reduced denominator and the real approximation
+error. Odd $p_n,d_n$ can have a highly divisible sum or difference even when the
+two coordinate tests miss them. Testing the predetermined shifts −2, −1, 1 and 2
+on the certified convergents is queued. Allowing the shift to vary freely with
+each convergent would lose the fixed algebraic target in Ridout's theorem.
+
 ## 5. Where progress is possible
 
 Ranked by plausibility.
@@ -298,7 +306,7 @@ Full details, parameters and the script are in `transcendence-evidence.md` and
 
 | Question | Method | Result |
 |---|---|---|
-| Is `ρ` algebraic of small degree and height? | PSLQ on `1, ρ, …, ρ^d`, `d ≤ 12`, 60205 certified decimals available | no relation with coefficient norm below `10^150` (degree 12) up to `10^910` (degree 2); both algebraic controls recovered, `π` behaves like `ρ` |
+| Is `ρ` algebraic of small degree and height? | Exact integer row certificates from 12,288 prime digits | Every nonzero integer polynomial of degree at most 2 and max height at most 10¹²³² is excluded. At degree at most 12 the bound is 10²⁸³. [All degree bounds and verifier](transcendence-evidence.md#exact-integer-polynomial-height-exclusions) |
 | Is the continued fraction generic? | exact enclosure of both endpoints, 58330 certified partial quotients | Gauss–Kuzmin `p = 0.15`; Khinchin to `0.3%`; Lévy to `0.15%`; largest quotient `114099`, as expected for the sample size |
 | Any sign of irrationality exponent `> 2`? | `μ_n = ln q_{n+1}/ln q_n` | max `1.027` at `n = 101`, then `1.0005` for `n ≥ 10^4`: none |
 | Are the digits fair coin flips? | block frequencies, `L ≤ 12`, `10^6` digits | **no**: consecutive digits repeat with probability `0.437` (Lemke Oliver–Soundararajan), decaying slowly; order-1 Markov explains pairs but not triples |

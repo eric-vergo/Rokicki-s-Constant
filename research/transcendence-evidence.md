@@ -2,8 +2,7 @@
 
 `ρ = Σ_{k≥0} d_k / 2^(k+1)` with `d_k = [p_{k+2} ≡ 3 (mod 4)]` (`p_1 = 2`), so
 `ρ = 0.1011001101…₂ = 0.70040013796579773…`. Irrationality of ρ is proved in this repository (Lean);
-everything here is numerical. Only the enclosure (§1) and the continued fraction (§3) are rigorous
-(exact integer arithmetic); everything else is evidence, not proof.
+the enclosure, continued-fraction certificates and integer-polynomial height exclusions below use exact arithmetic. The floating PSLQ runs provide separate numerical evidence.
 
 Reproduce: `python3 scripts/transcendence_evidence.py [all|value|pslq|cf|digits] [--cache DIR] [--jobs J] [--N 200000] [--M 1000000] [--deep-dps 2500]`
 (Python 3.12, numpy 1.26, mpmath 1.3, sympy 1.14; no scipy/gmpy2/PARI). The output is deterministic apart from timings. The sections below are the script's own output.
@@ -15,7 +14,7 @@ dps-2500 tier accounts for most of it, so `--deep-dps 0` skips it and the base g
 | Test | Parameters | Outcome |
 |---|---|---|
 | Enclosure | N = 200000 bits, primes to p_200001 = 2750161 | `a/2^N ≤ ρ < (a+1)/2^N` exactly; **60205 certified decimals** (0.30102 N) |
-| PSLQ on ρ, base grid | dps 1200; d = 2..12; C = 20, 40, 60 and C_max(d) = 420, 280, 210, 170, 140, 120, 100, 90, 80, 70, 70 | **None in all 44 runs**. mpmath's final norm bound is ≥ 10^C every time, so ρ satisfies no polynomial of degree ≤ d with coefficient norm below that bound |
+| PSLQ on ρ, base grid | dps 1200; d = 2..12; C = 20, 40, 60 and C_max(d) = 420, 280, 210, 170, 140, 120, 100, 90, 80, 70, 70 | **None in all 44 runs**. mpmath's final norm bound is ≥ 10^C every time, as a floating diagnostic for relations of degree ≤ d |
 | PSLQ on ρ, deep tier | dps 2500; d = 2..12; C = C_max(d) = 910, 600, 450, 360, 300, 260, 220, 200, 180, 160, 150 | **None in all 11 runs**: no relation of degree ≤ 12 with norm < 10^150 (degree ≤ 2: < 10^910) |
 | Control: root of x^5 − 3x − 1 | same grid as ρ | None for d ≤ 4. For every d ≥ 5 and every C it returns x^(d−5)·(x^5 − 3x − 1), which is exactly 0 at 5000 digits |
 | Control: degree-5 root, height ~10^25 | same grid as ρ | None for d ≤ 4 and for C = 20 (below the height). For d ≥ 5 and C ≥ 40 it returns the minimal polynomial or a multiple of it (|P(x)| ≈ 10^-4977 at 5000 digits) |
@@ -84,6 +83,51 @@ dps-2500 tier accounts for most of it, so `--deep-dps 0` skips it and the base g
 ```
 
 (0.1 s)
+
+## Exact integer-polynomial height exclusions
+
+For each degree bound $d$, every nonzero integer polynomial of degree at most $d$
+and maximum absolute coefficient at most $10^e$ has nonzero value at ρ. The
+height includes the constant coefficient.
+
+| $d$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $e$ | 1232 | 924 | 738 | 615 | 527 | 461 | 409 | 368 | 335 | 307 | 283 |
+
+Each file stores $d+1$ integer multipliers. The checker sieves the first
+12,288 odd primes (3 through 131543), computes their bit prefix $A$ and confines
+the actual value to $[A,A+1]/2^{12288}$. In row $i$ the first coordinate is
+$q_i$. For every $j$ from 1 to $d$, the checker rounds $q_i$ times the midpoint
+of the exact **power** interval to obtain $r_{ij}$. It bounds
+$|q_iρ^j-r_{ij}|$ by its larger value at the two power endpoints. For each
+row the sum of those exact upper bounds, multiplied by $10^e$, is strictly
+below one. Fraction-free elimination gives determinant $+1$ or $-1$ in all
+eleven cases.
+
+If $P(ρ)=0$, the integer dot product of its coefficient vector with every
+row has magnitude strictly less than one. All the dot products therefore
+vanish, contradicting full rank. This gives a finite exclusion. A polynomial
+of higher degree or larger height could still vanish at ρ.
+[General Lean theorem](PolynomialHeightCertificate.lean) ·
+[Integer witnesses](certificates/polynomial-height/) · [Exact verifier](../scripts/polynomial_height.py)
+
+Run the verifier directly. Generating replacement multipliers uses floating
+lattice reduction as a search heuristic. Verification uses integer arithmetic
+and is independent of that search.
+
+```sh
+python3 -B scripts/polynomial_height.py verify research/certificates/polynomial-height/degree-*.json
+python3 -B tests/test_polynomial_height.py
+```
+
+For a hand check the first 24 actual prime digits give
+$11750764/2^{24} \le ρ \le 11750765/2^{24}$. The three rows
+$(12500,8755,6132)$, $(26749,18735,13122)$ and $(42480,29753,20839)$
+have determinant $-1$. Their interval errors suffice at degree two and
+height 110. Lean proves this specialization directly. The planted control
+$\sqrt{2}-1$ satisfies $x^2+2x-1=0$. Its corresponding rows with multipliers
+169, 408 and 985 all annihilate $(-1,2,1)$ and the checker rejects their
+zero determinant. [24-prime Lean witness](PolynomialHeightPrime.lean)
 
 ## 2. PSLQ
 

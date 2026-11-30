@@ -34,7 +34,8 @@ private theorem prefix_eq (b : ℕ) (hb : 2 ≤ b) :
   push_cast
   exact Finset.sum_congr rfl fun j hj ↦ by rw [prefixDigit_eq (Finset.mem_range.mp hj)]
 
-private theorem primePrefix_bounds :
+/-- The first 24 actual odd-prime digits bound both the binary and quartic readings. -/
+theorem primePrefix_bounds :
     (11750764 : ℝ) ≤ 2 ^ 24 * rokickiConstant ∧ 2 ^ 24 * rokickiConstant ≤ 11750765 ∧
     75888050902096 ≤ 4 ^ 24 * rokickiConstantBase 4 ∧
     4 ^ 24 * rokickiConstantBase 4 ≤ 75888050902096 + 1 / 3 := by
