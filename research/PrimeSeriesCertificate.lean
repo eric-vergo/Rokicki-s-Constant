@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import RokickiConstant.General.ErdosResidueCountermodel
 import RokickiConstant.General.ErdosTailOrbit
+import research.PrimeSeriesTailBound
 
 /-! # A finite denominator certificate for the prime series
 
@@ -17,55 +18,6 @@ and integer inequalities together.
 open Finset Real
 
 namespace RokickiConstant.ErdosPrimeSeries
-
-/-- The interval after retaining the initial prime and the first N odd primes. -/
-theorem primeSeries_sub_prefix (N : ℕ) :
-    primeSeries -
-      (∑ n ∈ range (N + 1), (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1)) ∈
-      Set.Ioc 0 (16 * (((N : ℝ) + 4) ^ 2 + 2 * (N + 4) + 3) / 2 ^ (N + 1)) := by
-  let f (n : ℕ) : ℝ := (Nat.nth Nat.Prime n : ℝ) / 2 ^ (n + 1)
-  let C : ℝ := N + 4
-  let r : ℝ := 1 / 2
-  have hr : ‖r‖ < 1 := by norm_num [r]
-  have h₀ : HasSum (fun i : ℕ ↦ r ^ i) 2 := by
-    convert hasSum_geometric_of_lt_one (r := r) (by norm_num [r]) (by norm_num [r]) using 1
-    norm_num [r]
-  have h₁ : HasSum (fun i : ℕ ↦ (i : ℝ) * r ^ i) 2 := by
-    convert hasSum_coe_mul_geometric_of_norm_lt_one hr using 1
-    norm_num [r]
-  have h₂ : HasSum (fun i : ℕ ↦ (i : ℝ) ^ 2 * r ^ i) 6 := by
-    convert hasSum_sq_mul_geometric_of_norm_lt_one hr using 1
-    norm_num [r]
-  let g (i : ℕ) : ℝ := (16 / 2 ^ (N + 2)) * ((i : ℝ) + C) ^ 2 * r ^ i
-  have hg : HasSum g (16 * (C ^ 2 + 2 * C + 3) / 2 ^ (N + 1)) := by
-    convert ((h₂.add (h₁.mul_left (2 * C))).add (h₀.mul_left (C ^ 2))).mul_left
-      (16 / 2 ^ (N + 2)) using 1
-    · funext i
-      dsimp [g]
-      ring
-    · rw [pow_succ (2 : ℝ) (N + 1)]
-      ring
-  have hle (i : ℕ) : f (i + (N + 1)) ≤ g i := by
-    have h := oddPrime_le_sq (i + N)
-    push_cast at h
-    have hp : Nat.nth Nat.Prime (i + (N + 1)) = oddPrime (i + N) := by
-      simp [oddPrime, Nat.add_assoc]
-    simp only [f, hp, g, C, r, one_div_pow]
-    rw [show i + (N + 1) + 1 = (N + 2) + i by omega, pow_add]
-    field_simp
-    linarith
-  have ht : Summable fun i : ℕ ↦ f (i + (N + 1)) :=
-    Summable.of_nonneg_of_le (fun i ↦ by dsimp [f]; positivity) hle hg.summable
-  have hpos := ht.tsum_pos (fun i ↦ by dsimp [f]; positivity) 0
-    (by
-      dsimp [f]
-      positivity [Nat.Prime.pos (Nat.prime_nth_prime (0 + (N + 1)))])
-  have hhi := ht.tsum_le_tsum hle hg.summable
-  rw [hg.tsum_eq] at hhi
-  have hs := ((summable_nat_add_iff (N + 1)).1 ht).sum_add_tsum_nat_add (N + 1)
-  change (∑' n, f n) - (∑ n ∈ range (N + 1), f n) ∈ _
-  rw [← hs, add_sub_cancel_left]
-  exact ⟨hpos, hhi⟩
 
 /-- Numerator of the dyadic partial sum over the primes below the given cutoff. -/
 def prefixNumerator : ℕ → ℕ

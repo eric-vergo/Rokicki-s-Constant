@@ -246,3 +246,8 @@ and satisfies no linear Mahler equation in any radix. Its value at one half
 is exactly four times the full Erdős mean minus four. The natural boundary
 follows from the unrestricted Pólya–Carlson theorem on paper.
 [Precise formal and analytic statements](gap-wheel.md#the-generating-series-of-the-full-primes).
+
+The actual normalized truncation error reveals a growing prefix of prime-count
+positions, with an unconditional square-root exponential range on the prepared
+4.33 pin. At bit depth three its maximal initial matching prefix has 24 markers.
+[Formal statements and finite checks](prime-count-thresholds.md#binary-positions-in-the-omitted-value).

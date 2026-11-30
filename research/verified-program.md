@@ -579,3 +579,19 @@ irrationality of $H_0(1/2)=4(S-1)$.
 [Christol proof](external/PrimeCoefficientTranscendence.lean) ·
 [Frobenius classification](external/PrimeCoefficientFrobenius.lean) ·
 [Sources and coefficients](gap-wheel.md#the-generating-series-of-the-full-primes).
+
+For the normalized omitted bit-plane value, the first $h+1$ binary markers
+are exactly the prime counts at the first $h+1$ positive multiples of $2^k$
+simultaneously for $h\le\exp(d\sqrt{k})$ with one $d>0$ and all large $k$.
+The 4.33 result uses the closed prime-count estimate. The project pin proves
+the power-scale transfer from an explicit prime-window premise. At depth three
+the first 24 markers agree and the 25th position differs.
+[Uniform theorem](external/GrowingThresholdDecoding.lean) ·
+[Sharp finite example and sources](prime-count-thresholds.md#binary-positions-in-the-omitted-value).
+
+The odd parts of the denominators of the ordinary convergents of the original
+constant tend to infinity unconditionally on the prepared 4.33 pin. The
+proof uses the second-order dyadic prime-count deficit. A power of the
+iterated logarithm is a lower bound under the explicit growing-run input
+from Maynard. [Closed escape theorem](external/DyadicGridEscape.lean) ·
+[Conditional rate](external/GrowingGrid.lean).

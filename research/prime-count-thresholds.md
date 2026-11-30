@@ -68,3 +68,25 @@ $2m\,2^{-\pi(m2^k)}$. These two estimates prevent a carry from any later
 threshold into the indicated prefix. [Uniform tail and carry criterion](UniformThresholdDecoding.lean) ·
 [Prime-bin proof](external/ThresholdPrimeBins.lean) ·
 [Closed growing-prefix theorem](external/GrowingThresholdDecoding.lean).
+
+At $k=3$ exactly 24 initial markers agree. The last matched count is
+$\pi(192)=43$. The 25th one is at position 45, while the 25th predicted
+marker is $\pi(200)=46$. The finite certificate compares the set bits
+of the actual 46-bit integer prefix against the entire list of initial
+prime counts. It also checks strict increase through multiplier 25.
+[Maximal prefix certificate](ThresholdPrefixCertificate.lean).
+
+For power-length prefixes, it suffices that every sufficiently late interval
+$[x-Cx^\theta,x]$ contain a prime. Dividing each required bin of width
+$M=2^k$ into $k+4$ disjoint parts leaves room for a full such interval in
+each part whenever $h\le M^\alpha$ and $(1+\alpha)\theta<1$. The same
+no-carry bound then applies. In particular the published Baker–Harman–Pintz
+theorem with $\theta=21/40$ yields every $0\le\alpha<19/21$ on paper.
+The prime-window premise remains explicit in Lean. The weaker window
+exponents strictly above $7/12$ already yield every $\alpha<5/7$.
+[Power-scale transfer](PowerThresholdDecoding.lean) ·
+[Baker, Harman and Pintz, Theorem 1](https://doi.org/10.1112/plms/83.3.532).
+
+For a local kernel replay on the prepared 4.33 pin, run
+`bash research/check-stammer-discrepancy.sh` after
+`bash research/external/check-shiu.sh`.

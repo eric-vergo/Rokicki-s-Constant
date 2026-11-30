@@ -19,7 +19,7 @@ export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix"
 ln -s "$up/.lake/build/lib/lean/ErdosProblems/Erdos6" "$out/ErdosProblems/Erdos6"
 for module in "$v"/adapter/build/research/*.olean; do
   name=${module##*/}
-  case "$name" in StammerDiscrepancy*.olean|DyadicPrimeDeficit*.olean|DyadicGridEscape.olean|ConvergentError.olean|FixedGridLoss.olean|GrowingGrid*.olean) continue;; esac
+  case "$name" in StammerDiscrepancy*.olean|DyadicPrimeDeficit*.olean|DyadicGridEscape.olean|ConvergentError.olean|FixedGridLoss.olean|GrowingGrid*.olean|BaseGrid*.olean|PrimePowerGridEscape.olean|PrimeThresholdRemainders.olean|ThresholdDecoding*.olean|ThresholdPrefixCertificate.olean|GrowingThreshold*.olean|UniformThresholdDecoding.olean|PowerThresholdDecoding.olean|PrimeSeriesTailBound.olean) continue;; esac
   ln -s "$module" "$out/research/$name"
 done
 ln -s "$v/adapter/build/research/external/DyadicPrimeRuns.olean" "$out/research/external/DyadicPrimeRuns.olean"
@@ -32,7 +32,13 @@ done
 for module in research/StammerDiscrepancyTargets research/StammerDiscrepancy research/external/StammerDiscrepancy \
     research/DyadicPrimeDeficitTargets research/external/DyadicPrimeDeficit \
     research/ConvergentError research/FixedGridLoss research/DyadicGridEscape research/external/DyadicGridEscape \
-    research/GrowingGridTargets research/GrowingGrid research/external/GrowingGrid; do
+    research/GrowingGridTargets research/GrowingGrid research/external/GrowingGrid \
+    research/PrimeThresholdRemainders research/ThresholdDecodingTargets research/ThresholdDecoding \
+    research/PrimeSeriesTailBound research/ThresholdPrefixCertificate research/UniformThresholdDecoding \
+    research/GrowingThresholdTargets research/GrowingThresholdDecoding research/PowerThresholdDecoding \
+    research/external/ThresholdPrimeBins research/external/GrowingThresholdDecoding \
+    research/BaseGridEscapeTargets research/BaseGridEscape research/BaseGridDenominators \
+    research/BaseGridDensity research/PrimePowerGridEscape research/external/BaseGridEscape; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/$module.olean" "$module.lean"
   "$prefix/bin/leanchecker" -v "${module//\//.}"
 done
