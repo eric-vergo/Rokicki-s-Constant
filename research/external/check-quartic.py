@@ -57,6 +57,7 @@ def main():
     parser.add_argument('--octic', action='store_true', help='also rebuild and replay the octic least-value law')
     parser.add_argument('--dyadic', action='store_true', help='also rebuild and replay the all-dyadic family')
     parser.add_argument('--sextic', action='store_true', help='also rebuild and replay the sixth-power family')
+    parser.add_argument('--tenth', action='store_true', help='also rebuild the ramified tenth-power law')
     args = parser.parse_args()
     inputs = dict(INPUTS)
     if args.octic or args.dyadic:
@@ -72,6 +73,10 @@ def main():
         inputs['research.external.SexticEligibility'] = 'RokickiConstant.SexticNonresidue.sextic_eligibility_density'
         inputs['research.external.SexticPositiveSplitting'] = 'RokickiConstant.SexticNonresidue.sexticSplitting'
         inputs['research.external.SexticLeastValues'] = 'RokickiConstant.SexticNonresidue.leastValueBiasLaw_proof'
+    if args.tenth:
+        inputs['research.TenthPowerSquares'] = 'RokickiConstant.TenthNonresidue.isSquare_five'
+        inputs['research.external.TenthPositiveSplitting'] = 'RokickiConstant.TenthNonresidue.tenthSplitting'
+        inputs['research.external.TenthLeastValuesClosed'] = 'RokickiConstant.TenthNonresidue.leastValueBiasLaw_proof'
     check_revision(PREPARED / 'source', '8822f7ddef30fadbd92e1c6ab4ed897af356af5e')
     check_revision(AINTLIB, '1c1c74664e40071c2c2165bc55ca2616a67ccd6b')
     sources = [PROJECT, UPSTREAM, UPSTREAM / 'ErdosProblems/Erdos980/External',

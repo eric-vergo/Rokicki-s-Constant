@@ -112,10 +112,14 @@ $[K:\mathbf Q]\cdot10=40$. With exponents $e_q\mid10$ at additional
 odd primes the relative degree gains a factor $e_q$ for $q\ne5$ and
 $e_5/\gcd(e_5,2)$ at 5. Complete splitting gives the reciprocal of this
 degree as the prime density, after excluding the finitely many ramified
-and tested moduli. This field-degree and splitting argument is on paper.
+and tested moduli. The prepared 4.33 proof computes discriminant 125 and takes the rational
+norm of the tenth-power relation. Its degree four forces divisibility
+by five even at the ramified coordinate. In the residue field the square
+root of five then reduces its test exponent from ten to five, or from two
+to one. The resulting mixed degree and splitting counts are kernel-checked.
 [Kummer correspondence, Theorem 5.30](https://www.jmilne.org/math/CourseNotes/FT.pdf) ·
 [Complete-splitting theorem on the prepared pin](external/check-quartic.py) ·
-[Formal tenth-power targets](external/TenthLeastValuesTargets.lean).
+[Field and splitting proof](external/TenthPositiveSplitting.lean).
 
 Index the odd primes starting with $t=0$ at 3. For $s=2,10$, the mass
 of passing the first $t$ tests at order $s$ and then failing the square
@@ -127,9 +131,11 @@ $T_{10}<T_2$ has probability $22/45$, and conditional on that strict
 event the class-three probability is $(45/11)(\rho-5F(1/10))$. The
 24-prime enclosures put the baseline between 0.9008002 and 0.9008004
 and the strict probability between 0.7973163 and 0.7973167. Both exceed
-one half. Lean proves the actual least-value law from the single finite
-positive splitting premise on 4.33. [Literal density implication](external/TenthLeastValues.lean) ·
+one half. The prepared 4.33 theorem closes the finite
+splitting premise and proves the actual least-value law. [Closed headline](external/TenthLeastValuesClosed.lean) · [Literal density implication](external/TenthLeastValues.lean) ·
 [Exact real enclosures](CrossBaseBias.lean).
+
+The offline proof entry point is `python3 research/external/check-quartic.py --tenth`.
 
 For $P<10^6$, 1,948 of 78,498 prime moduli are eligible. Among these
 1,776 have class-three least nonsquare, 928 have distinct failures, and

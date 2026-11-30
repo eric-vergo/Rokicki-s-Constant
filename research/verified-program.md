@@ -601,3 +601,23 @@ proof uses the second-order dyadic prime-count deficit. A power of the
 iterated logarithm is a lower bound under the explicit growing-run input
 from Maynard. [Closed escape theorem](external/DyadicGridEscape.lean) ·
 [Conditional rate](external/GrowingGrid.lean).
+
+
+On prime moduli $P\equiv1\pmod {10}$ with 2 a tenth power, the least
+nonsquare lies in class three with probability $2\rho-1/2$. Conditioning
+on the least tenth-power nonresidue preceding the least nonsquare gives
+$(45/11)(\rho-5F(1/10))$, between 0.7973163 and 0.7973167. The baseline
+is above 0.9008002. The square test at five always succeeds on this
+population, whose absolute prime density is 1/40. The strict event has
+relative density 22/45. The 4.33 proof supplies the mixed Kummer degree
+and finite splitting density. [Closed genuine least-value law](external/TenthLeastValuesClosed.lean) ·
+[Proof and census](quartic-nonresidues.md#the-ramified-test-at-five-for-tenth-powers).
+
+For every integer base $b\ge2$ and every complex Dirichlet character of
+order $h>1$, the actual weighted power readings associated with a rational
+basis of the cyclotomic field, together with one, are rationally independent.
+Some primitive power reading lies outside the embedded digit field. For the
+single order-five character modulo eleven with $\chi(2)=\zeta_5$, either
+its reading or the reading for $\chi^2$ lies outside $\mathbf Q(\zeta_5)$.
+The prepared 4.33 adapter supplies Shiu’s theorem.
+[Trace and field-escape theorems](external/CharacterTraceRank.lean).
