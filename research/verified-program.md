@@ -534,3 +534,19 @@ absolute density 1/8. All five modules at 516974e passed independent stock
 sixteenth-power test on 3 has absolute density 1/1024.
 [Finite splitting](external/DyadicPositiveSplitting.lean) ·
 [Actual least values](external/DyadicLeastValueFamily.lean).
+
+The genuine sixth-power comparison at 9c2f930 passed independent 4.33 stock
+replay. The eligible density is 1/12 among all prime moduli. Within that
+population the strict failure event has density 2/5, and conditioning on it
+gives $D_6=5(\rho-3F(1/6))/2$ strictly between $D_8$ and $D_4$.
+Irrationality of this sixth-power value remains open.
+[Actual least-value law](external/SexticLeastValues.lean) · [Numerical enclosures](CrossBaseBias.lean).
+
+For the original Erdős series, every proposed reduced denominator is subject
+to the [modular block inequality](GapCarry.lean). A 64-gap block below one
+million excludes denominators through 560580. The [finite-packet
+criterion](GapCarryPackets.lean) would prove irrationality from matching
+prime packets at unbounded scales. [Shiu's theorem](external/GapCarryShiu.lean)
+supplies arbitrarily late genuine exits for each fixed length and modulus.
+The requisite subsequent packet remains a prime-distribution input.
+[Exact denominator certificate](GapCarryFixture.lean) · [Hand checks](gap-wheel.md).

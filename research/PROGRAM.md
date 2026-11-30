@@ -222,3 +222,16 @@ The fixed-radix family for all k ≥ 2 has independent stock Lean 4.33 replay
 at 516974e. The class-three strict-failure limit is $D_{2^k}$ on that
 radix's own eligible prime population. The quartic case uses its separate
 degree-eight eligible field. [Dyadic family](external/DyadicLeastValueFamily.lean).
+
+For Erdős #251, a candidate rational value of the all-odd-prime mean on
+reduced denominator b imposes a modular bound on *every* consecutive prime
+block. The finite block 994471 to 995377 excludes b up to 560580.
+Unbounded instances of the finite-packet inequality would prove irrationality.
+The closed 4.33 Shiu adapter finds arbitrarily late exits from runs in one
+residue class for every fixed dyadic modulus and matching length. Terminal
+gap-tail control at appropriate exits remains open. [Criterion and fixtures](gap-wheel.md).
+
+The least-sixth-power nonresidue comparison has independent stock 4.33 replay.
+Its class-three conditional density is between 0.4604596 and 0.4604598.
+Irrationality of the sextic conditional density remains open.
+[Joint theorem and scope](quartic-nonresidues.md).

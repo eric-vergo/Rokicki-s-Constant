@@ -216,3 +216,11 @@ congruences; it imposes no bound on this packet or on the terminal fraction.
 The more general finite test also accepts a nonzero residue R if the left side
 has room for the additional term $B2^J R$.
 [Finite-packet theorem](GapCarryPackets.lean).
+
+For every $L\ge2$ and every lower bound on the prime index, the prepared
+4.33 Shiu adapter supplies an actual run of $L+1$ primes congruent to one
+modulo $2^L$ whose very next prime leaves the class. The departure follows by
+taking the first subsequent prime outside the class; primes in class $2^L-1$
+occur arbitrarily late. Thus the terminal test can be applied at a genuine
+exit. The size of the tail starting at that last congruent prime is the open
+joint constraint. [Formal exit theorem](external/GapCarryShiu.lean).
