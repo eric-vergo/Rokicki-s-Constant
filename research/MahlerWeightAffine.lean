@@ -12,7 +12,9 @@ open scoped LaurentSeries RatFunc Polynomial
 
 namespace RokickiConstant
 
-private theorem independent_option_affine {ι R V : Type*} [Field R] [AddCommMonoid V] [Module R V]
+/-- An independent family remains independent after scaling its non-distinguished vectors
+by a fixed nonzero scalar and adding arbitrary multiples of its distinguished vector. -/
+theorem independent_option_affine {ι R V : Type*} [Field R] [AddCommMonoid V] [Module R V]
     {x : V} {v : ι → V} (h : LinearIndependent R (fun i : Option ι ↦ i.elim x v))
     {c : R} (hc : c ≠ 0) (a : ι → R) :
     LinearIndependent R (fun i : Option ι ↦ i.elim x (fun j ↦ c • v j + a j • x)) := by

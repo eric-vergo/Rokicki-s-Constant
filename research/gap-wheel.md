@@ -281,3 +281,39 @@ the affine parameter to values whose entire fixed offset span fits.
 For a mask of dilation $W$ this leaves $H/(3W)+O(1)$ parameter values
 at height comparable to $X/W$, sufficient for both masks on increasing the
 fixed box constant. [Finite counting theorems](GapExitCounting.lean).
+
+### The generating series of the full primes
+
+Write $H_0(z)=3+5z+7z^2+11z^3+\cdots$ and $H_1(z)=zH_0(z)$.
+Since the Erdős mean starts with $2/2$, the two normalizations give
+$H_0(1/2)=4(S-1)$ and $H_1(1/2)=2(S-1)$. The coefficients of
+$U=(H_0-1/(1-z))/2$ are the integers $\lfloor r_n/2\rfloor$ for the
+successive odd primes $r_n$. Reducing $U$ modulo two recovers the unshifted
+Rokicki digits $1,0,1,1,0,\ldots$ exactly. Multiplying by $z$ reinstates
+the zero constant coefficient in the original digit series.
+[Definitions and specialization](PrimeCoefficientSeries.lean).
+
+For any prime $p$ dividing a fixed integer radix $b\ge2$, the classes
+$1,-1$ modulo $2p$ yield distinct coefficients $0,-1$ in $U$ modulo $p$.
+This includes $p=2$. The proof counts classes using the actual prime
+indices including the initial prime 2, then removes that one term to obtain
+the odd-prime indexing. Shiu supplies arbitrarily long zero runs. PNT in
+arithmetic progressions puts a nonzero coefficient in each sufficiently
+late block $[jb^m,(j+1)b^m)$ for fixed $j>0$. Reduction and lifting imply
+that $1,H_0(z),H_0(z^b),H_0(z^{b^2}),\ldots$ are jointly linearly
+independent over $K(z)$ in any characteristic-zero field $K$.
+[Kernel obstruction](PrimeCoefficientMahler.lean) ·
+[Dilation independence](PrimeCoefficientDilates.lean).
+
+The complex series converges exactly on the open unit disk. The integer
+coefficients and nonrationality therefore also give the unit circle as
+a natural boundary by the classical Pólya–Carlson theorem. The analytic
+dichotomy in this deduction is a literature input. Whether the particular
+real value $H_0(1/2)$ is irrational is still the Erdős #251 question.
+[Exact convergence disk](PrimeCoefficientRadius.lean) ·
+[Carlson–Pólya theorem and proof](https://people.math.ethz.ch/~airibar/Polya_Carlson.pdf).
+
+The natural boundary also excludes a nontrivial linear differential equation
+with polynomial coefficients on paper. An ordinary point of such an equation
+permits local analytic continuation, and its leading polynomial has only
+finitely many zeros.
