@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import research.ThirdGridApproximation
-import Mathlib.NumberTheory.LSeries.WeakPNT
+import RokickiConstantPNT.DigitDensity
 
 /-! # From admissible clusters in short intervals to the third-grid rate -/
 
@@ -12,7 +12,7 @@ open Filter Topology Real Finset
 namespace RokickiConstant.ThirdGrid
 
 /-- Affine forms with common slope have no fixed prime divisor of their product. -/
-def Admissible (W : ℕ) (b : Fin k → ℕ) : Prop :=
+def Admissible {k : ℕ} (W : ℕ) (b : Fin k → ℕ) : Prop :=
   ∀ q : ℕ, q.Prime → ∃ z : ZMod q, ∀ i, (W : ZMod q) * z + b i ≠ 0
 
 /-- Existence-only specialization of Maynard's Theorem 3.4, with two primes and a
@@ -25,7 +25,7 @@ def ShortIntervalClusters : Prop :=
 
 /-- Restrict a progression to one residue class modulo a fresh prime. It masks the
 unselected offset and preserves admissibility of the surviving forms. -/
-private theorem mask_offset {W c H h : ℕ} {b : Fin k → ℕ} (hW : 0 < W)
+private theorem mask_offset {k W c H h : ℕ} {b : Fin k → ℕ} (hW : 0 < W)
     (hH : ∀ i, b i ≤ H) (hh : h ≤ H) (hmiss : ∀ i, b i ≠ h)
     (had : Admissible W fun i ↦ c + b i) :
     ∃ l a : ℕ, l.Prime ∧ l ∣ W * l ∧ l ∣ W * a + c + h ∧
@@ -99,7 +99,7 @@ private theorem base_admissible (k m u : ℕ) (hm : 0 < m) (hu : u.Prime) (hbig 
     linear_combination hi
 
 /-- Mask a finite set of unwanted offsets by distinct prime divisors of the slope. -/
-private theorem mask_finset {D H u : ℕ} {b : Fin k → ℕ} (hD : 0 < D) (hH : ∀ i, b i ≤ H)
+private theorem mask_finset {k D H u : ℕ} {b : Fin k → ℕ} (hD : 0 < D) (hH : ∀ i, b i ≤ H)
     (had : Admissible D fun i ↦ u + b i) (S : Finset ℕ)
     (hS : ∀ h ∈ S, h ≤ H ∧ ∀ i, b i ≠ h) :
     ∃ W c : ℕ, 0 < W ∧ D ∣ W ∧ c % D = u % D ∧
@@ -173,32 +173,34 @@ theorem exists_masked_tuple (k : ℕ) :
       ∀ t ≥ 2, ∀ h ≤ H, (W * t + c + h).Prime → (W * t + c + h) % 4 = 1 :=
   exists_masked_tuple_modEq k 4 1 (by decide) (by decide)
 
-/-- Sublinear height windows of exponent two thirds have sublinear length in prime index,
+/-- Sublinear height windows of fixed exponent less than one have sublinear length in prime index,
 even if each intervening integer is counted. -/
-private theorem tendsto_prime_two_thirds_div :
-    Tendsto (fun n : ℕ ↦ (oddPrime n : ℝ) ^ (2 / 3 : ℝ) / n) atTop (𝓝 0) := by
+theorem tendsto_prime_rpow_div {θ : ℝ} (hθ : θ < 1) :
+    Tendsto (fun n : ℕ ↦ (oddPrime n : ℝ) ^ θ / n) atTop (𝓝 0) := by
   have hp : Tendsto (fun n : ℕ ↦ (oddPrime n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp oddPrime_strictMono.tendsto_atTop
-  have hcount := (Asymptotics.isEquivalent_iff_tendsto_one (by
-    filter_upwards [eventually_gt_atTop (1 : ℝ)] with x hx
-    exact div_ne_zero (by linarith) (Real.log_pos hx).ne')).mp Nat.isEquivalent_primeCounting
-  have hcnt : Tendsto (fun n : ℕ ↦ ((n : ℝ) + 2) /
+  have hcount := (PNT.tendsto_classCount_mul_log_div (q := 1) (a := 0)
+    (by decide) (by decide) (by decide)).comp oddPrime_strictMono.tendsto_atTop
+  have hclass (n : ℕ) : PNT.classCount 1 0 (oddPrime n) = n+1 := by
+    simpa [PNT.classCount, oddPrime, Nat.mod_one, Nat.primeCounting', Nat.count_eq_card_filter_range]
+      using Nat.primeCounting'_nth_eq (n+1)
+  have hcnt : Tendsto (fun n : ℕ ↦ ((n : ℝ) + 1) /
       ((oddPrime n : ℝ) / Real.log (oddPrime n))) atTop (𝓝 1) := by
-    simpa [Function.comp_def, primeCounting_oddPrime] using hcount.comp hp
-  have hlog := (isLittleO_log_rpow_atTop (show (0 : ℝ) < 1 / 3 by norm_num)).tendsto_div_nhds_zero.comp hp
-  have hf : Tendsto (fun n : ℕ ↦ (oddPrime n : ℝ) ^ (2 / 3 : ℝ) / ((n : ℝ) + 2))
+    simpa [Function.comp_def, hclass, div_div_eq_mul_div] using hcount
+  have hlog := (isLittleO_log_rpow_atTop (show 0 < 1 - θ by linarith)).tendsto_div_nhds_zero.comp hp
+  have hf : Tendsto (fun n : ℕ ↦ (oddPrime n : ℝ) ^ θ / ((n : ℝ) + 1))
       atTop (𝓝 0) := by
     refine (show Tendsto _ _ (𝓝 (0 : ℝ)) from (by simpa using hlog.div hcnt one_ne_zero)).congr ?_
     intro n
     have hp' : (0 : ℝ) < oddPrime n := by exact_mod_cast oddPrime_pos n
     have hlog' : Real.log (oddPrime n) ≠ 0 := (Real.log_pos (by
       exact_mod_cast (Nat.prime_nth_prime (n + 1)).one_lt)).ne'
-    have hpw : (oddPrime n : ℝ) ^ (1 / 3 : ℝ) * (oddPrime n : ℝ) ^ (2 / 3 : ℝ) = oddPrime n := by
-      rw [← Real.rpow_add hp', show (1 / 3 : ℝ) + 2 / 3 = 1 by norm_num, Real.rpow_one]
+    have hpw : (oddPrime n : ℝ) ^ (1 - θ) * (oddPrime n : ℝ) ^ θ = oddPrime n := by
+      rw [← Real.rpow_add hp', show (1 - θ) + θ = 1 by ring, Real.rpow_one]
     simp only [Function.comp_apply, Pi.div_apply]
     field_simp
     linear_combination -hpw
-  have hcorr := (tendsto_const_nhds (x := (1 : ℝ))).add (tendsto_const_div_atTop_nhds_zero_nat 2)
+  have hcorr := (tendsto_const_nhds (x := (1 : ℝ))).add (tendsto_const_div_atTop_nhds_zero_nat 1)
   refine (show Tendsto _ _ (𝓝 (0 : ℝ)) from (by simpa using hf.mul hcorr)).congr' ?_
   filter_upwards [eventually_ge_atTop 1] with n hn
   have hn' : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
@@ -207,7 +209,7 @@ private theorem tendsto_prime_two_thirds_div :
 theorem tendsto_window_div (W C : ℕ) :
     Tendsto (fun N : ℕ ↦ ((W * ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ + C : ℕ) : ℝ) / N)
       atTop (𝓝 0) := by
-  have hu := (tendsto_prime_two_thirds_div.const_mul (W : ℝ)).add
+  have hu := ((tendsto_prime_rpow_div (θ := 2 / 3) (by norm_num)).const_mul (W : ℝ)).add
     (tendsto_const_div_atTop_nhds_zero_nat (W + C : ℝ))
   apply squeeze_zero (fun _ ↦ by positivity) _ (by simpa using hu)
   intro N
@@ -218,19 +220,19 @@ theorem tendsto_window_div (W C : ℕ) :
   nlinarith [mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg (α := ℝ) W)]
 
 /-- Locate a translated window relative to the starting prime and bound its height. -/
-theorem cluster_window_bounds {N W c H t : ℕ} (hW : 1 < W)
+theorem cluster_window_bounds {N W c H t : ℕ} {θ : ℝ} (hW : 1 < W)
     (ht : oddPrime N / W + 1 ≤ t)
-    (ht' : t ≤ (oddPrime N / W + 1) + ⌈((oddPrime N / W + 1 : ℕ) : ℝ) ^ (2 / 3 : ℝ)⌉₊) :
+    (ht' : t ≤ (oddPrime N / W + 1) + ⌈((oddPrime N / W + 1 : ℕ) : ℝ) ^ θ⌉₊) (hθ : 0 ≤ θ := by positivity) :
     oddPrime N < W * t + c ∧ W * t + c + H ≤ oddPrime N +
-      (W * ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ + (W + c + H)) := by
+      (W * ⌈(oddPrime N : ℝ) ^ θ⌉₊ + (W + c + H)) := by
   constructor
   · have hrem := Nat.mod_add_div (oddPrime N) W
     have hr := Nat.mod_lt (oddPrime N) (by omega : 0 < W)
     have hle := Nat.mul_le_mul_left W ht
     nlinarith
   · have hup : (oddPrime N / W + 1) ≤ oddPrime N := Nat.div_lt_self (oddPrime_pos N) hW
-    have hceil : ⌈((oddPrime N / W + 1 : ℕ) : ℝ) ^ (2 / 3 : ℝ)⌉₊ ≤ ⌈(oddPrime N : ℝ) ^ (2 / 3 : ℝ)⌉₊ :=
-      Nat.ceil_mono (Real.rpow_le_rpow (by positivity) (by exact_mod_cast hup) (by norm_num))
+    have hceil : ⌈((oddPrime N / W + 1 : ℕ) : ℝ) ^ θ⌉₊ ≤ ⌈(oddPrime N : ℝ) ^ θ⌉₊ :=
+      Nat.ceil_mono (Real.rpow_le_rpow (by positivity) (by exact_mod_cast hup) hθ)
     have hle := Nat.mul_le_mul_left W (ht'.trans (Nat.add_le_add_left hceil _))
     rw [Nat.mul_add, Nat.mul_add] at hle
     have hdiv := Nat.mul_div_le (oddPrime N) W

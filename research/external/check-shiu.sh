@@ -239,6 +239,15 @@ research/FoldedErrorNormality.lean
 research/MeasurementGapNormality.lean
 research/DyadicPrimeRunsTargets.lean
 research/DyadicPrimeRuns.lean
+RokickiConstant/General/ErrorRate.lean
+RokickiConstant/General/GridApproximation.lean
+RokickiConstantPNT/Errors.lean
+RokickiConstantPNT/OddPeriodApproximation.lean
+research/ThirdGridApproximation.lean
+research/ThirdGridPrimeClusters.lean
+research/ShortPeriodRateTargets.lean
+research/FixedGridPrimeClusters.lean
+research/ShortPeriodRate.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a

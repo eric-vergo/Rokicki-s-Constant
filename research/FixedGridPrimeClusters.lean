@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import research.ThirdGridPrimeClusters
+import research.ShortPeriodRateTargets
 
 /-! # Approximation on every fixed binary denominator grid from prime clusters -/
 
@@ -12,10 +12,7 @@ namespace RokickiConstant.ThirdGrid
 /-- Short-interval prime clusters of a specified positive size. The selected candidates
 are enumerated in increasing order of their intercepts. -/
 def ClusterSize (r : ℕ) : Prop :=
-  ∃ k : ℕ, 0 < k ∧ ∀ (W : ℕ) (b : Fin k → ℕ), 0 < W → Function.Injective b →
-    Admissible W b → ∀ᶠ X : ℕ in atTop, ∃ t, X ≤ t ∧
-      t ≤ X + ⌈(X : ℝ) ^ (2 / 3 : ℝ)⌉₊ ∧ ∃ v : Fin r → Fin k,
-        StrictMono (fun i ↦ b (v i)) ∧ ∀ i, (W * t + b (v i)).Prime
+  ClusterSizeAt r (2 / 3)
 
 /-- Waiting for the first digit in a fixed constant run is sublinear in the index. -/
 def NearbyRun (r c : ℕ) : Prop :=
@@ -61,8 +58,10 @@ private theorem run_in_window {m a N B H r : ℕ} (hstart : oddPrime N < B)
 
 /-- A cluster of r prime values in a masked window gives r actual consecutive digits
 of either prescribed binary value. -/
-theorem nearbyRun_of_clusterSize {r bit : ℕ} (hr : 0 < r) (hb : bit ≤ 1) (hc : ClusterSize r) :
-    NearbyRun r bit := by
+theorem boundedRun_of_clusterSizeAt {r bit : ℕ} {θ : ℝ} (hθ : 0 ≤ θ)
+    (hr : 0 < r) (hb : bit ≤ 1) (hc : ClusterSizeAt r θ) :
+    ∃ W C : ℕ, ∀ᶠ N : ℕ in atTop, ∃ s ≤ W * ⌈(oddPrime N : ℝ)^θ⌉₊ + C,
+      ∀ i < r, rokickiDigit (N+s+i) = bit := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hr.ne'
   let a := if bit = 0 then 1 else 3
   have ha : a.Coprime 4 := by dsimp [a]; split <;> decide
@@ -74,10 +73,10 @@ theorem nearbyRun_of_clusterSize {r bit : ℕ} (hr : 0 < r) (hb : bit ≤ 1) (hc
   have hX : Tendsto X atTop atTop :=
     (tendsto_add_atTop_nat 1).comp ((Nat.tendsto_div_const_atTop (by omega : W ≠ 0)).comp
       oddPrime_strictMono.tendsto_atTop)
-  refine ⟨_, tendsto_window_div W (W + c + H), ?_⟩
+  refine ⟨W, W+c+H, ?_⟩
   filter_upwards [hX hcl', hX (eventually_ge_atTop 2)] with N hN hX₂
   obtain ⟨t, ht, ht', v, hv, hp⟩ := hN
-  obtain ⟨hs, he⟩ := cluster_window_bounds (c := c) (H := H) hW ht ht'
+  obtain ⟨hs, he⟩ := cluster_window_bounds (c := c) (H := H) hW ht ht' hθ
   obtain ⟨s, hst, hrun⟩ := run_in_window hs (fun i ↦ W * t + (c + b (v i)))
     (fun _ _ hij ↦ Nat.add_lt_add_left (hv hij) _) hp
     (fun i ↦ ⟨by omega, by have := hH (v i); omega⟩) (hmask t (hX₂.trans ht))
@@ -88,6 +87,12 @@ theorem nearbyRun_of_clusterSize {r bit : ℕ} (hr : 0 < r) (hb : bit ≤ 1) (hc
     exact rokickiDigit_eq_zero_iff.mpr (by simpa [a, hbit, Nat.ModEq, oddPrime] using hh)
   · rw [hbit]
     exact rokickiDigit_eq_one_iff.mpr (by simpa [a, hbit, Nat.ModEq, oddPrime] using hh)
+
+/-- The two-thirds window gives sublinear index waiting for either prime digit. -/
+theorem nearbyRun_of_clusterSize {r bit : ℕ} (hr : 0 < r) (hb : bit ≤ 1) (hc : ClusterSize r) :
+    NearbyRun r bit := by
+  obtain ⟨W,C,h⟩ := boundedRun_of_clusterSizeAt (by norm_num : (0:ℝ)≤2/3) hr hb hc
+  exact ⟨_,tendsto_window_div W C,h⟩
 
 private theorem end_zero_run {N u L v : ℕ} (hz : ∀ i < L, rokickiDigit (N + u + i) = 0)
     (h1 : rokickiDigit (N + u + v) = 1) :
