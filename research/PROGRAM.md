@@ -208,3 +208,12 @@ A follow-on to the least-nonresidue mean is the moment of order $1+ε$ for $0<ε
 Investigate least higher-power nonresidues among prime moduli splitting in a cyclotomic field. Start with fourth powers after conditioning on 2 being a fourth power, test the candidate class-three density $3F(1/4)$, and isolate the necessary finite Kummer splitting law. For radix eight Lean proves the absolute degree 16 and actual eligible density 1/16 on the prepared 4.33 pin. The [octic and higher dyadic target](DyadicSplittingTargets.lean) records the corrected denominator before conditioning. For other bases account for ramification, conditioning and deleted primes before identifying the series.
 
 On Lean 4.33 the original generating series and its iterated dilates, together with 1, are independent over the rational function field in every integer radix at least two and every characteristic-zero coefficient field. [Actual prime theorem](external/MahlerAllBases.lean)
+
+
+The genuine least eighth-power nonresidue law passed independent stock Lean 4.33
+replay at 186e94c. Among primes (P\equiv1\pmod8) for which 2 is an eighth
+power, the least nonsquare has class-three density ρ. Among the fraction (3/7)
+with (T_8<T_2), the density is the irrational (D_8), between 0.4470874 and
+0.4470876. The quartic eligible population gives (D_4) between 0.4835492 and
+0.4835495. [Closed theorem](external/OcticLeastValues.lean) ·
+[Exact intervals](CrossBaseBias.lean) · [Census and conventions](quartic-nonresidues.md).
