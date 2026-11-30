@@ -28,3 +28,27 @@ The exact first-section formulas are `powerSection_two_of_odd` and `powerSection
 For \(H(z)=\sum_{n\ge1} z^{p_n}/2^n\), the imaginary-unit value is \(H(i)=-1/2+i(1/2-\rho)\). The first prime contributes \(-1/2\). Every odd prime in class 1 modulo 4 contributes a positive imaginary term, and every prime in class 3 contributes a negative one.
 
 Along real radii \(r\uparrow1\), the quotient \((H(1)-H(r))/(1-r)\) tends to \(S\). Each term is a geometric sum with \(p_n\) terms divided by \(2^n\). On \(0\le r<1\) it is bounded by \(p_n/2^n\), and these bounds sum to \(S\). Dominated convergence gives the radial derivative. Through the first five primes 2, 3, 5, 7, 11, the two finite quantities at the boundary are \(-1/2-7i/32\) and \(101/32\). The exact infinite statements are `primeExponentAtI` and `primeExponentRadialDerivative` in `research/PrimeExponentFunction.lean`.
+
+## Binary positions in the omitted value
+
+Put $V_k=(S-S_k)/2^k$. For each fixed $h\ge1$ and all sufficiently large
+$k$, the first $h$ one positions in the ordinary binary expansion of $V_k$
+are exactly $a_1,\ldots,a_h$. Here position 1 has weight $1/2$. After
+truncation at position $a_h$, the integer prefix is
+$\sum_{j=1}^h2^{a_h-a_j}$. The input excluding carries is that the complete
+threshold remainder starting at $h$ lies between $2^{-a_h}$ and
+$2\cdot2^{-a_h}$, with strict upper endpoint; this follows from the
+relative remainder theorem. The PNT makes these finitely many prime counts
+eventually strictly increasing. The argument concerns the normalized
+difference from the exact section; $S$ alone does not supply $S_k$.
+[Prefix theorem](ThresholdDecoding.lean).
+
+An effective alternative computes a quotient numerator $Q$ over the
+first $N+1$ primes, retaining the initial 2 intact. Each later prime $p$
+updates the numerator to $2Q+\lfloor p/2^k\rfloor$. Then $V_k$ lies
+between $Q/2^{N+1}$ and that number plus
+$16((N+4)^2+2(N+4)+3)/2^{N+1+k}$. For $k=3$, the 22 primes below 80
+give $Q=339147$. Consequently $512 V_3$ lies in
+$[339147/8192,340503/8192]$, strictly between 41 and 42. The nine-bit prefix
+is 000101001, with its ones at positions 4, 6 and 9, exactly
+$\pi(8),\pi(16),\pi(24)$. [Certified interval and example](ThresholdPrefixCertificate.lean).
