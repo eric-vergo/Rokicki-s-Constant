@@ -391,5 +391,18 @@ class TestModulus(unittest.TestCase):
                          n1["disagreements"])
 
 
+class TenthPowerCensus(unittest.TestCase):
+    def test_ramified_five_and_conditional_denominator(self):
+        script = LNR.parents[1] / "research" / "check-quartic-nonresidues.py"
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", str(script), "--tenth", "--oracle-limit", "2000"],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertIn("Tenth-power-eligible P < 1000000: 1948, quadratic class 3: 1776", result.stdout)
+        self.assertIn("quadratic class 3 given distinct failures: 756/928", result.stdout)
+        self.assertIn("limiting quadratic class 3: [1889115/2097152, 7556461/8388608]", result.stdout)
+        self.assertIn("350819214406015926027599/440000000000000000000000", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
