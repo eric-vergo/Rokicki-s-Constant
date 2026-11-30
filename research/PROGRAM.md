@@ -211,14 +211,14 @@ On Lean 4.33 the original generating series and its iterated dilates, together w
 
 
 The genuine least eighth-power nonresidue law passed independent stock Lean 4.33
-replay at 186e94c. Among primes (P\equiv1\pmod8) for which 2 is an eighth
-power, the least nonsquare has class-three density ρ. Among the fraction (3/7)
-with (T_8<T_2), the density is the irrational (D_8), between 0.4470874 and
-0.4470876. The quartic eligible population gives (D_4) between 0.4835492 and
+replay at 186e94c. Among primes $P\equiv1\pmod8$ for which 2 is an eighth
+power, the least nonsquare has class-three density ρ. Among the fraction $3/7$
+with $T_8<T_2$, the density is the irrational $D_8$, between 0.4470874 and
+0.4470876. The quartic eligible population gives $D_4$ between 0.4835492 and
 0.4835495. [Closed theorem](external/OcticLeastValues.lean) ·
 [Exact intervals](CrossBaseBias.lean) · [Census and conventions](quartic-nonresidues.md).
 
 The fixed-radix family for all k ≥ 2 has independent stock Lean 4.33 replay
-at 516974e. The class-three strict-failure limit is (D_{2^k}) on that
+at 516974e. The class-three strict-failure limit is $D_{2^k}$ on that
 radix's own eligible prime population. The quartic case uses its separate
 degree-eight eligible field. [Dyadic family](external/DyadicLeastValueFamily.lean).

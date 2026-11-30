@@ -517,10 +517,10 @@ For every integer radix b ≥ 3 there is one fixed seed for which the ratio of t
 
 
 The genuine least eighth-power nonresidue law passed independent stock Lean 4.33
-replay at 186e94c. Among primes (P\equiv1\pmod8) for which 2 is an eighth
-power, the least nonsquare has class-three density ρ. Among the fraction (3/7)
-with (T_8<T_2), the density is the irrational (D_8), between 0.4470874 and
-0.4470876. The quartic eligible population gives (D_4) between 0.4835492 and
+replay at 186e94c. Among primes $P\equiv1\pmod8$ for which 2 is an eighth
+power, the least nonsquare has class-three density ρ. Among the fraction $3/7$
+with $T_8<T_2$, the density is the irrational $D_8$, between 0.4470874 and
+0.4470876. The quartic eligible population gives $D_4$ between 0.4835492 and
 0.4835495. [Closed theorem](external/OcticLeastValues.lean) ·
 [Exact intervals](CrossBaseBias.lean) · [Census and conventions](quartic-nonresidues.md).
 
@@ -528,7 +528,7 @@ with (T_8<T_2), the density is the irrational (D_8), between 0.4470874 and
 For every fixed k ≥ 2, `dyadic_leastValueBiasLaw` proves the corresponding
 three relative limits for the genuine least nonresidues. For k ≥ 3 the
 absolute positive-test density equals the reciprocal of
-(2^{2k-2}\prod_i 2^{e_i}), where (0\le e_i\le k); quartic eligibility has
+$2^{2k-2}\prod_i 2^{e_i}$, where $0\le e_i\le k$; quartic eligibility has
 absolute density 1/8. All five modules at 516974e passed independent stock
 4.33 replay, including literal k = 2 and k = 4 callers. At k = 4 the single
 sixteenth-power test on 3 has absolute density 1/1024.

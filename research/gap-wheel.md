@@ -172,27 +172,27 @@ The total number of contaminated starts is at most $4(H_m+1)^2/\log X_m$ times t
 
 ### Modular gap blocks and the terminal tail
 
-Let (g_i=p_{i+1}-p_i), (G_i=\sum_{j\ge0}g_{i+j}/2^{j+1}), and
-(A_{n,L}=\sum_{j<L}2^{L-1-j}g_{n+j}). For every rational candidate
-(S=a/b) in lowest terms, all (bG_n) are integers. Iteration gives
-(2^L G_n=A_{n,L}+G_{n+L}). Consequently
-(b(G_{n+L}+(A_{n,L}\bmod 2^L))) is a **positive multiple** of (2^L).
+Let $g_i=p_{i+1}-p_i$, $G_i=\sum_{j\ge0}g_{i+j}/2^{j+1}$, and
+$A_{n,L}=\sum_{j<L}2^{L-1-j}g_{n+j}$. For every rational candidate
+$S=a/b$ in lowest terms, all $bG_n$ are integers. Iteration gives
+$2^L G_n=A_{n,L}+G_{n+L}$. Consequently
+$b(G_{n+L}+(A_{n,L}\bmod 2^L))$ is a **positive multiple** of $2^L$.
 
-In particular the residue vanishes if gap (j) of the block is divisible by
-(2^{j+1}), counting from (j=0). A run of (L+1) primes in one class
-modulo (2^L) suffices. Shiu supplies such runs separately for each fixed
-modulus and length. Irrationality follows if, for every (B\ge1), one of
-these blocks satisfies (B G_{n+L}<2^L). Which ending primes have a
+In particular the residue vanishes if gap $j$ of the block is divisible by
+$2^{j+1}$, counting from $j=0$. A run of $L+1$ primes in one class
+modulo $2^L$ suffices. Shiu supplies such runs separately for each fixed
+modulus and length. Irrationality follows if, for every $B\ge1$, one of
+these blocks satisfies $B G_{n+L}<2^L$. Which ending primes have a
 sufficiently small *subsequent* weighted gap tail remains open. The terminal
 tails may grow along the proposed sequence. The modulus in the sufficient
 Shiu condition grows with the block length.
 
 For a hand check, the consecutive primes 2237, 2239, 2243, 2251, 2267 have
 gaps 2, 4, 8, 16. A forward 192-gap enclosure gives
-(3.779266<G_{2267}<3.779267), naming the tail here by its starting prime.
+$3.779266<G_{2267}<3.779267$, naming the tail here by its starting prime.
 Thus this block excludes denominators 1 through 4. Among starting and ending
 primes below one million, one 64-gap block runs from 994471 to 995377 and has
-(A_{n,64}\bmod 2^{64}=32906508669028). Its terminal tail lies strictly
+$A_{n,64}\bmod 2^{64}=32906508669028$. Its terminal tail lies strictly
 between 7.693609400701 and 7.693609400702, which excludes denominators
 through 560580. A second certificate computes the starting tail directly:
 it lies strictly between 19.000001783865 and 19.000001783866. The earlier
@@ -202,3 +202,14 @@ modular test singles out a particular sufficient condition for irrationality.
 Run `python3 -B research/check-gap-tails.py --congruence-exits` for the
 million cutoff and independent local forward bounds.
 [General inequality and criterion](GapCarry.lean) · [Finite certificate](GapCarryFixture.lean).
+
+A finite way to test the missing terminal assumption is to enumerate J further
+gaps. If the endpoint index is t and the new final prime is u, the numerator
+$A_{t,J}$ gives
+$$
+  G_t \le $A_{t,J}+16((u+4)^2+2(u+4)+3)$/2^J.
+$$
+Here $G_{t+J}\le T_{t+J}$ and the index $t+J\le u$. Thus any finite packet
+satisfying $B(A_{t,J}+16((u+4)^2+2(u+4)+3))<2^{L+J}$ suffices after a
+zero-residue block. The fixed-modulus Shiu theorem supplies the preceding
+congruences; it imposes no bound on this packet or on the terminal fraction.

@@ -39,13 +39,13 @@ For each fresh odd prime the cyclotomic base is unramified at that prime. Its va
 
 ### The least eighth-power nonresidue
 
-For prime moduli (P\equiv1\pmod 8) where 2 is an eighth power, let (T_8)
-and (T_2) denote the genuine least eighth-power nonresidue and least nonsquare.
-The eligible population has absolute density (1/16). Within it the event
-(T_2\equiv3\pmod4) has density ρ, and (T_8<T_2) has density (3/7).
+For prime moduli $P\equiv1\pmod 8$ where 2 is an eighth power, let $T_8$
+and $T_2$ denote the genuine least eighth-power nonresidue and least nonsquare.
+The eligible population has absolute density $1/16$. Within it the event
+$T_2\equiv3\pmod4$ has density ρ, and $T_8<T_2$ has density $3/7$.
 Conditioning on this strict inequality gives
-(D_8=\tfrac73(\rho-4F(1/8))). The first 24 odd primes certify
-(0.4470874<D_8<0.4470876) and (0.4835492<D_4<0.4835495).
+$D_8=\tfrac73(\rho-4F(1/8))$. The first 24 odd primes certify
+$0.4470874<D_8<0.4470876$ and $0.4835492<D_4<0.4835495$.
 The quartic limit uses the eligible population for fourth powers. Both
 population-specific limits are irrational.
 
@@ -60,11 +60,11 @@ first failures, 953 had a class-three least nonsquare.
 
 At radix six the cyclotomic base is imaginary quadratic. Multiplying a sixth
 root of a positive rational by a sixth root of unity puts it on the positive
-real axis. The real elements of the base are rational. This gives the predicted
+real axis. The real elements of the base are rational. This gives the
 eligible density 1/12 and independent sixth-power classes for the odd primes,
-including 3. On this proposed population the strict first-failure mass is
-2/5 and the predicted conditional class-three limit is
-(D_6=5(\rho-3F(1/6))/2). The signed dyadic irrationality theorem concerns
+including 3. On this population the strict first-failure mass is
+2/5 and the conditional class-three limit is
+$D_6=5(\rho-3F(1/6))/2$. The signed dyadic irrationality theorem concerns
 different evaluation points. Irrationality of this real expression needs a
 separate argument.
 
@@ -82,3 +82,11 @@ natural prime density 1/12. The finite local comparison excludes 2 and 3.
 The command `python3 research/check-quartic-nonresidues.py --sextic` found
 6,485 eligible primes below one million and a class-three least nonsquare for
 1,197 of the 2,569 with distinct failures. [Joint-density target](external/SexticLeastValuesTargets.lean).
+
+The closed sextic [positive splitting theorem](external/SexticPositiveSplitting.lean)
+and [literal joint law](external/SexticLeastValues.lean) passed independent
+4.33 stock-kernel replay at 9c2f930. For all exponents dividing six, the
+absolute finite positive density is $1/(12\prod_i e_i)$, including tests
+at the ramified rational prime 3 as a radicand. The exact 24-prime intervals
+give $D_8<D_6<D_4$ and $0.4604596<D_6<0.4604598$.
+[Bounds and irrationality equivalence](CrossBaseBias.lean).
