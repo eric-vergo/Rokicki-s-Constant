@@ -8,6 +8,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 """
 
+import argparse
 import os
 from pathlib import Path
 import re
@@ -52,6 +53,13 @@ def imports(source):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--octic', action='store_true', help='also rebuild and replay the octic least-value law')
+    args = parser.parse_args()
+    inputs = dict(INPUTS)
+    if args.octic:
+        inputs['research.external.OcticPositiveSplitting'] = 'RokickiConstant.DyadicNonresidue.octicSplitting'
+        inputs['research.external.OcticLeastValues'] = 'RokickiConstant.DyadicNonresidue.octic_leastValueBiasLaw'
     check_revision(PREPARED / 'source', '8822f7ddef30fadbd92e1c6ab4ed897af356af5e')
     check_revision(AINTLIB, '1c1c74664e40071c2c2165bc55ca2616a67ccd6b')
     sources = [PROJECT, UPSTREAM, UPSTREAM / 'ErdosProblems/Erdos980/External',
@@ -80,7 +88,10 @@ def main():
             rel = Path(*module.split('.'))
             obj = rel.with_suffix('.olean')
             quartic = module.startswith(('research.Quartic', 'research.external.Quartic',
-                                         'research.external.IntegralPolynomialSplitting'))
+                                         'research.external.IntegralPolynomialSplitting',
+                                         'research.Dyadic', 'research.Octic', 'research.RelativePrimeDensity',
+                                         'research.external.Octic', 'research.external.Dyadic',
+                                         'research.external.LeastOddPrimeRank'))
             if not quartic and (adapter / obj).is_file():
                 # Cached project modules share a Lean namespace with our fresh results.
                 # Mirror their object files into the overlay so package resolution finds both.
@@ -109,7 +120,7 @@ def main():
                            cwd=PROJECT, env=env, check=True)
             done.add(module)
 
-        for module, theorem in INPUTS.items():
+        for module, theorem in inputs.items():
             build(module)
             caller = out / 'AxiomCheck.lean'
             caller.write_text(f'import {module}\n#print axioms {theorem}\n')

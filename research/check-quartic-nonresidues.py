@@ -101,11 +101,34 @@ def census(primes):
     return pairs, first_statuses
 
 
+def octic_census(primes, direct=False):
+    """Count both genuine least values on moduli with two an eighth power."""
+    pairs = Counter()
+    for p in primes:
+        if p % 8 != 1:
+            continue
+        if direct:
+            eighths = {pow(r, 8, p) for r in range(1, p)}
+            squares = {r * r % p for r in range(1, p)}
+            if 2 not in eighths:
+                continue
+            least_eighth = next(a for a in range(1, p) if a not in eighths)
+            least_square = next(a for a in range(1, p) if a not in squares)
+        else:
+            if pow(2, (p - 1) // 8, p) != 1:
+                continue
+            least_eighth = next(q for q in primes if pow(q, (p - 1) // 8, p) != 1)
+            least_square = next(q for q in primes if pow(q, (p - 1) // 2, p) != 1)
+        pairs[least_eighth, least_square] += 1
+    return pairs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, default=1_000_000)
     parser.add_argument('--oracle-limit', type=int, default=200)
     parser.add_argument('--prefix', type=int, default=24)
+    parser.add_argument('--octic', action='store_true', help='also compare the octic-eligible prime population')
     args = parser.parse_args()
     if min(args.limit, args.oracle_limit) < 8 or args.prefix < 1:
         parser.error('both cutoffs must be at least 8 and the prefix must be positive')
@@ -148,6 +171,20 @@ def main():
         print(f'  quadratic class 3 given distinct failures: {distinct_three}/{distinct}')
     print(f'First two status counts for q = 3, 5: {sorted(first_statuses.items())}')
     print(f'Most frequent (least quartic, least quadratic) pairs: {pairs.most_common(8)}')
+    if args.octic:
+        small = trial_primes(args.oracle_limit)
+        assert octic_census(small) == octic_census(small, direct=True)
+        octic = octic_census(primes)
+        octic_distinct = sum(c for (r, q), c in octic.items() if r < q)
+        octic_three = sum(c for (r, q), c in octic.items() if r < q and q % 4 == 3)
+        quadratic_three = sum(c for (_, q), c in octic.items() if q % 4 == 3)
+        matched = prefix_interval(prefix, 8, Fraction(1, 2))
+        scale = Fraction(7, 3)
+        print(f'Octic-eligible P < {args.limit}: {sum(octic.values())}, quadratic class 3: {quadratic_three}')
+        print(f'  quadratic class 3 given distinct failures: {octic_three}/{octic_distinct}')
+        print(f'  limiting interval: [{scale * (quadratic[0] - matched[1])}, '
+              f'{scale * (quadratic[1] - matched[0])}]')
+
 
 
 if __name__ == '__main__':

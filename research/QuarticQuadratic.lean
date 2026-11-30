@@ -140,18 +140,8 @@ private theorem coincidence_quadratic {t P : ℕ} (h : coincidenceAt t P) :
 
 theorem density_diff {A B : ℕ → Prop} {a b : ℝ} (sub : ∀ P, B P → A P)
     (ha : HasDensity A a) (hb : HasDensity B b) :
-    HasDensity (fun P ↦ A P ∧ ¬ B P) (a-b) := by
-  classical
-  apply (ha.sub hb).congr'
-  filter_upwards with X
-  rw [← sub_div]
-  congr 1
-  apply sub_eq_of_eq_add
-  norm_cast
-  unfold count
-  have hh := card_filter_add_card_filter_not (s := (range X).filter (fun P ↦ Eligible P ∧ A P)) B
-  rw [← hh, add_comm]
-  congr 1 <;> congr 1 <;> ext p <;> simp only [mem_filter] <;> grind
+    HasDensity (fun P ↦ A P ∧ ¬ B P) (a-b) :=
+  RelativePrimeDensity.density_diff Eligible sub ha hb
 
 /-- All ranks for which the first nonsquare belongs to A and the first failures coincide. -/
 def joint (A : ℕ → Prop) (P : ℕ) : Prop := ∃ t, A t ∧ coincidenceAt t P

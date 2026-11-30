@@ -65,4 +65,19 @@ theorem three_eighths_lt_binary_bias : (3 : ℝ) / 8 < 2 * rokickiConstant - 1 :
   norm_num at h
   linarith
 
+/-- Exact binary and octic geometric-tail enclosures after the first 24 odd primes. -/
+theorem distinctFailureOcticInterval :
+    distinctFailureBias 8 ∈ Set.Icc (1583483049577931632703 / 3541774862152233910272 : ℝ)
+      (24741930346236576193 / 55340232221128654848) := by
+  obtain ⟨hl, hu, _⟩ := primePrefix_bounds
+  have hc : (∑ j ∈ Finset.range 24, prefixDigit j * 8 ^ (24 - 1 - j)) = 600674641582684930624 := by
+    decide +kernel
+  have h := prefix_eq 8 (by decide)
+  rw [hc] at h
+  have ht := (expansionTail_mem_Icc (by decide : 2 ≤ 8)
+    (fun j ↦ (rokickiDigit_le_one j).trans_lt (by decide : 1 < 8)) 24).1
+  have hm := sub_one_mul_expansionTail_le_one (by decide : 2 ≤ 8) rokickiDigit_le_one 24
+  norm_num [distinctFailureBias, Set.mem_Icc] at *
+  constructor <;> linarith
+
 end RokickiConstant.CrossBase

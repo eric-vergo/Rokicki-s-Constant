@@ -2,6 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
+import research.external.LeastOddPrimeRank
 import research.external.QuarticSplittingLaw
 import research.external.CrossBaseBias
 
@@ -10,30 +11,6 @@ import research.external.CrossBaseBias
 open Filter Erdos980
 open scoped Topology
 namespace RokickiConstant.QuarticNonresidue
-
-private def atom (k t P : ℕ) : Prop :=
-  (∀ i : Fin t, (¬ P ∣ oddPrime i) ∧ ∃ a : ZMod P, a^k = oddPrime i) ∧
-    (¬ P ∣ oddPrime t) ∧ ¬ ∃ a : ZMod P, a^k = oddPrime t
-
-private theorem atom_iff {k t P : ℕ} (hk : 2 ≤ k) (hP : Erdos980.Eligible k P)
-    (htwo : ∃ a : ZMod P, a^k = 2) :
-    atom k t P ↔ leastKthPowerNonresidue k P = oddPrime t := by
-  have H := GoodPrimeBridge.kthPowerResiduePattern_iff_leastKthPowerNonresidue
-    (j := t+1) hk hP
-  constructor
-  · rintro ⟨hpre,_,hfail⟩
-    apply H.mp
-    refine ⟨?_,hfail⟩
-    rintro (i|i) hi
-    · simpa [rationalPrime,Nat.nth_prime_zero_eq_two] using htwo
-    · exact (hpre ⟨i,by omega⟩).2
-  · intro he
-    have hp := leastKthPowerNonresidue_lt hk hP
-    rw [he] at hp
-    obtain ⟨hs,hn⟩ := H.mpr he
-    refine ⟨fun i ↦ ⟨?_,hs (i.val+1) (by have := i.isLt; omega)⟩,?_,hn⟩
-    · exact Nat.not_dvd_of_pos_of_lt (oddPrime_pos _) ((oddPrime_strictMono i.isLt).trans hp)
-    · exact Nat.not_dvd_of_pos_of_lt (oddPrime_pos _) hp
 
 private theorem two_square {P : ℕ} (h : Eligible P) : ∃ a : ZMod P, a^2=2 := by
   obtain ⟨a,ha⟩ := h.2.2
@@ -47,13 +24,13 @@ private theorem eligible_two {P : ℕ} (h : Eligible P) : Erdos980.Eligible 2 P 
 
 private theorem quadratic_value {P t : ℕ} (h : Eligible P) :
     quadraticAt t P ↔ leastKthPowerNonresidue 2 P = oddPrime t :=
-  (quadraticAt_iff _ _).trans (atom_iff (by decide) (eligible_two h) (two_square h))
+  (quadraticAt_iff _ _).trans (PrimePowerRanks.powerRank_iff (by decide) (eligible_two h) (two_square h))
 
 private theorem coincidence_value {P t : ℕ} (h : Eligible P) :
     coincidenceAt t P ↔ leastKthPowerNonresidue 4 P = oddPrime t ∧
       leastKthPowerNonresidue 2 P = oddPrime t := by
   have h4 : Erdos980.Eligible 4 P := ⟨h.1,h.2.1⟩
-  rw [← atom_iff (by decide) h4 h.2.2, ← quadratic_value h,quadraticAt_iff]
+  rw [← PrimePowerRanks.powerRank_iff (by decide) h4 h.2.2, ← quadratic_value h,quadraticAt_iff]
   unfold coincidenceAt
   rw [Fin.forall_fin_succ']
   simp only [Fin.castSucc_ne_last,ite_false,ite_true,Fin.val_castSucc,Fin.val_last]
@@ -69,18 +46,8 @@ private theorem coincidence_value {P t : ℕ} (h : Eligible P) :
     exact ⟨hf.1,hs.2⟩
 
 private theorem exists_odd_rank {P : ℕ} (h : Eligible P) :
-    ∃ t, leastKthPowerNonresidue 2 P = oddPrime t := by
-  let m := leastKthPowerNonresidue 2 P
-  have hp := leastKthPowerNonresidue_prime (by decide) (eligible_two h)
-  have hm : m ≠ 2 := by
-    intro he
-    have hs := (leastKthPowerNonresidue_spec (by decide) (eligible_two h)).2
-    change leastKthPowerNonresidue 2 P = 2 at he
-    exact hs (by rw [he]; exact two_square h)
-  have H : Nat.nth Nat.Prime (Nat.count Nat.Prime m) = m := Nat.nth_count hp
-  cases e : Nat.count Nat.Prime m with
-  | zero => rw [e,Nat.nth_prime_zero_eq_two] at H; exact (hm H.symm).elim
-  | succ t => exact ⟨t,by rw [e] at H; exact H.symm⟩
+    ∃ t, leastKthPowerNonresidue 2 P = oddPrime t :=
+  PrimePowerRanks.exists_odd_rank (by decide) (eligible_two h) (two_square h)
 
 private theorem ordered_values {P : ℕ} (h : Eligible P) :
     leastKthPowerNonresidue 4 P ≤ leastKthPowerNonresidue 2 P := by

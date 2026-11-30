@@ -36,3 +36,22 @@ For a hand interpretation, conditional on distinct failures, the first quartic f
 At b = 2ᵏ with k ≥ 3 the base field K = ℚ(ζ_b) contains √2 = ζ₈ + ζ₈⁻¹. It cannot contain a fourth root of 2. Indeed K contains all fourth roots of unity, and its abelian Galois group makes every intermediate field Galois over ℚ. The real field ℚ(⁴√2) omits the nonreal conjugates of its generator, whose polynomial X⁴−2 is Eisenstein. Thus the class of 2 in Kˣ/(Kˣ)ᵇ has exact order b/2. Its b/2-th power is a b-th power via √2, and a b-th root of 2^(b/4) would give ⁴√2 in K after multiplication by a b-th root of unity. Consequently the eligible splitting field has absolute degree (b/2)². At radix eight the actual prime density is 1/16. Lean proves the fourth-root exclusion for every abelian Galois extension of ℚ, the order-four class, the degree of the radical field, and the prime-density limit without analytic hypotheses on the prepared 4.33 pin. [Abelian descent](DyadicTwoKernel.lean) · [Absolute degree](external/OcticEligibleDegree.lean) · [Eligible primes](external/OcticEligibility.lean)
 
 For each fresh odd prime the cyclotomic base is unramified at that prime. Its valuation isolates its exponent in any mixed relation, leaving only the class of 2. Kummer theory then gives one factor 2ʲ for each fresh 2ʲ-power test. The finite positive density in the [staged octic and higher-radix target](DyadicSplittingTargets.lean) uses *all* primes in the denominator. Conditioning on eligibility cancels the factor (b/2)². The full positive-test density at arbitrary dyadic radix is a paper deduction with a staged Lean statement. The octic baseline has independent 4.33 replay. At P < 1,000,000 a separate computation counts 4924 eligible primes; 2445, 1226 and 606 pass the square, fourth-power and eighth-power tests on 3.
+
+### The least eighth-power nonresidue
+
+For prime moduli (P\equiv1\pmod 8) where 2 is an eighth power, let (T_8)
+and (T_2) denote the genuine least eighth-power nonresidue and least nonsquare.
+The eligible population has absolute density (1/16). Within it the event
+(T_2\equiv3\pmod4) has density ρ, and (T_8<T_2) has density (3/7).
+Conditioning on this strict inequality gives
+(D_8=\tfrac73(\rho-4F(1/8))). The first 24 odd primes certify
+(0.4470874<D_8<0.4470876) and (0.4835492<D_4<0.4835495).
+The quartic limit uses the eligible population for fourth powers. Both
+population-specific limits are irrational.
+
+Run `python3 research/check-quartic-nonresidues.py --octic` for the exact
+rational endpoints and both counts below one million. Of 4,924 octic-eligible
+primes, 3,472 had a class-three least nonsquare. Among the 2,096 with distinct
+first failures, 953 had a class-three least nonsquare.
+[Exact intervals](CrossBaseBias.lean) · [Closed octic theorem](external/OcticLeastValues.lean)
+· [Eligible populations and limits](external/DyadicLeastValuesTargets.lean).
