@@ -10,6 +10,11 @@ import research.CrossBaseBias
 
 namespace RokickiConstant.TenthNonresidue
 
+/-- Exactly one fortieth of prime moduli admit the tenth roots of unity and a tenth root of two. -/
+theorem eligibility_density : RelativePrimeDensity.HasDensity Nat.Prime eligible (1 / 40) := by
+  have h := tenthSplitting 0 Fin.elim0 (fun i ↦ Fin.elim0 i)
+  simpa [correction] using h
+
 /-- On tenth-power eligible prime moduli, the least nonsquare lies in class three
 with probability twice ρ minus one half. Conditional on distinct first failures
 the probability drops and stays above one half. -/
@@ -26,5 +31,6 @@ theorem half_lt_strict_lt_baseline :
 
 end RokickiConstant.TenthNonresidue
 
+#print axioms RokickiConstant.TenthNonresidue.eligibility_density
 #print axioms RokickiConstant.TenthNonresidue.leastValueBiasLaw_proof
 #print axioms RokickiConstant.TenthNonresidue.half_lt_strict_lt_baseline

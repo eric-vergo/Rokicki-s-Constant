@@ -234,6 +234,15 @@ gap-tail control at appropriate exits remains open. [Criterion and fixtures](gap
 The least-sixth-power nonresidue comparison has independent stock 4.33 replay.
 Its class-three conditional density is between 0.4604596 and 0.4604598.
 Irrationality of the sextic conditional density remains open.
+
+On the tenth-power eligible primes the automatic square test at 5 changes the
+baseline to $2\rho-1/2$ and the probability conditioned on distinct first
+failures to $(45/11)(\rho-5F(1/10))$. The strict conditional probability
+lies above one half and below the baseline. The 4.33 proof supplies the
+finite splitting theorem and both genuine least-value events. Irrationality
+of the corrected conditional value remains open.
+[Closed theorem](external/TenthLeastValuesClosed.lean) · [Exact bounds and census](quartic-nonresidues.md#the-ramified-test-at-five-for-tenth-powers).
+
 [Joint theorem and scope](quartic-nonresidues.md).
 
 For #251, disjoint height boxes with a fixed congruent string and a later
