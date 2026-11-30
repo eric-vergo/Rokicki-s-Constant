@@ -351,6 +351,36 @@ The Lean declarations are `External.characterCoordinateRank`, `card_characterCoo
 
 For a hand check beyond the quartic case, 2 generates the units modulo 11. Send 2 to a primitive fifth root ζ and take the basis 1, ζ, ζ², ζ³. The first eight coprime primes are 2, 3, 5, 7, 13, 17, 19, 23. Their exponents of ζ are 1, 3, 4, 2, 1, 4, 3, 0. Stream i for 0 ≤ i ≤ 3 places +1 at exponents i, −1 at exponent 4, and zero elsewhere. Substituting ζ⁴ = −1−ζ−ζ²−ζ³ gives the four base-two partial sums (−35, 100, −20, 30)/256. Each omitted coordinate tail has absolute value at most 1/256. The exact-order existence and rank statement is `External.exists_characterCoordinateRank_five_mod_eleven`.
 
+#### Traces of the conjugate-power values
+
+Let χ be any complex character of exact order h>1 modulo q, including an imprimitive
+character, and let K=ℚ(ζₕ) inside ℂ. Enumerate the primes coprime to q starting at n=0.
+For each β in a rational basis of K form the real reading with digit Tr(βχ(pₙ))
+and weight b⁻⁽ⁿ⁺¹⁾. These φ(h) readings and 1 are rationally independent: they are
+the rational-coordinate readings for the trace-dual basis. If σₜ maps ζₕ to ζₕᵗ, then
+
+$$
+T_β = \sum_{t\in(\mathbb Z/h\mathbb Z)^\times} σ_t(β)\,Z_{χ^t}.
+$$
+
+The trace formula is applied to each finite character coefficient. The finite sum of
+embeddings can then be exchanged with the convergent prime sums. If every numerical
+Z_{χᵗ} belonged to K, then all these φ(h)+1 independent numbers would belong to the
+φ(h)-dimensional field K. Hence at least one primitive-power reading is outside K.
+This conclusion leaves open which reading it is and whether any is transcendental.
+[Trace identity and rank](CharacterTraceRank.lean) · [Closed complex-character theorems](external/CharacterTraceRank.lean)
+
+For q=11 use the single character χ(2)=ζ=exp(2πi/5) and the basis 1,ζ,ζ²,ζ³.
+The trace reading Tⱼ at β=ζʲ has digit 4 whenever χ(p)=ζ⁻ʲ and −1 otherwise.
+For a direct hand check at p=2 its four digits are −1,−1,−1,−1; at p=3 they are
+−1,−1,4,−1. The four rows of weights on Zχ,Zχ²,Zχ³,Zχ⁴ are
+(ζʲ,ζ²ʲ,ζ³ʲ,ζ⁴ʲ), for j=0,1,2,3. Their four real values together with one have
+rank five. Ordinary complex conjugation commutes with each prime sum, sending
+Zχ to Zχ⁴ and Zχ² to Zχ³. The field K is closed under this conjugation, so
+**at least one of Zχ and Zχ² is outside ℚ(ζ₅)** for every integer base b≥2.
+The same explicit character works at every base.
+[Character and power basis](CharacterTraceFive.lean) · [Conjugation](CharacterTracePairs.lean) · [Closed example](external/CharacterTraceRank.lean)
+
 #### Sums of actual complex character readings
 
 Write Zψ for the complex series with digit ψ(pₙ) and weight b⁻⁽ⁿ⁺¹⁾. For a complex character χ of order h and each divisor e of h, sum Zχʲ over 0 ≤ j < h with χʲ of exact order e. These τ(h) orbit sums are real and linearly independent over ℚ. The e = 1 sum is 1/(b−1), so it can be replaced by 1. Every other sum is irrational. For h = 8 the orders are 1, 2, 4, 8 and the corresponding exponent sets are {0}, {4}, {2,6}, {1,3,5,7}.

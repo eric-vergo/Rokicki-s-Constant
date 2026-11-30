@@ -182,6 +182,11 @@ research/CharacterOrbitTargets.lean
 research/CharacterOrbitWeights.lean
 research/CharacterOrbitRank.lean
 research/CharacterOrbitFive.lean
+research/CharacterTraceTargets.lean
+research/CharacterTraceRank.lean
+research/CharacterTraceComplex.lean
+research/CharacterTraceFive.lean
+research/CharacterTracePairs.lean
 research/CharacterSubgroupTargets.lean
 research/CharacterSubgroupRank.lean
 research/CharacterSubgroupSixteen.lean
@@ -308,7 +313,7 @@ audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGr
   audit_adapter Nonautomatic 6 && audit_adapter PrimeCoefficientDilates 1 && audit_adapter PrimeCoefficientFrobenius 4 &&
   audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter MahlerRationalWeights 1 && audit_adapter MahlerAlgebraicWeights 2 && audit_adapter BlockComplexity 3 &&
   audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 && audit_adapter CharacterCoordinateRank 4 &&
-  audit_adapter CharacterOrbitRank 3 && audit_adapter CharacterSubgroupRank 2 &&
+  audit_adapter CharacterTraceRank 3 && audit_adapter CharacterOrbitRank 3 && audit_adapter CharacterSubgroupRank 2 &&
   audit_adapter CommonModulusRelations 6 && audit_adapter CommonModulusGenerators 2 &&
   audit_adapter CoordinateIndependence 10 && audit_adapter ErdosPrimeSeries 4 && audit_adapter PrimePowerSections 1 &&
   audit_adapter ReplacementSections 3 && audit_adapter ReplacementSectionFamily 6 &&
