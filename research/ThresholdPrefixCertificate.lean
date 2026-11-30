@@ -10,7 +10,7 @@ import research.PrimeSeriesTailBound
 open Finset
 namespace RokickiConstant.ErdosPrimeSeries
 
-/-- Quotient numerator at a strict prime - height cutoff. The initial 2 remains fully retained. -/
+/-- Quotient numerator at a strict prime-height cutoff. The initial 2 remains fully retained. -/
 def quotientPrefix (k : ℕ) : ℕ → ℕ
   | 0 => 0
   | x + 1 => if x.Prime then 2 * quotientPrefix k x + (if x = 2 then 0 else x / 2 ^ k)

@@ -4,7 +4,7 @@ Authors: Eric Vergo, OpenAI Codex
 -/
 import research.GrowingThresholdTargets
 
-/-! # Power - scale prime - count decoding from primes in short intervals -/
+/-! # Power-scale prime-count decoding from primes in short intervals -/
 
 open Filter Real
 namespace RokickiConstant.ErdosPrimeSeries
@@ -118,12 +118,12 @@ theorem powerThresholdDecoding_of_primeInPowerWindow {θ α : ℝ} (hθ : 0 ≤ 
   simpa only [A,thresholdIndex, M, Nat.add_one_mul] using hcount
 
 /-- The published Baker–Harman–Pintz exponent gives every power below 19 / 21.
-The analytic prime - window theorem is explicit on the project pin. -/
+The analytic prime-window theorem is explicit on the project pin. -/
 theorem powerThresholdDecoding_of_bhp (h : primeInPowerWindow (21 / 40))
     {α : ℝ} (ha : 0 ≤ α) (hb : α < 19 / 21) : powerThresholdDecoding α :=
   powerThresholdDecoding_of_primeInPowerWindow (by norm_num) ha (by linarith) (by linarith) h
 
-/-- One fixed - prime window bound at each exponent above 7 / 12 gives the range α < 5 / 7. -/
+/-- A prime-window bound at each exponent above 7 / 12 gives the range α < 5 / 7. -/
 theorem powerThresholdDecoding_of_seven_twelfths
     (h : ∀ θ : ℝ, 7 / 12 < θ → θ < 1 → primeInPowerWindow θ)
     {α : ℝ} (ha : 0 ≤ α) (hb : α < 5 / 7) : powerThresholdDecoding α := by
