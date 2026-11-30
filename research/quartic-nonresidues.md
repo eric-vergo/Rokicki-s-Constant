@@ -90,3 +90,8 @@ absolute finite positive density is $1/(12\prod_i e_i)$, including tests
 at the ramified rational prime 3 as a radicand. The exact 24-prime intervals
 give $D_8<D_6<D_4$ and $0.4604596<D_6<0.4604598$.
 [Bounds and irrationality equivalence](CrossBaseBias.lean).
+
+The complete prepared 4.33 offline checks
+`python3 research/external/check-quartic.py --dyadic` and
+`python3 research/external/check-quartic.py --sextic` both exit zero.
+The latter includes kernel replay of the literal least-value bias law.
