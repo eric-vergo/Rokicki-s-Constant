@@ -2,7 +2,7 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import research.RidoutConvergents
+import research.RidoutAtTwo
 
 /-! # A fixed translated numerator in the two-adic convergent test -/
 

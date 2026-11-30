@@ -55,7 +55,8 @@ class ContinuedFractionCertificateTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory) / "quotients.txt"
             file.write_text(" ".join(map(str, coefficients)))
-            command = [sys.executable, "-I", "-B", str(CHECKER), "30", str(file), "--two-adic"]
+            command = [sys.executable, "-I", "-B", str(CHECKER), "30", str(file), "--two-adic",
+                       "--shifts", "-2", "-1", "0", "1", "2"]
             result = json.loads(subprocess.check_output(command, text=True))
         from fractions import Fraction
         convergents = []
@@ -79,6 +80,39 @@ class ContinuedFractionCertificateTest(unittest.TestCase):
                         indices.append(k)
                 self.assertEqual(row[side], {"count": len(indices),
                                              "last_index": indices[-1] if indices else None})
+
+        shifted_matches = {}
+        for entry in result["shifted_numerator_tests"]:
+            shift = entry["shift"]
+            for threshold in entry["thresholds"]:
+                t = threshold["inverse_epsilon"]
+                matches = []
+                for k, r in enumerate(convergents):
+                    shifted = r + shift
+                    if shifted.denominator <= 1 or shifted.numerator == 0:
+                        continue
+                    magnitude = abs(shifted.numerator)
+                    two_part = 1
+                    while magnitude % 2 == 0:
+                        magnitude //= 2
+                        two_part *= 2
+                    if two_part**t >= shifted.denominator:
+                        matches.append(k)
+                shifted_matches.setdefault(t, set()).update(matches)
+                self.assertEqual((threshold["count"], threshold["last_index"]),
+                                 (len(matches), matches[-1] if matches else None))
+        for row in result["shifted_only_tests"]:
+            t = row["inverse_epsilon"]
+            new = []
+            for k in sorted(shifted_matches[t]):
+                r = convergents[k]
+                product = abs(r.numerator) * r.denominator
+                if (product & -product)**t < r.denominator:
+                    new.append(k)
+            self.assertEqual((row["count"], row["last_index"]),
+                             (len(new), new[-1] if new else None))
+        self.assertEqual(convergents[3], Fraction(5, 7))
+        self.assertEqual((convergents[3] + 1).numerator, 12)
 
     def test_independent_cylinder_and_wrong_digit(self):
         # The first five odd primes encode 10110. The interval (22/32, 23/32)

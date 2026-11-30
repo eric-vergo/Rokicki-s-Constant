@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from consecutive_primes import primes_from
 
 
-def verify(bits, coefficients, exclusion=None, two_adic=False):
+def verify(bits, coefficients, exclusion=None, two_adic=False, shifts=()):
     if not coefficients or coefficients[0] != 0 or any(a < 1 for a in coefficients[1:]):
         raise ValueError("expected a nonempty simple continued fraction beginning with zero")
     if exclusion is not None:
@@ -29,6 +29,8 @@ def verify(bits, coefficients, exclusion=None, two_adic=False):
     denominator = 1 << bits
     hits = {t: [] for t in (2, 4, 10, 20, 100)}
     valuation_hits = {t: {"numerator": [], "denominator": []} for t in hits}
+    shifted_hits = {s: {t: [] for t in hits} for s in shifts}
+    shifted_only = {t: [] for t in hits}
     prev_p, p, prev_q, q = 1, 0, 0, 1
     for k, a in enumerate(coefficients[1:], 1):
         if exclusion is not None and k - 1 == start:
@@ -40,6 +42,25 @@ def verify(bits, coefficients, exclusion=None, two_adic=False):
                 if next_q ** t > q ** (t + 1):
                     indices.append(k - 1)
         prev_p, p, prev_q, q = p, a * p + prev_p, q, next_q
+
+        if shifts and q > 1:
+            threshold = (q - 1).bit_length()
+            matched = set()
+            for shift, families in shifted_hits.items():
+                entry = abs(p + shift * q)
+                if not entry or entry & 1:
+                    continue
+                valuation = (entry & -entry).bit_length() - 1
+                for t, indices in families.items():
+                    if t * valuation >= threshold:
+                        indices.append(k)
+                        matched.add(t)
+            if matched:
+                even_entry = p if p % 2 == 0 else q
+                old_valuation = (even_entry & -even_entry).bit_length() - 1
+                for t in matched:
+                    if t * old_valuation < threshold:
+                        shifted_only[t].append(k)
 
         if two_adic and q > 1:
             if not p & 1:
@@ -83,6 +104,17 @@ def verify(bits, coefficients, exclusion=None, two_adic=False):
                 for side, indices in families.items()
             }} for t, families in valuation_hits.items()
         ]
+    if shifts:
+        result["shifted_numerator_tests"] = [
+            {"shift": shift, "thresholds": [
+                {"inverse_epsilon": t, "count": len(indices),
+                 "last_index": indices[-1] if indices else None}
+                for t, indices in families.items()]}
+            for shift, families in shifted_hits.items()]
+        result["shifted_only_tests"] = [
+            {"inverse_epsilon": t, "count": len(indices),
+             "last_index": indices[-1] if indices else None}
+            for t, indices in shifted_only.items()]
     if exclusion is not None:
         # For q_k <= Q < q_{k+1}, the error |Q*rho-A| is at least the
         # k-th convergent error, which is greater than 1/(q_{k+1}+q_k).
@@ -104,12 +136,14 @@ def main():
                         help="check the bound Q^(-2-1/T) from q_START_INDEX up to the final denominator")
     parser.add_argument("--two-adic", action="store_true",
                         help="count convergents with 2^(t*v2(p*q)) >= q for fixed t and q > 1")
+    parser.add_argument("--shifts", nargs="+", type=int, default=(), metavar="S",
+                        help="test 2^(t*v2(p+S*q)) >= q at each fixed integer shift S")
     args = parser.parse_args()
     if args.bits < 1:
         parser.error("bits must be positive")
     try:
         coefficients = [int(a) for a in args.file.read_text().split()]
-        result = verify(args.bits, coefficients, args.exclude, args.two_adic)
+        result = verify(args.bits, coefficients, args.exclude, args.two_adic, args.shifts)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))

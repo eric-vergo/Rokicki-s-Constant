@@ -268,13 +268,20 @@ python3 -I -B research/check-cf.py 400000 .lake/cf-400000-rerun/rho_cf_N400000.t
 
 At n = 2 the convergent is 2/3, so t = 2 gives 4 ≥ 3 on the numerator side. At n = 343 the denominator has 560 bits and exactly seven factors of two, giving 2⁷⁰⁰ ≥ d₃₄₃. The finite window leaves the infinite-occurrence premise undecided.
 
-A further two-adic test would keep one integer shift $s$ fixed and look for
-large valuations of $p_n+s d_n$ along infinitely many original convergents.
-Translation preserves both the reduced denominator and the real approximation
-error. Odd $p_n,d_n$ can have a highly divisible sum or difference even when the
-two coordinate tests miss them. Testing the predetermined shifts −2, −1, 1 and 2
-on the certified convergents is queued. Allowing the shift to vary freely with
-each convergent would lose the fixed algebraic target in Ridout's theorem.
+For any fixed integer s, the nth convergent of ρ+s is (pₙ+s dₙ)/dₙ in lowest terms. If for some fixed ε>0 infinitely many nonzero translated numerators exceed the threshold 2^v₂(|pₙ+s dₙ|) ≥ dₙ^ε with dₙ>1, the one-place Ridout theorem implies transcendence of ρ. Choosing s anew for every n loses the fixed target. [Lean criterion](ShiftedRidout.lean)
+
+The certified 400,000-bit prefix gives 116,439 convergents with denominator greater than one. Each entry below gives the count and final index for ε=1/t. The last row counts distinct indices passing a listed shift that both original coordinate tests miss at the same threshold.
+
+| Shift | t=2 | t=4 | t=10 | t=20 | t=100 |
+|---|---:|---:|---:|---:|---:|
+| −2 | 1 / 2 | 3 / 9 | 3 / 9 | 5 / 21 | 36 / 306 |
+| −1 | 0 | 2 / 15 | 4 / 15 | 5 / 15 | 39 / 289 |
+| 0 | 1 / 2 | 1 / 2 | 4 / 17 | 8 / 56 | 28 / 180 |
+| +1 | 1 / 3 | 2 / 5 | 3 / 10 | 8 / 49 | 33 / 332 |
+| +2 | 1 / 2 | 1 / 2 | 5 / 24 | 6 / 24 | 39 / 294 |
+| Additional indices | 1 / 3 | 5 / 15 | 8 / 24 | 11 / 49 | 85 / 332 |
+
+At n=3, 5/7 has odd coordinates and 5+7=12 gives 2⁴≥7 for t=2. At n=15, 4148615−5923207=−1733·2¹⁰ meets the t=4 test. At t=100 there are 85 additional indices, all at or before n=332. Infinite occurrence remains open. Reproduce with `python3 -I -B research/check-cf.py 400000 .lake/cf-400000-rerun/rho_cf_N400000.txt --two-adic --shifts -2 -1 0 1 2`. [Exact checker](check-cf.py)
 
 ## 5. Where progress is possible
 
