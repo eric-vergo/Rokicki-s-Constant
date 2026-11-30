@@ -173,7 +173,7 @@ The word-count proof has a published analogue in Dykstra, Ormes and Pavlov, §4.
 
 ## 5. Numerical evidence (N; `research/transcendence-evidence.md`)
 
-* PSLQ: no integer polynomial relation of degree `≤ 12` below the reported height bounds.
+* The numerical PSLQ search found no relation in its tested range. Independent exact replay at 35c54a8 excludes nonzero integer polynomials of degree at most 2 and coefficient height at most 10^1232, through degree at most 12 and height at most 10^283. [All eleven bounds](PolynomialHeightRokicki.lean) · [Verifier](check-polynomial-height.sh)
 * Continued fraction: Gauss–Kuzmin, Khinchin and Lévy statistics consistent with a generic
   number.
 * `S*(x) < 0` for `99.78%` of integers `x ≤ 15485867`; first `S* > 0` at `x = 26861`, which is
@@ -523,3 +523,14 @@ with (T_8<T_2), the density is the irrational (D_8), between 0.4470874 and
 0.4470876. The quartic eligible population gives (D_4) between 0.4835492 and
 0.4835495. [Closed theorem](external/OcticLeastValues.lean) ·
 [Exact intervals](CrossBaseBias.lean) · [Census and conventions](quartic-nonresidues.md).
+
+
+For every fixed k ≥ 2, `dyadic_leastValueBiasLaw` proves the corresponding
+three relative limits for the genuine least nonresidues. For k ≥ 3 the
+absolute positive-test density equals the reciprocal of
+(2^{2k-2}\prod_i 2^{e_i}), where (0\le e_i\le k); quartic eligibility has
+absolute density 1/8. All five modules at 516974e passed independent stock
+4.33 replay, including literal k = 2 and k = 4 callers. At k = 4 the single
+sixteenth-power test on 3 has absolute density 1/1024.
+[Finite splitting](external/DyadicPositiveSplitting.lean) ·
+[Actual least values](external/DyadicLeastValueFamily.lean).
