@@ -67,6 +67,7 @@ def main():
         inputs['research.external.DyadicPositiveSplitting'] = 'RokickiConstant.DyadicNonresidue.dyadicSplitting'
         inputs['research.external.DyadicLeastValueFamily'] = 'RokickiConstant.DyadicNonresidue.dyadic_leastValueBiasLaw'
     if args.sextic:
+        inputs['research.CrossBaseBias'] = 'RokickiConstant.CrossBase.octic_lt_sextic_lt_quartic'
         inputs['research.SexticRadicals'] = 'RokickiConstant.SexticNonresidue.six_dvd_exponent_of_cyclotomic'
         inputs['research.external.SexticEligibility'] = 'RokickiConstant.SexticNonresidue.sextic_eligibility_density'
         inputs['research.external.SexticPositiveSplitting'] = 'RokickiConstant.SexticNonresidue.sexticSplitting'
@@ -104,7 +105,8 @@ def main():
                                          'research.external.Octic', 'research.external.Dyadic',
                                          'research.external.LeastOddPrimeRank', 'research.Sextic',
                                          'research.external.Sextic', 'research.external.EvenFailureRanks'))
-            if not quartic and (adapter / obj).is_file():
+            rebuild = quartic or (args.sextic and module == 'research.CrossBaseBias')
+            if not rebuild and (adapter / obj).is_file():
                 # Cached project modules share a Lean namespace with our fresh results.
                 # Mirror their object files into the overlay so package resolution finds both.
                 for sibling in (adapter / obj).parent.glob(f'{obj.stem}.*'):

@@ -174,7 +174,7 @@ The total number of contaminated starts is at most $4(H_m+1)^2/\log X_m$ times t
 
 Let $g_i=p_{i+1}-p_i$, $G_i=\sum_{j\ge0}g_{i+j}/2^{j+1}$, and
 $A_{n,L}=\sum_{j<L}2^{L-1-j}g_{n+j}$. For every rational candidate
-$S=a/b$ in lowest terms, all $bG_n$ are integers. Iteration gives
+$S=a/b$ in lowest terms, where $S=\sum_{n\ge0}p_n/2^{n+1}$ and $p_0=2$, all $bG_n$ are integers. Iteration gives
 $2^L G_n=A_{n,L}+G_{n+L}$. Consequently
 $b(G_{n+L}+(A_{n,L}\bmod 2^L))$ is a **positive multiple** of $2^L$.
 
@@ -207,9 +207,12 @@ A finite way to test the missing terminal assumption is to enumerate J further
 gaps. If the endpoint index is t and the new final prime is u, the numerator
 $A_{t,J}$ gives
 $$
-  G_t \le $A_{t,J}+16((u+4)^2+2(u+4)+3)$/2^J.
+  G_t \le \frac{A_{t,J}+16((u+4)^2+2(u+4)+3)}{2^J}.
 $$
 Here $G_{t+J}\le T_{t+J}$ and the index $t+J\le u$. Thus any finite packet
 satisfying $B(A_{t,J}+16((u+4)^2+2(u+4)+3))<2^{L+J}$ suffices after a
 zero-residue block. The fixed-modulus Shiu theorem supplies the preceding
 congruences; it imposes no bound on this packet or on the terminal fraction.
+The more general finite test also accepts a nonzero residue R if the left side
+has room for the additional term $B2^J R$.
+[Finite-packet theorem](GapCarryPackets.lean).
