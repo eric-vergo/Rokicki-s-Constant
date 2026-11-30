@@ -108,6 +108,17 @@ If $P(ρ)=0$, the integer dot product of its coefficient vector with every
 row has magnitude strictly less than one. All the dot products therefore
 vanish, contradicting full rank. This gives a finite exclusion. A polynomial
 of higher degree or larger height could still vanish at ρ.
+Lean computes the original 12,288-bit interval by scanning every integer from 3
+through 131543 in consecutive blocks. Above 362, coprimality with 362! is an
+exact primality test on this range. Each integer matrix has an explicit inverse
+after reduction modulo two, which suffices for full rank. Lean uses a common
+scale $2^{12352}$ for outward-rounded power intervals and checks every row
+inequality on these intervals. All eleven closed theorems have the actual
+prime-defined ρ as argument. The elaborator reads only hexadecimal integer
+multipliers from the JSON witnesses. Kernel reduction verifies the arithmetic
+without native evaluation. [Eleven closed Lean theorems](PolynomialHeightRokicki.lean) ·
+[Verified prime prefix](PolynomialHeightPrimeInput.lean) ·
+[Integer residual bounds](PolynomialHeightReflection.lean) ·
 [General Lean theorem](PolynomialHeightCertificate.lean) ·
 [Integer witnesses](certificates/polynomial-height/) · [Exact verifier](../scripts/polynomial_height.py)
 
@@ -116,7 +127,7 @@ lattice reduction as a search heuristic. Verification uses integer arithmetic
 and is independent of that search.
 
 ```sh
-python3 -B scripts/polynomial_height.py verify research/certificates/polynomial-height/degree-*.json
+bash research/check-polynomial-height.sh
 python3 -B tests/test_polynomial_height.py
 ```
 
