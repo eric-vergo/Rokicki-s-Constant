@@ -102,3 +102,8 @@ The two predicted marker positions coincide. Thus $T_k\le P+1\le
 $k=3$ fixture shows. The closed 4.33 lower bound gives one $d>0$ with
 $\exp(d\sqrt{k})<T_k$ for all sufficiently large $k$.
 [Finite horizon](ThresholdHorizon.lean) · [Growing lower bound](external/ThresholdHorizon.lean).
+
+The closed hand check $T_3=24$ applies the general definition directly.
+Dividing the 46-bit integer prefix by powers of two gives the exact
+floor at each of the 25 predicted positions. The first 24 pass, and
+the 25th fails. [Exact horizon at depth three](ThresholdHorizonEight.lean).

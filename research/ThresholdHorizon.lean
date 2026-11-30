@@ -59,7 +59,8 @@ theorem decodingHorizon_spec (k : ℕ) :
       (show (j + 1 : ℕ) ∈ Set.Iic (j + 1) by simp) (Nat.lt_succ_self j)
     exact hlt.ne (threshold_primorial_collision k)
   have he : ∃ t, ¬ decodesThrough k t := ⟨_, hf⟩
-  simp only [decodingHorizon, dif_pos he]
+  have hfind : decodingHorizon k = Nat.find he := by simp [decodingHorizon, he]
+  rw [hfind]
   have hb := Nat.find_min' he hf
   exact ⟨⟨fun i hi ↦ not_not.mp (Nat.find_min he hi), Nat.find_spec he⟩, hb,
     hb.trans (Nat.succ_le_succ (primorial_le_four_pow _))⟩
