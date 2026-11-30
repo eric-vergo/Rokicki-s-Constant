@@ -107,7 +107,10 @@ ramification index is four. Therefore a product of distinct rational
 primes raised to exponents $a_q$ can be a tenth power in $K$ only if
 $10\mid a_q$ for $q\ne5$ and $5\mid a_5$. These conditions suffice
 because $\sqrt5\in K$ and $(\sqrt5)^{10}=5^5$. This rules out any mixed
-relation between 2 and 5. Kummer theory gives the baseline degree
+relation between 2 and 5. For a primitive fifth root $w$, the element
+$1+2w^2+2w^3$ squares to five by $1+w+w^2+w^3+w^4=0$. Lean verifies
+both directions of the prime-exponent criterion.
+[Exact cyclotomic kernel](TenthRadicalKernel.lean). Kummer theory gives the baseline degree
 $[K:\mathbf Q]\cdot10=40$. With exponents $e_q\mid10$ at additional
 odd primes the relative degree gains a factor $e_q$ for $q\ne5$ and
 $e_5/\gcd(e_5,2)$ at 5. Complete splitting gives the reciprocal of this
