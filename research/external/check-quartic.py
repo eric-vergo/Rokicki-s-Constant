@@ -55,11 +55,16 @@ def imports(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--octic', action='store_true', help='also rebuild and replay the octic least-value law')
+    parser.add_argument('--dyadic', action='store_true', help='also rebuild and replay the all-dyadic family')
     args = parser.parse_args()
     inputs = dict(INPUTS)
-    if args.octic:
+    if args.octic or args.dyadic:
         inputs['research.external.OcticPositiveSplitting'] = 'RokickiConstant.DyadicNonresidue.octicSplitting'
         inputs['research.external.OcticLeastValues'] = 'RokickiConstant.DyadicNonresidue.octic_leastValueBiasLaw'
+    if args.dyadic:
+        inputs['research.external.DyadicPositiveDegree'] = 'RokickiConstant.DyadicNonresidue.dyadic_positive_degree'
+        inputs['research.external.DyadicPositiveSplitting'] = 'RokickiConstant.DyadicNonresidue.dyadicSplitting'
+        inputs['research.external.DyadicLeastValueFamily'] = 'RokickiConstant.DyadicNonresidue.dyadic_leastValueBiasLaw'
     check_revision(PREPARED / 'source', '8822f7ddef30fadbd92e1c6ab4ed897af356af5e')
     check_revision(AINTLIB, '1c1c74664e40071c2c2165bc55ca2616a67ccd6b')
     sources = [PROJECT, UPSTREAM, UPSTREAM / 'ErdosProblems/Erdos980/External',

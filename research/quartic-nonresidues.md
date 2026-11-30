@@ -35,7 +35,7 @@ For a hand interpretation, conditional on distinct failures, the first quartic f
 
 At b = 2ᵏ with k ≥ 3 the base field K = ℚ(ζ_b) contains √2 = ζ₈ + ζ₈⁻¹. It cannot contain a fourth root of 2. Indeed K contains all fourth roots of unity, and its abelian Galois group makes every intermediate field Galois over ℚ. The real field ℚ(⁴√2) omits the nonreal conjugates of its generator, whose polynomial X⁴−2 is Eisenstein. Thus the class of 2 in Kˣ/(Kˣ)ᵇ has exact order b/2. Its b/2-th power is a b-th power via √2, and a b-th root of 2^(b/4) would give ⁴√2 in K after multiplication by a b-th root of unity. Consequently the eligible splitting field has absolute degree (b/2)². At radix eight the actual prime density is 1/16. Lean proves the fourth-root exclusion for every abelian Galois extension of ℚ, the order-four class, the degree of the radical field, and the prime-density limit without analytic hypotheses on the prepared 4.33 pin. [Abelian descent](DyadicTwoKernel.lean) · [Absolute degree](external/OcticEligibleDegree.lean) · [Eligible primes](external/OcticEligibility.lean)
 
-For each fresh odd prime the cyclotomic base is unramified at that prime. Its valuation isolates its exponent in any mixed relation, leaving only the class of 2. Kummer theory then gives one factor 2ʲ for each fresh 2ʲ-power test. The finite positive density in the [staged octic and higher-radix target](DyadicSplittingTargets.lean) uses *all* primes in the denominator. Conditioning on eligibility cancels the factor (b/2)². The full positive-test density at arbitrary dyadic radix is a paper deduction with a staged Lean statement. The octic baseline has independent 4.33 replay. At P < 1,000,000 a separate computation counts 4924 eligible primes; 2445, 1226 and 606 pass the square, fourth-power and eighth-power tests on 3.
+For each fresh odd prime the cyclotomic base is unramified at that prime. Its valuation isolates its exponent in any mixed relation, leaving only the class of 2. Kummer theory then gives one factor 2ʲ for each fresh 2ʲ-power test. The finite positive density in the [staged octic and higher-radix target](DyadicSplittingTargets.lean) uses *all* primes in the denominator. Conditioning on eligibility cancels the factor (b/2)². The [finite positive-test theorem](external/DyadicPositiveSplitting.lean) proves the absolute density for every fixed k ≥ 3 on Lean 4.33. [The least-value family](external/DyadicLeastValueFamily.lean) also includes the separate quartic normalization. The octic baseline has independent 4.33 replay. At P < 1,000,000 a separate computation counts 4924 eligible primes; 2445, 1226 and 606 pass the square, fourth-power and eighth-power tests on 3.
 
 ### The least eighth-power nonresidue
 
@@ -55,3 +55,22 @@ primes, 3,472 had a class-three least nonsquare. Among the 2,096 with distinct
 first failures, 953 had a class-three least nonsquare.
 [Exact intervals](CrossBaseBias.lean) · [Closed octic theorem](external/OcticLeastValues.lean)
 · [Eligible populations and limits](external/DyadicLeastValuesTargets.lean).
+
+### Sixth powers and other even radices
+
+At radix six the cyclotomic base is imaginary quadratic. Multiplying a sixth
+root of a positive rational by a sixth root of unity puts it on the positive
+real axis. The real elements of the base are rational. This gives the predicted
+eligible density 1/12 and independent sixth-power classes for the odd primes,
+including 3. On this proposed population the strict first-failure mass is
+2/5 and the predicted conditional class-three limit is
+(D_6=5(\rho-3F(1/6))/2). The signed dyadic irrationality theorem concerns
+different evaluation points. Irrationality of this real expression needs a
+separate argument.
+
+More generally, for even b the same rotation puts a positive root in the
+maximal real cyclotomic subfield. The field it generates over the rationals is
+abelian, so every conjugate is real and is either the positive root or its
+negative. Its square is therefore rational. This reduces the possible
+positive-rational power-class correction to the quadratic subfields, whose
+conductors may divide b.
