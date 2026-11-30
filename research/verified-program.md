@@ -565,3 +565,17 @@ a prime prefix. It also supplies fixed-length strings of any specified
 reduced prime class with bounded span in every sufficiently late dyadic
 height interval. [Discrepancy](external/StammerDiscrepancy.lean) ·
 [Dyadic strings](external/DyadicPrimeRuns.lean).
+
+The full odd-prime series $H_0(z)=3+5z+7z^2+\cdots$ has exact unit convergence
+disk. One and all $H_0(z^{b^j})$ are jointly independent over $K(z)$ for
+every integer $b\ge2$ and characteristic-zero field $K$. Both the normalized
+series and the literal series are transcendental over $K(z)$. The literal
+binary reduction is geometric, while the normalized binary reduction gives
+the original Rokicki digits. At fixed odd primes the literal reduction
+is transcendental. The unrestricted Pólya–Carlson input remains explicit
+in the Lean boundary theorem. These series-level results leave open the
+irrationality of $H_0(1/2)=4(S-1)$.
+[Closed Mahler theorem](external/PrimeCoefficientDilates.lean) ·
+[Christol proof](external/PrimeCoefficientTranscendence.lean) ·
+[Frobenius classification](external/PrimeCoefficientFrobenius.lean) ·
+[Sources and coefficients](gap-wheel.md#the-generating-series-of-the-full-primes).

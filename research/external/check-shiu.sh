@@ -228,6 +228,13 @@ research/CrossBaseBiasRunEndCost.lean
 RokickiConstant/General/LeastNonresidue.lean
 RokickiConstant/General/DiscreteLawTransfer.lean
 RokickiConstantPNT/LeastNonresidue.lean
+RokickiConstant/General/AnalyticContinuation.lean
+research/PrimeCoefficientSeries.lean
+research/PrimeCoefficientRadius.lean
+research/PrimeCoefficientMahler.lean
+research/PrimeCoefficientDilates.lean
+research/PrimeCoefficientFrobenius.lean
+research/IntegerSeriesBoundaryTargets.lean
 RokickiConstantPNT/LeastNonresiduePrediction.lean
 research/CrossBaseMeasurementGapTargets.lean
 research/CrossBaseMeasurementEndpoints.lean
@@ -298,7 +305,8 @@ audit_adapter() {
 }
 
 audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGridLoss 3 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
-  audit_adapter Nonautomatic 6 && audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter MahlerRationalWeights 1 && audit_adapter MahlerAlgebraicWeights 2 && audit_adapter BlockComplexity 3 &&
+  audit_adapter Nonautomatic 6 && audit_adapter PrimeCoefficientDilates 1 && audit_adapter PrimeCoefficientFrobenius 4 &&
+  audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter MahlerRationalWeights 1 && audit_adapter MahlerAlgebraicWeights 2 && audit_adapter BlockComplexity 3 &&
   audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 && audit_adapter CharacterCoordinateRank 4 &&
   audit_adapter CharacterOrbitRank 3 && audit_adapter CharacterSubgroupRank 2 &&
   audit_adapter CommonModulusRelations 6 && audit_adapter CommonModulusGenerators 2 &&
@@ -315,4 +323,5 @@ if [ "${1-}" = "--with-christol" ]; then
   python3 -B research/external/build-christol.py || exit 1
   audit_adapter Christol 3 || exit 1
   audit_adapter CharacteristicZero 6 || exit 1
+  audit_adapter PrimeCoefficientTranscendence 3 || exit 1
 fi

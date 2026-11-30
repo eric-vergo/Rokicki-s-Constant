@@ -240,3 +240,9 @@ For #251, disjoint height boxes with a fixed congruent string and a later
 outside-class prime supply distinct right exits. The remaining arithmetic
 input is simultaneous control of the discounted tail at such an exit.
 [Exit counts, source hypotheses and countermodel](gap-wheel.md#counting-exits-and-controlling-their-following-gaps).
+
+The unbounded generating series of the actual odd primes is transcendental
+and satisfies no linear Mahler equation in any radix. Its value at one half
+is exactly four times the full Erdős mean minus four. The natural boundary
+follows from the unrestricted Pólya–Carlson theorem on paper.
+[Precise formal and analytic statements](gap-wheel.md#the-generating-series-of-the-full-primes).

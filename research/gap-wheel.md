@@ -313,7 +313,33 @@ real value $H_0(1/2)$ is irrational is still the Erdős #251 question.
 [Exact convergence disk](PrimeCoefficientRadius.lean) ·
 [Carlson–Pólya theorem and proof](https://people.math.ethz.ch/~airibar/Polya_Carlson.pdf).
 
-The natural boundary also excludes a nontrivial linear differential equation
+Flajolet, Gerhold and Salvy proved that the sequence of successive primes is
+non-holonomic. The natural boundary also excludes a nontrivial linear differential equation
 with polynomial coefficients on paper. An ordinary point of such an equation
 permits local analytic continuation, and its leading polynomial has only
 finitely many zeros.
+[Flajolet, Gerhold and Salvy, 2005](https://doi.org/10.37236/1894).
+
+
+At the primes 3, 5, 7, 11 and 13, the coefficients of $U$ are 1, 2, 3,
+5 and 6. Over the binary field $H_0$ reduces to $1/(1-z)$, while $U$
+reduces to the unshifted Rokicki series. For odd $p$, knowing $U$ modulo
+$p$ recovers $H_0$ modulo $p$ by multiplication by two and addition of
+the geometric series. The independent [Christol proof](external/PrimeCoefficientTranscendence.lean)
+lifts transcendence of the normalized series modulo two to characteristic
+zero before undoing this affine normalization.
+
+The unrestricted [Pólya–Carlson statement](IntegerSeriesBoundaryTargets.lean)
+allows arbitrary integer coefficients and makes no boundary-convergence
+assumption. The prepared sources and Mathlib pins contain no identified proof
+of that general input. The [Rule30PrizeKit catalog](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/equivalents/CATALOG.md)
+identifies its checked Szegő theorem as the binary-coefficient result.
+
+There is also a Frobenius proof covering every prime. In characteristic $p$
+the substitutions $z\mapsto z^{p^j}$ give the powers $U^{p^j}$. Their linear
+independence contradicts finite dimension if $U$ is algebraic. Hence $U$ is
+transcendental at every prime, and $H_0$ is transcendental at every odd prime.
+Lifting the raw reduction at 3 gives a second characteristic-zero proof
+without importing Christol. On the prepared 4.33 pin, the unrestricted
+Pólya–Carlson dichotomy is the sole hypothesis of the natural-boundary
+wrapper. [Frobenius and boundary theorems](external/PrimeCoefficientFrobenius.lean).

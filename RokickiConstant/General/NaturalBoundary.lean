@@ -6,6 +6,7 @@ import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.RingTheory.PowerSeries.Trunc
+import RokickiConstant.General.AnalyticContinuation
 import RokickiConstant.General.GeneratingSeries
 import RokickiConstant.General.Lacunary
 
@@ -60,17 +61,6 @@ namespace RokickiConstant
 
 /-- The power series `∑ₖ dₖ zᵏ` with coefficients `dₖ`, as a `tsum`. -/
 noncomputable def binarySeries (d : ℕ → ℕ) (z : ℂ) : ℂ := ∑' k, (d k : ℂ) * z ^ k
-
-/-- `F` continues analytically across `ζ`: some function analytic at `ζ` agrees with `F` on the
-points of a neighbourhood of `ζ` that lie in the open unit disk. Only values of `F` inside the
-disk are used, so the totalized value of a divergent `tsum` outside the disk plays no role. -/
-def HasAnalyticContinuationAt (F : ℂ → ℂ) (ζ : ℂ) : Prop :=
-  ∃ g : ℂ → ℂ, AnalyticAt ℂ g ζ ∧ ∀ᶠ z in 𝓝 ζ, ‖z‖ < 1 → g z = F z
-
-/-- The unit circle is the natural boundary of `F`: `F` continues analytically across no point of
-the circle. -/
-def HasNaturalBoundary (F : ℂ → ℂ) : Prop :=
-  ∀ ζ : ℂ, ‖ζ‖ = 1 → ¬ HasAnalyticContinuationAt F ζ
 
 /-- Continuation depends only on the values inside the open unit disk. -/
 theorem HasAnalyticContinuationAt.congr {F G : ℂ → ℂ} {ζ : ℂ}

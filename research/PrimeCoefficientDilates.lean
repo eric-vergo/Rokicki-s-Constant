@@ -28,12 +28,14 @@ private theorem normalized_independent {b p : ℕ} [Fact p.Prime] (hb : 2 ≤ b)
     LinearIndependent (RatFunc K) (fun i : Option ℕ ↦
       ((i.elim 1 (fun j ↦ expand (b ^ j) (pow_ne_zero _ (by omega)) (normalized K)) :
         PowerSeries K) : LaurentSeries K)) := by
-  let V (i : Option ℕ) := i.elim 1 (fun j ↦ expand (b ^ j) (pow_ne_zero _ (by omega)) (normalized ℤ))
+  let V (i : Option ℕ) := i.elim 1
+    (fun j ↦ expand (b ^ j) (pow_ne_zero _ (by omega)) (normalized ℤ))
   have hz := linearIndependent_dilates_zmod hb hpb (not_fg_normalized hb h)
   have hl := linearIndependent_ratFunc_of_zmod p K V (by simpa only [V,map_dilate b hb] using hz)
   simpa only [V,map_dilate b hb] using hl
 
-private theorem geometric_dilate {K : Type*} [Field K] (d : ℕ) (hd : d ≠ 0) :
+/-- A dilation of the constant-one coefficient series represents a rational function. -/
+theorem geometric_dilate {K : Type*} [Field K] (d : ℕ) (hd : d ≠ 0) :
     ((expand d hd (mk (fun _ ↦ (1 : K))) : PowerSeries K) : LaurentSeries K) =
       algebraMap (RatFunc K) (LaurentSeries K) (1 / (1 - RatFunc.X ^ d)) := by
   have he := congrArg (expand d hd) (mk_one_mul_one_sub_eq_one K)

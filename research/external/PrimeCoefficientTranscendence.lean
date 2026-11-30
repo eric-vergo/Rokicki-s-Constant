@@ -26,7 +26,8 @@ private theorem map_normalized (R : Type*) [CommRing R] :
   ext n
   simp only [normalized, coeff_map, coeff_mk, map_natCast]
 
-/-- The normalized series is transcendental over every characteristic-zero rational function field. -/
+/-- The normalized series is transcendental over every characteristic-zero rational
+function field. -/
 theorem transcendental_normalized (K : Type*) [Field K] [CharZero K] :
     Transcendental (RatFunc K) ((normalized K) : K⸨X⸩) := by
   let : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
