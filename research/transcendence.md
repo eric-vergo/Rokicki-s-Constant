@@ -261,6 +261,25 @@ Write a reduced denominator as d = q·2ᴺ with q odd. For fixed q and ε > 0, t
 
 At ε = 0 the conclusion fails even for ρ. Truncation just after a one digit gives an odd numerator over 2ᴺ with error strictly below 1/2ᴺ. There are infinitely many such digits. Nor do all fixed-grid root limits give a finite upper bound for the unrestricted irrationality exponent. For a binary-normal number, every word 0ᴸ1 has positive limiting frequency. The difference of the prefix counts at N and ⌊(1+η)N⌋ is asymptotic to ηN/2ᴸ⁺¹ for each fixed η > 0. Hence the next such word starts within o(N), giving all fixed-grid rates by the argument above. Becher, Heiber and Slaman construct an absolutely normal Liouville number, whose unrestricted exponent is infinite. Conversely every real algebraic irrational x has all the fixed-grid rates, by the denominator-only case of Ridout’s theorem. Fix q, and reduce a/(q·2ᴺ) to p/d. Its odd denominator part is at most q, so |d|₂ ≤ q/d. If the grid error were below (q·2ᴺ)⁻⁽¹⁺ᵋ⁾ for infinitely many N, it would also be below d⁻⁽¹⁺ᵋ⁾. Along those N the reduced denominators tend to infinity, since bounded-denominator rationals in a bounded interval form a finite set and x is irrational. The weighted error would then be at most q·d⁻⁽²⁺ᵋ⁾ < d⁻⁽²⁺ᵋ⁄²⁾, contradicting Ridout. Taking Nth roots gives the lower bound 1/2 as ε decreases to zero, and nearest-integer rounding gives the matching upper bound. Thus the fixed-grid rates are compatible with both algebraic irrational numbers and Liouville numbers. These sharpness arguments are on paper. [A computable absolutely normal Liouville number](https://doi.org/10.1090/mcom/2964)
 
+#### Unconditional escape at the quadratic approximation scale
+
+For every fixed integer q ≥ 1 and every real K > 0, all sufficiently large n satisfy
+|ρ − a/(q·2ⁿ)| > K/(q·2ⁿ)² for every integer a. In particular the odd parts of the reduced
+denominators of the ordinary continued-fraction convergents of ρ tend to infinity.
+
+To see why the exponent two is attainable, let p be the odd prime of zero-based index n.
+The two opposite constant runs in [p,2p] give a lower bound of 2⁻π⁽²ᵖ⁾ on the grid error.
+The prime-counting deficit satisfies (2π(x)−π(2x))log²(x)/x → 2 log 2. Its leading term comes
+from differentiating 2li(x)−li(2x), and the exponential error in the cached prime number
+theorem vanishes on this scale. Since π(p)=n+2, the margin 2n−π(2p) equals the prime-counting
+deficit minus four and tends to infinity. Finally, bounded odd parts give finitely many grids,
+and ordinary convergents have error at most the reciprocal squared denominator.
+
+At n=45, p=211, π(211)=47 and π(422)=82. The margin is 90−82=8. The previously displayed
+opposite triples give a lower bound of 2⁻⁸² for q=3, already 2304 times the reciprocal square
+of 3·2⁴⁵. On the prepared 4.33 pin, run `bash research/check-stammer-discrepancy.sh`.
+[Prime-count proof](external/DyadicPrimeDeficit.lean) · [Closed grid and convergent theorems](external/DyadicGridEscape.lean)
+
 #### A two-adic test at the ordinary convergents
 
 Let pₙ/dₙ denote the nth reduced convergent with n = 0 for the integer part. A sufficient condition for transcendence of ρ is that, for some fixed ε > 0, infinitely many n with pₙ ≠ 0 and dₙ > 1 satisfy 2^v₂(pₙdₙ) ≥ dₙ^ε. The valuation v₂ counts factors of two. Reducedness puts all of them on one side. Ridout's theorem applied to the numerator alone or to the denominator alone gives two finite exceptional sets for each real algebraic number. Its normalized absolute value is |a|₂ = 2^(−v₂(a)) for nonzero integers. The ordinary convergent error is at most dₙ⁻². Multiplying by the two-adic norm bounds the weighted error by dₙ⁻⁽²⁺ᵋ⁾, strictly below the Ridout threshold with exponent 2+ε/2. The convergents tend to irrational ρ, so infinitely many qualifying indices escape the two finite sets. Lean checks this deduction from the explicit one-place Ridout theorem and the infinite-occurrence premise. The latter is open for ρ. [Formal criterion](RidoutConvergents.lean) · [Ridout's original paper](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C) · [Product formulation, §3](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf)

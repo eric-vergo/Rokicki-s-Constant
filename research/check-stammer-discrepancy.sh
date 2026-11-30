@@ -15,13 +15,23 @@ for d in "$up"/.lake/packages/*/.lake/build/lib/lean "$up"/.lake/packages/*/*/.l
   if [[ -d "$d" ]]; then lp="$lp:$d"; fi
 done
 export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix"
+# Lean resolves module roots in the first matching directory.
+ln -s "$up/.lake/build/lib/lean/ErdosProblems/Erdos6" "$out/ErdosProblems/Erdos6"
+for module in "$v"/adapter/build/research/*.olean; do
+  name=${module##*/}
+  case "$name" in StammerDiscrepancy*.olean|DyadicPrimeDeficit*.olean|DyadicGridEscape.olean|ConvergentError.olean) continue;; esac
+  ln -s "$module" "$out/research/$name"
+done
+ln -s "$v/adapter/build/research/external/DyadicPrimeRuns.olean" "$out/research/external/DyadicPrimeRuns.olean"
 ulimit -s 65520
 for m in AnalyticDefinitions SiegelWalfiszScales PrimeCounting SiegelWalfisz; do
   module="ErdosProblems/Erdos696/$m"
   "$prefix/bin/lean" -R "$up" -o "$out/$module.olean" "$up/$module.lean"
   "$prefix/bin/leanchecker" "${module//\//.}"
 done
-for module in research/StammerDiscrepancyTargets research/StammerDiscrepancy research/external/StammerDiscrepancy; do
+for module in research/StammerDiscrepancyTargets research/StammerDiscrepancy research/external/StammerDiscrepancy \
+    research/DyadicPrimeDeficitTargets research/external/DyadicPrimeDeficit \
+    research/ConvergentError research/DyadicGridEscape research/external/DyadicGridEscape; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/$module.olean" "$module.lean"
   "$prefix/bin/leanchecker" -v "${module//\//.}"
 done
