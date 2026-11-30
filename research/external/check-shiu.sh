@@ -248,6 +248,8 @@ research/ThirdGridPrimeClusters.lean
 research/ShortPeriodRateTargets.lean
 research/FixedGridPrimeClusters.lean
 research/ShortPeriodRate.lean
+research/FixedGridLossTargets.lean
+research/FixedGridLoss.lean
 "
 
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
@@ -295,7 +297,7 @@ audit_adapter() {
   echo "OK: $reports axiom reports, all [propext, Classical.choice, Quot.sound]."
 }
 
-audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
+audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGridLoss 3 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
   audit_adapter Nonautomatic 6 && audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter MahlerRationalWeights 1 && audit_adapter MahlerAlgebraicWeights 2 && audit_adapter BlockComplexity 3 &&
   audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 && audit_adapter CharacterCoordinateRank 4 &&
   audit_adapter CharacterOrbitRank 3 && audit_adapter CharacterSubgroupRank 2 &&

@@ -27,7 +27,7 @@ private theorem length_le_wait {n p s t L : ℕ} (hp : 0 < p) (w : ℕ → ℕ)
   omega
 
 /-- Prime heights raised to θ are bounded by index powers β whenever θ<β and β>0. -/
-private theorem eventually_prime_pow_le_index {θ β : ℝ} (hβ : 0 < β) (hlt : θ < β) :
+theorem eventually_prime_pow_le_index {θ β : ℝ} (hβ : 0 < β) (hlt : θ < β) :
     ∀ᶠ n : ℕ in atTop, (oddPrime n : ℝ)^θ ≤ (n : ℝ)^β := by
   have h := tendsto_prime_rpow_div ((div_lt_one hβ).mpr hlt)
   filter_upwards [h.eventually (gt_mem_nhds zero_lt_one),eventually_gt_atTop 0] with n hn hnpos
