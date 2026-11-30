@@ -2,7 +2,9 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
-import RokickiConstant.Real
+import RokickiConstant.Defs
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Real.Sqrt
 
 /-! # Quantitative restrictions on repeated words in the original prime digits -/
 
@@ -24,5 +26,13 @@ def repeatedExcessLaw : Prop :=
   ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ U P R : ℕ,
     (∀ j < R, ∀ i < P, Real.rokickiDigit (U + j * P + i) = Real.rokickiDigit (U + i)) →
       R * |excess U P| ≤ C * (scale c U + scale c (U + R * P))
+
+/-- A word with nonzero integer imbalance occupying a fixed share of a prime prefix must
+have period at least exponential in the square root of its logarithmic length. -/
+def macroscopicPeriodLaw : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ δ : ℝ, 0 < δ → ∀ᶠ N : ℕ in Filter.atTop, ∀ U P R : ℕ,
+    U + R * P ≤ N → δ * N ≤ (R : ℝ) * P → 1 ≤ |excess U P| →
+    (∀ j < R, ∀ i < P, Real.rokickiDigit (U + j * P + i) = Real.rokickiDigit (U + i)) →
+      Real.exp (c * Real.sqrt (Real.log N)) ≤ P
 
 end RokickiConstant.Stammer
