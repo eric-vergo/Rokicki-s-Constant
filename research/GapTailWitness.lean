@@ -169,6 +169,15 @@ set_option maxRecDepth 100000 in
 theorem witness196447033_proof : witness196447033 := by
   apply witness_of_sieve (d := 2470) (K := 14017) <;> decide +kernel
 
+set_option maxRecDepth 100000 in
+/-- The two ends of the 64-gap modular block based at 994471 have independently
+certified enclosures from their local prime windows. -/
+theorem modularBlockEndpoints :
+    witness 994471 13000001783865 ∧ witness 995377 1693609400701 := by
+  constructor
+  · apply witness_of_sieve (d := 1153) (K := 1000) <;> decide +kernel
+  · apply witness_of_sieve (d := 1187) (K := 1000) <;> decide +kernel
+
 end RokickiConstant.GapTailWitness
 
 #print axioms RokickiConstant.GapTailWitness.censusWitnesses

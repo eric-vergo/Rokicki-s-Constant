@@ -15,6 +15,26 @@ CHECKER = Path(__file__).resolve().parents[1] / "research/check-gap-tails.py"
 
 
 class GapOrbitTest(unittest.TestCase):
+    def test_modular_block_denominator_from_local_primes(self):
+        output = subprocess.check_output(
+            [sys.executable, "-I", "-B", str(CHECKER), "--congruence-exits"], text=True)
+        self.assertIn("block=[2237, 2239, 2243, 2251, 2267], denominator > 4", output)
+        self.assertIn("first=994471, endpoint=995377, L=64, "
+                      "residue=32906508669028, denominator > 560580", output)
+        primes = [p for p in range(994471, 998499)
+                  if all(p % d for d in range(2, isqrt(p) + 1))]
+        self.assertEqual(primes[64], 995377)
+        residue = sum((q - p) << (63 - j)
+                      for j, (p, q) in enumerate(zip(primes[:64], primes[1:65]))) % (1 << 64)
+        self.assertEqual(residue, 32906508669028)
+        size = 192
+        partial = sum(Fraction(primes[65+j] - primes[64+j], 2 << j) for j in range(size))
+        a = primes[64 + size] + 4
+        upper = partial + Fraction(16 * (a*a + 2*a + 3), 1 << size)
+        self.assertGreater(upper, partial)
+        self.assertGreater((1 << 64) / (residue + upper), 560580)
+        self.assertLess((1 << 64) / (residue + partial), 560581)
+
     def test_primorial_shared_prefix_and_period(self):
         output = subprocess.check_output(
             [sys.executable, "-I", "-B", str(CHECKER), "--primorial"], text=True)

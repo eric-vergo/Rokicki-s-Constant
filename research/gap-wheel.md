@@ -169,3 +169,36 @@ Put $X_m=2^{m^6}$, $H_m=2m^2+8m+12$. Work in the half-open interval $[X_m,2X_m)$
 An elementary finite Euler-product bound gives $\mathfrak S(T_m∪\{u\})≤(H_m+1)\mathfrak S(T_m)$. At primes above the largest offset, the added residue is new and the correction factor is at most one. Smaller primes cost at most $p/(p-1)$ each. The product over all integers from 2 through $H_m+1$ telescopes to $H_m+1$. For a rational-arithmetic check, use $T=\{0,2,8\}$ and $u=6$. At primes 2, 3, 5, 7 the four correction factors are $2,3/2,5/8,7/8$. Their product is $105/64$. Using $u=4$ instead makes the factor at 3 zero. Land's general single-extension estimate in terms of the difference product is stronger. [Elementary diameter bound](PrimeTupleEulerRatio.lean) · [Land's single- and mixed-extension estimates](https://github.com/beetree/math_erdos_251/blob/495dbfee3f947af3fd64b0fd723715ea566c2fb0/Erdos251/PatternExtensionUpper.lean)
 
 The total number of contaminated starts is at most $4(H_m+1)^2/\log X_m$ times the base count. This factor is strictly below one for $m≥100$. The base lower estimate is strictly positive, so a clean block exists whenever the two counting estimates hold at such an $m$. Its terminal prime satisfies $1+\log p_{n+m}≤4m^6$. The usual prime Euler products converge for every fixed finite tuple, are nonnegative, and are strictly positive precisely for admissible tuples. Lean therefore needs two conjectural inputs for irrationality here: the stated diagonal prime counts, and the Cramér-type gap bound controlling the subsequent infinite tail. [Euler convergence and positivity](PrimeTupleEulerConvergence.lean) [Finite count comparison and explicit height](QuadraticGapDiagonal.lean) · [Conditional tail bound](QuadraticGapHeight.lean)
+
+### Modular gap blocks and the terminal tail
+
+Let (g_i=p_{i+1}-p_i), (G_i=\sum_{j\ge0}g_{i+j}/2^{j+1}), and
+(A_{n,L}=\sum_{j<L}2^{L-1-j}g_{n+j}). For every rational candidate
+(S=a/b) in lowest terms, all (bG_n) are integers. Iteration gives
+(2^L G_n=A_{n,L}+G_{n+L}). Consequently
+(b(G_{n+L}+(A_{n,L}\bmod 2^L))) is a **positive multiple** of (2^L).
+
+In particular the residue vanishes if gap (j) of the block is divisible by
+(2^{j+1}), counting from (j=0). A run of (L+1) primes in one class
+modulo (2^L) suffices. Shiu supplies such runs separately for each fixed
+modulus and length. Irrationality follows if, for every (B\ge1), one of
+these blocks satisfies (B G_{n+L}<2^L). Which ending primes have a
+sufficiently small *subsequent* weighted gap tail remains open. The terminal
+tails may grow along the proposed sequence. The modulus in the sufficient
+Shiu condition grows with the block length.
+
+For a hand check, the consecutive primes 2237, 2239, 2243, 2251, 2267 have
+gaps 2, 4, 8, 16. A forward 192-gap enclosure gives
+(3.779266<G_{2267}<3.779267), naming the tail here by its starting prime.
+Thus this block excludes denominators 1 through 4. Among starting and ending
+primes below one million, one 64-gap block runs from 994471 to 995377 and has
+(A_{n,64}\bmod 2^{64}=32906508669028). Its terminal tail lies strictly
+between 7.693609400701 and 7.693609400702, which excludes denominators
+through 560580. A second certificate computes the starting tail directly:
+it lies strictly between 19.000001783865 and 19.000001783866. The earlier
+large orbit census gives a stronger overall finite denominator bound. The
+modular test singles out a particular sufficient condition for irrationality.
+
+Run `python3 -B research/check-gap-tails.py --congruence-exits` for the
+million cutoff and independent local forward bounds.
+[General inequality and criterion](GapCarry.lean) · [Finite certificate](GapCarryFixture.lean).
