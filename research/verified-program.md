@@ -550,3 +550,18 @@ prime packets at unbounded scales. [Shiu's theorem](external/GapCarryShiu.lean)
 supplies arbitrarily late genuine exits for each fixed length and modulus.
 The requisite subsequent packet remains a prime-distribution input.
 [Exact denominator certificate](GapCarryFixture.lean) · [Hand checks](gap-wheel.md).
+
+For the Erdős carry test, a rational increasing integer model reproduces
+the prime word, eventual residues for each fixed modulus and internal spans
+up to sublogarithmic error. Bounded terminal tails have zero relative
+frequency in each fixed positive-proportion family of starts. Disjoint exit
+packing and extraction from disjoint height boxes are formalized.
+[Countermodel](GapExitObstruction.lean) · [Rarity](GapExitRarity.lean) ·
+[Exit counts and analytic inputs](gap-wheel.md#counting-exits-and-controlling-their-following-gaps).
+
+The prepared 4.33 adapter proves a single positive exponential-scale constant
+excluding unbalanced short periods occupying any fixed positive fraction of
+a prime prefix. It also supplies fixed-length strings of any specified
+reduced prime class with bounded span in every sufficiently late dyadic
+height interval. [Discrepancy](external/StammerDiscrepancy.lean) ·
+[Dyadic strings](external/DyadicPrimeRuns.lean).

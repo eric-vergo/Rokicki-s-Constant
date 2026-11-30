@@ -227,21 +227,21 @@ joint constraint. [Formal exit theorem](external/GapCarryShiu.lean).
 
 ### Counting exits and controlling their following gaps
 
-Fix (L\ge2) and (q=2^L). Two distinct right exits consume disjoint
-strings of (L+1) primes in class one: the first prime after the earlier
+Fix $L\ge2$ and $q=2^L$. Two distinct right exits consume disjoint
+strings of $L+1$ primes in class one: the first prime after the earlier
 string is outside that class. Consequently PNT in arithmetic progressions
 bounds the upper proportion of exits among all prime indices by
-(1/((L+1)\varphi(q))).
+(1/$(L+1)\varphi(q)$).
 
-There is also a height-count lower bound on paper. Fix (0<\varepsilon<5/12).
-In each box of length (C_{L,\varepsilon}X^{7/12+\varepsilon}) in
-([X,2X]), use the first third for a masked admissible tuple giving
-(L+1) consecutive primes in class one. Use the last third for a prime
-in class (q-1). The fixed affine dilation in the mask is absorbed into
+There is also a height-count lower bound on paper. Fix $0<\varepsilon<5/12$.
+In each box of length $C_{L,\varepsilon}X^{7/12+\varepsilon}$ in
+$[X,2X]$, use the first third for a masked admissible tuple giving
+$L+1$ consecutive primes in class one. Use the last third for a prime
+in class $q-1$. The fixed affine dilation in the mask is absorbed into
 the box constant and the fixed offset span into the middle buffer. Take
 the first departure after the first string. Disjoint boxes give distinct
-exits, hence at least a constant times (X^{5/12-\varepsilon}) exits per
-dyadic shell for sufficiently large (X). The analytic input here is
+exits, hence at least a constant times $X^{5/12-\varepsilon}$ exits per
+dyadic shell for sufficiently large $X$. The analytic input here is
 Maynard's Theorem 3.4 with fixed parameters and the CRT masking argument.
 Its constants and onset depend on the string length.
 [Maynard, Dense clusters of primes in subsets](https://doi.org/10.1112/S0010437X16007296),
@@ -250,25 +250,34 @@ Its constants and onset depend on the string length.
 Theorem 3.3 of the same paper counts congruent strings of small internal
 span. Several starting positions can have the same first departure. Its
 positive-proportion conclusion for starts therefore supplies no such
-conclusion for right exits. For fixed (B,L), starts with
-(G_{n+L}\le B) have relative frequency zero inside *any* set of starts
+conclusion for right exits. For fixed $B,L$, starts with
+$G_{n+L}\le B$ have relative frequency zero inside *any* set of starts
 having positive lower prime-index density. This also applies to right
 exits if their lower prime-index density is positive. The power lower
 bound above is too small to compare with the available upper bounds
-(O_{B,A}(X/(\log X)^A)) on small tails. These comparisons allow infinitely
+$O_{B,A}(X/(\log X)^A)$ on small tails. These comparisons allow infinitely
 many useful exits and give no uniform bound for thresholds growing with
-(L). The needed simultaneous small terminal packet remains open.
+$L$. The needed simultaneous small terminal packet remains open.
 [Rarity implication](GapExitRarity.lean).
 
 An increasing integer countermodel agrees eventually with the actual prime
 list modulo every fixed modulus, agrees on any prescribed initial segment
 and preserves the modulo-four word. Its weighted sum is rational, even
-though all spans of up to (n) gaps at index (n) change by
-(o(\log p_n)). Thus an internal span bounded by
-((\varepsilon/2)\log p_n) transfers to a span bounded by
-(\varepsilon\log x_n) for the model. The construction permits composite
+though all spans of up to $n$ gaps at index $n$ change by
+$o(\log p_n)$. Thus an internal span bounded by
+$(\varepsilon/2)\log p_n$ transfers to a span bounded by
+$\varepsilon\log x_n$ for the model. The construction permits composite
 entries. Bounded internal spans in the Banks–Freiberg–Turnage-Butterbaugh
 theorem impose a stronger internal condition, but their theorem controls
 no gap beyond the last selected prime.
 [Countermodel](GapExitObstruction.lean),
 [consecutive primes in tuples](https://arxiv.org/abs/1311.7003).
+
+The finite disjointness inequality and the extraction of distinct exits from
+disjoint height boxes are kernel-checked. The latter takes a congruent string
+and a later outside-class prime in each box as input. To apply Theorem 3.4,
+use two fixed masked admissible tuples. Within each assigned third restrict
+the affine parameter to values whose entire fixed offset span fits.
+For a mask of dilation $W$ this leaves $H/(3W)+O(1)$ parameter values
+at height comparable to $X/W$, sufficient for both masks on increasing the
+fixed box constant. [Finite counting theorems](GapExitCounting.lean).

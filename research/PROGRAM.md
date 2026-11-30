@@ -235,3 +235,8 @@ The least-sixth-power nonresidue comparison has independent stock 4.33 replay.
 Its class-three conditional density is between 0.4604596 and 0.4604598.
 Irrationality of the sextic conditional density remains open.
 [Joint theorem and scope](quartic-nonresidues.md).
+
+For #251, disjoint height boxes with a fixed congruent string and a later
+outside-class prime supply distinct right exits. The remaining arithmetic
+input is simultaneous control of the discounted tail at such an exit.
+[Exit counts, source hypotheses and countermodel](gap-wheel.md#counting-exits-and-controlling-their-following-gaps).
