@@ -587,7 +587,9 @@ are exactly the prime counts at the first $h+1$ positive multiples of $2^k$
 simultaneously for $h\le\exp(d\sqrt{k})$ with one $d>0$ and all large $k$.
 The 4.33 result uses the closed prime-count estimate. The project pin proves
 the power-scale transfer from an explicit prime-window premise. At depth three
-the first 24 markers agree and the 25th position differs.
+the exact horizon is 24. At every fixed depth, with $M=2^k$, the horizon
+is finite and at most $1+\prod_{p\le2M}p\le 1+4^{2M}$.
+[Exact finite horizon](ThresholdHorizon.lean) · [Literal depth-three check](ThresholdHorizonEight.lean).
 [Uniform theorem](external/GrowingThresholdDecoding.lean) ·
 [Sharp finite example and sources](prime-count-thresholds.md#binary-positions-in-the-omitted-value).
 
