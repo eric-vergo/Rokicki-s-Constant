@@ -29,7 +29,7 @@ target, so `lake build` does not build it.
 ## Building
 
 From the repository root, after `lake exe cache get` (the first build also compiles Verso and
-Verso Blueprint, which takes several minutes):
+Verso Blueprint):
 
 ```bash
 lake exe vbp build            # writes the site to _out/site/html-multi/
