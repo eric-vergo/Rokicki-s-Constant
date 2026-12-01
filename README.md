@@ -11,6 +11,9 @@ where `3 = p_2 < p_3 < …` are the odd primes, and of the theorem that `ρ` is 
 integer whose binary digits record, prime by prime, whether `p_k ≡ 3 (mod 4)`. Tom Rokicki
 observed that this normalized sequence converges.
 
+The blueprint, with the statements beside their Lean code and a dependency graph, is at
+<https://eric-vergo.github.io/Rokicki-s-Constant/>.
+
 ## Main result
 
 ```lean
@@ -135,14 +138,35 @@ lake build                    # the development and the comparator solution
 lake exe vbp build --serve    # the site, served at http://localhost:8000
 ```
 
-The first site build compiles Verso and Verso Blueprint, which takes several minutes. The site is
+The first site build also compiles Verso and Verso Blueprint. The site is
 written to `_out/site/html-multi/`. GitHub Actions (`.github/workflows/blueprint.yml`) rebuilds and
 publishes it on every push to `main`.
 
 ## Building
 
-Requires [elan](https://github.com/leanprover/elan). Then
+The project uses Lean `v4.36.0` (see `lean-toolchain`) and Mathlib `v4.36.0`. The development and
+both proofs need only Mathlib, plus the vendored part of PrimeNumberTheoremAnd for the second
+proof. The blueprint site also uses these dependencies, pinned to commits in `lakefile.toml`:
+
+- [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint), a fork of Verso
+  Blueprint, with the matching forks of [Verso](https://github.com/eric-vergo/verso) and
+  [SubVerso](https://github.com/eric-vergo/subverso);
+- [LeAnTeX](https://github.com/eric-vergo/LeAnTeX) and [PILean](https://github.com/eric-vergo/PILean),
+  which Verso Blueprint requires for typesetting and figures (pinned in `lake-manifest.json`).
+
+With [elan](https://github.com/leanprover/elan) installed:
 
 ```bash
-lake exe cache get && lake build
+lake exe cache get              # Mathlib's prebuilt files
+lake build                      # the development and the comparator solution
+lake build RokickiConstantPNT   # the second proof, with the vendored PrimeNumberTheoremAnd files
+lake build ComparatorChallenge  # the challenge alone; reports its one intentional `sorry`
 ```
+
+## Licence
+
+The project is released under the [Apache License 2.0](LICENSE). The vendored files in
+`vendor/PrimeNumberTheoremAnd/` come from
+[PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), also under the
+Apache License 2.0; their licence is in
+[`vendor/LICENSE.PrimeNumberTheoremAnd`](vendor/LICENSE.PrimeNumberTheoremAnd).
