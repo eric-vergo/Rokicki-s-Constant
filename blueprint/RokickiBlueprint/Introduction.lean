@@ -24,7 +24,9 @@ Tom Rokicki observed that $`A362583(n) / 2^{n-1}` converges. The limit is the bi
 $`0.b_2 b_3 b_4 \cdots`,
 $$`\rho = \sum_{k \geq 2} \frac{b_k}{2^{k-1}} = 0.70040013796579773\ldots,`
 which we call *Rokicki's constant*. This blueprint describes a complete formal proof, in Lean 4
-and Mathlib, that $`\rho` is irrational.
+and Mathlib, that $`\rho` is irrational. The decimal digits of $`\rho` are not part of it: they come
+from a numerical computation with exact rational arithmetic,
+{repoFile "scripts/rho.py"}[`scripts/rho.py`].
 
 # Strategy
 
@@ -93,3 +95,19 @@ theorem rho_irrational : Irrational rho
 Here `Nat.nth Nat.Prime (k + 1)` is the prime $`p_{k+2}`. Throughout the development the
 odd primes are indexed from $`0`: we write $`q_k = p_{k+2}`, so that $`q_0 = 3`, and the digit
 $`d_k = b_{k+2}` belongs to $`q_k`.
+
+# What the site checks
+
+The marks and counts of this site are about the Lean code. While the site is built, Verso Blueprint
+exports each Lean declaration that a node refers to (the declarations it links to and those of its
+Lean code blocks) and the theorem that the Comparator headline judges, together with every constant
+it depends on, in this project, in Mathlib and in Lean's own library. Two kernel checkers that ship
+with the Lean toolchain, `con-leche` and `con-ron`, each check the whole export, and a mark or
+count is green only when both accept. A declaration that rests on an axiom other than `propext`,
+`Classical.choice` and `Quot.sound` (`sorryAx` among them), that is unsafe, or that is not in the
+module where the site places it, is not checked, and its node is not shown as proved. Constants
+that none of these declarations depends on are not checked, and the project is not rebuilt from its
+sources in a sandbox: the replay and the comparison with the challenge read the compiled modules of
+the build. A build whose export is identical to one that both checkers accepted in an earlier build,
+with the same checker programs, may reuse that acceptance (the record of it is kept outside the
+project, in the user's cache directory), and the Project Stats page then says so. No tool checks that an informal statement says the same as its Lean statement.

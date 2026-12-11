@@ -156,10 +156,44 @@ Stats page. Each statement is shown beside the Lean source of its declarations. 
 with the fork [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) at commit
 `cc82fb88974659b6890997a1975d21f7cd4d280c` (pinned in `lakefile.toml`).
 
-While the site is built, two kernel checkers that ship with Lean, `con-leche` and `con-ron`, replay
-the project's compiled modules; the headline and the green marks and counts appear only if both
-accepted them, and the Project Stats page reports the replay. Declarations that rest on axioms
-beyond the standard three are marked as not checked.
+### What the kernel replay covers
+
+While the site is built, Verso Blueprint runs a kernel replay, and the headline and the green marks
+and counts appear only where it accepted; the Project Stats page reports it. The current README of
+the fork's `v4.36.0` branch (commit `9d8708dc`) states what the replay covers:
+
+> When a site is generated, the kernel replay checks each Lean declaration that a node of the site
+> refers to (the declarations it links to and those of its Lean code blocks) and each theorem that
+> a Comparator headline judges, together with every constant it depends on, in the project, in its
+> dependencies and in Lean's own library. The two kernel checkers that ship with the Lean toolchain
+> (Lean 4.35 and later), `con-leche` and `con-ron`, each check the whole export of these
+> declarations, and the replay accepts only when both accept. A declaration that rests on an axiom
+> outside Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`; `sorryAx` among
+> them), that is unsafe, or that is not in the module where the site places it, is not checked, and
+> its node is not shown as proved. Constants that none of these declarations depends on are not
+> checked, and the project is not rebuilt from its sources in a sandbox.
+
+The commit this repository pins, `cc82fb88`, replays the same declarations in the same way, with
+the same two checkers and the same exclusions. Its record of earlier acceptances differs from that
+commit's. At `cc82fb88`, an export both checkers accepted is recorded outside the project (in the
+user's cache directory, or in the file that `VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` names; empty for
+no record) under the SHA-256 of the export and its count of declarations and, for each checker, its
+name, the SHA-256 of its program file and its Lean version. A later build with the same key reuses
+that acceptance without running the checkers, and its Project Stats page says that an identical
+export was accepted in an earlier run. The later commits also refuse to reuse or record an
+acceptance when a checker's program file cannot be read, compute the export's key again from the
+file the checkers read, give each checker a read-only copy of the export, and hash the checker
+programs again after they ran; `cc82fb88` does not do these. The GitHub Actions workflow keeps no
+such record between runs (it caches only `.lake`), so the published site's replay ran both checkers.
+The details are in the fork's manual at the pinned commit
+([Kernel replay](https://github.com/eric-vergo/verso-blueprint/blob/cc82fb88974659b6890997a1975d21f7cd4d280c/doc/MANUAL.md#kernel-replay)).
+
+The headline's comparison with the Comparator challenge is made in the environment of the compiled
+modules that the replay loads. `scripts/ci-pages.sh` does not run `lake comparator`, which rebuilds
+the challenge and the solution in a sandbox; `comparator.json` is in the form it reads, and running
+it is a separate step.
+
+### What the marks say
 
 The status marks and counts on the site are about the Lean code only: they say whether the linked
 Lean declarations, and what they use, are free of `sorry`, as read from the build the site was
