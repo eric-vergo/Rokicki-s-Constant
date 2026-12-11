@@ -17,3 +17,7 @@
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Python virtual environment for scripts/rho.py
+/.venv/
+__pycache__/

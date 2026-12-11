@@ -6,6 +6,8 @@ A Lean 4 / [Mathlib](https://github.com/leanprover-community/mathlib4) formaliza
     ρ = Σ_{k ≥ 2} [p_k ≡ 3 (mod 4)] / 2^(k-1) = 0.70040013796579773…
 
 where `3 = p_2 < p_3 < …` are the odd primes, and of the theorem that `ρ` is irrational.
+The Lean development proves irrationality only; the decimal digits above come from a numerical
+computation outside it (see [Numerical value](#numerical-value)).
 
 `ρ` is the limit of `A362583(n) / 2^(n-1)`, where [OEIS A362583](https://oeis.org/A362583) is the
 integer whose binary digits record, prime by prime, whether `p_k ≡ 3 (mod 4)`. Tom Rokicki
@@ -67,7 +69,8 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `Comparator/RhoIrrational/Challenge.lean` | the comparator as a challenge: `rho` defined directly from the specification and `theorem rho_irrational : Irrational rho := by sorry` |
 | `Comparator/RhoIrrational/Solution.lean` | the same file with the proof filled in, by identifying `rho` with `Real.rokickiConstant` |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
-| `scripts/rho.py` | numerical reference computation of `ρ` |
+| `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
+| `scripts/test_rho.py` | checks that every value `scripts/rho.py` prints, and every value of `ρ` stated in this repository, is a true bound |
 
 The files of `RokickiConstant/` and `Comparator/` are Lean
 [modules](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#module-scopes), as
@@ -109,6 +112,38 @@ LeanArchitect annotations (its `blueprint` attribute clashes with Verso Blueprin
 proof steps that no longer elaborate on Mathlib `v4.36.0` (renamed lemmas, and tactic steps that
 run out of heartbeats or meet a changed normal form). No statement is modified, and every other
 proof that is kept is the upstream proof. See [`vendor/README.md`](vendor/README.md).
+
+## Numerical value
+
+`scripts/rho.py` is an independent numerical check, not part of the proof: no theorem of the Lean
+development is about a decimal digit of `ρ` (the value appears there in docstrings only). It sums
+the series over the primes `p_2, …, p_N` exactly, as a fraction `r`, so that `r ≤ ρ < r + 2^-(N-1)`
+(the omitted digits are not all `1`), and prints these two endpoints rounded outward to the
+requested number of decimal places: the lower one down, the upper one up. Each printed bound is
+compared with the exact endpoint before it is printed. The line `rho = …` is the common prefix of
+the two bounds, which is the decimal expansion of `ρ` cut off after its last digit.
+
+```bash
+python3 scripts/rho.py            # p_2..p_400, 60 decimal places
+python3 scripts/rho.py 70 5       # p_2..p_70, 5 decimal places
+python3 scripts/test_rho.py       # the checks
+```
+
+`scripts/test_rho.py` encloses `ρ` again with the primes up to `p_3000`, found by its own sieve,
+and checks with exact fractions that every bound the script prints for a range of arguments holds,
+and that the values `0.70040013796579773…` (this README, `RokickiConstant/Defs.lean`, the
+blueprint) and `0.700400137965…` (the Comparator files) are truncations of `ρ`.
+
+Both scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
+[mpmath](https://mpmath.org/). They were tested with Python 3.12.0, SymPy 1.14.0 and mpmath 1.3.0.
+To install them in a virtual environment in the repository (ignored by git):
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install sympy==1.14.0
+.venv/bin/python scripts/rho.py
+.venv/bin/python scripts/test_rho.py
+```
 
 ## Blueprint
 
