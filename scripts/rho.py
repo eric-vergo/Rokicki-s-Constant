@@ -71,11 +71,13 @@ def exact_decimal(x):
 
 
 def common_prefix(a, b):
-    """The longest common prefix of two decimal strings, without a trailing decimal point."""
+    """The longest common prefix of two decimal strings, if it has at least one digit after the
+    decimal point, and the empty string otherwise."""
     i = 0
     while i < min(len(a), len(b)) and a[i] == b[i]:
         i += 1
-    return a[:i].rstrip(".")
+    prefix = a[:i].rstrip(".")
+    return prefix if "." in prefix else ""
 
 
 def bounds(n, places):
@@ -102,7 +104,8 @@ def main(argv):
     print(f"using primes p_2..p_{n} (p_{n} = {prime(n)}):")
     print(f"  rho >= {lower}")
     print(f"  rho <  {upper}")
-    print(f"  rho =  {value}...")
+    if value:
+        print(f"  rho =  {value}...")
     bits = "".join("1" if p % 4 == 3 else "0" for p in primerange(3, prime(60) + 1))
     print("binary expansion: 0." + bits + "...")
     for k in (10, 20, 30, 40):

@@ -137,7 +137,8 @@ class TestRho(unittest.TestCase):
                 lower, upper, value, terms, sums = parse_output(run_main(*args))
                 self.assertTrue(is_true_lower(lower), f"rho >= {lower} is false")
                 self.assertTrue(is_true_upper(upper), f"rho < {upper} is false")
-                if value is not None and "." in value:
+                if value is not None:
+                    self.assertIn(".", value, "the line rho = ... has no decimal places")
                     self.assertTrue(is_truncation(value), f"rho = {value}... is false")
                 self.assertEqual(terms, "1, 2, 5, 11, 22, 44, 89, 179, 358, 717, 1434")
                 self.assertEqual(sorted(sums), [10, 20, 30, 40])
