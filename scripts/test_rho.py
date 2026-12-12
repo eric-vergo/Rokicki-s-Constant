@@ -10,6 +10,8 @@ truncations of rho.
 Usage:  python3 scripts/test_rho.py
 Needs SymPy, as `scripts/rho.py` does.
 """
+import contextlib
+import io
 import pathlib
 import re
 import sys
@@ -69,6 +71,30 @@ def is_truncation(text):
     return value <= LO and HI <= value + Fraction(1, 10 ** places)
 
 
+def run_main(*args):
+    """The text that `rho.main` prints for the command-line arguments `args`."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rho.main(["rho.py", *map(str, args)])
+    return out.getvalue()
+
+
+def parse_output(text):
+    """The printed lower bound, upper bound, cut-off value (or None if that line is absent), the
+    printed terms a(2..12) and the printed partial sums {k: decimal string}."""
+    lower = re.findall(r"^  rho >= (.*)$", text, re.M)
+    upper = re.findall(r"^  rho <  (.*)$", text, re.M)
+    value = re.findall(r"^  rho =  (.*)\.\.\.$", text, re.M)
+    terms = re.findall(r"^a\(2\.\.12\) = \[(.*)\]$", text, re.M)
+    partial = re.findall(r"^  a\((\d+)\)/2\^(\d+) = (.*)$", text, re.M)
+    assert len(lower) == 1 and len(upper) == 1 and len(value) <= 1 and len(terms) == 1, text
+    sums = {}
+    for k, e, digits in partial:
+        assert int(e) == int(k) - 1, text
+        sums[int(k)] = digits
+    return lower[0], upper[0], value[0] if value else None, terms[0], sums
+
+
 class TestRho(unittest.TestCase):
     def test_partial_sums_agree_with_the_sieve(self):
         primes = odd_primes(200)
@@ -102,6 +128,23 @@ class TestRho(unittest.TestCase):
         # 2^-399 < 10^-120, so the two bounds differ only in their last places
         self.assertTrue(value.startswith("0.70040013796579773"))
         self.assertGreaterEqual(len(value), 2 + 55)
+
+    def test_printed_output(self):
+        primes = odd_primes(40)
+        cases = [(), (70, 5), (400, 60), (2, 0), (2, 3), (5, 0), (10, 1), (33, 14), (150, 49)]
+        for args in cases:
+            with self.subTest(args=args):
+                lower, upper, value, terms, sums = parse_output(run_main(*args))
+                self.assertTrue(is_true_lower(lower), f"rho >= {lower} is false")
+                self.assertTrue(is_true_upper(upper), f"rho < {upper} is false")
+                if value is not None and "." in value:
+                    self.assertTrue(is_truncation(value), f"rho = {value}... is false")
+                self.assertEqual(terms, "1, 2, 5, 11, 22, 44, 89, 179, 358, 717, 1434")
+                self.assertEqual(sorted(sums), [10, 20, 30, 40])
+                for k, digits in sums.items():
+                    bits = "".join("1" if p % 4 == 3 else "0" for p in primes[: k - 1])
+                    exact = Fraction(int(bits, 2), 2 ** (k - 1))
+                    self.assertEqual(Fraction(digits), exact, f"a({k})/2^{k - 1} = {digits}")
 
     def test_exact_partial_sums(self):
         for k in (10, 20, 30, 40):
