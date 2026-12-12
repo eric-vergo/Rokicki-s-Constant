@@ -6,6 +6,8 @@ A Lean 4 / [Mathlib](https://github.com/leanprover-community/mathlib4) formaliza
     ρ = Σ_{k ≥ 2} [p_k ≡ 3 (mod 4)] / 2^(k-1) = 0.70040013796579773…
 
 where `3 = p_2 < p_3 < …` are the odd primes, and of the theorem that `ρ` is irrational.
+The Lean development proves irrationality only; the decimal digits above come from a numerical
+computation outside it (see [Numerical value](#numerical-value)).
 
 `ρ` is the limit of `A362583(n) / 2^(n-1)`, where [OEIS A362583](https://oeis.org/A362583) is the
 integer whose binary digits record, prime by prime, whether `p_k ≡ 3 (mod 4)`. Tom Rokicki
@@ -67,7 +69,8 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `Comparator/RhoIrrational/Challenge.lean` | the comparator as a challenge: `rho` defined directly from the specification and `theorem rho_irrational : Irrational rho := by sorry` |
 | `Comparator/RhoIrrational/Solution.lean` | the same file with the proof filled in, by identifying `rho` with `Real.rokickiConstant` |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
-| `scripts/rho.py` | numerical reference computation of `ρ` |
+| `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
+| `scripts/test_rho.py` | checks that every value `scripts/rho.py` prints, and every value of `ρ` stated in this repository, is a true bound |
 
 The files of `RokickiConstant/` and `Comparator/` are Lean
 [modules](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#module-scopes), as
@@ -110,6 +113,40 @@ proof steps that no longer elaborate on Mathlib `v4.36.0` (renamed lemmas, and t
 run out of heartbeats or meet a changed normal form). No statement is modified, and every other
 proof that is kept is the upstream proof. See [`vendor/README.md`](vendor/README.md).
 
+## Numerical value
+
+`scripts/rho.py` is an independent numerical check, not part of the proof: no theorem of the Lean
+development is about a decimal digit of `ρ` (the value appears there in docstrings only). It sums
+the series over the primes `p_2, …, p_N` exactly, as a fraction `r`, so that `r ≤ ρ < r + 2^-(N-1)`
+(the omitted digits are not all `1`), and prints these two endpoints rounded outward to the
+requested number of decimal places: the lower one down, the upper one up. Each printed bound is
+compared with the exact endpoint before it is printed. The line `rho = …` is the lower bound cut
+off after as many places as the two bounds determine (all of them when the upper bound exceeds the
+lower by one unit in the last place), which is the decimal expansion of `ρ` cut off after its last
+digit; it is left out when the bounds determine no decimal place.
+
+```bash
+python3 scripts/rho.py            # p_2..p_400, 60 decimal places
+python3 scripts/rho.py 70 5       # p_2..p_70, 5 decimal places
+python3 scripts/test_rho.py       # the checks
+```
+
+`scripts/test_rho.py` encloses `ρ` again with the primes up to `p_3000`, found by its own sieve,
+and checks with exact fractions that every bound the script prints for a range of arguments holds,
+and that the values `0.70040013796579773…` (this README, `RokickiConstant/Defs.lean`, the
+blueprint) and `0.700400137965…` (the Comparator files) are truncations of `ρ`.
+
+Both scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
+[mpmath](https://mpmath.org/). They were tested with Python 3.12.0, SymPy 1.14.0 and mpmath 1.3.0.
+To install them in a virtual environment in the repository (ignored by git):
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install sympy==1.14.0
+.venv/bin/python scripts/rho.py
+.venv/bin/python scripts/test_rho.py
+```
+
 ## Blueprint
 
 The blueprint is published at **<https://eric-vergo.github.io/Rokicki-s-Constant/>**.
@@ -121,10 +158,47 @@ Stats page. Each statement is shown beside the Lean source of its declarations. 
 with the fork [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) at commit
 `cc82fb88974659b6890997a1975d21f7cd4d280c` (pinned in `lakefile.toml`).
 
-While the site is built, two kernel checkers that ship with Lean, `con-leche` and `con-ron`, replay
-the project's compiled modules; the headline and the green marks and counts appear only if both
-accepted them, and the Project Stats page reports the replay. Declarations that rest on axioms
-beyond the standard three are marked as not checked.
+### What the kernel replay covers
+
+While the site is built, Verso Blueprint runs a kernel replay, and the headline and the green marks
+and counts appear only where it accepted; the Project Stats page reports it. The fork's README at
+commit `9d8708dc` of its `v4.36.0` branch
+([README](https://github.com/eric-vergo/verso-blueprint/blob/9d8708dc7222002d79b6d6e8db881a7e95518bec/README.md))
+states what the replay covers:
+
+> When a site is generated, the kernel replay checks each Lean declaration that a node of the site
+> refers to (the declarations it links to and those of its Lean code blocks) and each theorem that
+> a Comparator headline judges, together with every constant it depends on, in the project, in its
+> dependencies and in Lean's own library. The two kernel checkers that ship with the Lean toolchain
+> (Lean 4.35 and later), `con-leche` and `con-ron`, each check the whole export of these
+> declarations, and the replay accepts only when both accept. A declaration that rests on an axiom
+> outside Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`; `sorryAx` among
+> them), that is unsafe, or that is not in the module where the site places it, is not checked, and
+> its node is not shown as proved. Constants that none of these declarations depends on are not
+> checked, and the project is not rebuilt from its sources in a sandbox.
+
+The commit this repository pins, `cc82fb88`, is older. It replays the same declarations, with the
+same two checkers and the same exclusions; the later commits change it in other respects, among them
+the record of earlier acceptances. At `cc82fb88`, an export both checkers accepted is recorded
+outside the project (in the user's cache directory, or in the file that
+`VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` names; empty for no record) under the SHA-256 of the export
+and its count of declarations and, for each checker, its name, the SHA-256 of its program file and
+its Lean version. A later build with the same key reuses that acceptance without running the
+checkers, and its Project Stats page says that an identical export was accepted in an earlier run.
+Among their changes, the later commits refuse to reuse or record an acceptance when a checker's
+program file cannot be read, compute the export's key again from the file the checkers read, give
+each checker a read-only copy of the export, and hash the checker programs again after they ran;
+`cc82fb88` does not do these. The GitHub Actions workflow keeps no such record between runs (it
+caches only `.lake`), so the published site's replay ran both checkers.
+The details are in the fork's manual at the pinned commit
+([Kernel replay](https://github.com/eric-vergo/verso-blueprint/blob/cc82fb88974659b6890997a1975d21f7cd4d280c/doc/MANUAL.md#kernel-replay)).
+
+The headline's comparison with the Comparator challenge is made in the environment of the compiled
+modules that the replay loads. `scripts/ci-pages.sh` does not run `lake comparator`, which rebuilds
+the challenge and the solution in a sandbox; `comparator.json` is in the form it reads, and running
+it is a separate step.
+
+### What the marks say
 
 The status marks and counts on the site are about the Lean code only: they say whether the linked
 Lean declarations, and what they use, are free of `sorry`, as read from the build the site was
