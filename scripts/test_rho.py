@@ -71,6 +71,20 @@ def is_truncation(text):
     return value <= LO and HI <= value + Fraction(1, 10 ** places)
 
 
+def determined_places(lower, upper):
+    """The largest j such that every x with lower <= x < upper has the same first j decimal places,
+    0 if there is none: the cell [t, t + 10^-j) of the j-place grid that contains `lower` also
+    contains every number below `upper`."""
+    places = len(lower.split(".")[1]) if "." in lower else 0
+    lo, hi = Fraction(lower), Fraction(upper)
+    best = 0
+    for j in range(1, places + 1):
+        cell_end = Fraction(int(lo * 10 ** j) + 1, 10 ** j)
+        if hi <= cell_end:
+            best = j
+    return best
+
+
 def run_main(*args):
     """The text that `rho.main` prints for the command-line arguments `args`."""
     out = io.StringIO()
@@ -96,6 +110,16 @@ def parse_output(text):
 
 
 class TestRho(unittest.TestCase):
+    def assert_longest_truncation(self, lower, upper, value):
+        """`value` is a truncation of rho with as many decimal places as the printed bounds
+        determine, and empty when they determine none."""
+        j = determined_places(lower, upper)
+        if j == 0:
+            self.assertEqual(value, "")
+            return
+        self.assertTrue(is_truncation(value), f"rho = {value}... is false")
+        self.assertEqual(len(value.split(".")[1]), j, f"rho = {value}... from {lower}, {upper}")
+
     def test_partial_sums_agree_with_the_sieve(self):
         primes = odd_primes(200)
         for n in (2, 3, 12, 70, 201):
@@ -118,8 +142,7 @@ class TestRho(unittest.TestCase):
                 self.assertTrue(is_true_lower(lower), f"rho >= {lower} is false")
                 self.assertTrue(is_true_upper(upper), f"rho < {upper} is false")
                 self.assertLess(Fraction(lower), Fraction(upper))
-                if "." in value:
-                    self.assertTrue(is_truncation(value), f"rho = {value}... is false")
+                self.assert_longest_truncation(lower, upper, value)
 
     def test_default_run(self):
         lower, upper, value = rho.bounds(400, 60)
@@ -127,7 +150,9 @@ class TestRho(unittest.TestCase):
         self.assertNotEqual(lower, upper)
         # 2^-399 < 10^-120, so the two bounds differ only in their last places
         self.assertTrue(value.startswith("0.70040013796579773"))
-        self.assertGreaterEqual(len(value), 2 + 55)
+        # the upper bound is lower + 10^-60, so the lower bound is itself the truncation
+        self.assertEqual(Fraction(upper) - Fraction(lower), Fraction(1, 10 ** 60))
+        self.assertEqual(value, lower)
 
     def test_printed_output(self):
         primes = odd_primes(40)
@@ -139,7 +164,7 @@ class TestRho(unittest.TestCase):
                 self.assertTrue(is_true_upper(upper), f"rho < {upper} is false")
                 if value is not None:
                     self.assertIn(".", value, "the line rho = ... has no decimal places")
-                    self.assertTrue(is_truncation(value), f"rho = {value}... is false")
+                self.assert_longest_truncation(lower, upper, value or "")
                 self.assertEqual(terms, "1, 2, 5, 11, 22, 44, 89, 179, 358, 717, 1434")
                 self.assertEqual(sorted(sums), [10, 20, 30, 40])
                 for k, digits in sums.items():

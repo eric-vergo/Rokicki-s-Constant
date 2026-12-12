@@ -15,8 +15,9 @@ sum_{k>n} b_k 2^(-(k-1)) is at least 0 and less than 2^(-(n-1)) (not every b_k i
 
 The printed bounds are these exact endpoints rounded outward to the requested number of decimal
 places: the lower one down, the upper one up. Each printed bound is checked against the exact
-endpoint with fractions before it is printed. The printed value of rho is the common prefix of the
-two bounds, so it is the decimal expansion of rho cut off after its last digit.
+endpoint with fractions before it is printed. The printed value of rho is the lower bound cut off
+after as many places as the two bounds determine (see `truncation`), so it is the decimal
+expansion of rho cut off after its last digit.
 
 This is a numerical check only: the Lean development proves that rho is irrational and proves
 nothing about its decimal digits.
@@ -70,14 +71,26 @@ def exact_decimal(x):
     return text
 
 
-def common_prefix(a, b):
-    """The longest common prefix of two decimal strings, if it has at least one digit after the
-    decimal point, and the empty string otherwise."""
-    i = 0
-    while i < min(len(a), len(b)) and a[i] == b[i]:
-        i += 1
-    prefix = a[:i].rstrip(".")
-    return prefix if "." in prefix else ""
+def truncation(lower, lower_value, upper_value, places):
+    """The decimal expansion of rho cut off after as many places as the bounds determine.
+
+    Given lower_value <= rho < upper_value, where `lower` is the string of lower_value with
+    `places` decimal places, this is `lower` cut off after the largest j <= places for which
+    lower_value and upper_value lie in one cell of the j-place grid: with t = lower_value rounded
+    down to j places, upper_value <= t + 10^-j. Then t <= lower_value <= rho < upper_value <= t +
+    10^-j, so t is rho rounded down to j places, which is `lower` cut off after j places (`lower`
+    has `places` >= j places and is exact). If the grid cell of j places works, so does the
+    coarser cell of fewer places that contains it, so the largest j is found by trying the places
+    from the finest down. When upper_value = lower_value + 10^-places, j = places and the value
+    is `lower` itself. The result is empty when no decimal place is determined."""
+    scale = 10 ** places
+    low, high = lower_value * scale, upper_value * scale  # integers
+    assert low.denominator == 1 and high.denominator == 1
+    for j in range(places, 0, -1):
+        cell = 10 ** (places - j)
+        if (low.numerator // cell + 1) * cell >= high.numerator:
+            return lower[: lower.index(".") + 1 + j]
+    return ""
 
 
 def bounds(n, places):
@@ -90,7 +103,7 @@ def bounds(n, places):
     assert Fraction(lower) == lower_value and Fraction(upper) == upper_value
     assert lower_value <= lo, "the printed lower bound is above the exact lower end"
     assert hi <= upper_value, "the printed upper bound is below the exact upper end"
-    return lower, upper, common_prefix(lower, upper)
+    return lower, upper, truncation(lower, lower_value, upper_value, places)
 
 
 def main(argv):
