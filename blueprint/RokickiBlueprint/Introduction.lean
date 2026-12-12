@@ -110,4 +110,5 @@ that none of these declarations depends on are not checked, and the project is n
 sources in a sandbox: the replay and the comparison with the challenge read the compiled modules of
 the build. A build whose export is identical to one that both checkers accepted in an earlier build,
 with the same checker programs, may reuse that acceptance (the record of it is kept outside the
-project, in the user's cache directory), and the Project Stats page then says so. No tool checks that an informal statement says the same as its Lean statement.
+project, in the user's cache directory), and the Project Stats page then says so. No tool checks
+that an informal statement says the same as its Lean statement.

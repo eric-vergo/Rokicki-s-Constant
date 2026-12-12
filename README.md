@@ -120,8 +120,10 @@ development is about a decimal digit of `ρ` (the value appears there in docstri
 the series over the primes `p_2, …, p_N` exactly, as a fraction `r`, so that `r ≤ ρ < r + 2^-(N-1)`
 (the omitted digits are not all `1`), and prints these two endpoints rounded outward to the
 requested number of decimal places: the lower one down, the upper one up. Each printed bound is
-compared with the exact endpoint before it is printed. The line `rho = …` is the common prefix of
-the two bounds, which is the decimal expansion of `ρ` cut off after its last digit.
+compared with the exact endpoint before it is printed. The line `rho = …` is the lower bound cut
+off after as many places as the two bounds determine (all of them when the upper bound exceeds the
+lower by one unit in the last place), which is the decimal expansion of `ρ` cut off after its last
+digit; it is left out when the bounds determine no decimal place.
 
 ```bash
 python3 scripts/rho.py            # p_2..p_400, 60 decimal places
@@ -159,8 +161,10 @@ with the fork [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-b
 ### What the kernel replay covers
 
 While the site is built, Verso Blueprint runs a kernel replay, and the headline and the green marks
-and counts appear only where it accepted; the Project Stats page reports it. The current README of
-the fork's `v4.36.0` branch (commit `9d8708dc`) states what the replay covers:
+and counts appear only where it accepted; the Project Stats page reports it. The fork's README at
+commit `9d8708dc` of its `v4.36.0` branch
+([README](https://github.com/eric-vergo/verso-blueprint/blob/9d8708dc7222002d79b6d6e8db881a7e95518bec/README.md))
+states what the replay covers:
 
 > When a site is generated, the kernel replay checks each Lean declaration that a node of the site
 > refers to (the declarations it links to and those of its Lean code blocks) and each theorem that
@@ -173,18 +177,19 @@ the fork's `v4.36.0` branch (commit `9d8708dc`) states what the replay covers:
 > its node is not shown as proved. Constants that none of these declarations depends on are not
 > checked, and the project is not rebuilt from its sources in a sandbox.
 
-The commit this repository pins, `cc82fb88`, replays the same declarations in the same way, with
-the same two checkers and the same exclusions. Its record of earlier acceptances differs from that
-commit's. At `cc82fb88`, an export both checkers accepted is recorded outside the project (in the
-user's cache directory, or in the file that `VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` names; empty for
-no record) under the SHA-256 of the export and its count of declarations and, for each checker, its
-name, the SHA-256 of its program file and its Lean version. A later build with the same key reuses
-that acceptance without running the checkers, and its Project Stats page says that an identical
-export was accepted in an earlier run. The later commits also refuse to reuse or record an
-acceptance when a checker's program file cannot be read, compute the export's key again from the
-file the checkers read, give each checker a read-only copy of the export, and hash the checker
-programs again after they ran; `cc82fb88` does not do these. The GitHub Actions workflow keeps no
-such record between runs (it caches only `.lake`), so the published site's replay ran both checkers.
+The commit this repository pins, `cc82fb88`, is older. It replays the same declarations, with the
+same two checkers and the same exclusions; the later commits change it in other respects, among them
+the record of earlier acceptances. At `cc82fb88`, an export both checkers accepted is recorded
+outside the project (in the user's cache directory, or in the file that
+`VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` names; empty for no record) under the SHA-256 of the export
+and its count of declarations and, for each checker, its name, the SHA-256 of its program file and
+its Lean version. A later build with the same key reuses that acceptance without running the
+checkers, and its Project Stats page says that an identical export was accepted in an earlier run.
+Among their changes, the later commits refuse to reuse or record an acceptance when a checker's
+program file cannot be read, compute the export's key again from the file the checkers read, give
+each checker a read-only copy of the export, and hash the checker programs again after they ran;
+`cc82fb88` does not do these. The GitHub Actions workflow keeps no such record between runs (it
+caches only `.lake`), so the published site's replay ran both checkers.
 The details are in the fork's manual at the pinned commit
 ([Kernel replay](https://github.com/eric-vergo/verso-blueprint/blob/cc82fb88974659b6890997a1975d21f7cd4d280c/doc/MANUAL.md#kernel-replay)).
 
