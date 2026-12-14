@@ -9,7 +9,7 @@ import research.UnbalancedDenominator
 open Filter Real
 namespace RokickiConstant.Stammer
 
-/-- In every sufficiently late shell of indices [n,2n), some prefix has large
+/-- In every sufficiently late shell of n indices starting at n, some prefix has large
 absolute excess of ones over zeros. -/
 def shellExcursion : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∃ k ≤ n,
