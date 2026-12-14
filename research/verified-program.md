@@ -190,7 +190,11 @@ check. They derive the two main terms, bound the divisor coefficients
 and count shifted lattice intersections and shell primes. The
 [combined theorem](RaceBV.lean#L58-L77) takes an ordinary single-prime
 [discrepancy bound, interval placement and three scale limits](RaceBVTargets.lean#L22-L50).
-The [mathematical instantiation](prime-race-lower-bound.md#exact-progression-inputs-for-the-formal-shell-theorem)
+Ten more modules through `d2b5dbd` passed independent 4.36 replay.
+The [logarithmic criterion](RaceLog.lean#L29-L72) derives those limits
+at a suitable smaller cutoff from [elementary scales and ordinary discrepancies](RaceLogTargets.lean#L13-L35).
+It requires no asymptotic estimates on the divisor coefficients.
+The [mathematical instantiation](prime-race-lower-bound.md#choosing-a-smaller-cutoff)
 uses PNT and Bombieri–Vinogradov outside Lean. Run
 `bash research/check-marked-moments.sh` for the formal modules.
 

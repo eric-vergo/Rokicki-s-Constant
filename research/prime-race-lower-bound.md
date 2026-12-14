@@ -372,9 +372,56 @@ $$
    +G^4\frac{c^2}{n}(1+H)R^2\right)→0.
 $$
 The conclusion holds for every $a<θ$ eventually, with no input on
-correlations of two primes. Supplying these hypotheses from the prime
-number theorem, Bombieri–Vinogradov and the asymptotic divisor estimates
-is outside Lean. The ordinary and wider-window applications above use
-different choices of $R,B,Y,Z$ and $θ$.
+correlations of two primes.
+
+### Choosing a smaller cutoff
+
+The [logarithmic criterion](RaceLogTargets.lean#L13-L35) removes every
+Ramanujan estimate from the premises. Write $L=e^2(1+\log R)$.
+Keep the same interval conditions and ordinary discrepancy $V$.
+Take $R≥1$ and $B=1$ or prime, allowing the choice to depend on $n$.
+Require $1/(B-1)→0$ with the fraction defined to be zero for $B=1$,
+$w\log R→θ$, $w(1+\log(4H))→0$, and
+$$
+ (1+2H)\left(L^2\frac{V+(2H+1)R}{n}
+       +L^4\frac{(1+H)R^2}{n}\right)→0.
+$$
+The [proof](RaceLog.lean#L29-L72) obtains the same lower bound
+for every $a<θ$ by choosing a cutoff $r≤R$. The [error estimate](RaceLogCost.lean)
+uses $c≤1$ and restricts the same discrepancy bounds to fewer moduli.
+For the ordinary case take an arbitrarily large fixed power saving in
+the logarithm in Bombieri–Vinogradov. For the wider case the main error
+is $O(H\log^3 x\exp(-c_3\sqrt{\log x}))$, which still vanishes for
+$H≤\exp(η\sqrt{\log n})$ and $0<η<c_3$. These prime estimates and the
+scale substitutions remain outside Lean.
+
+To see why the cutoff works, write $g(d)=μ(d)^2/φ(d)$ and
+$H_R=\sum_{d≤R}1/d$. The [second moment](DiagonalMass.lean) is at most
+$e^2$ by multiplying the prime factors $1+g(p)^2$ and using
+$g(p)^2≤2/(p-1)-2/p$. A [convolution bound](MassConvolution.lean)
+applied to $1/d$ and $g(d)$ gives $G(R)≤e^2H_R$ and
+$\sum_{d≤R}d g(d)^2≤e^4H_R$. Thus the [folded absolute sum](FoldedMass.lean)
+is at most $2e^6H_{4H}$, uniformly in $R,B$.
+
+Also [the harmonic sum is at most $G(R)$](HarmonicFloor.lean).
+Grouping integers by their squarefree kernel $d$ gives at most
+$\prod_{p∣d}\sum_{k≥1}p^{-k}=g(d)$ per group. Lean uses finite sums,
+adding one allowed prime at a time. Excluding multiples of a prime $B$
+costs at most $G(R)/(B-1)$. Put $u=1-e^2/(B-1)$, taking $u=1$ if
+$B=1$. Eventually $u>0$ and $G_B(R)≥u\log R$. The [first cutoff](MassFloor.lean)
+reaching $u\log R$ overshoots by at most one because $g(d)≤1$.
+The normalized overshoot vanishes since $w→0$. For example at $R=6$,
+$H_R=49/20$, $G(R)=13/4$, $G_2(R)=7/4$. The cutoff $r=3$ already
+reaches $G_2(r)=3/2$. A fixed $B=2$ illustrates the finite estimate
+only, as it fails the reciprocal limit.
+
+The [denominator transfer](RaceDenominator.lean#L17-L60) additionally
+assumes $θ>0$ and $H≥\exp(η\sqrt{\log n})$ eventually for some $η>0$.
+The [elementary prime bound](RaceGuard.lean) gives
+$p_{2n}≤(192/\log 2)n\log n$. Since $H≤p_{2n}$, the mean over all
+$p_{2n}+H$ translates eventually exceeds $(2\exp((η/4)\sqrt{\log n}))^2$.
+This proves the shell excursion. The 4.36 implication to all reduced
+denominators still assumes the macroscopic period law.
 
 Run `bash research/check-marked-moments.sh` on the prepared Lean 4.36 pin.
+Append `--denominator` to include the shell excursion and denominator transfer.
