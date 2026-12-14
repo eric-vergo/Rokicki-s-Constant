@@ -43,6 +43,15 @@ digest check. The [verification boundary](prime-modulus-race.md#verification-bou
 separates these components from the power bound, which remains outside Lean.
 This restriction is compatible with either outcome of the Ridout test.
 
+The [finite kernel bound](PrimeKernelLowerTargets.lean#L13-L19) and
+[4.33 application](external/PrimeKernelLower.lean#L12-L13) use the
+two primitive families at levels $ℓ,4ℓ$. Author elaboration on the
+prepared 4.33 pin and author 4.36 stock replay of the portable
+implication through `73f1931` passed with only the standard three axioms.
+The [physical window identity](PrimeWindow.lean#L54-L84) also elaborated
+on both pins. Independent review of these extensions is pending.
+[Priorities and missing implications](PROGRAM.md#choosing-the-next-test)
+
 The [4.36 prime-height implication](HeightRace.lean) gives
 $q≥\exp(c\sqrt{\log\log D})$ with two [explicit inputs](HeightRaceTargets.lean#L20-L38).
 One is the [closed 4.33 endpoint estimate](external/DyadicPrimeDeficit.lean#L170-L180).
@@ -931,7 +940,10 @@ This gives no dependence witness for the original value.
 See the [conditional Mahler index argument](deletion-order.md#exact-index)
 and [recurrent pattern criterion for finite tuples](deletion-patterns.md#complete-substitution-test).
 The 4.33 polynomial and linear deletion criteria passed independent replay
-through `174c9da`. No algebraic reading is known.
+through `174c9da`. The [quadratic kernel certificate](deletion-order.md#quadratic-kernel-certificate)
+covers every mask up to degree two and height $2^{3690}$. The
+[actual-reading criterion](deletion-patterns.md#actual-readings) requires
+a relation beyond the forced affine identities. No algebraic reading is known.
 
 The [finite check](check-even-frequency.py) covers all 50 single-index
 restorations on 32 parity and divisor patterns from a period of 2310.
