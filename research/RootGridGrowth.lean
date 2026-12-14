@@ -13,6 +13,36 @@ open scoped Topology
 
 namespace RokickiConstant.Stammer
 
+/-- Complete rational periods cover at least half the matched block whenever
+one period fits, and preserve that period's exact signed excess. -/
+theorem rootGrid_macroscopic_copies {a : ℤ} {n q P L : ℕ}
+    (hq : 1 < q) (hodd : q.Coprime 2) (ha : q.Coprime a.natAbs)
+    (hlen : Nat.log 2 (2^n*q) = L) (hP : 0 < P) (hpL : P ≤ L)
+    (hmod : 2^P ≡ 1 [MOD q])
+    (hclose : |rokickiConstant - (a:ℝ)/((2:ℝ)^n*q)| < 1/((2:ℝ)^n*q)^2) :
+    ∃ R : ℕ, R*P ≤ L ∧ L ≤ 2*(R*P) ∧ excess n P = gridExcess a q P ∧
+      ∀ j < R, ∀ i < P, rokickiDigit (n+j*P+i) = rokickiDigit (n+i) := by
+  have hm := rootGridPrefixLaw_proof a n q hq hodd ha hclose
+  rw [hlen] at hm
+  have hmatch : excess n P = gridExcess a q P := by
+    unfold excess gridExcess
+    congr 2
+    apply sum_congr rfl
+    intro i hi
+    rw [hm i (lt_of_lt_of_le (mem_range.mp hi) (by omega))]
+  let R := L / P
+  have hR : 0 < R := Nat.div_pos (by omega) hP
+  have hend : R*P ≤ L := Nat.div_mul_le_self L P
+  have hhalf : L ≤ 2*(R*P) := by
+    have hr := Nat.mod_add_div L P
+    have hrem := Nat.mod_lt L hP
+    have hp := Nat.le_mul_of_pos_left P hR
+    dsimp [R] at *
+    rw [Nat.mul_comm P (L/P)] at hr
+    omega
+  have hcopies := rootGrid_prime_copies hq hodd ha hclose hP hmod (hlen.symm ▸ hend)
+  exact ⟨R,hend,hhalf,hmatch,hcopies⟩
+
 /-- Exact alignment followed by full copies transfers the discrepancy bound to the
 odd part of the denominator, even when the period itself grows. -/
 theorem rootOddPartBound_of_period (h : rootPeriodBound) : rootOddPartBound := by
@@ -40,25 +70,8 @@ theorem rootOddPartBound_of_period (h : rootPeriodBound) : rootOddPartBound := b
       simp only [sqrt_one] at ht
       nlinarith [sq_sqrt (Nat.cast_nonneg L), mul_nonneg (sub_nonneg.mpr ht) (sqrt_nonneg L)]
     nlinarith [mul_le_mul_of_nonneg_left hs hqr, mul_nonneg (mul_nonneg hC.le hqr) (by linarith : 0 ≤ s)]
-  · have hm := rootGridPrefixLaw_proof a n q hq hodd ha hclose
-    rw [hlen] at hm
-    have hmatch : excess n P = gridExcess a q P := by
-      unfold excess gridExcess
-      congr 2
-      apply sum_congr rfl
-      intro i hi
-      rw [hm i (lt_of_lt_of_le (mem_range.mp hi) (by omega))]
-    let R := L / P
-    have hR : 0 < R := Nat.div_pos (by omega) hP
-    have hend : R*P ≤ L := Nat.div_mul_le_self L P
-    have hhalf : L ≤ 2*(R*P) := by
-      have hr := Nat.mod_add_div L P
-      have hrem := Nat.mod_lt L hP
-      have hp := Nat.le_mul_of_pos_left P hR
-      dsimp [R] at *
-      rw [Nat.mul_comm P (L/P)] at hr
-      omega
-    have hcopies := rootGrid_prime_copies hq hodd ha hclose hP hmod (hlen.symm ▸ hend)
+  · obtain ⟨R,hend,hhalf,hmatch,hcopies⟩ :=
+      rootGrid_macroscopic_copies hq hodd ha hlen hP (by omega) hmod hclose
     have hV := hL n P R (1/4) (by omega) (by
       push_cast
       have : (L:ℝ) ≤ 2*((R:ℝ)*P) := by exact_mod_cast hhalf

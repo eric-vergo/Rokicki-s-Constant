@@ -26,8 +26,26 @@ esac
 export LEAN_SYSROOT="$prefix" LEAN_PATH="$out:$lp"
 ulimit -s 65520
 "$prefix/bin/lean" --version
-for m in StammerDiscrepancyTargets StammerDiscrepancy RootDiscrepancyTargets RootDiscrepancy \
-    RootPrimeIndex RootAPTransfer RootGridPrefixTargets RootGridPrefix RootGridGrowthTargets RootGridGrowth; do
+modules=(StammerDiscrepancyTargets StammerDiscrepancy RootDiscrepancyTargets RootDiscrepancy \
+    RootPrimeIndex RootAPTransfer RootGridPrefixTargets RootGridPrefix RootGridGrowthTargets RootGridGrowth \
+    ConvergentError UnbalancedGridTargets UnbalancedGrid UnbalancedDenominator)
+for m in "${modules[@]}"; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
   "$prefix/bin/leanchecker" -v "research.$m"
 done
+
+# The unconditional closed result uses the unmodified cached Siegel–Walfisz proof on 4.33.
+if [[ ${1:-4.36} == 4.33 ]]; then
+  mkdir -p "$out/ErdosProblems/Erdos696" "$out/research/external"
+  ln -s "$up/.lake/build/lib/lean/ErdosProblems/Erdos6" "$out/ErdosProblems/Erdos6"
+  for name in AnalyticDefinitions SiegelWalfiszScales PrimeCounting SiegelWalfisz; do
+    m="ErdosProblems/Erdos696/$name"
+    "$prefix/bin/lean" -R "$up" -o "$out/$m.olean" "$up/$m.lean"
+    "$prefix/bin/leanchecker" -v "${m//\//.}"
+  done
+  for name in StammerDiscrepancy UnbalancedDenominator; do
+    m="research/external/$name"
+    "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/$m.olean" "$m.lean"
+    "$prefix/bin/leanchecker" -v "${m//\//.}"
+  done
+fi
