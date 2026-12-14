@@ -150,7 +150,7 @@ takes $c=\min((\log 2)/4,δ^2/(256L))$.
 
 ### What deletion allows
 
-The next observations are mathematical deductions. The tunable test
+The arbitrary-scale arguments here are mathematical deductions. The tunable test
 is unchanged if checked only at $N=2^j$ with some $K_j\to\infty$.
 Use the same interpolation with $K_j$ replacing the word length $j$,
 taking $k(n)=K_{\lfloor\log_2 n\rfloor+1}$.
@@ -169,6 +169,10 @@ starts. The other types with $C_w>T$ account for at most
 $4\sum_w(C'_w)^2/T$. Taking $T=N e^{cK}/2^K$ proves the test.
 At the prescribed dyadic length this permits $N^{1+o(1)}$ ordered pairs
 after deletion. Deletion simply omits starts without splicing digits.
+For this prescribed dyadic case the [finite comparison](TrimmedCollision.lean#L35-L48),
+[choice of a single retained family](TrimmedCollision.lean#L99-L131),
+[equivalence and implication for ρ](TrimmedCollision.lean#L133-L140)
+are proved in Lean.
 
 No prescribed $k(N)\to\infty$ works for all normal streams, even with
 these deletions. In stage $i$ repeat a period made by concatenating
@@ -204,6 +208,33 @@ Equivalently, the average count per nonoverlapping lag may grow
 subpolynomially. Even $N^{o(1)}$ exceptional lags with trivial bounds
 are affordable if the rest meet the average target. This asks for a
 second moment, without uniform asymptotics for individual words.
+
+### Disjoint prime intervals suffice after trimming
+
+Take one family of retained sets $S_j⊆[0,2^j)$ with $|S_j|/2^j→1$.
+For every $c>0$, it suffices that eventually
+$$
+  2\sum_{h=j}^{N-1}\#\{m:m,m+h∈S_j,\;
+      p_{m+i}≡p_{m+h+i}\pmod4\text{ for }0≤i<j\}
+   ≤ N e^{cj},\qquad N=2^j,
+$$
+where $p_0=3$. The left side counts ordered matches of disjoint
+intervals of consecutive odd primes. Every such pair has a unique
+positive lag after ordering its starts, with two possible orders.
+At each retained start there are at most $2j$ intersecting partners,
+including itself, since all are in $[m-j,m+j)$. The cost $2j|S_j|$
+is absorbed by applying the bound at $c/2$. The equivalence with
+the trimmed criterion uses the same retained sets.
+[Finite comparison](SeparatedCollision.lean#L13-L53) ·
+[Dyadic equivalence and prime implication](SeparatedCollision.lean#L55-L87).
+
+For a strict starting-prime cutoff $X$, choose $X=p_{N-1}+1$.
+This selects the same starts and still requires $j-1$ further primes.
+Equivalently, comparisons may be restricted to intervals ending below
+$X$ by deleting the final $j-1=o(N)$ starts. Both identifications are
+direct counting deductions. Matching residues compare *all* coordinates,
+and impose no coprimality restriction on the lag. No estimate of the
+required size for the separated count is established here.
 
 A bound outside $o(N)$ exceptional **lags** alone can fail even for
 balanced digits. Here is a mathematical counterexample. Put markers at
@@ -308,3 +339,22 @@ for t in (2,4,8,16):
 
 An independent count reproduced these rows. These fixed thresholds at
 one sample size do not give the required limits for every positive rate.
+
+### Ordered pairs and positive lags
+
+```sh
+python3 -I scripts/prime_word_pairs.py --cutoff 16290074 --length 20 --threshold 8 \
+  --lag 1 --lag 19 --lag 20 --lag 21
+python3 -I scripts/prime_word_pairs.py --primes 16 --length 4 --lag 4
+python3 -B -m unittest discover -s tests -p test_prime_word_pairs.py -v
+```
+
+At cutoff 16290074 the last starting prime is 16290073. The 1047079
+retained starts contribute 1047079 self-pairs, 66 intersecting ordered
+pairs with unequal starts and 1419270 disjoint ordered pairs. These sum
+to 2466415. For positive lags 1, 19, 20, 21 the one-direction counts
+are 0, 2, 0, 5 respectively. At length four and 16 starts without
+deletion the lag-four count is one. Deleting words occurring more than
+twice removes that pair. An independent sieve reproduced the counts
+and the CLI tests compare every lag on small samples with direct
+enumeration using trial division.

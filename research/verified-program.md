@@ -72,11 +72,19 @@ A weaker sufficient bound allows $o(N)$ starts with multiplicity above
 $N^ε$ for every fixed $ε>0$ at the same dyadic samples. This estimate
 also remains open. The [finite bias bound](WordMultiplicity.lean#L78)
 and [tunable equivalence and dyadic implication](TypicalMultiplicity.lean#L155-L167)
-passed independent Lean 4.36 stock replay at `d1bd86c`. The
-[deletion argument and balanced counterexample for typical lags](word-collisions.md#what-deletion-allows)
+passed independent Lean 4.36 stock replay at `d1bd86c`. At the prescribed
+dyadic samples this bound is equivalent to a [trimmed pair estimate](TrimmedCollision.lean#L133-L140)
+and to its [disjoint-interval form](SeparatedCollision.lean#L77-L87).
+One may omit a vanishing fraction of starts, using the same retained sets
+for all rates. Both equivalences and the implications for ρ passed
+independent Lean 4.36 stock replay through `f04d6a0`. Run
+`bash research/check-word-collision.sh` on the prepared project pin.
+
+The [arbitrary-scale deletion argument](word-collisions.md#what-deletion-allows)
+and [balanced counterexample for typical lags](word-collisions.md#disjoint-prime-intervals-suffice-after-trimming)
 are mathematical deductions. At $j=20$ the 160 types above multiplicity
-eight cover 1497 starts. Run `bash research/check-word-collision.sh` on
-the prepared project pin.
+eight cover 1497 starts. The [CLI and independent count](word-collisions.md#ordered-pairs-and-positive-lags)
+agree on 1419270 disjoint ordered pairs after omitting those starts.
 
 **Check levels**
 
