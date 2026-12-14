@@ -54,7 +54,7 @@ private theorem covariance_row {q H i : ℕ} (hq : q ∈ testPrimes H) (hi : i �
     _ ≤ _ := by
       rw [sum_add_distrib, sum_ite_eq, sum_const, card_range, nsmul_eq_mul]
       simp only [hi, ↓reduceIte]
-      field_simp
+      field_simp [show 0 < (q : ℝ) - 1 by linarith]
       linarith
 
 private theorem row_bound (Z : ℕ) {q H i : ℕ} (hq : q ∈ testPrimes H) (hi : i ∈ range H) :
