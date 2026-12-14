@@ -16,10 +16,11 @@ def valuationEntry (numerator : Bool) (r : ℚ) : ℕ :=
   if numerator then r.num.natAbs else r.den
 
 /-- Ridout's theorem restricted to the single finite place 2, on either side.
-The nonzero entry has normalized two-adic absolute value 1 / 2^v₂. -/
+The reduced denominator must exceed one. The selected nonzero entry
+has normalized two-adic absolute value 1 / 2^v₂. -/
 def RidoutAtTwo : Prop :=
   ∀ x : ℝ, IsAlgebraic ℚ x → ∀ δ : ℝ, 0 < δ → ∀ side : Bool,
-    {r : ℚ | valuationEntry side r ≠ 0 ∧
+    {r : ℚ | 1 < r.den ∧ valuationEntry side r ≠ 0 ∧
       |x - r| / (2 : ℝ) ^ (valuationEntry side r).factorization 2 <
         1 / (r.den : ℝ) ^ (2 + δ)}.Finite
 
@@ -39,7 +40,7 @@ theorem transcendental_of_frequentLargeTwoPart {x : ℝ} (hx : Irrational x)
   obtain ⟨ε, hε, hf⟩ := hp
   let δ := ε / 2
   have hδ : 0 < δ := half_pos hε
-  let S (side : Bool) := {r : ℚ | valuationEntry side r ≠ 0 ∧
+  let S (side : Bool) := {r : ℚ | 1 < r.den ∧ valuationEntry side r ≠ 0 ∧
     |x - r| / (2 : ℝ) ^ (valuationEntry side r).factorization 2 <
       1 / (r.den : ℝ) ^ (2 + δ)}
   have hfin : (S false ∪ S true).Finite := (hR x ha δ hδ false).union (hR x ha δ hδ true)
@@ -56,7 +57,7 @@ theorem transcendental_of_frequentLargeTwoPart {x : ℝ} (hx : Irrational x)
   have hl : (r.den : ℝ) ^ δ < (r.den : ℝ) ^ ε :=
     Real.rpow_lt_rpow_of_exponent_lt hd' (by dsimp [δ]; linarith)
   have hmem : r ∈ S side := by
-    refine ⟨hside, ?_⟩
+    refine ⟨hd, hside, ?_⟩
     calc
       |x - r| / (2 : ℝ) ^ (valuationEntry side r).factorization 2 ≤
           (1 / (r.den : ℝ) ^ 2) / (2 : ℝ) ^ (valuationEntry side r).factorization 2 :=
