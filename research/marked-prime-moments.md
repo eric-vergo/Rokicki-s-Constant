@@ -133,3 +133,158 @@ $(4,16,-3)$ and moments $(17,10,-3)$. Alternating inversion recovers
 $17-10-3=4$. The CLI accepts any finite width, separately from the
 logarithmic schedule in the theorem. Independent enumeration checked
 the fixture. It gives no limit estimate.
+
+## The short prime race
+
+Here **both** endpoints must belong to the first $N$ odd primes. Write
+$σ_m=1$ for residue one modulo four and $σ_m=-1$ for residue three.
+Use every integer translate $(x-H,x]$ and extend the prime support by
+zero outside the sample. For positive $H,N$, set
+$$
+ E(H)=\sum_{x∈ℤ}\left(\sum_{m<N:\ x-H<p_m≤x}σ_m\right)^2,
+ \quad
+ T_k(H)=\sum_{0≤m<n<N}σ_mσ_n\binom{n-m-1}{k}(H-p_n+p_m)_+.
+$$
+This is an uncentered second moment of the difference of the two
+prime counts. No subtraction of the empirical race mean is made.
+The sign product is $+1$ exactly when the gap is divisible by four.
+At fixed support the following are exact:
+$$
+ E(H)=HN+2T_0(H),\qquad
+ E(H+1)-E(H)=N+2\sum_{m<n<N:\ p_n-p_m≤H} σ_mσ_n.
+$$
+A prime contributes to $H$ translates. The number of common translates
+is the overlap length in $T_0$. A pair at gap exactly $H$ contributes
+zero to $T_0(H)$ and one sign product to the sum in the difference.
+[Definitions](PrimeRaceTargets.lean) · [Finite identities](PrimeRaceEnergy.lean#L59-L85).
+An asymptotic for $E(H)$ cannot simply be differenced without an
+appropriate error estimate.
+
+### A sufficient signed input for all four pairs
+
+For arbitrarily large fixed integers $B$, with $H=B(⌊\log_2 N⌋+1)$,
+the missing signed input is
+$$
+ \frac{T_k(H)}{HN}→0\quad\text{for every fixed }k≥0.
+$$
+Choose $B$ before the orders and take $N→∞$ with each order fixed.
+Order zero is exactly $E(H)/(HN)→1$. The higher orders weight a pair
+by the number of choices of $k$ intervening primes. In Lean their
+definition is by grouping first according to $d=n-m-1$.
+[Signed pair identity](SmoothedRace.lean#L53-L73) ·
+[Explicit transfer hypotheses](SmoothedMomentTargets.lean#L15-L54).
+
+For a general statistic $F$ of a selected length-$r+2$ word with
+$|F|≤1$, replace the sign product by $F$ and let $d=n-m-1-r$ count
+unselected interior primes. Sum over the choices of the $r$ selected
+interiors. Divide by $HN$. Lean again includes a geometric bound on
+absolute binomial moments of the grouped coefficients. The same
+Gallagher majorant applies on paper since overlap divided by $H$ is
+at most one and imposing the endpoint cutoff only decreases the
+absolute majorant. The signed conditions with and without smoothing
+are separate hypotheses.
+
+Inversion first gives a vanishing weighted average on consecutive
+words at each admissible $B$. The discrepancy from the full consecutive
+average is eventually at most
+$$
+ \frac{32(r+1)}{B}+\frac{r+1}{N}.
+$$
+The first term bounds the loss of weight by the sum of spans. The
+second accounts for the final starts whose words leave the support.
+Choosing $B$ by tolerance and then $N$ removes both losses. In
+particular [all centered indicators](SmoothedMomentTransfer.lean#L81-L157)
+would give binary normality of ρ.
+
+For pairs the recovered statistic is $N^{-1}\sum_{m<N}σ_mσ_{m+1}$,
+including the first successor beyond the sample. Its convergence to
+zero is **equivalent** to the four frequencies tending to $1/4$.
+The two one-coordinate means tend to zero by the [one-digit
+theorem](../RokickiConstantPNT/DigitDensity.lean#L75) and a single
+shift. Expand the four indicators as
+$(1+aσ_m)(1+bσ_{m+1})/4$ for $a,b∈\{1,-1\}$.
+The all-orders input above is sufficient. No converse to that input is
+claimed. [Pair equivalence and implication](SmoothedRace.lean#L144-L170).
+
+### Why a fixed truncation can fail at every width
+
+The following is a deterministic model, independent of the prime
+theorems. For any fixed $K≥0$ it has the correct first-order counting
+scale, balanced residues and vanishing normalized $T_k$ for every
+$0≤k≤K$ at every fixed $H/\log N→λ>0$. Its adjacent sign product
+has a positive limiting mean. Thus those conditions alone cannot
+justify truncating the inversion. The model makes no claim to match
+the arithmetic distribution of primes.
+
+Use blocks of $D=K+3$ points. In a reference interval $[0,D)$ place
+a point at zero and one at $τ=D/2$. Use $K+1$ fair bits to choose
+$d$, their sum. Put $d$ points evenly spaced strictly between zero
+and $τ$ and $K+1-d$ evenly spaced strictly between $τ$ and $D$.
+Give all points except $τ$ independent fair signs. The sign at $τ$
+is the first sign multiplied by $(-1)^d$. This uses $2K+3$ input
+bits. To fix a deterministic sequence, read disjoint blocks of
+$2K+3$ bits of any binary normal stream. Normality in a power of the
+base gives product frequencies for every fixed number of neighboring
+labels. Consequently all averages below can be computed by uniform
+finite enumeration of labels.
+
+For block $b$ sufficiently large and offset $u$ put its point at
+$Db\log(Db)+u\log(Db)$ rounded to the nearest integer in residue
+one or three according to its sign. Minimum spacing inside a layout
+and to the next block grows proportionally to $\log b$. Thus rounding
+preserves order eventually and the resulting points satisfy
+$q_n=n\log n+O_K(\log n)$. A finite initial portion is irrelevant.
+
+For starts $m≥N/\log N$, the scaled distance to a point at offset $v$
+in a block $e$ blocks later converges uniformly to $De+v-u$ for each
+fixed $e$. The triangular factor divided by $H$ is continuous even at
+the width boundary. For $m≥\sqrt N$ at most a bounded number of
+neighbors occur, with bound depending on $K,λ$. The discarded portion
+between $\sqrt N$ and $N/\log N$ therefore costs $o(N)$ after division
+by $H$. Earlier starts cost $O(\sqrt N H^{k+1})=o(N)$ at fixed $k$.
+These bounds also give a geometric envelope for the limiting absolute
+moments by bounding the number of possible interiors for the late
+starts. They do not give a Poisson law for unmarked window counts.
+
+Conditional on the layouts, all distinct sign products have mean
+zero except the endpoints $0,τ$ of a single block. Their common physical
+separation has limiting scale $τ$ for every $d$, while their number
+of interior points is $d$. Hence
+$$
+ \lim\frac{T_k(H)}{HN}
+ =\frac{(1-τ/λ)_+}{D\,2^{K+1}}
+   \sum_{d=0}^{K+1}(-1)^d\binom{K+1}d\binom dk.
+$$
+The sum vanishes for $k≤K$ by the binomial theorem. At $k=K+1$
+only the last term remains, nonzero when $λ>τ$. An adjacent pair of
+these two special points occurs precisely for $d=0$, giving limiting
+adjacent correlation $1/(D·2^{K+1})$. For instance $K=0$ gives three
+points per block and correlation $1/6$ despite the correct leading
+second moment at all widths. The argument uses triangular weights.
+It does not assert rectangular cancellation at resonant widths.
+
+### Exact race checks
+
+At cutoff 13 use only primes 3, 5, 7, 11, with signs $-,+,-,-$.
+At width 10 the signed overlap terms for pairs in lexicographic order
+are $-8,6,2,-8,-4,6$. The diagonal is 40 and $T_0=-6$, so $E(10)=28$.
+The rectangular sum is zero and $E(11)=32$. The next two moments
+are $T_1=6+2·2-4=6$ and $T_2=2$. Alternating inversion gives
+$-6-6+2=-10$, exactly the weighted adjacent sum $-8-8+6$.
+
+| Strict cutoff | Width | $N$ | $E(H)$ | $HN$ | $T_0$ | $T_1$ | $T_2$ | $T_3$ | Weighted adjacent sum |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 13 | 10 | 4 | 28 | 40 | −6 | 6 | 2 | 0 | −10 |
+| 10000000 | 16 | 664578 | 8701620 | 10633248 | −965814 | −31992 | 15520 | 338 | −918644 |
+| 10000000 | 32 | 664578 | 16651552 | 21266496 | −2307472 | −23418 | 44860 | −26126 | −2223968 |
+
+```sh
+python3 -I scripts/prime_race_windows.py --cutoff 13 --width 10 --width 11 --order 3
+python3 -I scripts/prime_race_windows.py --cutoff 10000000 --width 16 --width 32 --order 3
+python3 -B -m unittest discover -s tests -p test_prime_race_windows.py -v
+bash research/check-marked-moments.sh
+```
+
+An independent sieve, direct window counts and pair enumeration matched
+the three rows. These finite samples show substantial negative signed
+overlap at the tested scales. They establish no asymptotic conclusion.
