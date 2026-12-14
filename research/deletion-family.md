@@ -28,6 +28,10 @@ gives the same limiting behavior for every fixed word at matching
 cutoffs, including along every subsequence. In particular all these
 digit sequences are normal in base two if and only if the original is.
 
+For arbitrary finite lists of masks, the [recurrent pattern test](deletion-patterns.md)
+determines all polynomial relations of the differences, including lists
+in which a given pattern occurs only finitely often.
+
 ## Independence and its scope
 
 For a countable example label pair $k$ by the first component of
