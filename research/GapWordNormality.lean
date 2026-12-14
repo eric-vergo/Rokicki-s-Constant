@@ -246,6 +246,12 @@ private theorem abs_centered_le (a w : Word L) : |centered a w| ≤ 1 := by
   unfold centered
   split <;> exact abs_le.mpr ⟨by linarith, by linarith⟩
 
+/-- Each of the M centered indicators has absolute value at most one. -/
+theorem abs_chunkScore_le (a : Word L) (M : ℕ) (v : Word (M * L)) :
+    |chunkScore a M v| ≤ M := by
+  apply (abs_sum_le_sum_abs _ _).trans
+  simpa using sum_le_sum (s := univ) fun (i : Fin M) _ ↦ abs_centered_le a (chunks M L v i)
+
 private theorem chunkScore_shift (d : ℕ → Bit) (a : Word L) (N M : ℕ) :
     |(∑ m ∈ range N, chunkScore a M (block d (M * L) m)) -
       M * (∑ m ∈ range N, centered a (block d L m))| ≤ M * (2 * L * M : ℝ) := by

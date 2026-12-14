@@ -59,10 +59,12 @@ private theorem collision_lower (d : ℕ → Bit) {L : ℕ} (a : Word L) (M N : 
       mul_le_mul_of_nonneg_left hsecond (by positivity)
     _ = _ := by rw [← mul_assoc, mul_comm _ ((2 : ℝ) ^ (M * L))]; rfl
 
-/-- A persistent bias at one length forces exponentially many more equal-word
-pairs than the uniform law at every block multiple within the boundary cutoff. -/
-theorem collisionGrowthLaw_proof (d : ℕ → Bit) : collisionGrowthLaw d := by
-  intro L a N M δ hN hδ hδ₁ hsize hb
+/-- A frequency bias survives averaging over disjoint chunks, up to the
+boundary loss permitted by the sample-size condition. -/
+theorem abs_sum_chunkScore_ge (d : ℕ → Bit) {L : ℕ} (a : Word L) (N M : ℕ) {δ : ℝ}
+    (hN : 0 < N) (hsize : 4 * L * M ≤ δ * N)
+    (hb : δ ≤ |(count d a N : ℝ) / N - 1 / 2 ^ L|) :
+    (M : ℝ) * δ * N / 2 ≤ |∑ m ∈ range N, chunkScore a M (block d (M * L) m)| := by
   have hn : 0 < (N : ℝ) := by exact_mod_cast hN
   let A := (count d a N : ℝ) - N * (1 / 2 ^ L)
   let B := ∑ m ∈ range N, chunkScore a M (block d (M * L) m)
@@ -78,6 +80,15 @@ theorem collisionGrowthLaw_proof (d : ℕ → Bit) : collisionGrowthLaw d := by
     rw [sub_sub_cancel, abs_mul, abs_of_nonneg (Nat.cast_nonneg M)] at hh
     linarith [mul_le_mul_of_nonneg_left ha (Nat.cast_nonneg M),
       mul_le_mul_of_nonneg_left hsize (Nat.cast_nonneg M)]
+  exact hB
+
+/-- A persistent bias at one length forces exponentially many more equal-word
+pairs than the uniform law at every block multiple within the boundary cutoff. -/
+theorem collisionGrowthLaw_proof (d : ℕ → Bit) : collisionGrowthLaw d := by
+  intro L a N M δ hN hδ hδ₁ hsize hb
+  have hn : 0 < (N : ℝ) := by exact_mod_cast hN
+  let B := ∑ m ∈ range N, chunkScore a M (block d (M * L) m)
+  have hB : (M : ℝ) * δ * N / 2 ≤ |B| := abs_sum_chunkScore_ge d a N M hN hsize hb
   let t := if 0 ≤ B then δ / 8 else -(δ / 8)
   have ht : |t| = δ / 8 := by
     unfold t
