@@ -40,6 +40,7 @@ noncomputable def ramanujanTriangle (R B H : ℕ) : ℝ :=
 /-- No analytic estimate is used in this reduction. -/
 def ramanujanRaceLaw : Prop :=
   ∀ R B H,
+    ramanujanMain R B 0 = ∑ r ∈ testModuli R B, (μ r : ℝ) ^ 2 / r.totient ∧
     (∀ h, 0 < h → ramanujanMain R B h = ∑ d ∈ h.divisors, ramanujanWeight R B d) ∧
     |ramanujanTriangle R B H| ≤ H * ∑ k ∈ range H, |foldedWeight (ramanujanWeight R B) k| ∧
     ramanujanMain R B 0 + 2 * ramanujanTriangle R B H / H =
