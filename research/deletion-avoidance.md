@@ -82,3 +82,69 @@ exclude algebraicity of $ρ$. The independent family is engineered by
 choosing positions and switch tests during the search. It gives no
 answer about dependence for the fixed schedule. Both constructions have
 zero-density deletions and preserve all fixed-word frequency limit points.
+
+## An effective subfamily with the original pair slots
+
+One can also **keep** the fixed baseline $B$, the slots and the entire
+[original prefix rule](DeletionPathTargets.lean). Here the conclusion
+concerns the selected path readings alone. There is a computable binary
+tree of paths $x:\mathbb N→\mathbb N$ on which the $Y_x$ are algebraically
+independent over $\mathbb Q(B,ρ)$. The same holds for the $L_x$ separately,
+since translation by $B$ is invertible over that field. Including both
+families together would give linear relations. Including $B$ as another
+independent element over this field is impossible.
+
+For comparison, even without a construction the full family of independent
+differences over $\mathbb Q$ loses at most two coordinates on adjoining
+$B$ and $ρ$ to the base field. For each new scalar, if it is transcendental
+over the current family, keep the family. Otherwise, if it is transcendental
+over the current base, take a minimal finite subset over which it becomes
+algebraic and exchange one element of that subset for the scalar.
+If it is algebraic over the current base there is nothing to exchange.
+This argument does not compute any surviving coordinate.
+
+For the effective version start with a single root. At each stage split
+each current leaf into two children with distinct new entries. Process
+requirements on **addresses in this binary tree**, independent of the
+entries assigned to the addresses. A requirement specifies distinct nodes
+at one binary level and a polynomial in as many $L$ variables, with
+coefficients in $\mathbb Z[B,ρ]$. Clear denominators to cover the entire
+field. Enumerate every such formal requirement. At stage $s$ advance the
+first $s$ coefficient tests to precision tending to zero, using the computable
+numbers $B,ρ$. Process every certified requirement whose address level
+exists and which has not already been handled. There are finitely many
+at a stage. A requirement with any nonzero coefficient is eventually
+processed, even though its original nodes may by then have many descendants.
+
+For one requirement, treat all tuples of current leaves extending its
+specified nodes, in succession. Maintain a common prefix length for all
+leaves, extending them by one entry when handling a tuple. A prefix of
+length $n$ fixes the finitely many summands for lengths $0,\ldots,n$ in
+$L$. Changing entry $n$ leaves those summands intact and adds exactly
+one summand for length $n+1$. Different choices of the entry give distinct
+new codes, hence distinct increments. The concrete [list encoding](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Logic/Equiv/List.lean)
+uses zero for the empty list and one plus the natural pairing of the head
+and tail codes otherwise. The finite-function encoding uses the list of
+entries. Pairing dominates each input, so a sufficiently large new entry
+forces its label and **every future descendant label** above any prescribed
+threshold. The same bound applies when splitting binary nodes. Alternatively,
+impose the threshold on every new entry at every later stage.
+
+For degree bound $d$, use $d+1$ admissible choices per participating leaf.
+Choose one combination giving a nonzero polynomial value on these extended
+partial sums. Product-grid interpolation guarantees existence, and
+dovetailed interval evaluation finds it. Extend the nonparticipating
+leaves arbitrarily subject to existing bounds. After **each tuple** require
+all later entries large enough that every remaining tail is too small to
+destroy the strict inequality. For labels $k≥K$ the sum of all possible
+remaining weights is at most $2^{-m_K}≤2^{-K}$, so this is an effective
+test. Splitting resumes after the stage. Every infinite binary branch
+defines a path, computably relative to its bits. A finite tuple of distinct
+branches separates at some finite level and thus satisfies every applicable
+requirement.
+
+Since the fixed baseline is irrational by [polynomial exclusion](external/DeletionLinear.lean),
+it cannot belong to the rational function field over $\mathbb Q$ generated
+by these selected $L_x$. Indeed $B Q(L)=P(L)$ with $Q(L)≠0$ would give
+a nonzero polynomial relation over $\mathbb Q(B,ρ)$ by irrationality.
+The proof gives no such exclusion for the unrestricted family.
