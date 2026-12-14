@@ -22,10 +22,10 @@ def typicalDyadic (d : ℕ → Bit) : Prop :=
 
 /-- A block bias forces many starts into high-multiplicity words. -/
 def heavyStartsLaw (d : ℕ → Bit) : Prop :=
-  ∀ (L : ℕ) (a : Word L) (N M : ℕ) (δ T : ℝ), 0 < N → 0 < δ → δ ≤ 1 →
+  ∀ (L : ℕ) (a : Word L) (N M K : ℕ) (δ T : ℝ), M * L ≤ K → 0 < N → 0 < δ → δ ≤ 1 →
     4 * L * M ≤ δ * N → δ ≤ |(count d a N : ℝ) / N - 1 / 2 ^ L| →
-    64 ≤ δ ^ 2 * M → 0 ≤ T → T * 2 ^ (M * L) ≤ N * exp (δ ^ 2 * M / 128) →
-    δ * N / 8 ≤ heavyStarts d (M * L) N T
+    64 ≤ δ ^ 2 * M → 0 ≤ T → T * 2 ^ K ≤ N * exp (δ ^ 2 * M / 128) →
+    δ * N / 8 ≤ heavyStarts d K N T
 
 /-- Test a possibly slowly diverging length function at all sample sizes.
 The threshold is relative to the mean count per possible word. -/

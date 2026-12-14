@@ -56,7 +56,8 @@ theorem collisionRatio_ge_of_card (d : ℕ → Bit) (K N : ℕ) :
     _ ≤ _ := mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hs (sq_nonneg _))
       (by positivity)
 
-private theorem large_lengths (δ : ℝ) (hδ : 0 < δ) :
+/-- For lengths proportional to the sample, self-pairs alone give an exponential bound. -/
+theorem exp_le_of_large_length (δ : ℝ) (hδ : 0 < δ) :
     ∀ᶠ K : ℕ in atTop, ∀ N : ℕ, 0 < N → δ * N ≤ 4 * K →
       exp (log 2 / 2 * K) ≤ (2 : ℝ) ^ K / N := by
   have hl : 0 < log 2 / 2 := half_pos (log_pos (by norm_num))
@@ -77,7 +78,7 @@ large length on the same infinite set of sample sizes. -/
 theorem simultaneousGrowth_of_not_normal {d : ℕ → Bit} (h : ¬Normal d) :
     simultaneousGrowth d := by
   obtain ⟨L, hL, δ, hδ, hf⟩ := frequently_collisionGrowth_of_not_normal h
-  obtain ⟨B, hB⟩ := eventually_atTop.1 (large_lengths δ hδ)
+  obtain ⟨B, hB⟩ := eventually_atTop.1 (exp_le_of_large_length δ hδ)
   let c := min (log 2 / 2) (δ ^ 2 / (32 * L))
   have hc : 0 < c := lt_min (half_pos (log_pos (by norm_num))) (by positivity)
   refine ⟨c, hc, max B L, ?_⟩
