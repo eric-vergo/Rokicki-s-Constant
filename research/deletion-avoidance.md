@@ -63,7 +63,8 @@ specialized polynomial nonzero. Find one by running interval tests on
 all finitely many choices in parallel. The approximants are computable
 by literal finite deletion.
 
-Use the strict inequality to fix a lower bound on the next pair position
+After each tuple use the strict inequality to fix a lower bound on the
+next pair position
 so all future extensions preserve it. If that position is at least $M$,
 the baseline and each difference change by at most $2^{-M}$, so interval
 arithmetic finds a sufficient bound. Preserve these bounds for all later
