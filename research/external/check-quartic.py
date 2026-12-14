@@ -63,6 +63,8 @@ def main():
     args = parser.parse_args()
     inputs = {} if args.even_squares else dict(INPUTS)
     if args.even_squares:
+        inputs['research.SparseDeletion'] = 'RokickiConstant.SparseDeletion.transferLaw_proof'
+        inputs['research.SparseSample'] = 'RokickiConstant.SparseDeletion.sampleLaw_proof'
         for module, theorem in [
             ('Rotation', 'odd_power_matches'),
             ('Frobenius', 'exists_power_frobenius'),
@@ -86,6 +88,27 @@ def main():
             ('Period', 'decided_period'),
             ('CellBounds', 'undecided_bound'),
             ('Cells', 'cellLaw_proof'),
+            ('Product', 'initial_singleton'),
+            ('CRT', 'initial_limit'),
+            ('Stream', 'readStream_residues'),
+            ('Cylinder', 'cylinder_limit'),
+            ('Measurable', 'readStream_measurable'),
+            ('Continuity', 'readStream_close'),
+            ('Weak', 'weakLimit_biasMeasure'),
+            ('Support', 'biasMeasure_support'),
+            ('Weights', 'summable_charge'),
+            ('Sparse', 'bounded_sparse'),
+            ('Carrier', 'ae_primeSample'),
+            ('Sample', 'normalityLaw_proof'),
+            ('Variance', 'hits_variance'),
+            ('Concentration', 'missed_lower'),
+            ('Insertion', 'restore_ne'),
+            ('Translation', 'disjoint_shifts'),
+            ('Envelope', 'excess_zero'),
+            ('NoAtoms', 'typical_sample'),
+            ('Cover', 'patch_diam'),
+            ('Dimension', 'carrier_dimension'),
+            ('Distribution', 'distributionLaw_proof'),
         ]:
             inputs['research.external.EvenSquare' + module] = 'RokickiConstant.EvenSquares.' + theorem
     if args.octic or args.dyadic:
@@ -150,6 +173,7 @@ def main():
                                          'research.external.LeastOddPrimeRank', 'research.Sextic',
                                          'research.external.Sextic', 'research.Tenth', 'research.external.Tenth',
                                          'research.FortyTwo', 'research.external.FortyTwo',
+                                         'research.SparseDeletion', 'research.SparseSample',
                                          'research.external.EvenSquare', 'research.external.EvenFailureRanks'))
             rebuild = quartic or ((args.sextic or args.tenth) and module == 'research.CrossBaseBias')
             if not rebuild and (adapter / obj).is_file():
