@@ -541,6 +541,19 @@ Lean verifies the five individual infinite tails in the table using short local 
 
 For every positive modulus W and every start beyond its prime divisors, Lean proves that the actual weighted prime-gap tail exceeds the discounted gap value for the walk visiting all integers coprime to W. Their difference is exactly the convergent discounted sum of the walk values at skipped coprime composites. Such contributions are positive in arbitrarily late prime gaps. The proof bounds every coprime step by W. When the walks agree for L steps, Lean gives the exact remaining difference scaled by 2⁻ᴸ. For fixed W and any a > 1 coprime to W, the surplus is at least 2^(−aW) once the starting prime reaches a and exceeds the prime factors of W. Refining a wheel increases its value weakly, and one reduced odd denominator serves all phases of the same wheel. [Uniform separation](FixedWheelSurplus.lean) · [Reduced denominator](WheelDenominator.lean) For the product of primes below the start p, the first skipped composite is p². With L = π(p²)−π(p) and Δ = Gₙ−f_W(p), the checked bounds are L−7−4log₂p ≤ −log₂Δ ≤ L+1. Lean proves the limit −log₂Δ ∼ p²/(2 log p) using its pinned prime number theorem. The wheel’s reduced denominator remains relevant to rational separation. [Finite bound](PrimorialWheel.lean) · [Sharp logarithmic rate](PrimorialWheelRate.lean) Establishing that starts realize positive excess arbitrarily close to zero remains open. [Formal identity and strict bound](GapWheelIdentity.lean) · [Example at 23 modulo six](gap-wheel.md#how-much-does-sieving-leave-unexplained)
 
+### Mean over consecutive prime-gap blocks
+
+The [short gap test](gap-mean.md#short-gap-test) uses a strictly positive
+representative even for a zero residue. The [Lean criterion](GapCarryMeanTargets.lean)
+requires a fixed proportional excess over $bN\log N$ on arbitrarily
+late shells for **every** integer $b≥1$, allowing the excess and the
+sublinear packet depth to depend on $b$. [Author proof](GapMeanScale.lean#L28-L38)
+on 4.36. The prime input remains open. The [orbit comparison](gap-mean.md#binary-orbit-comparison)
+separates finite residues from the unknown binary phases.
+Run `python3 -I -B research/check-gap-mean.py` for two rational controls
+and 84 finite comparisons. At $N=262144$, $L=17$, $b=1$ the residue sum
+is $17218587856$.
+
 ### How rare can the prime-gap witnesses be?
 
 Use zero-based primes p₀ = 2. Let Tₙ be the weighted average of pₙ, pₙ₊₁, … with weights 1/2, 1/4, … . Then 2ⁿS differs from Tₙ by an integer, and Gₙ = Tₙ − pₙ. Thus all three numbers have the same fractional part. If S = a/b, those parts lie on the grid of multiples of 1/b. Conversely, if two fractional parts repeat at distinct indices u and v, then (2ᵘ−2ᵛ)S is an integer, so S is rational. Lean also proves that arbitrarily close approaches to an integer from either fixed side force an infinite set of fractional parts. The special case of approaches to six from above gives the criterion used in the scan. At n = 0 one can check the normalization directly, since T₀ = S and G₀ = S−2. [Lean proof](../RokickiConstant/General/ErdosTailOrbit.lean)
