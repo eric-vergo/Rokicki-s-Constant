@@ -58,3 +58,16 @@ class PrimeWordPairsTest(unittest.TestCase):
         for args in [("--cutoff", 3), ("--primes", -1), ("--primes", 8, "--lag", 0),
                      ("--primes", 5, "--threshold", -1)]:
             self.assertEqual(run("--length", 2, *args).returncode, 2)
+
+    def test_short_strips_and_majority_pairs(self):
+        for n, k, t, separated, exact, first, last in [
+                (32, 5, 2, 12, 0, 2, 2), (256, 8, 3, 31722, 198, 354, 1330)]:
+            result = run("--primes", n, "--length", k, "--strips",
+                         "--majority", 0, "--majority", 1, "--majority", t)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)["strips"], dict(
+                width=k**3, short_retained=n, disjoint=separated, exact=exact,
+                majority={"0": exact, "1": first, str(t): last}))
+        result = run("--cutoff", 138, "--length", 5, "--threshold", 0, "--strips")
+        self.assertEqual(json.loads(result.stdout)["strips"]["disjoint"], 0)
+        self.assertEqual(run("--primes", 32, "--length", 5, "--majority", 3).returncode, 2)

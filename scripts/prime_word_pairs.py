@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Exact pair counts for odd-prime words, with optional deletion by multiplicity.
 
-Read K-1 successor primes beyond the final start. A lag h counts only pairs
+Read K-1 successor primes beyond the final start, or 2K with --strips.
+Strip comparisons keep only starts whose next 2K successors fit in height K³,
+and require starting-prime separation strictly above K³. A majority code keeps
+the initial bit, a pair of equal bits from each following triple, and the
+unaltered suffix. It witnesses some of the allowed matches after deletions.
+A lag h counts only pairs
 (m, m+h). The pair totals count both orders and include self-pairs unless
 labelled disjoint. Dropping a start never splices its digits out of the stream.
 
@@ -77,6 +82,39 @@ def pairs(words, length, threshold, lags):
                 disjoint_pairs=total - retained - 2 * overlap, positive_lags=by_lag)
 
 
+def strips(digits, words, length, threshold, skips):
+    primes = list(itertools.islice(digits.primes_from(3), len(words) + 2 * length))
+    bits = bytearray(map(digits.digit, primes))
+    width = length ** 3
+    counts = Counter(words)
+    starts = [m for m, w in enumerate(words)
+              if (threshold is None or counts[w] <= threshold)
+              and primes[m + 2 * length] <= primes[m] + width]
+
+    def code(m, t):
+        key = bits[m]
+        for i in range(m + 1, m + 1 + 3 * t, 3):
+            key = 2 * key + (bits[i] + bits[i+1] + bits[i+2] >= 2)
+        for i in range(m + 1 + 3 * t, m + length + t):
+            key = 2 * key + bits[i]
+        return key
+
+    def separated(key):
+        # Previously seen starts join the histogram once strictly separated.
+        seen = Counter()
+        left = matches = 0
+        for m in starts:
+            while primes[starts[left]] + width < primes[m]:
+                seen[key(starts[left])] += 1
+                left += 1
+            matches += seen[key(m)]
+        return 2 * matches
+
+    return dict(width=width, short_retained=len(starts),
+                disjoint=separated(lambda m: 0), exact=separated(words.__getitem__),
+                majority={t: separated(lambda m: code(m, t)) for t in skips})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sample = parser.add_mutually_exclusive_group(required=True)
@@ -85,7 +123,12 @@ def main():
     parser.add_argument("--length", type=int, required=True)
     parser.add_argument("--threshold", type=int, help="drop words occurring more often")
     parser.add_argument("--lag", type=int, action="append", default=[])
+    parser.add_argument("--strips", action="store_true", help="compare short height strips")
+    parser.add_argument("--majority", type=int, action="append", default=[],
+                        help="skips per strip in the majority construction")
     args = parser.parse_args()
+    if any(t < 0 or 2 * t + 1 > args.length for t in args.majority):
+        parser.error("majority skip count must satisfy 0 <= 2t < length")
     if args.length < 1 or any(h < 1 for h in args.lag):
         parser.error("length and lags must be positive")
     if args.threshold is not None and args.threshold < 0:
@@ -97,6 +140,8 @@ def main():
     sample = digits.Sample(cutoff=args.cutoff, primes=args.primes)
     words, last = read_words(digits, sample, args.length)
     result = pairs(words, args.length, args.threshold, args.lag)
+    if args.strips or args.majority:
+        result["strips"] = strips(digits, words, args.length, args.threshold, args.majority)
     print(json.dumps(dict(last_start_prime=last, **result), sort_keys=True))
 
 
