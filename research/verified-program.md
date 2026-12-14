@@ -53,6 +53,23 @@ Independent stock Lean 4.36 replay passed at `31ed47c`.
 [Proof](TwoAdicPrefix.lean) · [Reversed powers and complex-sheet test](character-matrix.md#the-finite-place-test-for-the-actual-digits).
 Run `bash research/check-character-matrix.sh` on the prepared project pin.
 
+### Equal prime words and binary normality
+
+For $N=2^j$ take every overlapping start among the first $N$ odd primes,
+using $j-1$ further primes to finish the words. Let $C_w$ be the number
+of starts with residue word $w$ of length $j$ modulo four. The bound
+$\sum_w C_w^2=N^{1+o(1)}$ would prove binary normality of ρ. This counts
+ordered pairs, including self-pairs. The bound is open. At $j=20$ the
+exact sum is 2480496 for 1048576 starts.
+
+Independent stock Lean 4.36 replay passed the [finite exponential
+bound](WordCollision.lean), [simultaneous growth and sparse
+criteria](CollisionDiagonal.lean), and [dyadic implication](DyadicCollision.lean#L65-L68)
+through `efa07b9`. Existence of some growing length with subexponential
+normalized collisions is equivalent to normality. The prescribed dyadic
+test is only sufficient. [Counterexample, disjoint ranges and reproduction](word-collisions.md).
+Run `bash research/check-word-collision.sh` on the prepared project pin.
+
 **Check levels**
 
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
