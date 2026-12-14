@@ -94,7 +94,8 @@ private theorem shifted_repeat {C L N : ℕ} (hL : 2*(N+1) ≤ L) {u v : ℕ}
     refine (rpow_le_rpow (by positivity) hD (by positivity)).trans_eq ?_
     rw [← rpow_natCast_mul (by positivity), mul_inv_cancel₀ (by positivity), rpow_one]
 
-private theorem charge_numerator {D : ℕ} {a : ℤ} {δ : ℝ} (hδ : 0 < δ)
+/-- For an integer within one unit of Dρ, the numerator contributes at most D. -/
+theorem charge_numerator {D : ℕ} {a : ℤ} {δ : ℝ} (hδ : 0 < δ)
     (hd : 1 < (D:ℝ)) (hx : 1 < (D:ℝ)*rokickiConstant)
     (he : |(D:ℝ)*rokickiConstant - a| ≤ 1 / (D:ℝ)^δ) :
     a ≠ 0 ∧ |rokickiConstant - a / (D:ℝ)| * (outside {2} a : ℝ) ≤ 1 / (D:ℝ)^δ := by
