@@ -38,7 +38,7 @@ theorem spreadLaw_proof : spreadLaw := by
     exact h₁.trans (mul_le_mul_of_nonneg_left
       (h.trans (le_add_of_nonneg_right (by unfold w; split <;> positivity))) hm)
   · refine (min_le_right _ _).trans ?_
-    unfold hits
+    unfold longHits
     refine sum_le_sum fun i hi ↦ ?_
     unfold w
     rw [(mem_filter.mp hi).2]
@@ -66,9 +66,9 @@ theorem variationLaw_proof : variationLaw := by
     exact mul_div_cancel₀ _ (by positivity)
   refine le_trans (le_of_eq ?_) (spreadLaw_proof q hq N L a α ha he)
   let p (s : ℕ) := α * (visits N L s).card
-  have hm (s : ℕ) : 2 * min (p s) (hits N L s a) =
-      hits N L s a + p s - |hits N L s a - p s| := by
-    rcases le_total (p s) (hits N L s a) with h|h
+  have hm (s : ℕ) : 2 * min (p s) (longHits N L s a) =
+      longHits N L s a + p s - |longHits N L s a - p s| := by
+    rcases le_total (p s) (longHits N L s a) with h|h
     · rw [min_eq_left h, abs_of_nonneg (sub_nonneg.mpr h)]
       ring
     · rw [min_eq_right h, abs_of_nonpos (sub_nonpos.mpr h)]
@@ -77,10 +77,10 @@ theorem variationLaw_proof : variationLaw := by
   rw [← mul_sum, sum_sub_distrib, sum_add_distrib] at hu
   change ∑ s ∈ range (2^L), p s = H at hsum
   rw [hsum] at hu
-  change H * (1 - (∑ s ∈ range (2^L), |hits N L s a - p s|) / (2*H)) =
-    ∑ s ∈ range (2^L), min (p s) (hits N L s a)
+  change H * (1 - (∑ s ∈ range (2^L), |longHits N L s a - p s|) / (2*H)) =
+    ∑ s ∈ range (2^L), min (p s) (longHits N L s a)
   have hp : 0 < H := hh
-  have htotal : ∑ s ∈ range (2^L), hits N L s a = H := rfl
+  have htotal : ∑ s ∈ range (2^L), longHits N L s a = H := rfl
   rw [htotal] at hu
   field_simp
   linarith
