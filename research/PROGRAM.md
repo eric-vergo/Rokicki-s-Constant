@@ -281,5 +281,13 @@ one half. [Joint law](external/FortyTwoDensity.lean).
 All remaining odd-prime square signs are independent after removing
 the duplicate at seven. The least nonsquare has class-three probability
 $2\rho-3/4$. [Closed sign law](external/FortyTwoSigns.lean) ·
-[Closed least-value law](external/FortyTwoLeast.lean) ·
-[General even-radix targets](external/EvenSquareTargets.lean).
+[Closed least-value law](external/FortyTwoLeast.lean).
+
+For every even radix the least nonsquare has a geometric law on the
+odd primes after deleting forced and repeated tests. The resulting
+class-three probabilities are irrational and dense in $[0,1]$ as
+the radix varies. Their rational span has dimension two.
+[Classification and examples](even-square-laws.md) ·
+[Joint law](external/EvenSquareSigns.lean) ·
+[Range and equality](external/EvenSquareRange.lean) ·
+[Rational relations](external/EvenSquareRelations.lean).

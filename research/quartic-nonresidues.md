@@ -147,10 +147,10 @@ below 2,000. Run
 `python3 -B research/check-quartic-nonresidues.py --tenth --oracle-limit 2000`.
 
 
-An unchecked next case is radix twelve. Its maximal real cyclotomic subfield
+For radix twelve, the maximal real cyclotomic subfield
 is $\mathbf Q(\sqrt3)$, so the first odd prime, 3, is already a square.
-Applying the same rank calculation predicts a class-three baseline
-$2\rho-1$, strict-event mass $10/11$, and conditional class-three
+The [all-even theorem](even-square-laws.md) gives the class-three baseline
+$2\rho-1$. The mixed rank calculation predicts strict-event mass $10/11$ and conditional class-three
 probability $(11/5)(\rho-6F(1/12))$. The first exceptional rank differs
 from the second-rank correction at ten. The mixed splitting law and its
 consequences at twelve remain to be verified.
