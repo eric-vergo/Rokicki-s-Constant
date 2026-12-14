@@ -101,6 +101,51 @@ many switches for every $b$, so allowing those longer packets makes
 the criterion equivalent to irrationality without addressing the
 short-depth problem.
 
+## Sparse edits and their cost
+
+Compare two nonnegative integer gap streams g and h on the same shell
+using the same multiplier b. Write $m$ for the number of **exact residue**
+mismatches, and $e$ for the number of changed gaps on $[N,2N+L)$.
+
+1. One edit affects at most $L$ starts, so $m≤Le$. In the reverse
+   direction $A_{n+1,L}=2A_{n,L}-Dg_n+g_{n+L}$. At any two adjacent
+   agreeing starts the terminal difference $b(g_{n+L}-h_{n+L})$ is a
+   multiple of $D$. Thus at most $2m$ changed gaps in $[N+L,2N+L-1)$
+   have $b|g_i-h_i|<D$ when $b>0$. Each bad start spoils at most two
+   comparisons. Larger differences are separate exceptions. This uses
+   full residues, since centering folds opposite signs together.
+2. For centered distances $c_n(g)$ choose any nonnegative integers $K_i$
+   with $b|g_i-h_i|≤2^{K_i}$. The [finite edit theorem](GapPacketEdit.lean)
+   gives
+   $$
+   \sum_{N≤n<2N}|c_n(g)-c_n(h)|
+   ≤ \sum_{N≤i<2N+L,\ g_i≠h_i}\min(L/2,K_i/2+1).
+   $$
+   Each changed term at offset j costs at most half a unit on the
+   circle and at most $2^{K_i-j-1}$. After the first $K_i$ offsets
+   the geometric tail contributes at most one. Thus a change in the
+   mean of at least $δ$ with common bound $K$ requires
+   $e(K/2+1)≥δN$ by the [actual prime application](GapPrimeEdit.lean).
+3. For a [rational model](gap-sparse-model.md) of denominator b, the same
+   endpoint argument as above gives a centered mean at most
+   $(1+o(1))b\log N/D$. Its modified tails have the same leading term
+   by dominated convergence since $x_n∼p_n$. If $L=o(N)$ and
+   $D/\log N→∞$, a positive upper centered mean for the actual primes
+   therefore forces $e=Ω_b(N/\log H(N))$ on successful shells, with
+   the constant also depending on the positive lower bound. Indeed the
+   one-sided displacements on the extended shell through its last
+   endpoint are at most $H(4N)≤4H(N)$, so use
+   $K=\lceil\log_2(4bH(N))\rceil$. The construction achieves the
+   corresponding upper bound by covering the extended shell with two
+   shells. This comparison is **conditional** on the unknown positive
+   mean for that denominator and uses the chosen ceiling H.
+
+The upper bound on edits is a vanishing proportion, yet one cannot use
+it to transfer a logarithmic-depth obstruction to these models. Their
+allowed edits may change many packets and the centered estimate can
+still be of order N. A genuine prime-specific lower bound on the finite
+test remains necessary for this route.
+
 ## Periodicity in density
 
 Write $d_n$ for the first digit of $\{2^n S\}$. By periodicity in
@@ -154,9 +199,11 @@ before decimal display. Each exclusion compares integers with an
 upper enclosure of the actual right side. These finite checks do not
 settle the open input.
 
-The [exact obstruction](GapCarryMean.lean) and
-[analytic transfer](GapMeanScale.lean) have author compilation on
-Lean 4.36. The [orbit](GapMeanScaleTargets.lean) and
-[switch](GapSwitchTargets.lean) comparisons are staged separately.
-Periodicity in density and the converse at long depths are mathematical
-deductions. Independent review is pending.
+Run `bash research/check-gap-mean.sh` on the prepared Lean 4.36 checkout.
+It checks the [exact obstruction](GapCarryMean.lean),
+[analytic transfer](GapMeanScale.lean), [orbit comparison](GapOrbit.lean),
+[sparse](GapSparseSwitch.lean) and [same-threshold](GapTracking.lean)
+switch estimates, [edit bounds](GapPrimeEdit.lean) and the
+[coordinate results](gap-sparse-model.md#what-the-coordinates-recover).
+Periodicity in density, the converse at long depths, the adjacent-packet
+comparison and the asymptotic edit comparison are deductions on paper.

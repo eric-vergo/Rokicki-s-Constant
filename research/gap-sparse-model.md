@@ -187,3 +187,34 @@ and replacing it by lcm(M,4) imposes both congruences. Primality of the
 model entries is not asserted. Even simultaneous knowledge of this entire
 residue stream, asymptotic proximity and every fixed bounded gap pattern
 does not alone force an irrational weighted sum for integer sequences.
+
+## What the coordinates recover
+
+With x₀=2 fixed, define $C_j(x)=\sum_{k≥0}(\lfloor x_{k+1}/2^j\rfloor
+\bmod 2)2^{-k-1}$. Given **any** K and fixed prefix, set M=2ᴷ and
+include index zero in the prefix. The model then preserves every one of
+$C_0,\ldots,C_{K-1}$ exactly. For each higher fixed j there is an
+integer z and a nonnegative integer d, depending on j and the model, with
+$C_j(x)=C_j(p)+z/2^d$. Indeed the two digit streams agree after some
+finite prefix by eventual congruence modulo $2^{j+1}$. This includes
+coordinate zero even when K=0.
+
+All the exact coordinate values taken together determine x in the class
+of sequences that eventually agree with the primes modulo every fixed
+power of two and have the same first entry. To see this, if two models
+have equal coordinate j, take a common digit tail and subtract it.
+Equality of the two finite binary integers forces each preceding digit
+equal. This avoids ambiguity at dyadic values, including the all-ones
+prime coordinate zero. Reassemble all bits of each xₖ for k ≥ 1 and
+use the known x₀. Exact knowledge of a finite family plus agreement
+modulo dyadic rationals for the rest therefore has different force from
+knowing **all** coordinates exactly.
+
+The [rational reading](GapModelDigits.lean), [coordinate comparison](GapCoordinate.lean)
+and [recovery](GapCoordinateRecovery.lean) have Lean proofs via the existing
+multiscale interval construction and elementary binary arithmetic. These
+Lean existence proofs do not impose sparsity. The stronger
+[bounded-pattern target](GapSparseModelTargets.lean) is proved on paper above.
+Its proof was independently reviewed, including both directions of bounded
+gap preservation. Run `bash research/check-gap-mean.sh` for the Lean modules
+and the finite packet checks.
