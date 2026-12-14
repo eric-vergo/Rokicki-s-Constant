@@ -24,7 +24,7 @@ private theorem sign_bound {ε : ℝ} (hε : 0 < ε) :
     ← sub_div, abs_div, abs_of_pos hn', div_le_iff₀ hn'] at hu
   exact hu
 
-private theorem index_lower :
+theorem proportional_index_lower :
     ∀ᶠ n : ℕ in atTop, oddPrime n / (2 * log (oddPrime n)) ≤ (n:ℝ) := by
   have hp : Tendsto (fun x : ℕ ↦ (Nat.count Nat.Prime x : ℝ) * log x / x) atTop
       (𝓝 1) := by
@@ -77,7 +77,7 @@ theorem proportional_mass {δ K : ℝ} (hδ : 0 < δ) (hK : 1 ≤ K) (hk : 4/δ 
     ∀ᶠ n : ℕ in atTop, ∀ m : ℝ, |m| ≤ 1 →
       let X := oddPrime n
       X / (2 * (K * log X)) ≤ centeredCount X (min (2*X) (oddPrime (n+⌊δ*n⌋₊))) m := by
-  filter_upwards [index_lower, index_mass hδ, oddPrime_strictMono.tendsto_atTop.eventually
+  filter_upwards [proportional_index_lower, index_mass hδ, oddPrime_strictMono.tendsto_atTop.eventually
     powerDensityLaw_proof] with n hn h hd m hm
   have hp := zero_lt_one.trans_le hK
   have hl : 0 < log (oddPrime n) := log_pos (by exact_mod_cast (prime_oddPrime n).one_lt)
