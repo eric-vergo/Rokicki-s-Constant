@@ -182,3 +182,51 @@ eligible primes. In the order 3, 7, 5 the counts are 28 for +++,
 checks. Run `python3 -I -B research/check-quartic-nonresidues.py --forty-two`
 and, on the prepared Lean 4.33 pin,
 `python3 -I -B research/external/check-quartic.py --forty-two`.
+
+### All the other square signs
+
+On that same population, take any finite set $S$ of odd primes excluding
+7. Every assignment of square and nonsquare signs has relative natural
+density $2^{-|S|}$. Retain the sign at 3 when a test at 7 is needed.
+The statement counts zero as a square. For a fixed set, treating primes
+dividing the product of the tests separately would affect only finitely
+many moduli. [Independent square law](external/FortyTwoSigns.lean).
+
+To see why, adjoin the square roots for the positive tests successively,
+starting with 3 if it occurs. The prime 2143 already witnesses the first
+doubling at 3. For each additional prime $q$, take a prime $p$ congruent
+to 1 modulo 168 and modulo all earlier test primes, and congruent to a
+nonzero nonsquare modulo $q$. Such primes exist by the Chinese remainder
+theorem and Dirichlet’s theorem. Reciprocity makes $q$ a nonsquare
+modulo $p$, while all earlier tests and 2 are squares.
+[Witness construction](external/FortyTwoWitness.lean).
+
+There is no reason to assume that 2 is a 42nd power at this auxiliary
+prime. Instead let $p=42k+1$. At an integral root with $x^{42}=d$,
+Frobenius sends $x$ to $xd^k$ after reduction. Its 21st power sends
+$x$ to $xd^{(p-1)/2}$. Each earlier root has $d$ a nonzero square
+modulo $p$, so the divided difference argument lifts this equality to
+the field. For a square root of $q$ the value $d=q^{21}$ is a
+nonsquare. Frobenius raised to 21 would negate the reduced root, proving
+that adjoining this root doubles the degree. Complete splitting gives
+the all-positive density. Subtracting successively gives all mixed
+patterns. [Frobenius argument](external/FortyTwoFrobenius.lean) ·
+[Field degrees](external/FortyTwoPatterns.lean).
+
+Index the odd primes starting with $t=0$ for 3. The genuine least
+nonsquare equals 3 with probability $1/2$ and 5 with probability $1/4$.
+It can never equal 7. The mass is $2^{-t}$ for every $t\ge3$. The
+fraction still unclassified after $n\ge3$ tests tends to $2^{1-n}$
+for each fixed $n$, so the infinite sum follows by letting $n$ grow.
+The class-three ranks among the first three are 0 and 2. Their
+contribution to $2\rho$ is $1+1/4$, while only $1/2$ remains here.
+Thus the class-three probability is exactly $2\rho-3/4$.
+[Rank transfer](external/FortyTwoRanks.lean) ·
+[Closed theorem](external/FortyTwoLeast.lean).
+
+The first 32 odd primes and a geometric tail enclose the limiting
+probability in $[698791475/1073741824,1397582951/2147483648]$.
+Below one million the observed fraction is $86/131$. The least values
+3, 5, 11, 13, 17, 19, 23 and 37 occur respectively 69, 34, 14, 7,
+3, 1, 2 and 1 times. To reproduce the interval and counts together,
+run `python3 -I -B research/check-quartic-nonresidues.py --forty-two --prefix 32`.

@@ -686,3 +686,16 @@ and stock kernel replays checked the reciprocity, degree and density
 modules at e5c8a19. The independent finite census matched every count.
 [Joint law](external/FortyTwoDensity.lean) ·
 [Proof and census](quartic-nonresidues.md#the-tied-signs-at-three-and-seven).
+
+For this same 42nd-power population, every prescribed pattern on a set
+of $n$ distinct odd primes excluding seven has relative natural density
+$2^{-n}$. The least nonsquare equals 3, 5, 7 or 11 with probabilities
+$1/2,1/4,0,1/8$ respectively. Seven never occurs. The class-three
+probability is $2\rho-3/4$, between 0.6508002756 and 0.6508002761.
+Independent Lean 4.33 builds and stock replays checked all eight proof
+modules at 600a08f and 2a8074d. The nine audited statements use only
+the standard three axioms. The finite counts and the 32-prime interval
+also passed independent verification.
+[Sign distribution](external/FortyTwoSigns.lean) ·
+[Genuine least values](external/FortyTwoLeast.lean) ·
+[Argument and reproduction commands](quartic-nonresidues.md#all-the-other-square-signs).

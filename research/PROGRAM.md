@@ -277,5 +277,9 @@ positions, with an unconditional square-root exponential range on the prepared
 
 The two ramified signs at three and seven coincide on the 42nd-power
 eligible population. Both signs occur with relative natural density
-one half. [Joint law](external/FortyTwoDensity.lean) ·
-[Remaining sign and least-value targets](external/FortyTwoLeastTargets.lean).
+one half. [Joint law](external/FortyTwoDensity.lean).
+All remaining odd-prime square signs are independent after removing
+the duplicate at seven. The least nonsquare has class-three probability
+$2\rho-3/4$. [Closed sign law](external/FortyTwoSigns.lean) ·
+[Closed least-value law](external/FortyTwoLeast.lean) ·
+[General even-radix targets](external/EvenSquareTargets.lean).
