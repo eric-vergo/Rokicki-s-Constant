@@ -291,3 +291,10 @@ the radix varies. Their rational span has dimension two.
 [Joint law](external/EvenSquareSigns.lean) ·
 [Range and equality](external/EvenSquareRange.lean) ·
 [Rational relations](external/EvenSquareRelations.lean).
+
+Among even exponents, after taking the prime limit separately for each,
+an irrational fraction near 0.1337642792736 give a downward bias. Its
+mixed-radix expansion encodes the prime word. Every dyadic interval
+has positive limiting frequency.
+[Lean statements and counts](even-square-frequency.md) ·
+[Separate mathematical distribution argument](even-square-distribution.md).

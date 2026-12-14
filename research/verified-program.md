@@ -755,3 +755,24 @@ Independent calculations matched all 12 displayed rows, the 64 six-bit
 words and all five affine examples. The checks used direct CLI builds
 on prepared dependencies. The combined offline launcher was inspected
 separately. [Commands and pins](even-square-laws.md#reproduction-and-scope).
+
+### Frequencies over the even radices
+
+Take each fixed prime limit before counting even exponents. The fraction
+with downward bias converges to an irrational number near 0.1337642792736.
+Its mixed-radix digits recover the original prime word, and the primorial
+orbit has limiting mass one half at each endpoint. Every open dyadic cell
+has positive limiting frequency with explicit finite error bounds.
+Independent Lean 4.33.0 compilation and stock replay checked four modules
+through `56108a8` and seven through `7ae3f8b`. The 17 audited declarations
+used only the standard three axioms. The million-exponent count and the
+finite residue computations also passed independent checks.
+[Frequency](external/EvenSquareFrequency.lean) ·
+[Decoder and orbit](external/EvenSquareOrbit.lean) ·
+[Cell limits](external/EvenSquareCells.lean) ·
+[Exact counts and reproduction](even-square-frequency.md).
+
+The [distribution argument](even-square-distribution.md) gives weak
+convergence to a singular continuous probability law with full support
+and a full-measure set of Hausdorff dimension zero. This is an independently
+reviewed mathematical argument separate from the Lean cell laws.
