@@ -28,11 +28,12 @@ noncomputable def shellShift (n : ℕ) (A B : ℕ → ℝ) (h : ℕ) : ℝ :=
   symShift (oddPrime (2 * n)) A B h / n
 
 /-- Normalized mixed and test-square correlations at visible shifts.
-A single fixed level θ suffices for a lower bound through that level. -/
-def shellShiftInput (H R B Y Z : ℕ → ℕ) (c : ℕ → ℝ) (θ : ℝ) : Prop :=
+The test scale c and the main coefficient w may differ if the test
+uses a proper subinterval. A single fixed level θ suffices. -/
+def shellShiftInput (H R B Y Z : ℕ → ℕ) (c w : ℕ → ℝ) (θ : ℝ) : Prop :=
   let L := fun n ↦ divisorTest (R n) (B n) (Y n) (Z n) (c n)
-  shiftInput H R B c (fun n ↦ shellShift n (shellPrimes n) (L n)) θ ∧
-  shiftInput H R B c (fun n ↦ shellShift n (L n) (L n)) θ
+  shiftInput H R B w (fun n ↦ shellShift n (shellPrimes n) (L n)) θ ∧
+  shiftInput H R B w (fun n ↦ shellShift n (L n) (L n)) θ
 
 /-- The exact finite normalized inequality and transfer to arbitrary
 eventual widths. No estimate about the prime correlations is implicit. -/
@@ -40,8 +41,8 @@ def shellShiftLaw : Prop :=
   (∀ n H L, 0 < H →
     2 * shiftProjection H (shellShift n (shellPrimes n) L) -
       shiftProjection H (shellShift n L L) ≤ shellEnergy n H / (H * (n : ℝ))) ∧
-  (∀ H R B Y Z c θ, (∀ᶠ n in atTop, 0 < H n) →
-    shellShiftInput H R B Y Z c θ → ∀ a : ℝ, a < θ →
+  (∀ H R B Y Z c w θ, (∀ᶠ n in atTop, 0 < H n) →
+    shellShiftInput H R B Y Z c w θ → ∀ a : ℝ, a < θ →
       ∀ᶠ n in atTop, a < shellEnergy n (H n) / (H n * (n : ℝ)))
 
 end RokickiConstant.MarkedMoments
