@@ -38,7 +38,8 @@ if [[ ${1:-} == --denominator ]]; then
       RootPrimeIndex RootAPTransfer RootGridPrefix RootGridGrowth UnbalancedGrid ConvergentError \
       UnbalancedDenominator ShellExcursionTargets RaceShellExcursionTargets RaceShellExcursion \
       ShellScale BalancedShell ShellDenominator RaceShellTransfer RaceDenominatorTargets \
-      RaceGuard RaceDenominator; do
+      RaceGuard RaceDenominator LocalRaceTargets LocalRaceCount LocalPeriod LocalRaceCost \
+      LocalRaceScale LocalRace; do
     "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
     "$bin/leanchecker" -v "research.$m"
   done
