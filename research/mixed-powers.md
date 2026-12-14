@@ -1,0 +1,238 @@
+# A finite-prime test for transcendence of the original value
+
+Authors: Eric Vergo, OpenAI Codex.
+
+**Status.** The [Lean implication](MixedPower.lean) on 4.36 assumes
+[one form of the Subspace Theorem](MixedPowerTargets.lean#L23-L34).
+The occurrence hypotheses below are open for $ρ$. No novelty is asserted.
+The two bases in the finite test act on the **same** number $ρ=F(1/2)$.
+
+## A symmetric test
+
+Fix a finite set $S$ of rational primes and put
+$W(x)=|x|\prod_{p∈S}|x|_p$ for a nonzero integer $x$,
+where $|p|_p=1/p$. Thus $W(x)$ is the positive integer remaining after
+all factors from $S$ are removed. Fix $t≥1$ and two rational linear forms
+$A,B$ in $t$ variables. Suppose there is a fixed $ε>0$ and there are
+integer tuples $x$ with all entries nonzero, $D=B(x)$ a positive integer
+tending to infinity, $a=A(x)$ an integer, and
+$$
+ \left|ρ-\frac aD\right|\prod_{j=1}^t W(x_j) ≤ D^{-ε}.
+$$
+Then $ρ$ is transcendental. The numerator and denominator may be
+unreduced signed sums, using separate summands or sharing entries.
+There is no bound on the size of a summand and no restriction on
+vanishing subsums. Allowing at most $t$ summands with finitely many
+choices of coefficients follows by passing to a subsequence.
+
+**Proof.** The established irrationality of $ρ$ lets us suppose for
+contradiction that it is algebraic irrational. Use
+[Adamczewski and Bugeaud, Theorem E, p. 555](https://adamczewski.perso.math.cnrs.fr/ComplexityI.pdf#page=9)
+over $\mathbb Q$ with the real place and the primes in $S$.
+Among all subsets of the original coordinates on which $a,D$ both have
+fixed rational linear representations along an infinite subsequence,
+choose one of least size $r$. Write $a=\sum b_j x_j$, $D=\sum c_j x_j$
+in these coordinates. Dropping factors $W≥1$ preserves the inequality.
+Every $(b_j,c_j)$ is nonzero. If $r=1$, $a/D$ is a fixed rational
+converging to $ρ$, impossible. For $r≥2$ no proper rational subspace
+can contain infinitely many selected tuples, since one coordinate could
+then be eliminated from both forms.
+
+Pass to a subsequence on which a fixed index $i$ realizes $M=\max|x_j|$.
+In particular $D≤M\sum|c_j|$ and $M→∞$. At each finite place use the
+coordinate forms. At infinity replace just coordinate $i$ by $ρD-a$.
+Its coefficient $ρc_i-b_i$ is nonzero by irrationality, giving full
+rank. The product of absolute values of the forms over all places in
+this list is
+$$
+ \frac{|ρD-a|}{M}\prod_{j=1}^r W(x_j)
+ ≤\frac{D^{1-ε}}{M}\ll M^{-\min(ε,1)} .
+$$
+For clarity, if $T$ is the product of the local vector norms at these
+places, the projective height $H$ of Theorem E satisfies
+$H≤T≤\sqrt r M$, since the other finite norms are at most one.
+Dividing by $T^r$ therefore gives at most $H^{-r-η}$ eventually for
+$η=\min(ε,1)/2$. Theorem E now gives finitely many proper rational
+subspaces, contradicting minimality.
+
+The [formal statement](MixedPowerTargets.lean#L37-L47) keeps both the
+external theorem and the approximation hypothesis explicit.
+It uses a finite coordinate set and prime factors outside $S$.
+The external input bounds the exceptional vectors for a fixed pivot
+$i$ of maximal magnitude $M$ when
+$|L(x)|\prod W(x_j)≤M^{1-η}$, $0<η<1$, and $L_i≠0$.
+For dimensions at least two the normalization above applies with
+exponent $η/2$ after raising the height cutoff, giving finitely many
+proper rational subspaces, each contained in a rational hyperplane.
+In dimension one there are no large solutions since $|L_i|M>M^{1-η}$
+eventually. The [height proof](MixedHeight.lean) needs only $D≤CM$
+for fixed $C$. The Lean proof then eliminates one coordinate at a time
+from both forms. Run `bash research/check-mixed-power.sh`.
+
+**Source boundary.** The [cached rational theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos407/ExteriorFinal.lean#L2133-L2137)
+uses [rational-valued forms](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos407/PadicSubspaceDefs.lean#L179)
+at infinity, 2 and 3 in dimensions 2 through 5. The pivot here has
+an algebraic coefficient under the contradiction hypothesis.
+[Tau Ceti’s extension theorem](https://github.com/TauCetiProject/TauCeti/blob/b8a530d2d3fb062f4c05a3e895534b31f477cb63/TauCeti/NumberTheory/DiophantineApproximation/Subspace/Theorem.lean#L112-L130)
+allows a different independent family at each place with coefficients
+in one common finite extension. Its source is
+[Apache 2.0](https://github.com/TauCetiProject/TauCeti/blob/b8a530d2d3fb062f4c05a3e895534b31f477cb63/LICENSE)
+on [Lean 4.37.0-rc2](https://github.com/TauCetiProject/TauCeti/blob/b8a530d2d3fb062f4c05a3e895534b31f477cb63/lean-toolchain).
+We inspected the declaration. Its dependency proofs and the reduction
+to the rational-place normalization above have no local replay here.
+The cached Tau Ceti subset lacks the theorem. The library input
+therefore remains explicit on 4.36.
+
+With one coordinate $a$ for the numerator and $D=\sum x_j$ the
+equivalent sufficient test up to a fixed factor is
+$|ρD-a|\prod_{p∈S}|a|_p\prod W(x_j)≤D^{-ε}$ for $a≠0$.
+Indeed the symmetric expression is this one times $|a|/D$.
+In the reverse direction the displayed test forces $a/D→ρ$ since
+$\prod |a|_p≥1/|a|$ and hence $|ρD/a-1|≤D^{-ε}$. Fixed factors
+can be absorbed by decreasing $ε$. One denominator term gives the
+usual [Ridout test](verified-program.md#approximations-to-the-original-value).
+A related use of the Subspace Theorem to approximate a distinguished
+term by almost $S$-units is [Corvaja and Zannier, Theorem 4, p. 324](https://doi.org/10.1023/A:1015594913393).
+Their statement imposes separate height conditions and excludes
+vanishing subsums involving the distinguished term. We use Theorem E
+directly for the joint product above.
+
+## What to look for in the prime digits
+
+* For $S=\{2,3\}$ take $D=|2^n-3^m|$ with $n,m≥1$, and let
+  $h=\lceil\log_2\max(2^n,3^m)\rceil$. Let $\|z\|$ denote distance
+  to the nearest integer. Infinitely many pairs with
+  $\|(2^n-3^m)ρ\|<2^{-δh}$ for some fixed $δ>0$ suffice.
+  Indeed $D≤2^h$, both summands have $W=1$, and bounded $D$ cannot
+  give distances tending to zero by irrationality. Choose the sign
+  of the difference on a subsequence and take $a$ nearest to $Dρ$.
+  Since $W(a)≤|a|≤D$ eventually, the symmetric expression is bounded
+  by $\|Dρ\|<2^{-δh}≤D^{-δ}$. Measuring by $h$ gives a finite box at
+  each cutoff. It only strengthens the sufficient test if the two powers
+  nearly cancel. No lower bound comparing $D$ with $2^h$ is needed.
+  This compares the binary and ternary shifts of $ρ$ on the circle.
+  It does not evaluate $F(1/3)$.
+* Take $D=2^n$ and $a=⌊2^nρ⌋$, the integer spelled by the first $n$
+  prime digits. If for infinitely many $n$ this integer is a signed
+  sum of a bounded number of products of powers of $2,3,5$, the
+  test applies with $ε=1$ since $|ρ-a/D|<1/D$. It also permits
+  $\prod W(x_j)≤2^{(1-ε)n}$ for the numerator summands. Powers of
+  two alone cannot work in bounded number. Adding or subtracting one
+  power of two to a nonnegative binary integer, keeping it nonnegative,
+  changes the number of digit transitions by at most two, by the single
+  carry or borrow chain. Add all positive terms first. Boundedly many
+  transitions in infinitely many prefixes would make the word eventually
+  constant. This argument does not cover other prime powers.
+
+Allowing only a bounded number $s$ of mismatches between two length-$L$
+words at positions $U,U+P$ with $U=O(P)$ and $L≥δP$ already reduces to
+[exact repetition](transcendence.md). Truncate to $⌈δP⌉$ positions. One
+of the $s+1$ gaps gives an exact common block of length at least
+$(⌈δP⌉-s)/(s+1)$ and the new starting index is still $O(P)$.
+The [power-order obstruction](prime-modulus-race.md#uniform-separation-and-root-limits)
+excludes small doubling orders for $D=q2^n$ at exponent above one.
+The mixed difference $|2^n-3^m|$ is odd, so its dyadic depth is zero.
+For the prefix test the guaranteed error is only $<1/D$.
+
+There is no prime-specific mechanism here predicting exponential
+coincidences. For uniform real $x$ in $[0,1]$ each nonzero integer
+multiple is uniform modulo one. At height $h$ there are $O(h)$ candidate
+pairs, so the total measure over heights $h≥H$ is at most
+$\sum_{h≥H}O(h2^{-δh})→0$. This does not require independence.
+Passing to positive rational $δ$ shows the target fails for almost
+every real number. A finite positive hit gives no evidence by itself
+for infinitely many hits.
+
+## A moving-grid obstruction
+
+Here is a further deduction on paper, using the
+[uniform rates](prime-modulus-race.md#uniform-separation-and-root-limits).
+In the symmetric test with $S=\{2\}$, denominators $D=q2^n$ with $n→∞$
+and $q∣2^P-1$ for $0<P=o(p_n^{1/6}/(\log p_n)^8)$ **cannot** work.
+This even ignores all coordinates used only by the denominator form.
+
+First take an integer numerator $a$ written as a sum of at most $t$
+nonzero signed integers, whose odd parts have product $2^r$ with $r$ real.
+Suppose $|ρ-a/D|2^r≤D^{-ε}$, decreasing $ε$ to at most one.
+Since $q≤2^P$ and $P=o(n)$, eventually
+$$
+ |q2^nρ-a|≤2^{(1-ε/2)n-r}.
+$$
+By the grid theorem at $δ=ε/8$ we must have $r≤(1-3ε/8)n$.
+Write the absolute value of summand $j$ as $2^{v_j}u_j$ with $u_j$ odd.
+Its binary digits lie in a single interval of length
+$1+⌊\log_2 u_j⌋$ starting at bit $v_j$ counted from the right.
+All intervals together use at most $r+t$ positions.
+
+Consider only bits in
+$$
+ [\max(0,⌈(1-ε/2)n-r⌉),\;⌊(1-ε/8)n⌋).
+$$
+After removing all summand intervals at least $εn/4-t-2$ positions
+remain, in at most $t+1$ gaps. Pick a gap $[u,v)$ of length $≥cn$
+for a fixed $c>0$. Summands above the gap are multiples of $2^v$.
+Those below have absolute value $<2^u$. Thus, regardless of signs,
+$$
+ \|q2^{n-v}ρ\|≤(t+1)2^{u-v}.
+$$
+Here $εn/8≤n-v≤n$. The prime number theorem gives
+$p_{n-v}\asymp p_n$ uniformly on this range, so the same small-order
+hypothesis applies at $n-v$. The last display contradicts the grid
+theorem there at $δ=c/2$.
+
+For a fixed rational numerator form clear its denominators by a fixed
+integer $d=2^j d'$ with $d'$ odd. This replaces $n$ by $n+j$ and $q$
+by $d'q$. A valid period for $d'q$ is $Pφ(d')d'$ since
+$2^{Pφ(d')}-1$ is divisible by both $q$ and $d'$ and the geometric
+sum of $d'$ powers is divisible by $d'$. Each numerator coefficient
+costs at most a fixed factor in the odd-part product. Drop terms with
+zero coefficient, and absorb all fixed factors by decreasing $ε$.
+This proves the assertion even for shared coordinates.
+
+A [finite version](SignedGridTargets.lean) can avoid partitioning
+the bits. Suppose $\|q2^kρ\|≥λ$ for $N≤k≤n$ and $0<λ≤1$.
+For $a=\sum u_i2^{v_i}$ let $E=|q2^nρ-a|$. A smallest $v_i$ gives
+$E≥λ2^{\min(v_i,n-N)}$ by exact division of all terms.
+If $v_i<n-N$, removing that term raises the error to at most
+$E(2/λ)|u_i|$. Otherwise the full residual already exceeds or equals
+$λ2^{n-N}$. Induction gives
+$E(2/λ)^t\prod|u_i|≥λ2^{n-N}$ even when the empty sum is reached.
+The staged asymptotic target allows signed cores of any size.
+
+The argument relies on paying for the whole odd core. Including $3$
+or $5$ in $S$ lets a single term occupy many binary positions at unit
+cost. Neither the mixed difference nor the product prefix test above
+is excluded by this obstruction.
+
+## Exact check
+
+Run `python3 -I -B research/check-mixed-powers.py`. For each of
+10,584,064 pairs with $n,m≥1$ and $h≤4096$, the script bounds the
+largest integer $b$ for which $\|(2^n-3^m)ρ\|<2^{-b}$, using 4,224
+fresh prime digits. It truncates both phases to 64 fractional bits,
+bounding the resulting circular distance error by two units in the
+last place. Ambiguous tests use the full interval. For $n,m≤32$ both
+methods are checked.
+
+| Test $tb≥h$ | Count | Last height | $(n,m,b)$ there |
+|---:|---:|---:|---:|
+| 4 | 48 | 45 | (9,28,12) |
+| 10 | 359 | 108 | (108,2,11) |
+| 20 | 1,465 | 313 | (224,197,19) |
+| 100 | 37,606 | 2,272 | (1087,1433,23) |
+
+The test rounds $h/t$ **up** to a whole number of bits.
+For a hand check, $2^8-3^2=247$. The first twenty digits give
+$734422<2^{20}ρ<734423$, so $-1414<2^{20}(247ρ-173)<-1167$.
+As $1024<1167<1414<2048$, the depth is exactly nine.
+
+A separate [prefix check](check-mixed-prefix.py) tests every
+$3^m5^k$ with $m,k≥0$, $m+k>0$ and binary length $n≤4096$.
+The omitted product one gives the trivial one-bit match.
+Run `python3 -I -B research/check-mixed-prefix.py`. Among 2,281,582
+products only $5=101_2$ matches all $n$ bits. The longest common
+prefix has 24 bits at $(n,m,k)=(535,242,65)$.
+Even a fixed positive proportion of leading bits matching infinitely
+often would suffice. For $n$-bit products agreeing with the first
+$L$ bits of $ρ$, the absolute error after division by $2^n$ is
+$<2^{-L}$ and both coordinates have $W=1$ with $S=\{2,3,5\}$.

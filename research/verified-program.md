@@ -30,6 +30,17 @@ infinite-occurrence hypothesis are explicit in Lean.
 (last index 180) and the denominator test 37 (last index 343).
 [Reproduction and thresholds](transcendence.md#a-two-adic-test-at-the-ordinary-convergents)
 
+**Mixed powers.** The [symmetric test](mixed-powers.md) uses fixed
+rational forms for numerator and denominator on shared integer
+coordinates. The [4.36 proof](MixedPower.lean) at `62dd976` has two
+[explicit inputs](MixedPowerTargets.lean#L23-L47), the one-form
+Subspace Theorem and infinitely many qualifying approximations.
+Author elaboration passed with the three standard axioms.
+Run `bash research/check-mixed-power.sh` for the implication.
+[Independent finite checks](mixed-powers.md#exact-check) cover
+10,584,064 binary–ternary shifts and 2,281,582 products of three and
+five. The cases found at finite height do not supply either premise.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$

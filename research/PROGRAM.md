@@ -49,7 +49,8 @@ modified reading and the formal series separate.
 
 1. Use the [uniform exponent-one theorem](prime-modulus-race.md#uniform-separation-and-root-limits)
    to discard small doubling orders on every proportional digit interval.
-   Look for positive tests beyond the excluded range. The existing lower
+   Test [mixed-power returns and leading products](mixed-powers.md)
+   beyond the excluded range, always using the same real value. The existing lower
    bound $q\gg(\log D)^{1/6}/(\log\log D)^8$ still permits both outcomes
    of the Ridout test. Improving this lower bound alone cannot supply
    infinitely many small odd parts.
