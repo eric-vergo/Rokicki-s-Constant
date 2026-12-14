@@ -46,48 +46,43 @@ private theorem survivor_value (T : Finset ℕ) {d n : ℕ} (hpos : 0 < d) (hdn 
     exact (show p ≠ n + a by omega) ((Nat.prime_dvd_prime_iff_eq hprime (ht a ha)).mp hdvd)
   simp [primeWeight,hroot]
 
-/-- Finite kernel estimate for the true count below X. All small primes,
-including discriminant divisors, can be omitted from the sieve modulus. -/
-theorem finite_bound (T : Finset ℕ) {B : ℕ} (hB : 0 < B) (hrB : 2 * T.card ^ 2 ≤ B)
-    (hoff : ∀ a ∈ T, a ≤ B) (hcard : 0 < T.card) :
-    FiniteAsymptoticBound (primeCount (fun n ↦ ∀ a ∈ T, (n+a).Prime)) T.card B.factorial := by
+/-- Finite sieve bound at any level. The excluded primes need only include
+small primes and those where the tuple loses a residue class. -/
+theorem finite_bound_of_localCount (T : Finset ℕ) {M Z : ℕ} (hZ : 0 < Z)
+    (hloc : ∀ p : ℕ, p.Prime → ¬ p ∣ M →
+      2 * T.card < p ∧ localCount T p p = T.card) (X : ℕ) :
+    ∃ G : ℝ, 1 ≤ G ∧ roughDenominator T.card M Z ≤ G ∧
+      (primeCount (fun n ↦ ∀ a ∈ T, (n+a).Prime) X : ℝ) ≤
+        Z + 1 + X / G + ((Z:ℝ)+1)^4 / G^2 := by
   classical
-  intro X N hN
-  let M := B.factorial
-  let Z := (M*N)^T.card
   let D := (harmonicSupport M Z).filter Squarefree
   let S := (range X).filter fun n ↦ Z < n ∧ ∀ a ∈ T, (n+a).Prime
   let G := ∑ d ∈ D, divisorVariance T.card d
-  have hM : 0 < M := Nat.factorial_pos _
-  have hZ : 0 < Z := pow_pos (Nat.mul_pos hM hN) _
   have dprop {d} (hd : d ∈ D) := mem_filter.mp hd
   have drange {d} (hd : d ∈ D) := mem_Icc.mp (mem_filter.mp (dprop hd).1).1
-  have hgood {d} (hd : d ∈ D) {p} (hp : p ∈ d.primeFactors) : B < p := by
-    by_contra! h
+  have hgood {d} (hd : d ∈ D) {p} (hp : p ∈ d.primeFactors) :
+      2 * T.card < p ∧ localCount T p p = T.card := by
     have hprime := (Nat.mem_primeFactors.mp hp).1
+    apply hloc p hprime
+    intro h
     have hcop := (mem_filter.mp (dprop hd).1).2
     exact hprime.not_dvd_one ((Nat.coprime_iff_isRelPrime.mp hcop
-      (Nat.mem_primeFactors.mp hp).2.1 (Nat.dvd_factorial hprime.pos h)).dvd)
-  have hsize : 2*T.card ≤ B := by nlinarith [Nat.one_le_pow 2 T.card hcard]
+      (Nat.mem_primeFactors.mp hp).2.1 h).dvd)
   have hvar {d} (hd : d ∈ D) := variance_lower (dprop hd).2
-    (fun p hp ↦ lt_of_le_of_lt (by omega : T.card ≤ B) (hgood hd hp))
+    (fun p hp ↦ lt_of_le_of_lt (by omega : T.card ≤ 2*T.card) (hgood hd hp).1)
   have hrough : roughDenominator T.card M Z ≤ G := sum_le_sum fun d hd ↦ hvar hd
   have hone : 1 ∈ D := by simp [D,harmonicSupport, show 1 ≤ Z by omega]
   have hG : 1 ≤ G := by
     have H := single_le_sum (f := divisorVariance T.card) (s := D)
       (fun d hd ↦ le_trans (by positivity) (hvar hd)) hone
     simpa [G,divisorVariance] using H
-  have hlog := logarithmicDenominatorBound_proof T.card M B (M*N) N hM hB hrB
-    (fun p hp h ↦ Nat.dvd_factorial hp.pos h) le_rfl
-  refine ⟨G,hG,?_,?_⟩
-  · simpa [Nat.cast_add, Z] using hlog.trans hrough
+  refine ⟨G,hG,hrough,?_⟩
   have hS : S ⊆ range X := filter_subset _ _
   have hcor (d) (hd : d ∈ D) (e) (he : e ∈ D) :
       ∑ n ∈ range X, divisorWeight T d n * divisorWeight T e n ≤
         (if d=e then (X:ℝ)*divisorVariance T.card d else 0) + (Z:ℝ)^2 := by
-    have H := divisorWeight_correlation T (dprop hd).2 (dprop he).2 (fun p hp ↦ by
-      have hbp : B < p := (mem_union.mp hp).elim (hgood hd) (hgood he)
-      exact ⟨hsize.trans_lt hbp, fun a ha ↦ (hoff a ha).trans_lt hbp⟩) X
+    have H := divisorWeight_correlation_of_localCount T (dprop hd).2 (dprop he).2
+      (fun p hp ↦ (mem_union.mp hp).elim (hgood hd) (hgood he)) X
     apply H.trans
     apply add_le_add_right
     exact_mod_cast ((Nat.mul_le_mul (drange hd).2 (drange he).2).trans_eq (pow_two Z).symm)
@@ -125,6 +120,29 @@ theorem finite_bound (T : Finset ℕ) {B : ℕ} (hB : 0 < B) (hrB : 2 * T.card ^
   have hc : (primeCount (fun n ↦ ∀ a ∈ T, (n+a).Prime) X : ℝ) ≤ Z+1+S.card := by
     exact_mod_cast hcount
   exact hc.trans (by linarith)
+
+/-- Finite kernel estimate for the true count below X. All small primes,
+including discriminant divisors, can be omitted from the sieve modulus. -/
+theorem finite_bound (T : Finset ℕ) {B : ℕ} (hB : 0 < B) (hrB : 2 * T.card ^ 2 ≤ B)
+    (hoff : ∀ a ∈ T, a ≤ B) (hcard : 0 < T.card) :
+    FiniteAsymptoticBound (primeCount (fun n ↦ ∀ a ∈ T, (n+a).Prime)) T.card B.factorial := by
+  classical
+  intro X N hN
+  let M := B.factorial
+  let Z := (M*N)^T.card
+  have hM : 0 < M := Nat.factorial_pos _
+  have hZ : 0 < Z := pow_pos (Nat.mul_pos hM hN) _
+  have hsize : 2*T.card ≤ B := by nlinarith [Nat.one_le_pow 2 T.card hcard]
+  have hloc (p : ℕ) (hp : p.Prime) (h : ¬ p ∣ M) :
+      2 * T.card < p ∧ localCount T p p = T.card := by
+    let : Fact p.Prime := ⟨hp⟩
+    have hb : B < p := lt_of_not_ge (fun h' ↦ h (Nat.dvd_factorial hp.pos h'))
+    exact ⟨hsize.trans_lt hb, localCount_prime_of_lt T fun a ha ↦ (hoff a ha).trans_lt hb⟩
+  obtain ⟨G,hG,hrough,hcount⟩ := finite_bound_of_localCount T hZ hloc X
+  have hlog := logarithmicDenominatorBound_proof T.card M B (M*N) N hM hB hrB
+    (fun p hp h ↦ Nat.dvd_factorial hp.pos h) le_rfl
+  refine ⟨G,hG,?_,hcount⟩
+  simpa [Nat.cast_add, Z] using hlog.trans hrough
 
 /-- The normalized count is bounded for every fixed nonempty set of shifts,
 including sets with a local obstruction. The starting integer is itself prime. -/

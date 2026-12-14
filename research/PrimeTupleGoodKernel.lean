@@ -18,12 +18,12 @@ noncomputable def primeWeight (T : Finset ℕ) (p : ℕ) (x : ZMod p) : ℝ :=
   if tupleValue T x = 0 then -1 else primeVariance T.card p
 
 private theorem good_moments (T : Finset ℕ) {p : ℕ} [Fact p.Prime] (hp : T.card < p)
-    (ht : ∀ a ∈ T, a < p) :
+    (ht : localCount T p p = T.card) :
     (∑ x, primeWeight T p x) = 0 ∧
     (∑ x, primeWeight T p x ^ 2) = p * primeVariance T.card p := by
   let roots := univ.filter fun x : ZMod p ↦ tupleValue T x = 0
   have hr : roots.card = T.card := by
-    rw [← localCount_prime_of_lt T ht, localCount_eq_card_root]
+    rw [← ht, localCount_eq_card_root]
     rw [← Fintype.card_coe]
     apply Fintype.card_congr
     apply Equiv.subtypeEquivRight
@@ -99,10 +99,10 @@ theorem squarefreeKernel_correlation (u : (p : ℕ) → ZMod p → ℝ) (g : ℕ
   rw [if_congr hs rfl rfl] at hc
   exact hc.trans (add_le_add_right (by exact_mod_cast hL) _)
 
-/-- The remainder per pair of squarefree divisors is no larger than d·e. -/
-theorem divisorWeight_correlation (T : Finset ℕ) {d e : ℕ} (hd : Squarefree d)
+/-- The local cardinality condition suffices even for shifts larger than p. -/
+theorem divisorWeight_correlation_of_localCount (T : Finset ℕ) {d e : ℕ} (hd : Squarefree d)
     (he : Squarefree e) (hbig : ∀ p ∈ d.primeFactors ∪ e.primeFactors,
-      2 * T.card < p ∧ ∀ a ∈ T, a < p) (X : ℕ) :
+      2 * T.card < p ∧ localCount T p p = T.card) (X : ℕ) :
     ∑ n ∈ range X, divisorWeight T d n * divisorWeight T e n ≤
       (if d = e then (X : ℝ) * divisorVariance T.card d else 0) + d * e := by
   apply squarefreeKernel_correlation (primeWeight T) (primeVariance T.card) hd he
@@ -120,6 +120,18 @@ theorem divisorWeight_correlation (T : Finset ℕ) {d e : ℕ} (hd : Squarefree 
   · rw [abs_of_nonneg hg, primeVariance, div_le_one hdiff]
     have h' : (2 : ℝ) * T.card < p := by exact_mod_cast H.1
     linarith
+
+/-- The remainder per pair of squarefree divisors is no larger than d·e. -/
+theorem divisorWeight_correlation (T : Finset ℕ) {d e : ℕ} (hd : Squarefree d)
+    (he : Squarefree e) (hbig : ∀ p ∈ d.primeFactors ∪ e.primeFactors,
+      2 * T.card < p ∧ ∀ a ∈ T, a < p) (X : ℕ) :
+    ∑ n ∈ range X, divisorWeight T d n * divisorWeight T e n ≤
+      (if d = e then (X : ℝ) * divisorVariance T.card d else 0) + d * e := by
+  apply divisorWeight_correlation_of_localCount T hd he
+  intro p hp
+  have hprime : Fact p.Prime := by
+    rcases mem_union.mp hp with h|h <;> exact ⟨(Nat.mem_primeFactors.mp h).1⟩
+  exact ⟨(hbig p hp).1, localCount_prime_of_lt T (hbig p hp).2⟩
 
 end RokickiConstant.PrimeTupleSelberg
 #print axioms RokickiConstant.PrimeTupleSelberg.divisorWeight_correlation
