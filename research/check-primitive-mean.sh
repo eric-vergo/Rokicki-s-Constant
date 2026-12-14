@@ -41,7 +41,7 @@ for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwis
     ShellExcursionTargets ShellScale PowerDenominatorTargets PowerOrderTargets CenteredPeriod \
     PowerPeriod PowerOrder PowerDenominator \
     FixedGridLossTargets DyadicPrimeDeficitTargets external/DyadicPrimeDeficit \
-    external/PowerDenominator; do
+    external/PowerDenominator PowerGridTargets PowerGrid external/PowerGrid; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
 done
-"$prefix/bin/leanchecker" --fresh -v research.external.PowerDenominator
+"$prefix/bin/leanchecker" --fresh -v research.external.PowerGrid

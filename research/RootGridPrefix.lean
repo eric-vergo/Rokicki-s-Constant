@@ -12,8 +12,8 @@ open Real
 
 namespace RokickiConstant.Stammer
 
-private theorem grid_clearance {q : ℕ} (hq : 1 < q) (h₂ : q.Coprime 2)
-    {a : ℤ} (ha : q.Coprime a.natAbs) (j : ℕ) (k : ℤ) :
+private theorem grid_clearance {q : ℕ} (hq : 0 < q) (h₂ : q.Coprime 2)
+    {a : ℤ} (ha : ¬ q ∣ a.natAbs) (j : ℕ) (k : ℤ) :
     1/(q:ℝ) ≤ |(2:ℝ)^j*((a:ℝ)/q)-k| := by
   let z := (2:ℤ)^j*a-k*q
   have hz : z ≠ 0 := by
@@ -22,9 +22,7 @@ private theorem grid_clearance {q : ℕ} (hq : 1 < q) (h₂ : q.Coprime 2)
     have hdiv : (q:ℤ) ∣ (2:ℤ)^j*a := ⟨k, by rw [he,mul_comm]⟩
     have hd := Int.natAbs_dvd_natAbs.mpr hdiv
     norm_num [Int.natAbs_mul, Int.natAbs_pow] at hd
-    have hc := (h₂.pow_right j).mul_right ha
-    have : q ∣ 1 := hc.gcd_eq_one ▸ Nat.dvd_gcd (dvd_refl q) hd
-    exact (Nat.ne_of_gt hq) (Nat.dvd_one.mp this)
+    exact ha ((h₂.pow_right j).dvd_of_dvd_mul_left hd)
   have h : (1:ℝ) ≤ |(z:ℝ)| := by
     exact_mod_cast (Int.one_le_abs hz)
   have he : (2:ℝ)^j*((a:ℝ)/q)-k = (z:ℝ)/q := by
@@ -66,7 +64,11 @@ private theorem rootGrid_floor_match {a : ℤ} {n q : ℕ}
     apply (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hp (by positivity))
       (by positivity)).trans_eq
     field_simp
-  exact floor_eq_of_grid_clearance (h.trans_le hu) (grid_clearance hq h₂ ha (i+1))
+  have hn : ¬ q ∣ a.natAbs := by
+    intro hd
+    have : q ∣ 1 := ha.gcd_eq_one ▸ Nat.dvd_gcd (dvd_refl q) hd
+    exact (Nat.ne_of_gt hq) (Nat.dvd_one.mp this)
+  exact floor_eq_of_grid_clearance (h.trans_le hu) (grid_clearance (by omega) h₂ hn (i+1))
 
 private theorem floor_mod_two_rokickiDigit (i : ℕ) :
     rokickiDigit i = (⌊(2:ℝ)^(i+1)*rokickiConstant⌋ % 2).toNat := by
@@ -76,6 +78,63 @@ private theorem floor_mod_two_rokickiDigit (i : ℕ) :
   norm_num only [Int.toNat_natCast, Nat.cast_ofNat] at hmod
   rw [← hmod]
   simpa using (Real.nat_floor_two_pow_succ_mul_rokickiConstant_mod_two i).symm
+
+/-- A small scaled error forces a full prefix of the rational expansion when
+the grid point is nonintegral, even if the numerator and modulus share factors. -/
+theorem rootGrid_prefix_of_scaled_error {a : ℤ} {n q L : ℕ}
+    (hq : 0 < q) (h₂ : q.Coprime 2) (ha : ¬ q ∣ a.natAbs)
+    (hclose : |q * (2:ℝ)^n * rokickiConstant - a| < 1 / (2:ℝ)^L) :
+    ∀ i < L, rokickiDigit (n+i) = rootGridDigit a q i := by
+  intro i hi
+  have he : (2:ℝ)^(n+i+1)*rokickiConstant - (2:ℝ)^(i+1)*((a:ℝ)/q) =
+      (2:ℝ)^(i+1) * (q * (2:ℝ)^n * rokickiConstant - a) / q := by
+    rw [Nat.add_assoc, pow_add]
+    field_simp
+  have hlt : |(2:ℝ)^(n+i+1)*rokickiConstant - (2:ℝ)^(i+1)*((a:ℝ)/q)| < 1 / (q:ℝ) := by
+    rw [he, abs_div, abs_mul, abs_of_pos (by positivity : (0:ℝ) < q),
+      abs_of_pos (by positivity : 0 < (2:ℝ)^(i+1))]
+    apply div_lt_div_of_pos_right _ (by positivity)
+    refine (mul_lt_mul_of_pos_left hclose (by positivity)).trans_le ?_
+    rw [← mul_div_assoc, mul_one, div_le_iff₀ (by positivity), one_mul]
+    exact pow_le_pow_right₀ (by norm_num) hi
+  unfold rootGridDigit
+  rw [floor_mod_two_rokickiDigit,
+    floor_eq_of_grid_clearance hlt (grid_clearance hq h₂ ha (i+1))]
+
+/-- An integer within the same tolerance forces a constant prefix. The side
+of the integer determines the bit, independently of the position. -/
+theorem rootGrid_constant_of_scaled_error {a : ℤ} {n L : ℕ}
+    (hclose : |(2:ℝ)^n * rokickiConstant - a| < 1 / (2:ℝ)^L) :
+    ∀ i < L, rokickiDigit (n+i) = (⌊(2:ℝ)^n * rokickiConstant - a⌋ % 2).toNat := by
+  intro i hi
+  let y := (2:ℝ)^n * rokickiConstant - a
+  have ht : |(2:ℝ)^(i+1) * y| < 1 := by
+    rw [abs_mul, abs_of_pos (by positivity : 0 < (2:ℝ)^(i+1))]
+    refine (mul_lt_mul_of_pos_left hclose (by positivity)).trans_le ?_
+    rw [← mul_div_assoc, mul_one, div_le_iff₀ (by positivity), one_mul]
+    exact pow_le_pow_right₀ (by norm_num) hi
+  have hy : |y| < 1 := hclose.trans_le (by
+    rw [div_le_iff₀ (by positivity), one_mul]
+    exact one_le_pow₀ (by norm_num))
+  have hf : ⌊(2:ℝ)^(i+1) * y⌋ = ⌊y⌋ := by
+    rcases le_or_gt 0 y with h | h
+    · rw [Int.floor_eq_zero_iff.mpr ⟨mul_nonneg (by positivity) h, (abs_lt.mp ht).2⟩,
+        Int.floor_eq_zero_iff.mpr ⟨h, (abs_lt.mp hy).2⟩]
+    · have ht' := mul_neg_of_pos_of_neg (by positivity : 0 < (2:ℝ)^(i+1)) h
+      have h₁ : ⌊(2:ℝ)^(i+1) * y⌋ = -1 := Int.floor_eq_iff.mpr (by
+        norm_num; exact ⟨(abs_lt.mp ht).1.le, ht'⟩)
+      have h₂ : ⌊y⌋ = -1 := Int.floor_eq_iff.mpr (by
+        norm_num; exact ⟨(abs_lt.mp hy).1.le, h⟩)
+      exact h₁.trans h₂.symm
+  have he : (2:ℝ)^(n+i+1)*rokickiConstant =
+      (2:ℝ)^(i+1)*y + ((2*(2:ℤ)^i*a : ℤ):ℝ) := by
+    unfold y
+    push_cast
+    rw [Nat.add_assoc, pow_add, pow_succ]
+    ring
+  rw [floor_mod_two_rokickiDigit, he, Int.floor_add_intCast, hf]
+  rw [mul_assoc (2:ℤ)]
+  simp [Int.add_emod, y]
 
 /-- Strict quadratic accuracy preserves the full block following the base-two part. -/
 theorem rootGridPrefixLaw_proof : rootGridPrefixLaw := by

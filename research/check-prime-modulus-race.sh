@@ -20,7 +20,7 @@ for m in PrimeCompletionTargets PrimeGram PrimeCompletion PrimitiveMeanTargets P
     RootDiscrepancyTargets RootDiscrepancy RootPrimeIndex RootAPTransfer RootGridGrowthTargets \
     RootGridGrowth ConvergentError UnbalancedGridTargets UnbalancedGrid UnbalancedDenominator \
     ShellExcursionTargets ShellScale PowerDenominatorTargets PowerOrderTargets CenteredPeriod \
-    PowerPeriod PowerOrder PowerDenominator; do
+    PowerPeriod PowerOrder PowerDenominator PowerGridTargets PowerGrid; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
