@@ -109,6 +109,8 @@ def main():
             ('Cover', 'patch_diam'),
             ('Dimension', 'carrier_dimension'),
             ('Distribution', 'distributionLaw_proof'),
+            ('Boundary', 'boundaryLaw_proof'),
+            ('Separation', 'separationLaw_proof'),
         ]:
             inputs['research.external.EvenSquare' + module] = 'RokickiConstant.EvenSquares.' + theorem
     if args.octic or args.dyadic:
