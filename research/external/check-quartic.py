@@ -58,6 +58,7 @@ def main():
     parser.add_argument('--dyadic', action='store_true', help='also rebuild and replay the all-dyadic family')
     parser.add_argument('--sextic', action='store_true', help='also rebuild and replay the sixth-power family')
     parser.add_argument('--tenth', action='store_true', help='also rebuild the ramified tenth-power law')
+    parser.add_argument('--forty-two', action='store_true', help='also replay the joint signs at 3 and 7')
     args = parser.parse_args()
     inputs = dict(INPUTS)
     if args.octic or args.dyadic:
@@ -77,6 +78,11 @@ def main():
         inputs['research.TenthPowerSquares'] = 'RokickiConstant.TenthNonresidue.isSquare_five'
         inputs['research.external.TenthPositiveSplitting'] = 'RokickiConstant.TenthNonresidue.tenthSplitting'
         inputs['research.external.TenthLeastValuesClosed'] = 'RokickiConstant.TenthNonresidue.leastValueBiasLaw_proof'
+    if args.forty_two:
+        prefix = 'RokickiConstant.FortyTwoNonresidue.'
+        inputs['research.FortyTwoSquares'] = prefix + 'both_patterns_occur'
+        inputs['research.external.FortyTwoDegree'] = prefix + 'positiveTests_degree'
+        inputs['research.external.FortyTwoDensity'] = prefix + 'jointSquareLaw_proof'
     check_revision(PREPARED / 'source', '8822f7ddef30fadbd92e1c6ab4ed897af356af5e')
     check_revision(AINTLIB, '1c1c74664e40071c2c2165bc55ca2616a67ccd6b')
     sources = [PROJECT, UPSTREAM, UPSTREAM / 'ErdosProblems/Erdos980/External',
@@ -110,6 +116,7 @@ def main():
                                          'research.external.Octic', 'research.external.Dyadic',
                                          'research.external.LeastOddPrimeRank', 'research.Sextic',
                                          'research.external.Sextic', 'research.Tenth', 'research.external.Tenth',
+                                         'research.FortyTwo', 'research.external.FortyTwo',
                                          'research.external.EvenFailureRanks'))
             rebuild = quartic or ((args.sextic or args.tenth) and module == 'research.CrossBaseBias')
             if not rebuild and (adapter / obj).is_file():
