@@ -2,7 +2,7 @@
 
 This is the program named in the active research goal. Its scope includes all six milestones below, followed by further research on the strongest open questions. Continue on `research/general-character`.
 
-The active goal replaces the original one-agent cap with two teams that share responsibility for all six milestones and follow-on research until the user changes direction. At most two Astra leads run concurrently, each with one Sol subagent, for a maximum of four delegated agents. The teams do all hands-on research, editing, building, searching and independent review. The top-level chat solely communicates with the user and coordinates the teams. When applicable, route research assignments through the [project research agent](../AGENTS.md#research-delegation).
+The active goal replaces the original one-agent cap with two teams that share responsibility for all six milestones and follow-on research until the user changes direction. At most two GPT-6.3 Astra leads run concurrently, each with one independent GPT-6.2 Sol reviewer (`gpt-6.2-sol`), for a maximum of four delegated agents. The teams do all hands-on research, editing, building, searching and independent review. The top-level chat solely communicates with the user and coordinates the teams. When applicable, route research assignments through the [project research agent](../AGENTS.md#research-delegation).
 
 Keep proofs, evidence and reproducible commands on this branch. Verification is local. The paper and blueprint are deferred.
 
