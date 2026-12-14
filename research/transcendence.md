@@ -92,8 +92,8 @@ property P then `x` is transcendental." For `ρ` the question is whether `(b_k)`
    `fe21c6e1d73fe7cc27072bdd764d0242c99fb727`); no licence permitting reuse has been verified,
    and the optional checker compiles its source unchanged. The combined theorem for F is unconditional in Lean 4.36. The natural boundary alone does not classify the value at 1/2. [Lean adapter](external/Szego.lean)
 
-4. **Diophantine approximation: Liouville and Roth.** If `|ρ - a/q| < q^{-μ}` infinitely often
-   with `μ > 2`, Roth's theorem gives transcendence. Good rational approximations correspond to
+4. **Diophantine approximation: Liouville and Roth.** If `|ρ - a/q| < q^{-μ}` for unbounded positive
+   reduced denominators and one fixed `μ > 2`, Roth's theorem gives transcendence. Good rational approximations correspond to
    long stretches of the binary expansion that are periodic with the period of `1/q`. The
    dyadic case `q = 2^m` is exactly a long run of equal digits after position `m`; runs are
    `o(m)` unconditionally, and §4 gives the sharper conditional bound. For a general reduced denominator q = 2^t u with u odd, the rational expansion has a preperiod of at most t and then a period dividing the multiplicative order of 2 modulo u when u > 1. Long agreement with such an expansion needs separate control. The
@@ -385,7 +385,21 @@ pure-two exponent beyond the checked range remains open. [Spacing theorem](PureD
 
 #### A two-adic test at the ordinary convergents
 
-Let pₙ/dₙ denote the nth reduced convergent with n = 0 for the integer part. A sufficient condition for transcendence of ρ is that, for some fixed ε > 0, infinitely many n with pₙ ≠ 0 and dₙ > 1 satisfy 2^v₂(pₙdₙ) ≥ dₙ^ε. The valuation v₂ counts factors of two. Reducedness puts all of them on one side. Ridout's theorem applied to the numerator alone or to the denominator alone gives two finite exceptional sets for each real algebraic number. Its normalized absolute value is |a|₂ = 2^(−v₂(a)) for nonzero integers. The ordinary convergent error is at most dₙ⁻². Multiplying by the two-adic norm bounds the weighted error by dₙ⁻⁽²⁺ᵋ⁾, strictly below the Ridout threshold with exponent 2+ε/2. The convergents tend to irrational ρ, so infinitely many qualifying indices escape the two finite sets. Lean checks this deduction from the explicit one-place Ridout theorem and the infinite-occurrence premise. The latter is open for ρ. [Formal criterion](RidoutConvergents.lean) · [Ridout's original paper](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C) · [Product formulation, §3](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf)
+Let pₙ/dₙ denote the nth reduced convergent with n = 0 for the integer part. A sufficient condition for transcendence of ρ is that, for some fixed ε > 0, infinitely many n with pₙ ≠ 0 and dₙ > 1 satisfy 2^v₂(pₙdₙ) ≥ dₙ^ε. The valuation v₂ counts factors of two. Reducedness puts all of them on one side. For real algebraic $x$, [Ridout's theorem as stated in §3, p. 4, (3.1)](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf#page=4) gives finitely many reduced $a/d$ with $d>1$ satisfying $|x-a/d|·|m|_2<d^{-2-δ}$ for any fixed $δ>0$. Here $m$ is either $a$ or $d$, fixed in advance. Take the singleton prime set $\{2\}$ on that side and the empty set on the other. The normalization is $|m|_2=2^{-v_2(|m|)}$ for nonzero integers. Both entries are nonzero since a reduced fraction with zero numerator has denominator one.
+
+The restriction $d>1$ matters. At $x=1$ the reduced integers $a=2^k$ for $k≥0$ satisfy $|1-a|·|a|_2=1-2^{-k}<1$, giving infinitely many [numerator-side exceptions](RidoutBoundary.lean) at denominator one. On the denominator side alone, denominator one would require $|x-a|<1$, a bounded interval. The convergent and fixed-translation tests both explicitly require $d>1$.
+
+For a direct reduction to the [single-form premise](MixedPowerTargets.lean#L23-L34), write $A=|a|$, $T=2^{v_2(|m|)}$, and $W(c)=|c|/2^{v_2(|c|)}$. Since $d≥2$, the weighted inequality gives
+$$
+ |xd-a|d^{1+δ}<T≤A+d.
+$$
+Thus $2|xd-a|<A+d$, so $A≤(2|x|+1)d$. If $x=0$ there are no solutions, since $T≤Ad$. For $x≠0$ the form $xd-a$ has both coefficients nonzero. Either entry of $(a,d)$ may have maximal magnitude $M$. As $W(a)W(d)T≤Ad$,
+$$
+ |xd-a|W(a)W(d)≤A d^{-δ}≤(2|x|+1)d^{1-δ}.
+$$
+For any fixed $0<η<\min(1,δ)$ this is at most $M^{1-η}$ for large $d$. Each proper rational line contains at most one reduced ratio and bounded $d$ bounds $A$. Both signs of the numerator use the same estimate. [Height and sign bounds](RidoutScale.lean#L36-L83) · [Derivation from the single-form premise](RidoutSubspace.lean#L79-L89)
+
+The ordinary convergent error is at most dₙ⁻². Multiplying by the two-adic norm bounds the weighted error by dₙ⁻⁽²⁺ᵋ⁾, strictly below the Ridout threshold with exponent 2+ε/2. The convergents tend to irrational ρ, so infinitely many qualifying indices escape the two finite sets. Lean checks this deduction from the explicit one-place Ridout theorem and the infinite-occurrence premise. The latter is open for ρ. [Formal criterion](RidoutConvergents.lean) · [Ridout's original paper](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C) · [Product formulation, §3](https://irma.math.unistra.fr/~bugeaud/travaux/NbChang1.pdf)
 
 For a finite test, take ε = 1/t and compare the integers 2^(t·v₂) and dₙ. The interval from the first 400,000 odd-prime digits certifies 116,441 partial quotients and hence 116,441 convergents, indexed 0 through 116,440. The first two convergents 0/1 and 1/1 have denominator one and are excluded, leaving 116,439 tested. A qualifying nonzero numerator and denominator cannot both be even. Run the producer and checker from the repository root.
 

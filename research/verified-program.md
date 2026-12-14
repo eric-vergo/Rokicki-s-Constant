@@ -21,9 +21,13 @@ algebraic irrational, [Ridout’s theorem](https://doi.org/10.1112/S002557930000
 forces $q>D^{1-ε}$ eventually for each fixed $ε>0$ among approximations
 of error below $D^{-2}$. Otherwise multiplication by $|D|_2=q/D$ gives
 error below $D^{-2-ε}$. Thus **infinitely many** exceptions for one
-fixed $ε$ would suffice. The [two-adic convergent criterion](RidoutAtTwo.lean#L18-L76)
-also allows large powers of two in the numerator. Ridout and the
-infinite-occurrence hypothesis are explicit in Lean.
+fixed $ε$ would suffice. The [two-adic convergent criterion](RidoutAtTwo.lean#L18-L77)
+also allows large powers of two in the numerator. Both tests require
+reduced denominator greater than one. [Integer exceptions](RidoutBoundary.lean)
+explain why. The [single-form reduction](RidoutSubspace.lean) at `ef6af9e`
+passed author elaboration on 4.36 and 4.37.0-rc2, with standard axioms.
+Run `bash research/check-ridout.sh` for the 17-module 4.36 chain, including
+the fixed-shift criterion. The infinite-occurrence hypothesis is open.
 
 **Finite check.** Of 116,439 certified convergents with $D>1$ from the
 400,000-bit interval, at $ε=1/100$ the numerator test has 28 hits
@@ -35,8 +39,8 @@ rational forms for numerator and denominator on shared integer
 coordinates. The [4.36 proof](MixedPower.lean) at `62dd976` has two
 [explicit inputs](MixedPowerTargets.lean#L23-L47), the one-form
 Subspace Theorem and infinitely many qualifying approximations.
-Author elaboration passed with the three standard axioms.
-Run `bash research/check-mixed-power.sh` for the implication.
+Independent elaboration and stock replay of all three modules passed with
+the standard three axioms. Run `bash research/check-mixed-power.sh` for the implication.
 [Independent finite checks](mixed-powers.md#exact-check) cover
 10,584,064 binary–ternary shifts and 2,281,582 products of three and
 five. The cases found at finite height do not supply either premise.

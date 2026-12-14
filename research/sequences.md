@@ -284,9 +284,14 @@ index with `b_{n'} = 1`, so the approximation exponent is `μ_n ≈ e_{n'}/e_n`.
   `1`; that is infinitely many primes `≡ 3 mod 4`. The Lean proof takes this from Mathlib's
   Dirichlet theorem; it would also follow from the project's non-periodicity of `(b_k)`.
   Liouville's theorem gives transcendence.
-* **`e_k = 2^k`.** A digit `0` right after position `n` gives `μ_n ≥ 4 > 2`. There are
+* **`e_k = 2^k`.** A digit `0` right after position `n` gives tail at most `2·q⁻⁴`. There are
   infinitely many such `n` (infinitely many primes `≡ 1 mod 4`), and the tails are nonzero, so
-  **Roth's theorem** gives transcendence. A run of `L` zeros gives `μ_n ≥ 2^{L+1}`, and Shiu's
+  the error is below `q⁻³` eventually along these truncations. Reducing can only
+  increase the threshold, and infinitely many ones give infinitely many distinct
+  truncations. As both binary digits occur infinitely often in the placed expansion
+  and the intervening zero runs are unbounded, the expansion is not eventually
+  periodic. **Roth's theorem** now gives transcendence. A run of `L` zeros
+  gives error at most `2·q^{-2^{L+1}}`, and Shiu's
   theorem (arbitrarily long runs of consecutive primes `≡ 1 mod 4`) makes `x` a **Liouville**
   number. Runs found below `10^7` (index of the first run of length `L`):
 
@@ -304,10 +309,9 @@ index with `b_{n'} = 1`, so the approximation exponent is `μ_n ≈ e_{n'}/e_n`.
   as we know.
 
 **The reading.** The digits are the same in all four rows; only the placement changes, and the
-arithmetic nature changes with it. The density of the placement, not the arithmetic of the
-primes, is what blocks a transcendence proof for `ρ`. Liouville needs gap ratio `→ ∞`; Roth needs
-gap ratio `> 2` infinitely often, together with one zero; the dense placement `e_k = k + 1` has
-gap ratio `→ 1`.
+arithmetic nature changes with it. For this truncation method, a next-one position ratio tending to infinity along a
+subsequence suffices for Liouville. A ratio at least `2+δ` infinitely often for some fixed
+`δ>0` suffices for Roth. The dense placement `e_k = k + 1` has ratio tending to one.
 
 ## 3. Where the method transfers
 
@@ -453,7 +457,7 @@ progressions (row 3) need Hadamard factorization and are outside the method.
 | Mechanism | Needs from the digits | Examples here | Formal status |
 |---|---|---|---|
 | Liouville (1844) | sparse placement, gap ratio `→ ∞`, infinitely many ones | row 15 | **formalized** (`Lacunary.lean`) |
-| Roth (1955) | gap ratio `> 2` infinitely often, nonzero tail | row 16 | Roth not in Mathlib |
+| Roth (1955) | next-one ratio `≥ 2+δ` infinitely often for fixed `δ>0`, nonzero tail | row 16 | Roth not in Mathlib |
 | Liouville via Shiu (2000) | geometric placement + arbitrarily long runs | row 16 | Shiu not in Mathlib |
 | Ridout / Ferenczi–Mauduit (1997) | Sturmian, `p(L) = L+1` | row 11 | no |
 | Subspace / Adamczewski–Bugeaud (2007) | `liminf p(L)/L < ∞` | rows 10, 11, 12 | no |
@@ -461,7 +465,7 @@ progressions (row 3) need Hadamard factorization and are outside the method.
 
 **Why the primes sit outside all of them.**
 
-* Liouville and Roth need a sparse placement, whereas `ρ` is dense.
+* The truncation arguments for Liouville and Roth need large next-one ratios, which the dense reading of these digits excludes.
 * The complexity criteria need `p(L) = O(L)`. The prime residues are expected to have
   `p(L) = 2^L`, and are proved to have unbounded complexity.
 * Mahler's method needs a functional equation. The kernel-checked theorem excludes linear Mahler equations in every radix, degree and order over characteristic-zero fields. The degree-eight first-order case also has an independent Lean certificate. [Proof and other tests](transcendence.md)
