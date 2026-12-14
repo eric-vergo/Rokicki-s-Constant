@@ -4,13 +4,13 @@
 
 Write `p₀=2` and `gₙ=pₙ₊₁−pₙ`. Fix any finite prefix length, positive integer
 modulus M and natural-number allowance h(n) tending to infinity. There exists an
-integer ceiling H(n) ≤ h(n), nondecreasing and tending to infinity, with
-H(2n) ≤ 2H(n) and H(n) ≤ √log(n+2) eventually. There is a nondegenerate closed
+integer ceiling H(n) ≤ h(n), nondecreasing and tending to infinity. For all sufficiently large n both
+H(2n) ≤ 2H(n) and H(n) ≤ √log(n+2) hold. There is a nondegenerate closed
 interval of values y such that **each** y in the interval equals
 `Σ xₙ/2ⁿ⁺¹` for some strictly increasing integer sequence satisfying
 
 * the prescribed prefix of primes and 0 ≤ xₙ−pₙ ≤ H(n) everywhere,
-* xₙ ≡ pₙ modulo M everywhere and modulo each fixed integer eventually,
+* xₙ ≡ pₙ modulo M everywhere and modulo each fixed positive integer eventually,
 * at most O(N/log H(N)) changed entries and changed first gaps on [N,2N),
   uniformly in y,
 * first gaps tending to infinity.
@@ -173,3 +173,17 @@ apply. At late stages the preserved internal gaps are exact, and between
 groups both gaps exceed any previously fixed d since s and Λⱼ diverge.
 This conclusion concerns fixed bounded patterns. It gives no agreement
 on a prescribed growing scale.
+
+## Exact residue stream and rational weighted sum
+
+Take M=4, or any positive multiple of four, in the bounded-pattern variant.
+The congruence holds from index zero, so
+`1[x_{k+1} ≡ 3 mod 4] = 1[p_{k+1} ≡ 3 mod 4]` for every k ≥ 0.
+By the [definition of Rokicki’s constant](../RokickiConstant/Defs.lean#L58),
+these model digits read exactly ρ, with no finite-prefix correction. The
+weighted sum of the **entries**, starting with x₀=2, can nevertheless be
+chosen rational. More generally the construction accepts any positive M,
+and replacing it by lcm(M,4) imposes both congruences. Primality of the
+model entries is not asserted. Even simultaneous knowledge of this entire
+residue stream, asymptotic proximity and every fixed bounded gap pattern
+does not alone force an irrational weighted sum for integer sequences.
