@@ -329,6 +329,38 @@ the actual primes to construct a cheaper decomposition with controlled
 exit tails. The square model constrains the proposed rank test and supplies
 no conclusion about the value of the actual prime series.
 
+**How slowly can the test modulus grow?** Choose a diverging displacement
+allowance $h(n)$ and an initial prime prefix. One rational completion then
+works for every prescribed diverging upper envelope $U(n)$. Given $U$,
+there is a nondecreasing $L(n)\to\infty$ such that, for all sufficiently
+large $n$ and every $s\ge n$, we have $L(n)\le U(s)$ and $2^{L(n)}\le h(s)$.
+Modulo $2^{L(n)}$, the positions agree at $s$ and the packet numerators agree
+for **every** length starting at $s$, in particular for length $L(n)$.
+The proof inverts the eventual cutoffs of the fixed-modulus congruences.
+For instance, choosing $h(n)=\lfloor\sqrt{\log p_n}\rfloor$ keeps the
+displacement $o(\log p_n)$ on this same rational completion. The selected
+$L$ can grow more slowly than any particular diverging cap proposed in
+advance. This quantifier does not give agreement for $L=U$ or for every
+prescribed length satisfying $2^L\le h$.
+[Simultaneous dynamic-mask theorem](GapTensorDynamic.lean)
+
+The converse has a concrete threshold. If the termwise test modulus
+eventually exceeds the actual upward displacement, termwise congruence
+forces eventual equality. If only gaps are tested, congruence of the
+single-step gaps at every sufficiently late index forces a constant
+translation when the modulus at each index exceeds *both* adjacent
+displacements. In either case the two full weighted series differ by a
+dyadic rational, as the finitely many early differences and the constant
+tail have dyadic sums. This gap converse requires the one-step test; the
+single packet of length $L(n)$ alone need not contain that information.
+In applying the construction to a specified modulus, its underlying
+schedule preserves multiples of the window modulus $\mu$ and requires a
+period $P$ with $2\mu\varphi(P)\le P$ and a displacement allowance at
+least $2P$. Its qualitative existence theorem gives no numeric threshold
+for a given $U$.
+[Displacement converses](GapTensorDynamic.lean) ·
+[Window modulus and dilution](../RokickiConstant/General/ErdosMultiscaleCountermodel.lean)
+
 ### The generating series of the full primes
 
 Write $H_0(z)=3+5z+7z^2+11z^3+\cdots$ and $H_1(z)=zH_0(z)$.
