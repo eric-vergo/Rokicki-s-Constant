@@ -23,7 +23,8 @@ ulimit -s 65520
 for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwist PrimeTwistMean \
     external/PrimeTwistMean QuarterFamilyTargets QuarterFamily external/QuarterFamily \
     PrimeCompletionTargets PrimeGram PrimeCompletion PrimeRemainderTargets PrimeRemainder \
-    external/PrimeRemainder; do
+    external/PrimeRemainder PrimeKernelTargets PrimeKernel PrimeKernelLowerTargets \
+    PrimeKernelLower external/PrimeKernelLower; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
 done
-"$prefix/bin/leanchecker" --fresh -v research.external.PrimeRemainder
+"$prefix/bin/leanchecker" --fresh -v research.external.PrimeKernelLower

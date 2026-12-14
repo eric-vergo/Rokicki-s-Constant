@@ -11,7 +11,8 @@ lp=$(lake env printenv LEAN_PATH)
 export LEAN_PATH="$out:$lp"
 "$bin/lean" --version
 for m in PrimeCompletionTargets PrimeGram PrimeCompletion PrimitiveMeanTargets PrimeTwistTargets \
-    PrimeTwist PrimeTwistMean QuarterFamilyTargets QuarterFamily PrimeRemainderTargets PrimeRemainder; do
+    PrimeTwist PrimeTwistMean QuarterFamilyTargets QuarterFamily PrimeRemainderTargets \
+    PrimeRemainder PrimeKernelTargets PrimeKernel PrimeKernelLowerTargets PrimeKernelLower; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
