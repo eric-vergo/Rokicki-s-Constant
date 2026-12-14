@@ -41,7 +41,7 @@ The statistic here uses the norm, independently of tensor cost certificates.
 
 Suppose a word of length $L>0$ has absolute frequency deviation at least
 $δ$ from $2^{-L}$, where $0<δ≤1$. For each positive integer $M$ with
-$4LM≤δN$, the [finite inequality](WordCollision.lean#L62-L99) is
+$4LM≤δN$, the [finite inequality](WordCollision.lean#L64-L110) is
 $$
  D_{ML}(N)≥\exp(δ^2 M/16).
 $$
@@ -57,7 +57,7 @@ $$
  ≤ D_{ML}(N) e^{4t^2 M}.
 $$
 Only the uniform reference law used independence.
-[Shift and exponential-moment bounds](GapWordNormality.lean#L260-L301).
+[Shift and exponential-moment bounds](GapWordNormality.lean#L250-L307).
 
 If the stream is nonnormal, one fixed bias occurs for infinitely many $N$.
 Splitting each word into its two extensions gives $D_{K+1}≥D_K$ from
@@ -100,7 +100,95 @@ For the original prime stream, normality is also equivalent to uniformity
 of the folded errors $2\min(E_n,1-E_n)$ with $E_n=\{2^nρ\}$, and to
 normality of the indicator of prime gaps congruent to two modulo four.
 [Folded tails](FoldedErrorNormality.lean#L136-L139) ·
-[Gap words](GapWordNormality.lean#L439-L448).
+[Gap words](GapWordNormality.lean#L443-L451).
+
+## A weaker test using exceptional starts
+
+Write $H(K,N,T)=\sum_{C_w>T} C_w$. This counts **starts**, so a word
+occurring a thousand times contributes a thousand when above threshold.
+Counting the word types alone would always give fewer than $N/T$ when
+$T>0$ and any such type exists. An all-zero stream has only one occupied
+type and every start belongs to it.
+
+At $N=2^j$ a weaker sufficient condition for binary normality of ρ is
+$$
+  \text{for every }ε>0,\qquad H(j,N,N^ε)=o(N).
+$$
+This is an [open prime estimate with a proved implication](TypicalMultiplicity.lean#L165-L167).
+Here $N^ε=e^{cj}$ for $c=ε\log 2$. To pass to all $n$, take
+$j=\lfloor\log_2 n\rfloor+1$. Then $n≤N≤2n$ and
+$n e^{cj}/2^j≥e^{cj/2}$ eventually for each $c>0$. Every start above
+the first threshold at $n$ remains above the second at $N$, since
+counts increase. Thus the exceptional fraction at $n$ is at most twice
+the dyadic fraction with rate $c/2$.
+[Interpolation proof](TypicalMultiplicity.lean#L123-L153).
+
+For **some** $k(N)\to\infty$, the test
+$$
+  \forall c>0,\qquad
+  H(k(N),N,N e^{c k(N)}/2^{k(N)})=o(N)
+$$
+is [equivalent to normality](TypicalMultiplicity.lean#L155-L162).
+The length function is chosen once for all rates. Under normality
+take the bounded-collision diagonal above. Markov's inequality bounds
+the exceptional fraction by $D_k(N)e^{-ck}$.
+
+For the reverse implication the [finite theorem](WordMultiplicity.lean#L76-L116)
+uses the same bias $δ$ and $4LM≤δN$ as before. Suppose also $N>0$,
+$δ^2 M≥64$, $K≥ML$ and $0≤T≤N e^{δ^2M/128}/2^K$. Then
+$$
+  H(K,N,T)≥δN/8.
+$$
+Indeed $x=tF$ has observed mean at least $δ^2M/16$ and $|x|≤δM/8$.
+On low-multiplicity words use $x≤b+e^{x-b}$ for $b=δ^2M/32$.
+Their exponential contribution to the mean is at most
+$(T 2^K/N)e^{-b+t^2 M}≤1$, since the unused bits do not change the
+uniform average. Hence $δ^2 M/16≤b+1+(H/N)δM/8$, giving the bound.
+Round down $M=\lfloor K/L\rfloor$ when $4K≤δN$. Otherwise the threshold
+falls below one eventually. The [proof](TypicalMultiplicity.lean#L22-L86)
+takes $c=\min((\log 2)/4,δ^2/(256L))$.
+
+### What deletion allows
+
+The next observations are mathematical deductions. The tunable test
+is unchanged if checked only at $N=2^j$ with some $K_j\to\infty$.
+Use the same interpolation with $K_j$ replacing the word length $j$,
+taking $k(n)=K_{\lfloor\log_2 n\rfloor+1}$.
+
+At any diverging length $K$, the tail test is equivalent to permitting
+deletion of $r=o(N)$ starts, after which the retained counts $C'_w$ satisfy
+$$
+  2^K\sum_w (C'_w/N)^2 ≤ e^{o(K)}.
+$$
+For the forward direction take rates $1/i$ with increasing cutoffs
+beyond which the exceptional fraction is at most $1/i$, and use the
+largest reached index $i$ at each sample. Delete the exceptional starts.
+The remaining maximum count is at most $N e^{K/i}/2^K$, giving the bound.
+Conversely, types with $C'_w<C_w/2$ account for at most $2r$ original
+starts. The other types with $C_w>T$ account for at most
+$4\sum_w(C'_w)^2/T$. Taking $T=N e^{cK}/2^K$ proves the test.
+At the prescribed dyadic length this permits $N^{1+o(1)}$ ordered pairs
+after deletion. Deletion simply omits starts without splicing digits.
+
+No prescribed $k(N)\to\infty$ works for all normal streams, even with
+these deletions. In stage $i$ repeat a period made by concatenating
+all binary words of length $i$, so $P_i=i2^i$. End each stage at a
+power of two $N_i$ chosen so that $N_{i-1}/N_i≤1/i$,
+$P_{i+1}/N_i≤1/i$ and $k(N_i)≥i^2$. Truncate the last period as needed.
+At fixed length $L≤i$, each internal offset gives exact uniform counts
+over a period. Crossing an $i$-word boundary costs at most $(L-1)/i$
+in frequency. A partial period and the stage boundary cost at most
+$P_i+L$ starts. Thus the frequencies at stage endpoints tend to uniform,
+since previous stages have vanishing weight there. At intermediate
+samples the previous endpoint already has nearly uniform frequencies
+and $(P_i+L)/N_{i-1}\to0$. This proves normality.
+
+Take $c=(\log 2)/4$ and $K=k(N_i)$. If $K>2\log_2 N_i$ the threshold
+is below one. Otherwise all but $o(N_i)$ starts read entirely within
+the current stage. Each phase of the period then occurs at least
+$N_i/(2P_i)$ times eventually, above the threshold since
+$\log P_i=o(K)$. The exceptional fraction tends to one at these
+endpoints. In particular the prescribed dyadic test has no converse.
 
 ## The missing estimate on pairs of prime blocks
 
@@ -116,6 +204,30 @@ Equivalently, the average count per nonoverlapping lag may grow
 subpolynomially. Even $N^{o(1)}$ exceptional lags with trivial bounds
 are affordable if the rest meet the average target. This asks for a
 second moment, without uniform asymptotics for individual words.
+
+A bound outside $o(N)$ exceptional **lags** alone can fail even for
+balanced digits. Here is a mathematical counterexample. Put markers at
+$p_1=0$ and $p_{i+1}=p_i+g_i$, where $g_i=1+\lfloor(\log_2 i)/8\rfloor$.
+Flip the alternating stream at precisely the marked positions.
+Since $g_i\to\infty$, the marker density is zero. The stream stays
+balanced and equal adjacent bits have density zero, violating pair
+uniformity. Moreover any length-$j$ interval contains $o(j)$ markers
+uniformly in its position. For any fixed $B$, discard a finite initial
+set after which gaps are at least $B$, leaving at most $1+j/B$ markers
+in such an interval.
+
+At $N=2^j$ an odd lag would require complementary marker patterns,
+impossible for large $j$. An even lag preserves the marker pattern.
+Every tested word then contains at least two markers, since indices
+through the guard digits are at most $2^j+j+1$, with gaps at most
+$1+(j+1)/8$ there. If the first markers in matching words have indices
+$i<i'$, then $g_i=g_{i'}$. By monotonicity the lag $p_{i'}-p_i$
+is a multiple of this common gap. When $i'<2^{j-\sqrt j}$ the lag is
+at most $O(j2^{j-\sqrt j})=o(N)$. For larger $i'$ there are only
+$O(\sqrt j)$ possible gaps, each of order $j$, hence at most
+$O(N/\sqrt j)$ possible lags. Thus all but $o(N)$ lags have **zero**
+matches. A useful bound must still control how many starts the
+exceptional lags can affect.
 
 The [one-digit mean](../RokickiConstantPNT/DigitDensity.lean) controls only
 one coordinate. [Runs and the discrepancy estimates](transcendence.md)
@@ -169,3 +281,30 @@ bash research/check-word-collision.sh
 
 An independent Eratosthenes sieve and direct word slicing reproduced every
 bin in both tables. These finite samples give no limiting estimate.
+
+For a hand check, the first 19 odd-prime bits are
+`1011001101001101011`. At $j=4$ the 16 length-four starts contain
+`0110` at positions 1, 5 and 11, counting from zero. This is the only
+type above multiplicity two. Its three starts contribute nine ordered
+pairs, leaving $32-9=23$ pairs after deletion.
+
+The same census at $j=20$ gives the following exact counts. Each row
+discards all starts of types with $C_w>T$.
+
+| $T$ | Discarded types | Discarded starts | Retained ordered pairs |
+|---:|---:|---:|---:|
+| 2 | 110291 | 393876 | 981844 |
+| 4 | 14717 | 80794 | 2026530 |
+| 8 | 160 | 1497 | 2466415 |
+| 16 | 0 | 0 | 2480496 |
+
+```sh
+python3 scripts/error_discrepancy.py --primes 1048576 --coarse-bits 20 --histogram 20 --json |
+  python3 -c 'import json,sys
+h=json.load(sys.stdin)["histogram"]
+for t in (2,4,8,16):
+    print(t,sum(x>t for x in h),sum(x for x in h if x>t),sum(x*x for x in h if x<=t))'
+```
+
+An independent count reproduced these rows. These fixed thresholds at
+one sample size do not give the required limits for every positive rate.

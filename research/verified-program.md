@@ -65,10 +65,18 @@ exact sum is 2480496 for 1048576 starts.
 Independent stock Lean 4.36 replay passed the [finite exponential
 bound](WordCollision.lean), [simultaneous growth and sparse
 criteria](CollisionDiagonal.lean), and [dyadic implication](DyadicCollision.lean#L65-L68)
-through `efa07b9`. Existence of some growing length with subexponential
+through `d1bd86c`. Existence of some growing length with subexponential
 normalized collisions is equivalent to normality. The prescribed dyadic
 test is only sufficient. [Counterexample, disjoint ranges and reproduction](word-collisions.md).
-Run `bash research/check-word-collision.sh` on the prepared project pin.
+A weaker sufficient bound allows $o(N)$ starts with multiplicity above
+$N^ε$ for every fixed $ε>0$ at the same dyadic samples. This estimate
+also remains open. The [finite bias bound](WordMultiplicity.lean#L78)
+and [tunable equivalence and dyadic implication](TypicalMultiplicity.lean#L155-L167)
+passed independent Lean 4.36 stock replay at `d1bd86c`. The
+[deletion argument and balanced counterexample for typical lags](word-collisions.md#what-deletion-allows)
+are mathematical deductions. At $j=20$ the 160 types above multiplicity
+eight cover 1497 starts. Run `bash research/check-word-collision.sh` on
+the prepared project pin.
 
 **Check levels**
 
