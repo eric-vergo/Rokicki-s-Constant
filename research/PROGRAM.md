@@ -49,7 +49,9 @@ modified reading and the formal series separate.
 
 1. Use the [uniform exponent-one theorem](prime-modulus-race.md#uniform-separation-and-root-limits)
    to discard small doubling orders on every proportional digit interval.
-   Test [mixed-power returns and leading products](mixed-powers.md)
+   The [signed-sum obstruction](mixed-powers.md#a-moving-grid-obstruction)
+   also excludes boundedly many binary numerator terms charged for
+   their odd parts on these grids. Test [mixed-power returns and leading products](mixed-powers.md)
    beyond the excluded range, always using the same real value. The existing lower
    bound $q\gg(\log D)^{1/6}/(\log\log D)^8$ still permits both outcomes
    of the Ridout test. Improving this lower bound alone cannot supply

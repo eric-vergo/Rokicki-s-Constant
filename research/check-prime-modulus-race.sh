@@ -21,7 +21,8 @@ for m in PrimeCompletionTargets PrimeGram PrimeCompletion PrimitiveMeanTargets P
     RootGridGrowth ConvergentError UnbalancedGridTargets UnbalancedGrid UnbalancedDenominator \
     ShellExcursionTargets ShellScale PowerDenominatorTargets PowerOrderTargets CenteredPeriod \
     PowerPeriod PowerOrder PowerDenominator PowerGridTargets PowerGrid \
-    ProportionalDensity ProportionalGrid PowerRateTargets PowerRate; do
+    ProportionalDensity ProportionalGrid PowerRateTargets PowerRate \
+    SignedGridTargets SignedGridLoss SignedGridScale SignedGrid; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done

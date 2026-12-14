@@ -43,12 +43,14 @@ for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwis
     FixedGridLossTargets DyadicPrimeDeficitTargets external/DyadicPrimeDeficit \
     external/PowerDenominator PowerGridTargets PowerGrid external/PowerGrid \
     ProportionalDensity ProportionalGrid external/ProportionalGrid \
-    PowerRateTargets PowerRate external/PowerRate; do
+    PowerRateTargets PowerRate external/PowerRate \
+    SignedGridTargets SignedGridLoss SignedGridScale SignedGrid external/SignedGrid; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
 done
 cat > "$out/CheckPower.lean" <<'LEAN'
 import research.external.PowerGrid
 import research.external.PowerRate
+import research.external.SignedGrid
 LEAN
 "$prefix/bin/lean" -R "$out" -o "$out/CheckPower.olean" "$out/CheckPower.lean"
 "$prefix/bin/leanchecker" --fresh -v CheckPower

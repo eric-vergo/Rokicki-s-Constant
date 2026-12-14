@@ -57,14 +57,22 @@ moving odd $q$ of order $o(p_n^{1/6}/(\log p_n)^8)$. This includes $q=1$.
 The [closed proofs](external/PowerRate.lean) at `6ace9af` passed author
 4.33 elaboration with standard axioms. The 4.36 proportional argument
 assumes the kernel bound alone.
+For the same moving odd multipliers, the [signed-sum bound](mixed-powers.md#a-moving-grid-obstruction)
+excludes every fixed number of binary summands when the absolute error
+is weighted by the product of their odd parts. The [closed theorem](external/SignedGrid.lean)
+at `2f9acc0` passed author 4.33 elaboration and stock kernel replay
+with standard axioms.
+The [4.36 implication](SignedGrid.lean) assumes proportional separation.
+Independent kernel replay for the signed-sum extension is pending.
 [Quantifiers and two-sided example](prime-modulus-race.md#uniform-separation-and-root-limits)
 
 The [four closed endpoints](external/PowerDenominator.lean#L13-L24)
 at `db2a76f` passed author elaboration on the prepared 4.33 pin with
 only the standard three axioms. The [4.36 transfer](PowerDenominator.lean#L34-L39)
 assumes the [kernel bound](PrimeKernelLowerTargets.lean) and divergence
-of $2π(x)-π(2x)$. Independent 4.33 kernel replay covers the finite
-kernel bound. Final independent replay is pending. Run
+of $2π(x)-π(2x)$. Independent stock replay passed 44 modules through the
+closed rates on 4.33 and 36 through portable rates on 4.36. The author
+4.33 run through `6ace9af` also passed `leanchecker --fresh`. Run
 `bash research/check-primitive-mean.sh` for 4.33 and
 `bash research/check-prime-modulus-race.sh` for 4.36.
 The [verification boundary](prime-modulus-race.md#verification-boundary)

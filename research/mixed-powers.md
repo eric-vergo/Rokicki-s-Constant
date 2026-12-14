@@ -73,15 +73,28 @@ from both forms. Run `bash research/check-mixed-power.sh`.
 uses [rational-valued forms](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos407/PadicSubspaceDefs.lean#L179)
 at infinity, 2 and 3 in dimensions 2 through 5. The pivot here has
 an algebraic coefficient under the contradiction hypothesis.
-[Tau Ceti’s extension theorem](https://github.com/TauCetiProject/TauCeti/blob/b8a530d2d3fb062f4c05a3e895534b31f477cb63/TauCeti/NumberTheory/DiophantineApproximation/Subspace/Theorem.lean#L112-L130)
+[Tau Ceti’s extension theorem](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/TauCeti/NumberTheory/DiophantineApproximation/Subspace/Theorem.lean#L112-L130)
 allows a different independent family at each place with coefficients
 in one common finite extension. Its source is
-[Apache 2.0](https://github.com/TauCetiProject/TauCeti/blob/b8a530d2d3fb062f4c05a3e895534b31f477cb63/LICENSE)
-on [Lean 4.37.0-rc2](https://github.com/TauCetiProject/TauCeti/blob/b8a530d2d3fb062f4c05a3e895534b31f477cb63/lean-toolchain).
-We inspected the declaration. Its dependency proofs and the reduction
-to the rational-place normalization above have no local replay here.
-The cached Tau Ceti subset lacks the theorem. The library input
-therefore remains explicit on 4.36.
+[Apache 2.0](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/LICENSE)
+on [Lean 4.37.0-rc2](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/lean-toolchain).
+The [upstream clean build and audit](https://github.com/TauCetiProject/TauCeti/actions/runs/49221717575/job/151424783710)
+passed at this revision, with a [three-axiom allowlist](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/scripts/Axioms.lean#L11-L32).
+We inspected the declaration. The cached subset lacks it and no local
+kernel replay of this external input is claimed.
+
+For the proposed specialization take $K=ℚ$, $F=ℚ(L_j:j∈s)⊂ℝ$,
+the given real embedding and any extension of each normalized
+$p$-adic absolute value. Use the pivot replacement at infinity and
+the coordinate forms at every finite place. The [local denominator](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/TauCeti/NumberTheory/DiophantineApproximation/Subspace/ApproxProd.lean#L19-L38)
+is the maximum norm, once per form. Thus $T=M∏_{p∈S}\max_j |x_j|_p$,
+$H≤T≤M$, and the normalized product is
+$$
+ \frac{|L(x)|∏_jW(x_j)}{M T^r}≤M^{-η}T^{-r}≤H^{-r-η}.
+$$
+No primitive-vector assumption is needed. This specialization, including
+the conversion from proper subspaces to rational equations, remains
+to be checked in Lean.
 
 With one coordinate $a$ for the numerator and $D=\sum x_j$ the
 equivalent sufficient test up to a fixed factor is
@@ -145,8 +158,9 @@ for infinitely many hits.
 
 ## A moving-grid obstruction
 
-Here is a further deduction on paper, using the
-[uniform rates](prime-modulus-race.md#uniform-separation-and-root-limits).
+The [signed integer case](external/SignedGrid.lean) uses the
+[uniform grid separation](prime-modulus-race.md#uniform-separation-and-root-limits).
+The reduction for fixed rational coefficients is on paper.
 In the symmetric test with $S=\{2\}$, denominators $D=q2^n$ with $n→∞$
 and $q∣2^P-1$ for $0<P=o(p_n^{1/6}/(\log p_n)^8)$ **cannot** work.
 This even ignores all coordinates used only by the denominator form.
@@ -197,7 +211,18 @@ If $v_i<n-N$, removing that term raises the error to at most
 $E(2/λ)|u_i|$. Otherwise the full residual already exceeds or equals
 $λ2^{n-N}$. Induction gives
 $E(2/λ)^t\prod|u_i|≥λ2^{n-N}$ even when the empty sum is reached.
-The staged asymptotic target allows signed cores of any size.
+The [formal proof](SignedGrid.lean#L64-L102) takes
+$c=\min(1,ε/(2(t+3)))$, $N=⌊cn⌋$ and $λ=2^{-N}$.
+[Uniform cutoff control](SignedGridScale.lean#L51-L72) gives the needed
+distance at every $N≤k≤n$ and eventually $q≤2^P≤2^N$.
+Since $3N+(N+1)t<εn$ eventually, the finite bound yields
+$$
+ |ρ-a/D|∏_i |u_i|≥2^{-3N-(N+1)t}>D^{-ε}.
+$$
+The [statement](SignedGridTargets.lean#L22-L32) allows signed cores of
+any size and repeated shifts. Its proof on the prepared 4.33 pin is
+unconditional. The portable implication on 4.36 takes proportional
+grid separation as input.
 
 The argument relies on paying for the whole odd core. Including $3$
 or $5$ in $S$ lets a single term occupy many binary positions at unit
