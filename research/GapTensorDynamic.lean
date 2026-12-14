@@ -48,6 +48,38 @@ theorem exists_rational_dynamic_packet_model (N : ℕ) {h : ℕ → ℕ} (hh : T
     hx.2.2 (2^r) (by positivity),hpack (2^r) (by positivity)] with s ha hb hc hd
   exact ⟨ha,hb,hc,hd⟩
 
+/-- The explicit sublogarithmic displacement allowance for the prime-like model. -/
+noncomputable def sublogAllowance (n : ℕ) : ℕ := ⌊Real.sqrt (Real.log (p n))⌋₊
+
+private theorem log_prime_tendsto : Tendsto (fun n ↦ Real.log (p n)) atTop atTop :=
+  Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop.comp
+    (Nat.nth_strictMono Nat.infinite_setOfPred_prime).tendsto_atTop)
+
+/-- The dynamic model can be specialized to this allowance at any prescribed prefix. -/
+theorem sublogAllowance_tendsto : Tendsto sublogAllowance atTop atTop :=
+  tendsto_nat_floor_atTop.comp (Real.tendsto_sqrt_atTop.comp log_prime_tendsto)
+
+/-- The actual relative displacement tends to zero on every such completion. -/
+theorem displacement_div_log_tendsto_zero {x : ℕ → ℕ} {M N : ℕ}
+    (hx : respects x M N sublogAllowance) :
+    Tendsto (fun n ↦ ((x n - p n : ℕ) : ℝ) / Real.log (p n)) atTop (nhds 0) := by
+  apply squeeze_zero' (g := fun n ↦ (Real.sqrt (Real.log (p n)))⁻¹) _ _
+    (tendsto_inv_atTop_zero.comp (Real.tendsto_sqrt_atTop.comp log_prime_tendsto))
+  · filter_upwards [log_prime_tendsto.eventually_gt_atTop 0] with n hn
+    exact div_nonneg (Nat.cast_nonneg _) hn.le
+  · filter_upwards [log_prime_tendsto.eventually_gt_atTop 0] with n hn
+    have hc := hx.2.1 n
+    have hle : x n - p n ≤ sublogAllowance n := by omega
+    have he := ((Nat.cast_le (α := ℝ)).mpr hle).trans
+      (Nat.floor_le (Real.sqrt_nonneg (Real.log (p n))))
+    rw [div_le_iff₀ hn]
+    calc
+      _ ≤ _ := he
+      _ = _ := by
+        have hp := Real.sqrt_pos.mpr hn
+        field_simp
+        nlinarith [Real.sq_sqrt hn.le]
+
 /-- A termwise modulus strictly larger than the actual displacement forces equality. -/
 theorem eventually_eq_of_displacement_lt_modulus {x y m : ℕ → ℕ}
     (hm : ∀ᶠ n in atTop, x n ≡ y n [MOD m n])

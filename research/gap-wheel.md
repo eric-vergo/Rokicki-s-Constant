@@ -340,7 +340,9 @@ The proof inverts the eventual cutoffs of the fixed-modulus congruences.
 For instance, choosing $h(n)=\lfloor\sqrt{\log p_n}\rfloor$ keeps the
 displacement $o(\log p_n)$ on this same rational completion. The selected
 $L$ can grow more slowly than any particular diverging cap proposed in
-advance. This quantifier does not give agreement for $L=U$ or for every
+advance. Taking $U(n)=n$ first gives one model-dependent horizon: every subsequently
+prescribed exponent below that horizon is also masked by divisibility.
+This quantifier does not give agreement for $L=U$ or for every
 prescribed length satisfying $2^L\le h$.
 [Simultaneous dynamic-mask theorem](GapTensorDynamic.lean)
 
@@ -354,10 +356,13 @@ dyadic rational, as the finitely many early differences and the constant
 tail have dyadic sums. This gap converse requires the one-step test; the
 single packet of length $L(n)$ alone need not contain that information.
 In applying the construction to a specified modulus, its underlying
-schedule preserves multiples of the window modulus $\mu$ and requires a
+schedule makes displacements multiples of the window modulus $\mu$ and requires a
 period $P$ with $2\mu\varphi(P)\le P$ and a displacement allowance at
 least $2P$. Its qualitative existence theorem gives no numeric threshold
 for a given $U$.
+For a hand check of strictness, take $y_n=4n+3$ and
+$x_n=y_n+2(n\bmod2)$. The gaps agree modulo two while displacements
+alternate between zero and two.
 [Displacement converses](GapTensorDynamic.lean) ·
 [Window modulus and dilution](../RokickiConstant/General/ErdosMultiscaleCountermodel.lean)
 

@@ -23,6 +23,8 @@ import research.GapTensorDynamic
 #print axioms RokickiConstant.GapTensor.det_mod_two_of_identity
 #print axioms RokickiConstant.GapTensor.exists_rational_packet_model
 #print axioms RokickiConstant.GapTensor.exists_rational_dynamic_packet_model
+#print axioms RokickiConstant.GapTensor.sublogAllowance_tendsto
+#print axioms RokickiConstant.GapTensor.displacement_div_log_tendsto_zero
 #print axioms RokickiConstant.GapTensor.eventually_constant_displacement_of_gap_modulus
 #print axioms RokickiConstant.GapTensor.eventually_eq_of_displacement_lt_modulus
 LEAN
