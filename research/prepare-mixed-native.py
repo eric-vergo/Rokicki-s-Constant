@@ -125,7 +125,11 @@ def main():
     print(f"{len(order)} external sources, {len(math)} direct Mathlib imports", flush=True)
     if PREPARE:
         subprocess.run([BIN / "lake", "exe", "cache", "get", *sorted(math)], cwd=MATH, check=True)
-    (BASE / "libpath").write_text(libpath + "\n")
+    path = BASE / "libpath"
+    if PREPARE:
+        path.write_text(libpath + "\n")
+    elif path.read_text().strip() != libpath:
+        raise ValueError("Prepared library path differs from the pinned manifest")
     env = dict(os.environ, LEAN_PATH=str(BUILD) + ":" + libpath)
     for idx, m in enumerate(order, start=1):
         src = SOURCE / module(m)
