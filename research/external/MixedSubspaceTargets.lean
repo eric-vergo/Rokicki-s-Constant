@@ -7,7 +7,7 @@ import Mathlib.NumberTheory.Height.NumberField
 
 /-! # Specializing the Subspace Theorem to a single algebraic form -/
 
-open NumberField Finset
+open NumberField Finset Real
 namespace RokickiConstant.MixedPower
 
 /-- One fixed set of places pays for all factors of S on every integer. -/
