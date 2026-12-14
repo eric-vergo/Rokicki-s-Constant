@@ -95,8 +95,10 @@ condition on $ρ$ alone does not supply those digits.
 
 Run `python3 -I -B research/check-deletion-height.py`. Each row excludes
 every nonzero integer polynomial within **both** bounds from vanishing
-at any switched reading. The value of $β$ and all future mask bits may
-vary freely within the tested intervals.
+at **every** switched reading, including noncomputable infinite masks.
+Height is the largest absolute coefficient, including the constant term.
+The test allows the entire closed prefix interval, so it covers all
+possible later mask bits.
 
 | Degree at most | Height at most | Output bits | Prefix masks |
 |---:|---:|---:|---:|
@@ -122,8 +124,10 @@ determinants, then separately rounds at the left endpoint using exact
 fractions and checks rank modulo two. It compares trial division with
 the segmented sieve. Controls include the positive root of $X^2+X-1$
 inside a test interval and $1/2$ at both possible endpoints. These are
-finite computations outside Lean. They neither exclude unbounded height
-nor produce an algebraic reading.
+finite computations outside Lean. The Lean proof of the
+[general row criterion](PolynomialHeightCertificate.lean) does not
+kernel-check these particular masks or matrices. The computations neither
+exclude unbounded height nor produce an algebraic reading.
 
 ## Reproduction
 
