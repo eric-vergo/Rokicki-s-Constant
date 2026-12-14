@@ -47,8 +47,9 @@ $ρ$ or rule out a proposed route. Specify the quantifiers and what
 would falsify the proposal before extending a computation. Keep the original value, a
 modified reading and the formal series separate.
 
-1. Finish the [prime-modulus proof](prime-modulus-race.md) through the
-   window norm, asymptotic scales and denominator transfer. Its lower
+1. Extend the [prime-modulus proof](prime-modulus-race.md#digit-periods-and-doubling-orders)
+   to [every proportional digit interval](PowerGridTargets.lean), including
+   unreduced grids and both integer endpoints. The existing lower
    bound $q\gg(\log D)^{1/6}/(\log\log D)^8$ still permits both outcomes
    of the Ridout test. Improving this lower bound alone cannot supply
    infinitely many small odd parts.
@@ -165,8 +166,8 @@ primes: Breusch's Bertrand postulate for `4k+3` gives runs of length `O(position
 `|ρ − a/2^m| ≥ 2^{-Cm}` (no dyadic Liouville behaviour); short-interval results give
 `m^{7/12+ε}`. For all reduced quadratic-quality approximations, the
 [prime-modulus argument](prime-modulus-race.md) gives a power lower bound
-on the odd part on paper. The [formal implication](HeightRaceTargets.lean)
-uses two explicit prime-count hypotheses for a weaker bound. These results
+on the doubling order and hence the odd part, with [closed proofs](external/PowerDenominator.lean)
+on the prepared Lean 4.33 pin. These results
 leave the approximation exponent open. Deliverables include certified statistics of
 periodic stretches (all periods `P ≤ 64`) in `10^7` digits versus the random model, as evidence
 for `μ(ρ) = 2`; a precise formulation of the run-length theorem with its exact inputs; an

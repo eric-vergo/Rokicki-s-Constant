@@ -2,7 +2,7 @@
 
 Authors: Eric Vergo, OpenAI Codex.
 
-**Mathematical argument, outside Lean.** For the original constant $ρ$,
+**Closed on the prepared Lean 4.33 pin.** For the original constant $ρ$,
 write $D=2^nq$ with $q$ odd. For every sufficiently large $D$ and
 reduced $a/D$ with $|ρ-a/D|<D^{-2}$ the argument gives
 $$
@@ -178,15 +178,40 @@ one full period. Every consecutive $P$ signs then have centered sum
 zero. Each segment leaves fewer than $P$ terms, of absolute value at
 most two each. Thus $P\gg X^{1/6}/L^8$.
 
+## Digit periods and doubling orders
+
+The [digit theorem](PowerOrderTargets.lean#L13-L16) uses zero-based
+odd primes $p_0=3$ and digits $b_i=1_{p_i≡3\bmod4}$. For every sufficiently
+large $n$ and **every** positive $P$ such that $b_{n+i+P}=b_{n+i}$ whenever
+$0≤i<i+P<n$,
+$$
+ p_n^{1/6}≤256(\log p_n)^8 P.
+$$
+No complete last copy is required. The result depends only on the bits,
+with normalization taken from the actual primes. Thus it also holds for
+the modulo-four reading of a [replacement sequence](gap-sparse-model.md)
+that preserves the residues at every index. Its weighted sum of entries
+can be rational. The denominator conclusions concern $ρ$ itself.
+
 For $D=2^nq$, the [dyadic case](ShellScale.lean) is eventually excluded.
 When $q>1$, the [matched periodic block](RootGridPrefix.lean)
-starts at index $n$ and covers $⌊\log_2 D⌋≥n$ bits. Its period is
-the order of two modulo $q$, at most $q$. Replacing the binary digits
-by $s=1-2b$ preserves this periodicity. If $q≤n$ then $n\asymp\log D$
-and $X∼n\log n$, giving the claimed bound, even with denominator
-power $8-1/6=47/6$ in place of $8$. If $q>n$ then
-$\log D=n\log 2+\log q\ll q$ directly. The same conclusion holds for
-ordinary convergents by strict quadratic approximation.
+starts at index $n$ and covers $⌊\log_2 D⌋≥n$ bits. Take **any** positive
+$P$ with $q∣2^P-1$. Then $\log D≤n+P$. If $P>n$ this alone gives
+the bound below. Otherwise $n\asymp\log D$ and the digit theorem gives
+$$
+ P \gg (\log D)^{1/6}/(\log\log D)^8.
+$$
+The [order theorem](PowerOrder.lean) uses elementary polynomial bounds
+on $p_n$. Substituting $p_n∼n\log n$ sharpens $8$ to $47/6$ on paper.
+The least such $P$ is at most $q$, so the same estimate applies to $q$,
+including for ordinary convergents by strict quadratic approximation.
+
+For example no sufficiently large $D_j=2^{j^7}(2^j-1)$ admits a reduced
+quadratic-quality approximation. Here $P=j$ while the lower bound grows
+like $j^{7/6}/(\log j)^8$. This works for any odd part dividing $2^j-1$.
+Having just one factor dividing $2^j-1$ would not control the full order.
+For even $j$ the word consisting of $j/2$ zeros followed by $j/2$ ones
+is balanced, so imbalance alone cannot exclude all such periodic words.
 
 ## Finite check
 
@@ -195,7 +220,10 @@ $\ell=5$ to check one summand. The signs on $11,13,17$ are $-1,1,1$.
 The test support is $[7,23)$. The inner sums
 $4λ(p)-2λ(p-2)-2λ(p+2)$ are $0,5/2,5/2$, giving $M=10/3$,
 including zero-shift contribution $8/3$. The two squared norms
-are $64/9$ and $77/4$. These finite identities do not test an asymptotic estimate.
+are $64/9$ and $77/4$. With the Lean convention below the mixed product
+and first norm are unchanged. The second squared norm is $375/16$,
+summing over left endpoints $0,…,18$ with the untruncated test function.
+These finite identities do not test an asymptotic estimate.
 
 Run `python3 -I -B research/check-prime-modulus-race.py` for
 the single-prime fixture and 105 further exact rational cases, including fifteen with all primes $H<\ell≤2H$,
@@ -230,9 +258,22 @@ sum by $(2B_\chi+2\sqrt Z\log Z)/\log X$ via the mathlib inequality
 $\psi(Z)-\vartheta(Z)≤2\sqrt Z\log Z$ and finite summation by parts.
 The [resulting mean](PrimeTwistTargets.lean) pays this remainder at most
 $Q^2$ times. The [4.33 application](external/PrimeTwistMean.lean)
-uses the checked primitive-mean adapter. The character-family selection,
-mixed product, norm estimate and final power bound still require a
-formal composition.
+uses the checked primitive-mean adapter. The [kernel bound](PrimeKernelLower.lean)
+then handles both primitive families at levels $\ell$ and $4\ell$.
+
+Lean uses $X=p_n$, $Z=2X≤p_{2n}$ eventually by the
+[dyadic prime deficit](external/DyadicPrimeDeficit.lean).
+The [windows](PrimeWindowTargets.lean) are $[x,x+H)$ for $0≤x<Z$.
+Each prime of $[X,Z)$ appears at exactly $H$ offsets since $H≤X$.
+The test extends over each whole window even if some integers fall
+outside the prime shell. The [norm estimate](PrimeProbe.lean) is
+$2ZHA+8H^2|\mathcal P|^2$. The [excursion](PowerExcursion.lean)
+gives $X^{1/3}≤2048(\log X)^{16}$ times the squared centered sum for
+some window, separately for each $|m|≤1$. The [period transfer](CenteredPeriod.lean)
+uses $m=P^{-1}\sum_{i<P}(1-2b_{n+i})$ and subtracts two prefixes,
+each of discrepancy at most $2P$. The portable [order implication](PowerDenominator.lean#L34-L39)
+uses the kernel bound and divergence of $2π(x)-π(2x)$. Both are discharged
+in the [four closed proofs](external/PowerDenominator.lean#L13-L24).
 
 Run `bash research/check-prime-modulus-race.sh` for the portable 4.36 components
 and `bash research/check-primitive-mean.sh` for the prepared 4.33 application.

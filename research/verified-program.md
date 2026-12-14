@@ -31,25 +31,24 @@ infinite-occurrence hypothesis are explicit in Lean.
 [Reproduction and thresholds](transcendence.md#a-two-adic-test-at-the-ordinary-convergents)
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
-denominators the [prime-modulus argument](prime-modulus-race.md) gives
-$q\gg(\log D)^{1/6}/(\log\log D)^8$ on paper, for both balanced
-and unbalanced periods. It uses a primitive character mean and a
-finite Fourier identity. The [exact test](check-prime-modulus-race.py)
-checks the single-prime example and 105 further cases. The
-[finite completion](PrimeCompletion.lean) passed independent 4.36 stock
-replay at `f2b9c1b`. The [primitive mean](external/PrimitiveMean.lean)
-passed independent cached 4.33 replay at `bd4ccc3`, including the source
-digest check. The [verification boundary](prime-modulus-race.md#verification-boundary)
-separates these components from the power bound, which remains outside Lean.
-This restriction is compatible with either outcome of the Ridout test.
+denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
+$P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$
+also bounds $q$ from below. The [digit version](PowerOrderTargets.lean)
+is uniform over growing periods on $[n,2n)$, with no balance condition.
+The [proof and example](prime-modulus-race.md#digit-periods-and-doubling-orders)
+explain why this leaves both outcomes of the Ridout test possible.
 
-The [finite kernel bound](PrimeKernelLowerTargets.lean#L13-L19) and
-[4.33 application](external/PrimeKernelLower.lean#L12-L13) use the
-two primitive families at levels $ℓ,4ℓ$. Author elaboration on the
-prepared 4.33 pin and author 4.36 stock replay of the portable
-implication through `73f1931` passed with only the standard three axioms.
-The [physical window identity](PrimeWindow.lean#L54-L84) also elaborated
-on both pins. Independent review of these extensions is pending.
+The [four closed endpoints](external/PowerDenominator.lean#L13-L24)
+at `db2a76f` passed author elaboration on the prepared 4.33 pin with
+only the standard three axioms. The [4.36 transfer](PowerDenominator.lean#L34-L39)
+assumes the [kernel bound](PrimeKernelLowerTargets.lean) and divergence
+of $2π(x)-π(2x)$. Independent 4.33 kernel replay covers the finite
+kernel bound. Final independent replay is pending. Run
+`bash research/check-primitive-mean.sh` for 4.33 and
+`bash research/check-prime-modulus-race.sh` for 4.36.
+The [verification boundary](prime-modulus-race.md#verification-boundary)
+identifies the prepared dependencies. The [exact test](check-prime-modulus-race.py)
+checks the single-prime example and 105 further cases.
 [Priorities and missing implications](PROGRAM.md#choosing-the-next-test)
 
 The [4.36 prime-height implication](HeightRace.lean) gives
