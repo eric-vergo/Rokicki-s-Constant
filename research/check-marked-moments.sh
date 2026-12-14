@@ -26,7 +26,8 @@ for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagon
     MeanProgressionTargets MeanProgression RaceLatticeTargets RaceLattice \
     RacePrimeCountTargets RacePrimeCount RaceBVTargets RaceBV \
     FoldedMassTargets DiagonalMass MassConvolution FoldedMass \
-    MassFloorTargets HarmonicFloor MassFloor; do
+    MassFloorTargets HarmonicFloor MassFloor \
+    RaceLogTargets RaceLogCost RaceLog; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
