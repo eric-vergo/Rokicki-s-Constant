@@ -133,6 +133,6 @@ The offline entry point on the prepared Lean 4.33 checkout is
 It uses upstream `8822f7ddef30fadbd92e1c6ab4ed897af356af5e` and
 AINTLIB `1c1c74664e40071c2c2165bc55ca2616a67ccd6b`.
 
-The distribution of $M_b$ as even $b$ varies is a separate question,
-with the prime limit taken first. Mixed higher-power failure laws and
+The [frequency across even exponents](even-square-frequency.md) takes
+the prime limit first. Mixed higher-power failure laws and
 absolute densities of the eligible populations require further arguments.
