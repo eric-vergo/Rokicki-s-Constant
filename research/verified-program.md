@@ -36,8 +36,12 @@ large reduced quadratic-quality denominators. This lower bound is
 $D^{o(1)}$ and is compatible with either outcome of the Ridout test.
 The balanced case uses [prime-shell energy](prime-race-lower-bound.md#wider-windows)
 at wider windows via [Maynard, p. 1526](https://compositio.nl/Content/prize2018_maynard.pdf#page=11).
-That analytic estimate is outside Lean. The unbalanced case has the
-closed proof below.
+That analytic estimate is outside Lean. The [Lean 4.36 transfer](RaceShellTransfer.lean#L12-L16)
+assumes the shell mean square and the macroscopic period bound. On
+4.33 the [prime adapter](external/ShellDenominator.lean#L12-L15)
+requires only a [shell excursion](ShellExcursionTargets.lean#L13-L18).
+Independent stock replay covered the two groups at `0862475`.
+The unbalanced case has the closed proof below.
 
 #### Unbalanced rational approximations to ρ
 
@@ -177,8 +181,17 @@ power of $\log X$, also on proportional shells. The order-zero target
 is a limit of one. The [odd-step test](RaceLowerBound.lean),
 [shell implication](RaceShell.lean) and [triangular divisor fold](TwistedDivisor.lean)
 passed independent 4.36 stock replay at `61bfe61`, `a30c812` and
-`ebe0930`. The [test estimates](RaceShellTargets.lean#L26-L42) use PNT
-and Bombieri–Vinogradov outside Lean. Run
+`ebe0930`. Independent replay on the same pin also covered the
+[Ramanujan main term](RamanujanRace.lean), [uniform shift estimate](RaceShift.lean),
+[window identity](RaceProjection.lean) and [prime-shell implication](ShellShift.lean)
+at `f9d7446`, `c5dfa12`, `56d9728` and `a341b0d`.
+Fifteen further modules through `8d15f48` passed the same independent
+check. They derive the two main terms, bound the divisor coefficients
+and count shifted lattice intersections and shell primes. The
+[combined theorem](RaceBV.lean#L58-L77) takes an ordinary single-prime
+[discrepancy bound, interval placement and three scale limits](RaceBVTargets.lean#L22-L50).
+The [mathematical instantiation](prime-race-lower-bound.md#exact-progression-inputs-for-the-formal-shell-theorem)
+uses PNT and Bombieri–Vinogradov outside Lean. Run
 `bash research/check-marked-moments.sh` for the formal modules.
 
 **Check levels**
@@ -891,5 +904,12 @@ The [field separation](external/EvenSquareSeparation.lean) and
 individual value belongs to $ℚ(ρ)$ while almost every sample is
 transcendental over that field. The [algebraic-input test](even-square-distribution.md#what-if-the-input-is-algebraic)
 asks what could distinguish the particular input.
+[Sparse prime deletions](deletion-family.md#independence-and-its-scope)
+also produce a continuum of readings whose differences from a common
+baseline are algebraically independent. Removing at most one reading,
+including the baseline among the candidates, gives an independent family.
+The 14 modules through `0543bd3` passed independent 4.36 stock replay.
+This gives no dependence witness for the original value.
+
 The [finite check](check-even-frequency.py) covers all 50 single-index
 restorations on 32 parity and divisor patterns from a period of 2310.

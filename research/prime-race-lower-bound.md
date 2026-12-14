@@ -171,8 +171,9 @@ be absorbed in the error for $C_P$.
 [Shell inputs](RaceShellTargets.lean#L27-L42).
 The [divisor fold and exact triangular multiplicities](TwistedDivisor.lean),
 alternating sum, comparison by squared distance and [shell implication](RaceShell.lean)
-are formalized. The construction of the test from the primes, its
-analytic estimates and the wider-window argument below are mathematical
+are formalized. The [prime-shell test](ShellShiftTargets.lean) uses an explicit
+Ramanujan sum and distinguishes the two normalization factors below.
+The analytic estimates and wider-window deduction are mathematical
 arguments outside Lean.
 
 For an exact check take $X=13$ inclusive, $H=5$, $R=3$, $N=5$.
@@ -292,3 +293,88 @@ on paper. A segment lead is the difference of two prefix leads,
 so one prefix has absolute lead exceeding $\exp(c\sqrt{\log n})$.
 A balanced period of length $P$ bounds every such lead by $P$.
 This is the input needed for the [uniform denominator conclusion](ShellExcursionTargets.lean#L17-L29).
+
+
+## Exact progression inputs for the formal shell theorem
+
+Use the shell of odd prime indices $[n,2n)$. Let $[Y,Z)$ be a physical
+interval inside $[p_n,p_{2n})$, with $M=Z-Y$ and $N_x$ primes.
+Write $P$ for the entire shell's prime indicator and
+$F_d(i)=c\mathbf1_{Y≤i<Z,\ d∣i}$. The two scales are
+$$
+ c=N_x/M,\qquad w=N_x^2/(nM).
+$$
+The test is multiplied by $c$. The mixed main coefficient is
+$cN_x/n$ and the square main coefficient is $c^2M/n$, both equal
+to $w$. These need not equal $c$. For example, at $n=3$ the shell
+is $11,13,17$. On $[11,16)$ take $R=B=1$. At shift zero the two
+normalized products are $2c/3$ and $5c^2/3$, both $4/15$ for $c=2/5$.
+
+Write $[A,B]_h$ for the average of the two orientations of the product
+at shift $h$, summed over both arguments below $p_{2n}$ and divided by
+$n$. Lean takes the two exact errors
+$$
+ E_d(h)=\left|[P,F_d]_h-w\frac{\mathbf1_{(d,h)=1}}{φ(d)}\right|,
+ \qquad
+ J_{de}(h)=\left|[F_d,F_e]_h-w\frac{\mathbf1_{(d,e)∣h}}{[d,e]}\right|,
+$$
+where $[d,e]$ is the least common multiple.
+With $G=G(R)$ the unrestricted diagonal, the
+[unweighted input](MeanProgressionTargets.lean#L13-L31) asks that
+$G^2\sum_d E_d(h)$ and $G^4\sum_{d,e}J_{de}(h)$ be bounded by a
+common $δ_n$ uniformly for $0≤h≤H$, with $(1+2H)δ_n→0$. Sum over
+positive indices through $R$ coprime to $B$. Two additional limits
+are $w S_R(0)→θ$ and $|w|\sum_{k<H}|w_{2k+1}+w_{4k+2}|→0$,
+where $S_R$ and the coefficients $w_d$ omit moduli meeting $B$.
+The conclusion is an eventual lower bound $E/(Hn)>a$ for each $a<θ$.
+
+Here is what is needed to verify these estimates on paper. Write $V$
+for the sum over the permitted moduli of the largest absolute errors
+of prime counts in reduced classes of $[Y,Z)$ relative to $N_x/φ(d)$.
+For each orientation a shift translates the contributing primes
+by $h$, costing at most $2h$ endpoints per modulus. Nonreduced
+classes have at most one prime. Intersecting two progressions costs
+at most $1+h$ integers from the complete-period estimate. Hence
+$$
+ \sum_d E_d(h)≤\frac cn (V+(2H+1)R),\qquad
+ \sum_{d,e}J_{de}(h)≤\frac{c^2}{n}(1+H)R^2.
+$$
+This accounts even for primes outside the test interval at its edges.
+Take $[Y,Z)=[p_n,p_{2n})$ for ordinary Bombieri–Vinogradov, or
+$[p_n,2p_n)$ with the exceptional modulus removed for wider windows.
+In both applications $N_x∼n$, $M∼n\log n$ and $w∼1/\log n$.
+The estimates above then supply the two error bounds. The diagonal
+and folded-coefficient limits follow from the earlier divisor estimates.
+
+The formal proofs use [Ramanujan inversion](RamanujanRace.lean),
+[reduced residue classes](RaceCorrelation.lean),
+[complete-period orthogonality](RaceCorrelationCRT.lean) and the
+[absolute coefficient bound](DivisorBudget.lean). They pass through
+[uniform shift errors](RaceShift.lean), the [exact window identity](RaceProjection.lean)
+and [the actual index shell](ShellShift.lean) to the
+[unweighted implication](MeanProgression.lean). The [lattice proof](RaceLattice.lean#L49-L108) and
+[prime-count reduction](RacePrimeCount.lean#L152-L178) prove the individual
+error bounds, with both endpoints and no coprimality condition on $d,e$.
+For example with $d=4,e=6,h=2$ on $[10,30)$ the first position must
+lie in $[10,28)$. It can be 16 in the forward direction or 18 in the
+reverse direction. The full-window prediction is $20/12$, giving error
+$2/3$ in each direction. At shift one both counts vanish.
+
+The [combined theorem](RaceBV.lean#L58-L77) takes the
+[ordinary prime-count input and scale limits](RaceBVTargets.lean#L22-L50).
+For each sufficiently large shell the physical interval must satisfy
+$p_n≤Y$, $0<H≤Y$, $Y+H≤Z≤p_{2n}$. Each permitted modulus has one
+nonnegative bound valid for every reduced residue and their sum is at
+most $V$. Lean forms $c,w$ from the actual count. It requires
+$w S_R(0)→θ$, the vanishing folded-coefficient limit and
+$$
+ (1+2H)\left(G^2\frac{c}{n}\big(V+(2H+1)R\big)
+   +G^4\frac{c^2}{n}(1+H)R^2\right)→0.
+$$
+The conclusion holds for every $a<θ$ eventually, with no input on
+correlations of two primes. Supplying these hypotheses from the prime
+number theorem, Bombieri–Vinogradov and the asymptotic divisor estimates
+is outside Lean. The ordinary and wider-window applications above use
+different choices of $R,B,Y,Z$ and $θ$.
+
+Run `bash research/check-marked-moments.sh` on the prepared Lean 4.36 pin.
