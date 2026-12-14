@@ -28,7 +28,8 @@ The [statement](PrimeStripTargets.lean#L13-L50) and
 [reduction](PrimeStripReduction.lean#L69-L86) give an equivalence with
 the [trimmed dyadic estimate](word-collisions.md#what-deletion-allows).
 Either estimate implies normality of ρ. Normality alone does not imply
-the prescribed dyadic estimate for general streams.
+the prescribed dyadic estimate for general streams, even after trimming.
+[Counterexample for every preassigned scale](word-collisions.md#what-deletion-allows).
 
 Two unconditional estimates justify the choice of intervals.
 
@@ -118,12 +119,13 @@ violates the proposed estimate. [Prime-list bridge and obstruction](PrimeStripOb
 
 In fact this unrestricted version has at least $(1/4-o(1))N^2$
 ordered matches on any dense family of short starts. Among the next
-$2j$ odd primes, at least $j$ have the same residue. Choose that residue
-deterministically, breaking ties toward one. Keeping the initial residue
+$2j-1$ odd primes, choose $j-1$ with residue one if possible and
+otherwise $j-1$ with residue three. Keeping the initial residue
 and $j-1$ copies of the chosen residue yields one of four possible words.
 Cauchy–Schwarz gives at least $|S_j|^2/4$ matches before removing nearby
-pairs. The correction is $O(Nj^3)$. This stronger constant is a
-mathematical deduction.
+pairs. The [finite inequality](FreeOffset.lean#L30-L48)
+subtracts at most $(2j^3+1)|S_j|$. Dividing by $N^2$ gives the
+asymptotic claim directly.
 
 ## A small check
 

@@ -15,7 +15,7 @@ for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagon
     TypicalMultiplicityTargets TypicalMultiplicity TrimmedCollisionTargets TrimmedCollision \
     SeparatedCollisionTargets SeparatedCollision PrimeStripTargets PrimeStripHeight \
     SkipPairTargets OrderedPairCounting SkipPairLower SkipPairUpper PrimeStripReduction \
-    SkipThresholdTargets SkipThreshold PrimeStripObstruction; do
+    SkipThresholdTargets SkipThreshold PrimeStripObstruction FreeOffsetTargets FreeOffset; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done

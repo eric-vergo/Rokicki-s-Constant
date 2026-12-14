@@ -86,6 +86,24 @@ are mathematical deductions. At $j=20$ the 160 types above multiplicity
 eight cover 1497 starts. The [CLI and independent count](word-collisions.md#ordered-pairs-and-positive-lags)
 agree on 1419270 disjoint ordered pairs after omitting those starts.
 
+### How much consecutiveness is needed?
+
+At the dyadic samples almost all starts fit the next $2j$ primes within
+height $j^3$. Comparing short strips separated by more than $j^3$
+is equivalent to the trimmed criterion. The exact residue-match upper
+bound remains open. Independent Lean 4.36 replay passed the [guard
+and shortness bounds](PrimeStripHeight.lean), [height reduction and ρ
+implication](PrimeStripReduction.lean#L69-L86), [finite skip
+bounds](SkipPairTargets.lean#L25-L32), [sharp threshold](SkipThreshold.lean#L109-L127),
+[skipped prime-list obstruction](PrimeStripObstruction.lean#L42-L69)
+and [quadratic lower bound](FreeOffset.lean#L30-L48) through `56ff151`.
+
+Keeping the initial bit and allowing up to $s(j)$ skipped positions per
+side preserves the test when $s(j)=o(j)$. Otherwise the test fails for
+every stream. Allowing any prime offsets in the strips produces at least
+$(1/4-o(1))N^2$ ordered matching pairs even after deduplication.
+[Quantifiers, fixed-tuple sieve limitation and CLI checks](prime-strips.md).
+
 **Check levels**
 
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
