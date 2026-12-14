@@ -154,3 +154,69 @@ above precede the construction of those certificates. The determinant
 estimate and the explicit fifth-root and modulo-sixteen computations are
 mathematical deductions. The linked Lean files cover the indicated general
 matrix and scalar statements. No new transcendence claim follows.
+
+## The finite-place test for the actual digits
+
+Index the odd-prime bits from zero and write $F(z)=\sum_{j≥0}d_j z^{j+1}$.
+The real series $F(1/2)=ρ$ converges. At any normalized place above two the
+nonzero terms have absolute value $2^{j+1}$, so the same series diverges.
+At $z=2$ the situation reverses. Write
+$$
+ A_N=\sum_{j<N}d_j2^{N-1-j},\qquad
+ B_N=\sum_{j<N}d_j2^j,\qquad
+ θ=\lim_{N\to\infty} B_N=F(2)/2\quad\text{in }\mathbb Q_2.
+$$
+Then $A_N/2^N\to ρ$ in the reals and $θ\equiv B_N\pmod{2^N}$. For the
+first five digits 10110 one gets $A_5=22$, $B_5=13$. The two polynomials
+read the same digits in opposite orders.
+
+**Clearing denominators fails even for a fixed local candidate.** Let $m_N$
+be the index of the final one plus one. The sums of the first $N$ and the
+first $m_N$ digits coincide. Since $m_N\to\infty$ and the mean at both
+indices tends to $1/2$, $m_N/N\to1$. The last one contributes the unique
+term of largest absolute value to $A_N$. For every fixed local value $x$
+and all large $N$,
+$$
+ |A_N-2^Nx|_v=2^{-(N-m_N)}>2^{-εN}\qquad(ε>0\text{ fixed}).
+$$
+Indeed $|2^Nx|_v=2^{-N}|x|_v$ is eventually smaller. In particular
+$|A_N/2^N-x|_v=2^{m_N}\to\infty$. This includes **any** fixed embedding
+of a hypothetical algebraic $ρ$. The proof only requires a nonarchimedean
+absolute value with $|2|_v=1/2$.
+[Lean target](TwoAdicPrefixTargets.lean) · [Proof](TwoAdicPrefix.lean).
+
+**Reversing the digits gives a congruence but misses the complex bounds.**
+Here is an explicit test of [Theorem 16.7](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6207-L6240)
+and its [one-cut corollary](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6400-L6409).
+Use the two-point placement above, $T=X=I_2$, $P=H=2^J$, $Q=N=P^2$,
+$g=1/J$, and $F_v(a)=(a/B_N)I_2$. The denominator $B_N$ is odd since
+$d_0=1$. Its logarithm is less than $N$, and the polynomial has degree
+one. The finite error at $θ$ is at most $2^{-N}$ and $T$ has size zero.
+One fixed place suffices and has constant positive weight.
+
+The [parameter space](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6138-L6167)
+must have a generic point with injective coordinate evaluation. If $θ$ is
+transcendental take $K=K_0=\mathbb Q$ with $v$ above two and the affine
+line with one sheet and unit disc. Since $w-g<1$ the approximant has
+rank at most one. At the complex parameter $a$ every rank-one approximation has
+error at least $|a|/B_N$, by testing a unit kernel vector. For any fixed
+$C>0$ the required error $2^{-QJ^C}$ can hold only on a disc of radius
+at most $2^{N-QJ^C}$. Its relative area tends to zero, whereas at least
+half is required. If $θ$ is algebraic take $K=K_0=\mathbb Q(θ)$
+with its given two-adic embedding and use the point $a=θ$ over that
+field. At any complex embedding the numerator is a fixed nonzero number,
+so the same accuracy fails on the sole point. The argument also rules
+out decreasing $Q$ while keeping this family and the joint coefficient
+size condition. Indeed $B_N≥2^{m_N-1}$, so $N≤Q\,J^{O(1)}$ eventually,
+whereas the complex test needs arbitrarily large fixed $C$.
+
+The alternating digits $1,0,1,0,\ldots$ illustrate the distinction. Their
+real value is $2/3$ and their reversed two-adic sum is $1/(1-4)=-1/3$.
+A rational embedding fixes $2/3$. For the actual primes neither an embedding
+taking $ρ$ to $θ$ nor its impossibility follows from the digit identities. If $ρ$ is algebraic, the extra equality would require
+$θ$ to be a root of its minimal polynomial over the rationals. Even that
+equality would leave the complex approximation failure above. The
+finite-place parameter example and the area argument are mathematical
+deductions. They exclude this particular polynomial family. The open
+step is a construction tying an actual algebraic relation for $ρ$ to a
+different family with the required uniform complex estimates.

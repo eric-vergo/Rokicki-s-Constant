@@ -21,12 +21,37 @@ strengthens qualitative escape and grows faster than any fixed power of
 $\log\log D$. The stronger $q\gg\sqrt{\log D}/(\log\log D)^{3/2}$ requires
 the [square-root prime-count premise](RootAPTransfer.lean).
 
-Independent stock replay on the prepared caches passed for the
+Fresh dependency replay passed on both pins. Independent stock replay on
+the prepared caches passed for the
 [closed 4.33 results](external/UnbalancedDenominator.lean) and
 [4.36 transfers](UnbalancedDenominator.lean) at `92a3dc3`, with only the
 three standard axioms in the audited conclusions. Run
 `bash research/check-root-discrepancy.sh 4.33` or use `4.36` for the
 transfers alone. [Argument and actual convergent 5/7](transcendence.md).
+
+### Character matrices and the transfer across places
+
+A full orbit of coefficient embeddings preserves the row Gram matrix,
+rank and every attainable Frobenius error at each rank bound. This applies
+to primitive character powers and the four order-five trace weights. A
+single retained column can have different errors at the two complex places.
+For any nonzero scalar the total place weight times the accuracy in bits
+at zero is bounded by its height. This prevents the required archimedean
+gain, even after taking powers or normalizing. If two evaluations of
+$R+zM$ approach identity and a rank-$r$ matrix with total error below one,
+then $\operatorname{rank}M≥d-r$ in size $d$. The rational-prefix case has
+$M=0$. Independent stock Lean 4.36 replay passed the [matrix](CharacterMatrix.lean),
+[character](CharacterMatrixApplications.lean), [rank-variation](MatrixSeparation.lean)
+and [height](ScalarHeight.lean) proofs. The [determinant bound and concrete
+examples](character-matrix.md) were checked independently as mathematical
+deductions. The test gives no new field exclusion for a numerical reading.
+
+For every fixed local $x$ and every $ε>0$, at every nonarchimedean
+absolute value with $|2|=1/2$, eventually $|A_N-2^Nx|>2^{-εN}$. This
+uses the actual prime-prefix numerator and the one-half digit mean.
+Independent stock Lean 4.36 replay passed at `31ed47c`.
+[Proof](TwoAdicPrefix.lean) · [Reversed powers and complex-sheet test](character-matrix.md#the-finite-place-test-for-the-actual-digits).
+Run `bash research/check-character-matrix.sh` on the prepared project pin.
 
 **Check levels**
 
