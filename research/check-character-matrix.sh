@@ -11,7 +11,7 @@ lp=$(lake env printenv LEAN_PATH)
 export LEAN_PATH="$out:$lp"
 "$bin/lean" --version
 for m in CharacterMatrixTargets CharacterMatrixTests CharacterMatrix CharacterMatrixApplications \
-    MatrixSeparationTargets MatrixSeparation; do
+    MatrixSeparationTargets MatrixSeparation ScalarHeightTargets ScalarHeight; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
