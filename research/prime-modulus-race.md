@@ -1,0 +1,216 @@
+# A power lower bound from prime moduli
+
+Authors: Eric Vergo, OpenAI Codex.
+
+**Mathematical argument, outside Lean.** For the original constant $ρ$,
+write $D=2^nq$ with $q$ odd. For every sufficiently large $D$ and
+reduced $a/D$ with $|ρ-a/D|<D^{-2}$ the argument gives
+$$
+ q \gg \frac{(\log D)^{1/6}}{(\log\log D)^8}.
+$$
+In particular $q/(\log D)^γ→∞$ along these approximations for each
+$γ<1/6$. This is a lower bound on every such denominator. It leaves
+open whether $q≤D^{1-ε}$ occurs infinitely often for some fixed $ε>0$.
+
+The [half-variance argument](prime-race-lower-bound.md) has a different
+normalization and range. Here the aim is to force a large excursion
+even after subtracting any possible periodic drift. It suffices to
+retain a logarithmically small fraction of the diagonal.
+
+## The test on a single shell
+
+Take $X=p_n$, $Z=p_{2n}$ with $p_0=3$, $I=[X,Z)$, $L=\log X$ and
+$H=⌊X^{1/3}/L^{13}⌋$. There are exactly $n$ primes in $I$.
+By the prime number theorem $Z∼2X$, $n∼X/L$. Write $s(p)=χ_4(p)$,
+equal to $1$ on $1\bmod4$ and $-1$ on $3\bmod4$. The fixed-modulus
+prime number theorem gives $\sum_{p∈I}s(p)=o(n)$, with no rate required.
+
+Let $\mathcal P$ be the primes $H<\ell≤2H$. For large $X$, these are odd,
+all smaller than $X$. Put
+$$
+ λ_\ell(k)=\frac{1-\ell\,\mathbf1_{\ell\mid k}}{\ell-1},\quad
+ λ=\sum_{\ell∈\mathcal P}λ_\ell,\qquad
+ A=\sum_{\ell∈\mathcal P}\frac1{\ell-1}\asymp 1/L .
+$$
+The last estimate follows from the ordinary prime number theorem.
+For arbitrary real $|m|≤1$ define two finitely supported complex sequences
+$$
+ f(p)=i(s(p)-m)\quad(p\text{ prime in }I),\qquad
+ g(k)=i^k λ(k)\quad(X-H≤k<Z+H)
+$$
+and set both to zero elsewhere. For $Wu(x)=\sum_{x-H<k≤x}u(k)$
+sum all inner products over $x∈ℤ$. Expanding the real mixed product
+$M=\Re\sum_x\overline{Wf(x)}Wg(x)$ gives
+$$
+ M=\sum_{p∈I}(1-ms(p))\sum_{|h|<H} K(h)λ(p+h),\qquad
+ K(h)=(H-|h|)\cos(\pi h/2).
+$$
+Throughout, sums indexed by $p$ are over primes. Indeed $i^p=i s(p)$,
+and the overlap of the two length-$H$ windows has exactly $H-|h|$
+translates. Extending the **test** on both sides ensures that every
+signed shift uses the very same primes in $I$. The zero-shift term is
+exactly $H A\sum_{p∈I}(1-ms(p))∼HAn$, uniformly in $m$.
+
+## Cancellation in the shifts
+
+For $0<|h|<H$ character orthogonality modulo the prime $\ell$ gives
+$$
+ λ_\ell(p+h)=-\frac1{(\ell-1)^2}
+ -\frac{\ell}{(\ell-1)^2}\sum_{\chi\ne1\bmod\ell}
+       \chi(p)\overline{\chi(-h)} .
+$$
+The constant contributes $O(Hn\sum_\ell(\ell-1)^{-2})=o(HAn)$,
+since $\sum_{|h|<H}K(h)=|\sum_{j=0}^{H-1}i^j|^2≤2$, and one removes
+$K(0)=H$ here.
+
+For every nonprincipal $\chi$ modulo $\ell$,
+$$
+ \left|\sum_{|h|<H}K(h)\overline{\chi(-h)}\right|≤H\sqrt\ell.
+$$
+The included term at zero vanishes. To see the bound, set
+$e(t)=\exp(2\pi i t)$ and $F(t)=|\sum_{j=0}^{H-1}e(jt)|^2$.
+The discrete Fourier coefficients of the function $h↦\overline{\chi(-h)}$
+on $ℤ/\ell$ have modulus $1/\sqrt\ell$ at nonzero frequencies and zero
+at zero. Indeed multiplication permutes all nonzero frequencies up to
+unit phases, and Parseval gives the sum of their squared moduli as
+$(\ell-1)/\ell$. For either sign,
+$$
+ \sum_{a\bmod\ell}F(a/\ell\pm1/4)=\ell H.
+$$
+Only equal pairs of the $H$ indices are congruent modulo $\ell$.
+Fourier inversion, nonnegativity of $F$ and the average of the two
+quarter twists give the bound. This argument counts all integer
+shifts with their multiplicities, including when $2H>\ell$.
+
+Here is an equivalent elementary argument without additive characters.
+For $a,b∈\mathbf F_\ell$,
+$$
+ \sum_x\chi(x-a)\overline{\chi(x-b)}
+   =\ell\,\mathbf1_{a=b}-1.
+$$
+The diagonal follows by counting nonzero residues. For $a≠b$ put $t=x-b$.
+The permutation $t↦1+(b-a)t^{-1}$, with $0^{-1}=0$, gives a complete
+nonprincipal character sum. At $t=0$ the original product contributes
+zero instead of $\chi(1)=1$, giving the correction. Consequently the
+matrix $C_{x,a}=\chi(x-a)$ satisfies
+$\|Cz\|_2^2=\ell\|z\|_2^2-|\sum_a z_a|^2$. For the two vectors with
+entries $(±i)^j$ on $0≤j<H$ and zero elsewhere, each quadratic form
+has absolute value at most $H\sqrt\ell$ by Cauchy–Schwarz. Averaging
+the two forms supplies the cosine factor. Replacing the character by
+its conjugate and reflecting the argument does not affect the bound.
+
+## The only character mean needed
+
+Use [Akbary and Hambrook, Theorem 1.2 (1.1), p. 2](https://www.cs.uleth.ca/~akbary/EBVT-Final.pdf#page=2)
+or [arXiv v2](https://arxiv.org/pdf/1309.2730v2#page=2).
+For $U≥4$ the sum over primitive characters of conductor $d≤Q$ of
+$\max_{y≤U}|\sum_{k≤y}\Lambda(k)\chi(k)|$, weighted by $d/φ(d)$, is
+$$
+ \ll (U+U^{1/2}Q^2+U^{2/3}Q^{3/2}+U^{5/6}Q)(\log U)^{7/2}.
+$$
+Take $U=Z$ and $Q=8H$. All nonprincipal characters modulo the prime
+$\ell$ are primitive. Their products with $χ_4$ are primitive of
+conductor $4\ell$ by the Chinese remainder theorem, since the two
+factors have coprime conductors and neither descends. Both lists
+together have no repetitions. The weights $d/φ(d)$ are at least one.
+This is why the centered term also has a large-conductor estimate.
+
+For any of these characters, denote the displayed maximum by $B_\chi$.
+Removing prime powers costs $O(\sqrt X L^2)$ uniformly in the endpoint
+by counting bases and exponents. Partial summation with $1/\log t$ on
+$[X,Z)$ gives
+$$
+ \left|\sum_{p∈I}\chi(p)\right|
+ \ll B_\chi/L+\sqrt X L .
+$$
+The two endpoints are differences of sums up to $Z-1$ and $X-1$.
+There are $O(H^2)$ characters. Combining the Fourier bound with
+$\ell/(\ell-1)^2\ll1/H$ therefore bounds the nonconstant error in
+$M/H$ uniformly for $|m|≤1$ by
+$$
+ \ll \left(\frac X{\sqrt H}+\sqrt X H^{3/2}
+       +X^{2/3}H+X^{5/6}\sqrt H\right)L^{5/2}
+       +\sqrt X H^{3/2}L.
+$$
+At the stated width, the five terms are respectively of orders
+$X^{5/6}L^9$, $X L^{-17}$, $X L^{-21/2}$,
+$X L^{-4}$ and $X L^{-37/2}$. All are $o(nA)$ since $nA\asymp X/L^2$.
+Thus $M∼HnA$ uniformly. For the simpler choice $H=⌊X^a⌋$,
+every fixed $0<a<1/3$ works with power savings. At $a=1/3$ the
+second, third and fourth terms all lose their power saving.
+This threshold for $a$ persists even if the $U^{5/6}Q$ term is
+improved, due to the $U^{1/2}Q^2$ term. It is a limit of the estimates
+used here, not an upper bound for the true period.
+
+Alternatively [Vaughan, Basic Mean Value Theorem, p. 5](https://personal.science.psu.edu/rcv4/Bombieri.pdf#page=5)
+bounds the identical weighted mean by
+$(U+U^{5/6}Q+U^{1/2}Q^2)\log^5(UQ)$. This also works at our width.
+The corresponding first, fourth and second terms above have an extra
+factor $L^{3/2}$, so the largest is $O(X L^{-5/2})=o(nA)$.
+Using the thirteenth power in the width keeps this margin.
+
+## Norm and period
+
+In the test square, each shift has an integer interval of length
+$J_h=Z-X+2H-|h|$. For any pair $\ell,r$ the sum of
+$λ_\ell(k)λ_r(k+h)$ over this interval equals $J_h$ times its
+complete-period average plus $O(1)$ uniformly. Expand the two
+divisibility indicators. Each coefficient is bounded, and the
+intersection is empty or one progression modulo the least common multiple.
+The average is zero for distinct primes by the Chinese remainder theorem.
+For equal primes it is $1/(\ell-1)$ at zero and $-1/(\ell-1)^2$
+otherwise, since $|h|<H<\ell$. Using absolute values gives
+$$
+ \sum_x |Wg(x)|^2\ll X H A +
+ X H^2\sum_{\ell∈\mathcal P}(\ell-1)^{-2}+H^2|\mathcal P|^2
+ \ll X H A .
+$$
+Here $H/(\ell-1)≤1$ and $H^4\ll XH/L$. Cauchy–Schwarz now gives
+$\sum_x|Wf(x)|^2\gg HX/L^3$. There are $O(X)$ possible translates,
+so one consecutive segment of primes in $I$ has
+$$
+ \left|\sum(s(p)-m)\right|\gg \sqrt H/L^{3/2}
+ \gg X^{1/6}/L^8.
+$$
+This holds for each $m$, allowing the segment to depend on $m$.
+If the shell is periodic with period $P≤n$, set $m$ to the mean of
+one full period. Every consecutive $P$ signs then have centered sum
+zero. Each segment leaves fewer than $P$ terms, of absolute value at
+most two each. Thus $P\gg X^{1/6}/L^8$.
+
+For $D=2^nq$, the [dyadic case](ShellScale.lean) is eventually excluded.
+When $q>1$, the [matched periodic block](RootGridPrefix.lean)
+starts at index $n$ and covers $⌊\log_2 D⌋≥n$ bits. Its period is
+the order of two modulo $q$, at most $q$. Replacing the binary digits
+by $s=1-2b$ preserves this periodicity. If $q≤n$ then $n\asymp\log D$
+and $X∼n\log n$, giving the claimed bound, even with denominator
+power $8-1/6=47/6$ in place of $8$. If $q>n$ then
+$\log D=n\log 2+\log q\ll q$ directly. The same conclusion holds for
+ordinary convergents by strict quadratic approximation.
+
+## Finite check
+
+Take $n=3$, $I=[11,19)$, $H=4$, $m=1/3$ and the single test prime
+$\ell=5$ to check one summand. The signs on $11,13,17$ are $-1,1,1$.
+The test support is $[7,23)$. The inner sums
+$4λ(p)-2λ(p-2)-2λ(p+2)$ are $0,5/2,5/2$, giving $M=10/3$,
+including zero-shift contribution $8/3$. The two squared norms
+are $64/9$ and $77/4$. These finite identities do not test an asymptotic estimate.
+
+Run `python3 -I -B research/check-prime-modulus-race.py` for
+105 exact rational cases, including fifteen with all primes $H<\ell≤2H$,
+and cyclotomic checks of Gauss magnitudes and both shifted Fourier sums.
+For example $[41,89)$, $H=6$, $\ell=7,11$ and $m=1/3$ give
+$766/45=96/5+136/75-898/225$ for the mixed product, split into its
+diagonal, constant off-diagonal and character contribution.
+
+## Verification boundary
+
+The [exponential-width proof](prime-race-lower-bound.md#choosing-a-smaller-cutoff)
+uses different tests. Its formal implication does not verify this power
+bound. The cached Apache-2.0 [FormalPantheon development](https://github.com/frenzymath/FormalPantheon/blob/ffbb65c21afc8a36ace67720f1b0df1c63d26bd1/BoundedGaps/BoundedGaps/BombieriVinogradov/Analytic/VaughanPrimitiveMeanEquationOneOne.lean#L144)
+states the needed primitive mean at natural endpoints for $Q≤\sqrt U$,
+which holds eventually for $Q=8H$. The weight sums the raw maximum on
+$2≤y≤U$ over primitive characters with factor $d/φ(d)$. This is source
+inspection only. Its declared Lean pin is 4.32.0. There is no compiled
+copy of that module in the checked local package, and no port is assumed.
