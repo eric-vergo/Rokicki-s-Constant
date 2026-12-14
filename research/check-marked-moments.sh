@@ -31,3 +31,15 @@ for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagon
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
+
+if [[ ${1:-} == --denominator ]]; then
+  for m in RootGridPrefixTargets StammerDiscrepancyTargets RootDiscrepancyTargets \
+      RootGridGrowthTargets UnbalancedGridTargets StammerDiscrepancy RootDiscrepancy \
+      RootPrimeIndex RootAPTransfer RootGridPrefix RootGridGrowth UnbalancedGrid ConvergentError \
+      UnbalancedDenominator ShellExcursionTargets RaceShellExcursionTargets RaceShellExcursion \
+      ShellScale BalancedShell ShellDenominator RaceShellTransfer RaceDenominatorTargets \
+      RaceGuard RaceDenominator; do
+    "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
+    "$bin/leanchecker" -v "research.$m"
+  done
+fi
