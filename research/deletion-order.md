@@ -158,6 +158,14 @@ on the floating-point search is needed. The temporary
 checks its type again after stock kernel replay. The large generated
 numerals are not tracked.
 
+At `b02be1e` the author compiled the generated module on the prepared
+overlay, ran stock kernel replay on it and independently imported its
+closed theorem in a type check. Only `propext`, `Classical.choice`,
+and `Quot.sound` appeared in the axiom report. Independent review
+of the Lean extension is pending. The separate Python check and a
+second quadratic verification using a direct determinant formula and
+integer endpoint bounds passed independent review.
+
 ## Reproduction
 
 Run `bash research/check-deletion-family.sh` on the prepared Lean 4.36
