@@ -27,28 +27,25 @@ theorem trunc_abs {f : ℕ → ℕ} (hf : ∀ i, f i ≤ 1) (m : ℕ) : |trunc f
   rw [trunc, abs_le]
   constructor <;> linarith [h.1, h.2, ht.2]
 
-theorem fullSelectorLaw_proof : fullSelectorLaw := by
-  intro ι a hu ha hr
-  let K := IntermediateField.adjoin ℚ ({rokickiConstant} : Set ℝ)
-  let : FiniteDimensional ℚ K := IntermediateField.finiteDimensional_adjoin
-    (fun x hx ↦ by obtain rfl : x = rokickiConstant := hx; exact hr.isIntegral)
-  let : NumberField K := NumberField.of_module_finite ℚ K
-  let σ : K →+* ℝ := K.subtype
-  let z : K := ⟨rokickiConstant, IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)⟩
+/-- Vanishing on finite approximants supplies the missing baseline coordinate. -/
+theorem selector_transfer {ι : Type} (a : ι → ℕ → Prop) (hu : unusedLabels a)
+    (ha : AlgebraicIndependent ℚ (fun i ↦ primeReading (selector (a i)) - primeReading baseline))
+    (hv : let x := fun o : Option ι ↦ o.elim (primeReading baseline)
+              (fun i ↦ binaryTail (switched (a i)) 0)
+          let y := fun n (o : Option ι) ↦ o.elim (finiteValue n)
+              (fun i ↦ trunc (switched (a i)) (pairSlot n))
+          (∀ o (D : ℕ), Tendsto (fun n ↦ (2 : ℝ) ^ (D * (pairSlot n + 1)) * (y n o - x o))
+            atTop (𝓝 0)) →
+          ∀ P : MvPolynomial (Option ι) ℚ, MvPolynomial.aeval x P = 0 →
+            ∀ᶠ n in atTop, MvPolynomial.aeval (y n) P = 0) :
+    AlgebraicIndependent ℚ (fun o : Option ι ↦
+      o.elim (primeReading baseline) (fun i ↦ primeReading (selector (a i)))) := by
   let e := fun n ↦ pairSlot n + 1
   let f := fun i ↦ switched (a i)
   let x := fun o : Option ι ↦ o.elim (primeReading baseline) (fun i ↦ binaryTail (f i) 0)
   let y := fun n (o : Option ι) ↦ o.elim (finiteValue n) (fun i ↦ trunc (f i) (pairSlot n))
   have hf (i j) : f i j ≤ 1 := switched_bit _ _
   have hs (i j) (hj : j ∉ Set.range pairSlot) : f i j = 0 := by simp [f, switched, hj]
-  have hc (o) : controlled σ e (fun n ↦ y n o) := by
-    cases o with
-    | none =>
-      exact controlled.affine σ z (fun n ↦ Nat.succ_le_succ (pairSlot_rapid.1.id_le n))
-        rokickiConstant_mem_Icc (fun n ↦ binaryTail_mem_Icc (finite_bit n) 0) finite_grid
-    | some i =>
-      exact controlled.dyadic σ (fun n ↦ trunc_grid (hf i) (pairSlot n))
-        (fun n ↦ (trunc_abs (hf i) _).trans (one_le_pow₀ (by norm_num)))
   have ht (o) (D : ℕ) :
       Tendsto (fun n ↦ (2 : ℝ) ^ (D * e n) * (y n o - x o)) atTop (𝓝 0) := by
     cases o with
@@ -68,10 +65,32 @@ theorem fullSelectorLaw_proof : fullSelectorLaw := by
   simp_rw [selector_difference] at ha
   have hx : AlgebraicIndependent ℚ x :=
     independent_extra (y := y) ha (fun i ↦ by simpa using (ht i 0).add_const (x i))
-      hm (controlled_transfer hc ht)
+      hm (hv ht)
   apply translate_option
   simp_rw [selector_difference]
   exact hx
+
+theorem fullSelectorLaw_proof : fullSelectorLaw := by
+  intro ι a hu ha hr
+  let K := IntermediateField.adjoin ℚ ({rokickiConstant} : Set ℝ)
+  let : FiniteDimensional ℚ K := IntermediateField.finiteDimensional_adjoin
+    (fun x hx ↦ by obtain rfl : x = rokickiConstant := hx; exact hr.isIntegral)
+  let : NumberField K := NumberField.of_module_finite ℚ K
+  let σ : K →+* ℝ := K.subtype
+  let z : K := ⟨rokickiConstant, IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _)⟩
+  let e := fun n ↦ pairSlot n + 1
+  let f := fun i ↦ switched (a i)
+  let y := fun n (o : Option ι) ↦ o.elim (finiteValue n) (fun i ↦ trunc (f i) (pairSlot n))
+  have hf (i j) : f i j ≤ 1 := switched_bit _ _
+  have hc (o) : controlled σ e (fun n ↦ y n o) := by
+    cases o with
+    | none =>
+      exact controlled.affine σ z (fun n ↦ Nat.succ_le_succ (pairSlot_rapid.1.id_le n))
+        rokickiConstant_mem_Icc (fun n ↦ binaryTail_mem_Icc (finite_bit n) 0) finite_grid
+    | some i =>
+      exact controlled.dyadic σ (fun n ↦ trunc_grid (hf i) (pairSlot n))
+        (fun n ↦ (trunc_abs (hf i) _).trans (one_le_pow₀ (by norm_num)))
+  exact selector_transfer a hu ha (fun ht ↦ controlled_transfer hc ht)
 
 theorem dependenceCriterion_proof : dependenceCriterion := by
   intro h hr

@@ -16,13 +16,14 @@ for m in SparseDeletionTargets SparseDeletion DeletionIndependenceTargets \
     DeletionPairs DeletionSelector DeletionFamily DeletionPathTargets \
     DeletionPath DeletionExchangeTargets DeletionExchange DeletionAlgebraicTargets \
     DeletionHeight DeletionNorm DeletionEvaluation DeletionAffine DeletionSingleStep \
-    DeletionBaseline DeletionConvergence DeletionAlgebraic; do
+    DeletionBaseline DeletionConvergence DeletionAlgebraic DeletionMahlerTargets \
+    DeletionIntegralForm DeletionFormScale DeletionExponent DeletionMahler; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
 cat > "$out/Check.lean" <<'LEAN'
 import research.SparseDeletion
-import research.DeletionAlgebraic
+import research.DeletionMahler
 open RokickiConstant.SparseDeletion
 #print axioms transferLaw_proof
 #print axioms independentGridLaw_proof
@@ -33,5 +34,6 @@ open RokickiConstant.SparseDeletion
 #print axioms path_exchange
 #print axioms fullSelectorLaw_proof
 #print axioms dependenceCriterion_proof
+#print axioms mahlerCriterion_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
