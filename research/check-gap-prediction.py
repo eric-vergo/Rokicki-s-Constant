@@ -4,7 +4,7 @@
 Released under Apache 2.0 license as described in LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import islice, permutations
 from pathlib import Path
@@ -150,6 +150,51 @@ def pair_check(x, groups, n, length, depth, factor):
     return i-length, j-length, width, b
 
 
+def class_costs(gaps, d):
+    """Each pair (a,b) contributes a*B+b in units of 1/(2B)."""
+    counts = Counter(gaps)
+    n = len(gaps)
+    left = n
+    costs = [(0, 2*d*n)]
+    for g in sorted(counts):
+        left -= counts[g]
+        costs.append((n*g, 2*d*left))
+    return costs
+
+
+def threshold_check(x, groups, d, tail_cap):
+    costs = [class_costs([x[i+1]-x[i] for i in g], d) for g in groups]
+
+    def excluded(b):
+        total = sum(min(u*b+v for u, v in row) for row in costs)
+        return total*SCALE > 2*b*tail_cap
+
+    lo, hi = 0, 1
+    while excluded(hi):
+        lo, hi = hi, 2*hi
+    while hi-lo > 1:
+        mid = (hi+lo)//2
+        if excluded(mid):
+            lo = mid
+        else:
+            hi = mid
+    assert not lo or excluded(lo)
+    assert not excluded(lo+1)
+    return lo
+
+
+def check_thresholds():
+    # Compare integer minimization with an exhaustive price search in half-gap units.
+    for gaps in ([8], [2, 6, 4, 2], [2, 8, 42, 8, 2], [2, 4, 10, 20, 80]):
+        for b in (1, 2, 7, 9, 33):
+            for d in (2, 8, 64):
+                target = min(u*b+v for u, v in class_costs(gaps, d))
+                score = min(sum(Fraction(t, 2) + (Fraction(d, b) if g > t else 0)
+                                for g in gaps) for t in range(max(gaps)+1))
+                assert target == 2*b*score
+    print("Threshold checks passed, including repeated and oversized values.")
+
+
 def sample(label, x, n, length, tail_cap=None):
     groups = classes(x, n, length)
     span = x[2*n+length] - x[n+length]
@@ -158,6 +203,7 @@ def sample(label, x, n, length, tail_cap=None):
               100*sum(n*(x[i+1]-x[i]) >= 3*span for i in g) >= len(g))
     print(label, n, length, len(groups), hot, end="")
     cutoffs = []
+    sharp = []
     for capacity in (4, 8, 16):
         total = bounded = 0
         for g in groups:
@@ -179,6 +225,9 @@ def sample(label, x, n, length, tail_cap=None):
             assert not b or score > upper*(1+fee*b)
             assert score <= upper*(1+fee*(b+1))
             cutoffs.append(b)
+            cutoff = n*(1 << length)//(2*capacity*span) if score > upper else 0
+            assert b <= cutoff
+            sharp.append(cutoff)
         print(f" {total/(2*n*span):.5f}/{bounded/(2*n*span):.5f}", end="")
     for k in (1, 2, 3, 4, 6):
         median = 0
@@ -192,7 +241,11 @@ def sample(label, x, n, length, tail_cap=None):
         print(f" {median/(n*span):.5f}/{float(independent/(2*n*span)):.5f}", end="")
     print()
     if cutoffs:
-        print("capacity denominator cutoffs", *cutoffs)
+        threshold = threshold_check(x, groups, 1 << length, tail_cap)
+        assert max(sharp) <= threshold
+        if label == "sparse":
+            assert threshold == 0
+        print("cutoffs fee", *cutoffs, "sharp", *sharp, "threshold", threshold)
     if label != "period":
         for offset in (0, 6, 10, 44):
             depth = 2*(n.bit_length()-1)+offset
@@ -204,9 +257,14 @@ def sample(label, x, n, length, tail_cap=None):
 
 def main():
     check_losses()
+    check_thresholds()
     p = list(islice(helpers["primes_from"](2), 2*(1 << 18)+432))
     check_endpoints(p)
     x = sparse_control(p)
+    control = [4]
+    for a in x:
+        control.append(2*control[-1]-a)
+        assert control[-1] > a
     lo, hi = helpers["prime_tails"](p)
     period = [2]
     for i in range(2*(1 << 12)+128):
@@ -218,7 +276,7 @@ def main():
         print("control edits", n, sum(x[i] != p[i] for i in range(n, 2*n)))
         for length in ((e-1).bit_length()*2, (e-1).bit_length()*2+2):
             sample("primes", p, n, length, hi[2*n+length]-lo[n+length])
-            sample("sparse", x, n, length)
+            sample("sparse", x, n, length, SCALE*(control[2*n+length]-control[n+length]))
 
 
 if __name__ == "__main__":
