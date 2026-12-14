@@ -7,7 +7,7 @@ Authors: Eric Vergo, OpenAI Codex
 
 from collections import Counter
 from fractions import Fraction
-from math import isqrt
+from math import isqrt, prod
 
 LIMIT = 1_000_000
 DIRECT_LIMIT = 5_000
@@ -64,10 +64,40 @@ def census(b, primes):
               f'limit=[{lower}, {upper}]')
 
 
+def prefix_value(primes):
+    return sum((Fraction(1, 2 ** (i + 1)) for i, q in enumerate(primes) if q % 4 == 3),
+               Fraction())
+
+
+def check_prefixes(odd):
+    for word in range(64):
+        chosen = []
+        stream = iter(odd)
+        for digit in f'{word:06b}':
+            chosen.append(next(p for p in stream if (p % 4 == 3) == (digit == '1')))
+        b = 4 * prod(q for q in odd if q < chosen[-1] and q not in chosen)
+        kept = [q for q in odd[:odd.index(chosen[-1]) + 1] if b % q]
+        assert chosen == kept and prefix_value(kept) == Fraction(word, 64)
+
+    def coordinates(b, end):
+        original = odd[:odd.index(end) + 1]
+        kept = [q for q in original if b % q]
+        slope = 2 ** (len(original) - len(kept))
+        return slope, prefix_value(kept) - slope * prefix_value(original)
+
+    assert coordinates(28, 11) == coordinates(44, 11) == (2, Fraction(-3, 4))
+    assert coordinates(12, 5) == (2, -1)
+    assert coordinates(20, 5) == (2, Fraction(-1, 2))
+    assert coordinates(2244, 19) == (8, Fraction(-21, 4))
+    assert [p for p in odd[:7] if 2244 % p] == [5, 7, 13, 19]
+    print('Checked all 64 six-bit words and exact affine coordinates at 12, 20, 28, 44, 2244.')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run without -O to enable all checks')
     primes = primes_below(LIMIT)
+    check_prefixes(primes[1:])
     for radix in RADICES:
         census(radix, primes)
     print(f'Checked {len(RADICES)} radices below P={LIMIT} with direct power checks below {DIRECT_LIMIT}.')

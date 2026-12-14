@@ -59,8 +59,27 @@ def main():
     parser.add_argument('--sextic', action='store_true', help='also rebuild and replay the sixth-power family')
     parser.add_argument('--tenth', action='store_true', help='also rebuild the ramified tenth-power law')
     parser.add_argument('--forty-two', action='store_true', help='also replay the joint signs at 3 and 7')
+    parser.add_argument('--even-squares', action='store_true', help='replay the all-even quadratic law')
     args = parser.parse_args()
-    inputs = dict(INPUTS)
+    inputs = {} if args.even_squares else dict(INPUTS)
+    if args.even_squares:
+        for module, theorem in [
+            ('Rotation', 'odd_power_matches'),
+            ('Frobenius', 'exists_power_frobenius'),
+            ('Kernel', 'nonsquare_in_radical_field'),
+            ('Witness', 'separating_prime'),
+            ('Polynomial', 'degree_step'),
+            ('Density', 'positive_density'),
+            ('Signs', 'signLaw_proof'),
+            ('Fresh', 'least_fresh'),
+            ('Ranks', 'class_density'),
+            ('Bias', 'affine_mass'),
+            ('Least', 'higherEvenLaw_proof'),
+            ('Collisions', 'collision_iff'),
+            ('Range', 'globalLaw_proof'),
+            ('Relations', 'spanLaw_proof'),
+        ]:
+            inputs['research.external.EvenSquare' + module] = 'RokickiConstant.EvenSquares.' + theorem
     if args.octic or args.dyadic:
         inputs['research.external.OcticPositiveSplitting'] = 'RokickiConstant.DyadicNonresidue.octicSplitting'
         inputs['research.external.OcticLeastValues'] = 'RokickiConstant.DyadicNonresidue.octic_leastValueBiasLaw'
@@ -123,7 +142,7 @@ def main():
                                          'research.external.LeastOddPrimeRank', 'research.Sextic',
                                          'research.external.Sextic', 'research.Tenth', 'research.external.Tenth',
                                          'research.FortyTwo', 'research.external.FortyTwo',
-                                         'research.external.EvenFailureRanks'))
+                                         'research.external.EvenSquare', 'research.external.EvenFailureRanks'))
             rebuild = quartic or ((args.sextic or args.tenth) and module == 'research.CrossBaseBias')
             if not rebuild and (adapter / obj).is_file():
                 # Cached project modules share a Lean namespace with our fresh results.
