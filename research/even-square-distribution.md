@@ -146,6 +146,88 @@ check covers every parity and divisor pattern through 11 against the
 2310 residue classes. It verifies the second moment and all 50 cases
 where restoring an omitted prime must leave all other decisions fixed.
 
+## What if the input is algebraic?
+
+**Test of the proposed inference.** Suppose $ρ$ were algebraic. Every
+finite-exponent value would then be algebraic by its affine formula.
+The [checked separation law](external/EvenSquareSeparation.lean) still
+puts almost every limiting sample outside the algebraic closure of
+$ℚ(ρ)$. Weak convergence permits this. The following arguments on paper
+test whether the other properties of the law rule it out.
+
+### A counterexample to rigidity from the distribution alone
+
+Replace only the input digits by those of any irrational $α∈(0,1)$,
+for instance $\sqrt2-1$. Keep the prime-indexed deletion rule, including
+its parity exception at the first hit on a prime congruent to three
+modulo four, unchanged. The finite values now model deleting
+digits of $α$. Only the original input has the established interpretation
+as least-nonsquare probabilities. Each finite deletion gives $2^kα+r$
+with $r$ dyadic rational. Nevertheless the model has the same conclusions
+of weak convergence, full support, zero-dimensional concentration,
+atomlessness, almost sure transcendence over $ℚ(α)$ and equivalence
+of binary normality to that of its input.
+
+Here are the hypotheses used in this comparison.
+
+* The residue averages, almost sure continuity and cover count use only
+  the deletion process and the binary tail bound. Even parity allows any
+  finite deletion pattern. Infinitely many occurrences of each symbol in
+  the input therefore realize every prescribed finite output word.
+* For either symbol, the event that no copy survives after a fixed index
+  has probability at most $1/p_i$ for every later occurrence $i$. Hence
+  both digits survive infinitely often almost surely. Restrict the fiber
+  argument to this full-measure measurable event, so all tails are
+  interior. The translation and second-moment estimates are unchanged.
+  The deterministic frequency transfer then gives normality equivalence.
+  No digit-frequency conjecture about $\sqrt2-1$ is required.
+
+### A deterministic test using the gaps between deletions
+
+Number positions starting at one. Delete infinitely many digits at
+$n_1<n_2<\cdots$, leaving infinitely many, and call the output $β$.
+After just $k$ deletions the value is
+$C_k=2^kα+m_k/2^{n_k-k}$ with $m_k$ integral. It agrees with the output
+for at least $n_{k+1}-1-k$ digits, so
+$|β-C_k|≤2^{1+k-n_{k+1}}$. At most one $C_k$ can equal $β$, since
+distinct slopes and rational intercepts would force $α$ rational.
+
+If both numbers are algebraic, let $d=[ℚ(α,β):ℚ]$ and choose a fixed
+positive integer $b$ clearing their algebraic denominators. Then
+$b2^{n_k-k}(β-C_k)$ is an algebraic integer. Each other conjugate has
+size $O(2^{n_k})$, since $|m_k|≤2^{n_k}+2^{n_k-k}$. For all but at most
+one $k$, the absolute norm is at least one. Thus
+$n_{k+1}≤d n_k+O(1)$. **Unbounded successive ratios force transcendence
+of the output for an algebraic irrational input.** No density assumption
+is needed for this implication.
+
+In the residue model the ratios are unbounded almost surely. The sum
+of reciprocal odd primes diverges, so independence gives infinitely
+many hits, with at most one spared. The prime number theorem gives
+$p_i\gg(i+1)\log(i+2)$. Hence the expected sum over hits of
+$1/\log(i+2)$ is finite. Splitting this almost surely convergent sum
+at a fixed cutoff and then letting that cutoff grow shows the number
+of deletions through position $N$ is $o(\log N)$. Bounded successive
+ratios would require at least a constant times $\log N$ deletions.
+This gives a second reason why typical transcendence is consistent
+with an algebraic input.
+
+### What could distinguish the prime input?
+
+[Bailey, Borwein, Crandall and Pomerance](https://math.dartmouth.edu/~carlp/PDF/algebraic13.pdf#page=1)
+give a lower bound of order $N^{1/d}$ for the number of ones through
+position $N$ of an algebraic irrational of degree $d$. The prime word
+already has about $N/2$ ones. A useful contradiction would require an
+explicit irrational number algebraic over $ℚ(ρ)$ whose ones count is
+below every such lower bound along suitable cutoffs. Another sufficient
+target is a **specific** deletion pattern with unbounded ratios and
+a provably algebraic output. The norm argument would then exclude
+algebraicity of $ρ$. Neither target is established. The
+[local prime race](prime-race-lower-bound.md) supplies information on
+the actual digit order, but an obstruction to short repeated periods
+does not supply the exceptional approximations or repeated prefixes
+needed by the [transcendence criteria](transcendence.md).
+
 ## Alternative mathematical argument for no atoms
 
 Partition the prime **indices** into blocks $[L,2L)$ for $L=2^j$.
