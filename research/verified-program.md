@@ -38,6 +38,16 @@ is uniform over growing periods on $[n,2n)$, with no balance condition.
 The [proof and example](prime-modulus-race.md#digit-periods-and-doubling-orders)
 explain why this leaves both outcomes of the Ridout test possible.
 
+**Uniform grids.** The [proportional digit and grid bounds](external/ProportionalGrid.lean)
+give [exponent one](PowerRateTargets.lean) for denominators $q2^n$ with
+small doubling order, without reducing fractions. The nearest absolute
+error has $n$th root tending to $1/2$ for every fixed $q≥1$, or for a
+moving odd $q$ of order $o(p_n^{1/6}/(\log p_n)^8)$. This includes $q=1$.
+The [closed proofs](external/PowerRate.lean) at `6ace9af` passed author
+4.33 elaboration with standard axioms. The 4.36 proportional argument
+assumes the kernel bound alone.
+[Quantifiers and two-sided example](prime-modulus-race.md#uniform-separation-and-root-limits)
+
 The [four closed endpoints](external/PowerDenominator.lean#L13-L24)
 at `db2a76f` passed author elaboration on the prepared 4.33 pin with
 only the standard three axioms. The [4.36 transfer](PowerDenominator.lean#L34-L39)
@@ -433,9 +443,9 @@ For each fixed 0 < δ < 5/12, the counting form of Maynard’s Theorem 3.4 gives
 
 The disk plot also suggests an angular test. With Haar probability measure on the circle, Parseval gives the exact mean square of the centered series F(z) − z/(2(1−z)) at radius r as r²/(4(1−r²)). Each squared coefficient equals 1/4. For the uncentered series the mean square is F(r²). A stronger target is the weak limit of (1−r²)|F(reⁱᵗ)|² times Haar measure. Under binary normality, the zero-lag digit product has mean 1/2 and each positive-lag product has mean 1/4. Their Abel means suggest the limiting measure (δ₀ + Haar)/4, where δ₀ is the point mass at angle zero. The two-point statistics alone would give this prediction; higher word frequencies would still require separate tests.
 
-For the **original real number** ρ and every fixed positive integer q, the Nth root of its distance to the nearest fraction with denominator q·2ᴺ tends to 1/2. This includes q = 1, even and odd q, and every fixed power of two. Lean checks the full implication from a short-interval cluster of a fixed size L satisfying 2q ≤ 2ᴸ. Maynard’s Theorem 3.4 supplies that input on paper. The theorem does not provide a rate uniform in a growing q. [Full fixed-grid theorem](FixedGridPrimeClusters.lean) · [Proof and source](transcendence.md#fixed-odd-factors-in-dyadic-denominators)
+For the **original real number** ρ and every fixed positive integer q, the Nth root of its distance to the nearest fraction with denominator q·2ᴺ tends to 1/2. This includes q = 1, even and odd q, and every fixed power of two. The [prime-modulus proof](external/PowerRate.lean) gives this unconditionally on the prepared 4.33 pin. A separate implication uses a short-interval cluster of a fixed size L satisfying 2q ≤ 2ᴸ. Maynard’s Theorem 3.4 supplies that input on paper. This cluster argument fixes q. [Full fixed-grid theorem](FixedGridPrimeClusters.lean) · [Proof and source](transcendence.md#fixed-odd-factors-in-dyadic-denominators)
 
-For every ε > 0 and fixed bound B, only finitely many reduced rationals a/d have both odd part of d at most B and error |ρ−a/d| ≤ d⁻⁽¹⁺ᵋ⁾. Hence the odd parts of the denominators tend to infinity along every injective sequence of such approximants and along the continued-fraction convergents of ρ. Lean checks the first finiteness statement for any real satisfying all fixed-grid rates. The application to ρ retains the same Maynard input as those rates. The convergent proof uses the quadratic error bound with the reduced denominator and convergence to the known irrational ρ. The cutoff depends on B and ε. [Finite-set and sequence theorems](GridDenominators.lean) · [Actual convergents](ConvergentOddParts.lean)
+For every ε > 0 and fixed bound B, only finitely many reduced rationals a/d have both odd part of d at most B and error |ρ−a/d| ≤ d⁻⁽¹⁺ᵋ⁾. Hence the odd parts of the denominators tend to infinity along every injective sequence of such approximants and along the continued-fraction convergents of ρ. Lean checks the first finiteness statement for any real satisfying all fixed-grid rates. The generic lemma applies directly to the 4.33 fixed-grid rates. The separate 4.36 prime adapter uses the Maynard input. The convergent proof uses the quadratic error bound with the reduced denominator and convergence to the known irrational ρ. The cutoff depends on B and ε. [Finite-set and sequence theorems](GridDenominators.lean) · [Actual convergents](ConvergentOddParts.lean)
 
 For the original digits read in any integer base B ≥ 2, fix q ≥ 1 and K > 0. For all sufficiently large n, every approximation a/(qBⁿ) has error greater than K/(qBⁿ)². For B = pʰ with p prime and h ≥ 1, the factor coprime to p in the reduced convergent denominator tends to infinity. For composite B the checked conclusion is a bound on D² for each quadratic-quality denominator D dividing qBⁿ. The prepared 4.33 adapter supplies the prime inputs unconditionally. [All-base theorem and denominator bounds](external/BaseGridEscape.lean)
 
@@ -569,8 +579,9 @@ ceiling H. This stronger conclusion has an independently reviewed proof
 on paper and a [staged Lean statement](GapSparseModelTargets.lean).
 
 Run `bash research/check-gap-mean.sh` on the prepared 4.36 checkout
-for the 23 modules and twelve axiom checks. Author elaboration passed
-with only the three standard axioms. Independent kernel replay is pending.
+for the 23 modules and twelve axiom checks. Independent fresh elaboration and stock
+kernel replay passed for all 23 modules at `e22169a`, including all twelve
+listed axiom checks with only the three standard axioms.
 The included `python3 -I -B research/check-gap-mean.py` independently
 reproduced both rational controls and 84 finite comparisons. At
 $N=262144$, $L=17$, $b=1$ the residue sum is $17218587856$.

@@ -213,6 +213,55 @@ Having just one factor dividing $2^j-1$ would not control the full order.
 For even $j$ the word consisting of $j/2$ zeros followed by $j/2$ ones
 is balanced, so imbalance alone cannot exclude all such periodic words.
 
+## Uniform separation and root limits
+
+Fix $δ>0$, $k=⌊δn⌋$, $K=\max(1,4/δ)$ and $C_δ=256K^2$.
+The [proportional version](ProportionalGrid.lean) gives the same
+digit-period inequality on $[n,n+k)$ with $C_δ$ in place of 256.
+It uses $Z=\min(2X,p_{n+k})$ and needs no second-order prime count.
+If the index cutoff wins, the sum of $k$ consecutive signs is $o(n)$
+by subtraction of two balanced prefixes. Thus the centered count
+$\sum_{X≤p<Z}(1-mχ_4(p))$ is at least $δn/4$ uniformly for $|m|≤1$.
+Since $n≥X/(2\log X)$ eventually, [both cutoffs](ProportionalDensity.lean)
+give at least $X/(2K\log X)$. The [error estimate](PowerScale.lean)
+absorbs a fixed $K^2$ and [Cauchy–Schwarz](PowerExcursion.lean) costs
+$K^3$ in the squared excursion. The choice of $C_δ$ uses $K^3≤K^4$.
+
+For every sufficiently large $n$, simultaneously for all $q,P≥1$ with
+$q∣2^P-1$ and $C_δ(\log p_n)^8 P<p_n^{1/6}$, every integer $a$ satisfies
+$$
+ |q2^nρ-a|≥2^{-k}.
+$$
+The [finite implication](PowerGrid.lean) uses no reduction.
+If $q∤a$, every $2^j a/q$ has distance at least $1/q$ from every
+integer, since $q$ is odd. Smaller scaled error would preserve all
+$k$ floors for $1≤j≤k$ and hence the $P$-periodic bits. If $q∣a$,
+the sign of the error would force either $k$ zeros or $k$ ones, also
+$P$-periodic. For example $y=1/3±1/96$ gives $|3y-1|=1/32<2^{-4}$
+and $⌊16y⌋=5$ on either side, the four bits $0101$.
+
+Write $D_n(q)=\min_{a∈ℤ}|ρ-a/(q2^n)|$. The [Lean definition](PowerRateTargets.lean#L13-L14)
+uses $a=\operatorname{round}(q2^nρ)$, which minimizes this error by
+`round_le` after dividing by $q2^n$. For each $ε>0$ choose $δ=ε/2$
+and use the stricter constant $B=\max(C_δ,4/ε)$. Then $P<εn/2$ eventually
+by $p_n≤2n\log p_n$, $\log p_n≥1$ and $p_n^{1/6}≤p_n$.
+Since $q≤2^P$ and $k+P<εn$, the [absolute error](PowerRate.lean) satisfies
+$$
+ (q2^n)^{-(1+ε)}≤2^{-(1+ε)n}<D_n(q)≤1/(2q2^n).
+$$
+Thus the restricted exponent is one. The upper bound follows by
+rounding and is strictly smaller than $1/(q2^n)$ at every grid. The lower bound excludes
+every larger fixed exponent eventually on the stated family.
+
+The [root limits](external/PowerRate.lean#L12-L19) concern the absolute
+error $D_n(q)$, before multiplication by $q2^n$. Its $n$th root tends to
+$1/2$ whenever $q=q_n≥1$ eventually admits a positive period
+$P_n=o(p_n^{1/6}/(\log p_n)^8)$. For example $q_n=2^{⌊n^{1/8}⌋}-1$
+works. All fixed multipliers are covered, since for $q=2^j r$ with
+$r$ odd, $D_n(q)=D_{n+j}(r)$ and $(n+j)/n→1$. This rules out a range
+of exceptional approximations without producing the infinite family
+needed for [Ridout](verified-program.md#approximations-to-the-original-value).
+
 ## Finite check
 
 Take $n=3$, $I=[11,19)$, $H=4$, $m=1/3$ and the single test prime

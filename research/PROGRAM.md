@@ -47,9 +47,9 @@ $ρ$ or rule out a proposed route. Specify the quantifiers and what
 would falsify the proposal before extending a computation. Keep the original value, a
 modified reading and the formal series separate.
 
-1. Extend the [prime-modulus proof](prime-modulus-race.md#digit-periods-and-doubling-orders)
-   to [every proportional digit interval](PowerGridTargets.lean), including
-   unreduced grids and both integer endpoints. The existing lower
+1. Use the [uniform exponent-one theorem](prime-modulus-race.md#uniform-separation-and-root-limits)
+   to discard small doubling orders on every proportional digit interval.
+   Look for positive tests beyond the excluded range. The existing lower
    bound $q\gg(\log D)^{1/6}/(\log\log D)^8$ still permits both outcomes
    of the Ridout test. Improving this lower bound alone cannot supply
    infinitely many small odd parts.
