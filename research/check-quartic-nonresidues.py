@@ -123,6 +123,24 @@ def higher_census(primes, radix, direct=False):
     return pairs
 
 
+def forty_two_signs(primes, direct=False):
+    """Record the square signs in the order 3, 7, 5 on the eligible population."""
+    signs = {}
+    for p in primes:
+        if p % 42 != 1:
+            continue
+        if direct:
+            if not any(pow(a, 42, p) == 2 for a in range(p)):
+                continue
+            squares = {a * a % p for a in range(p)}
+            signs[p] = ''.join('+' if q in squares else '-' for q in (3, 7, 5))
+        else:
+            if pow(2, (p - 1) // 42, p) != 1:
+                continue
+            signs[p] = ''.join('+' if pow(q, (p - 1) // 2, p) == 1 else '-' for q in (3, 7, 5))
+    return signs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, default=1_000_000)
@@ -131,12 +149,23 @@ def main():
     parser.add_argument('--sextic', action='store_true', help='also count sixth-power eligible prime moduli')
     parser.add_argument('--octic', action='store_true', help='also compare the octic-eligible prime population')
     parser.add_argument('--tenth', action='store_true', help='include tenth powers and the ramified test at five')
+    parser.add_argument('--forty-two', action='store_true', help='count the square signs at 3, 7 and 5')
     args = parser.parse_args()
     if min(args.limit, args.oracle_limit) < 8 or args.prefix < 1:
         parser.error('both cutoffs must be at least 8 and the prefix must be positive')
     primes = primes_below(args.limit)
     if len(primes) <= args.prefix:
         parser.error('the main cutoff must contain at least --prefix odd primes')
+
+    if args.forty_two:
+        small = trial_primes(22_000)
+        direct = forty_two_signs(small, direct=True)
+        assert direct == forty_two_signs(primes_below(22_000))
+        assert direct[2143][:2] == '--' and direct[21169][:2] == '++'
+        signs = forty_two_signs(primes)
+        assert all(s[:2] == ('++' if p % 4 == 1 else '--') for p, s in signs.items())
+        print(f'Direct 42nd-power oracle P < 22000 (3, 7, 5): {direct}')
+        print(f'42nd-power eligible P < {args.limit}: {len(signs)}, (3, 7, 5): {sorted(Counter(signs.values()).items())}')
 
     oracle = check_small(args.oracle_limit)
     print(f'Direct power-set oracle P < {args.oracle_limit}: {oracle}')
