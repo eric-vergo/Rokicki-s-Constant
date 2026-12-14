@@ -24,7 +24,10 @@ for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwis
     external/PrimeTwistMean QuarterFamilyTargets QuarterFamily external/QuarterFamily \
     PrimeCompletionTargets PrimeGram PrimeCompletion PrimeRemainderTargets PrimeRemainder \
     external/PrimeRemainder PrimeKernelTargets PrimeKernel PrimeKernelLowerTargets \
-    PrimeKernelLower external/PrimeKernelLower; do
+    PrimeKernelLower external/PrimeKernelLower \
+    PrimeWindowTargets PrimeWindow PrimeCovarianceTargets PrimeCovariance PrimeProbe \
+    PrimeExcursionTargets FiniteExcursion PowerScaleTargets PowerCost PowerScale \
+    PowerDensityTargets PowerDensity PowerExcursion external/PowerExcursion; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
 done
-"$prefix/bin/leanchecker" --fresh -v research.external.PrimeKernelLower
+"$prefix/bin/leanchecker" --fresh -v research.external.PowerExcursion

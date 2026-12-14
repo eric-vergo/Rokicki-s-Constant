@@ -12,7 +12,10 @@ export LEAN_PATH="$out:$lp"
 "$bin/lean" --version
 for m in PrimeCompletionTargets PrimeGram PrimeCompletion PrimitiveMeanTargets PrimeTwistTargets \
     PrimeTwist PrimeTwistMean QuarterFamilyTargets QuarterFamily PrimeRemainderTargets \
-    PrimeRemainder PrimeKernelTargets PrimeKernel PrimeKernelLowerTargets PrimeKernelLower; do
+    PrimeRemainder PrimeKernelTargets PrimeKernel PrimeKernelLowerTargets PrimeKernelLower \
+    PrimeWindowTargets PrimeWindow PrimeCovarianceTargets PrimeCovariance PrimeProbe \
+    PrimeExcursionTargets FiniteExcursion PowerScaleTargets PowerCost PowerScale \
+    PowerDensityTargets PowerDensity PowerExcursion; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
