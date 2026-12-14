@@ -10,7 +10,7 @@ bin="$(lean --print-prefix)/bin"
 lp=$(lake env printenv LEAN_PATH)
 export LEAN_PATH="$out:$lp"
 "$bin/lean" --version
-for m in MixedPowerTargets MixedHeight MixedPower; do
+for m in MixedPowerTargets MixedHeight MixedPower MixedReturnTargets MixedReturn; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done

@@ -14,7 +14,7 @@ for m in ThirdGridApproximation ThirdGridPrimeClusters ShortPeriodRateTargets \
     FixedGridPrimeClusters GridDenominators ConvergentError ConvergentOddParts \
     RidoutAtTwo RidoutConvergents ShiftedRidoutTargets ShiftedRidout \
     MixedPowerTargets MixedHeight RidoutBoundaryTargets RidoutBoundary RidoutScale \
-    RidoutSubspace; do
+    RidoutSubspace RothFinitenessTargets RothFiniteness; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done

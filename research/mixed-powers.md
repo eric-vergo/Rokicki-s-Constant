@@ -55,7 +55,7 @@ Dividing by $T^r$ therefore gives at most $H^{-r-η}$ eventually for
 $η=\min(ε,1)/2$. Theorem E now gives finitely many proper rational
 subspaces, contradicting minimality.
 
-The [formal statement](MixedPowerTargets.lean#L37-L47) keeps both the
+The [4.36 statement](MixedPowerTargets.lean#L37-L47) keeps both the
 external theorem and the approximation hypothesis explicit.
 It uses a finite coordinate set and prime factors outside $S$.
 The external input bounds the exceptional vectors for a fixed pivot
@@ -80,10 +80,10 @@ in one common finite extension. Its source is
 on [Lean 4.37.0-rc2](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/lean-toolchain).
 The [upstream clean build and audit](https://github.com/TauCetiProject/TauCeti/actions/runs/49221717575/job/151424783710)
 passed at this revision, with a [three-axiom allowlist](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/scripts/Axioms.lean#L11-L32).
-We inspected the declaration. The cached subset lacks it and no local
-kernel replay of this external input is claimed.
 
-For the proposed specialization take $K=ℚ$, $F=ℚ(L_j:j∈s)⊂ℝ$,
+## Rational places in the native verification
+
+For the [checked reduction](external/MixedConsequences.lean) take $K=ℚ$, $F=ℚ(L_j:j∈s)⊂ℝ$,
 the given real embedding and any extension of each normalized
 $p$-adic absolute value. Use the pivot replacement at infinity and
 the coordinate forms at every finite place. The [local denominator](https://github.com/TauCetiProject/TauCeti/blob/22551463964c5558f34eb05c0bf847b3daa36760/TauCeti/NumberTheory/DiophantineApproximation/Subspace/ApproxProd.lean#L19-L38)
@@ -92,9 +92,53 @@ $H≤T≤M$, and the normalized product is
 $$
  \frac{|L(x)|∏_jW(x_j)}{M T^r}≤M^{-η}T^{-r}≤H^{-r-η}.
 $$
-No primitive-vector assumption is needed. This specialization, including
-the conversion from proper subspaces to rational equations, remains
-to be checked in Lean.
+No primitive-vector assumption is needed. The [finite-place proof](external/MixedStrip.lean)
+chooses the union $V$ of the supports of the primes in $S$ at finite
+places of $ℚ$. Each support consists of the places where the local
+absolute value differs from one. For every $p∈S$ the product formula
+gives $p∏_{v∈V}|p|_v=1$. The other prime factors of each integer
+have finite norms at most one. Thus the [height comparison](external/MixedNorm.lean)
+uses only $|a|∏_{v∈V}|a|_v≤W(a)$. The [real embedding](external/MixedForms.lean)
+realizes the actual coefficients, and the [extension of the finite places](external/MixedLocal.lean)
+is supplied by Tau Ceti. A proper rational subspace lies in the
+kernel of a nonzero rational linear form. The [last step](external/MixedHyperplane.lean)
+also handles dimension one separately.
+
+The [native application](external/MixedSubspace.lean#L16-L50) proves the
+single-form theorem, [Ridout at two](RidoutAtTwo.lean#L18-L25) and
+[ordinary Roth finiteness](RothFinitenessTargets.lean#L10-L18).
+For any irrational real, the symmetric occurrence hypothesis alone
+then implies transcendence. For $ρ$ the proof also supplies irrationality.
+Thus one can instead use the binary–ternary return condition below,
+the ordinary convergent two-part test or its fixed integer translate.
+Each of these is sufficient. None has been shown to occur infinitely often.
+
+The original real number and its irrationality proof compile unchanged
+at the native pin. Run the following from the project root with Git,
+Python 3.10 or newer, curl, shasum, zstd and tar. The first command
+downloads and builds the local dependencies if absent. The second
+reuses the prepared dependencies and rebuilds the local proof.
+Both commands request stock kernel replay in a fresh environment.
+
+```sh
+bash research/check-mixed-native.sh --prepare
+bash research/check-mixed-native.sh
+```
+
+The [launcher](check-mixed-native.sh) keeps the release, dependency
+checkouts and caches under `.lake/scratch/tau437`. It checks the
+Lean release digest before extracting, then checks compiler commit
+`97c12b4b3a30da846df0acb6ea9bedffa21428ea`. The [preparation script](prepare-mixed-native.py)
+uses Tau Ceti `22551463964c5558f34eb05c0bf847b3daa36760`,
+Mathlib `a7bad5ae42e320dcf36ebf887120108d5239c727` and the other
+eight pinned packages in Tau Ceti's manifest. It verifies the Git
+blob hashes of the 895 imported Tau Ceti source files. It requests
+only the needed Mathlib cache and compiles the Tau Ceti imports
+directly from unmodified source. Existing compiled dependencies
+are reused on subsequent runs. The project does not redistribute
+these sources or change its default Lean version.
+
+## A single numerator coordinate
 
 With one coordinate $a$ for the numerator and $D=\sum x_j$ the
 equivalent sufficient test up to a fixed factor is
@@ -123,6 +167,14 @@ directly for the joint product above.
   by $\|Dρ\|<2^{-δh}≤D^{-δ}$. Measuring by $h$ gives a finite box at
   each cutoff. It only strengthens the sufficient test if the two powers
   nearly cancel. No lower bound comparing $D$ with $2^h$ is needed.
+  The [Lean implication](MixedReturn.lean) uses the weaker cutoff
+  $\|Dρ\|≤D^{-δ}$ at arbitrarily large $D$. It works by writing the
+  two signed powers as distinct coordinates with sum $D$, charging
+  the third coordinate $a$ at most $|a|$, and absorbing the factor
+  $|ρ|+1$ with exponent $δ/2$. It even gives [mixed approximations](MixedReturnTargets.lean)
+  for any nonzero real input satisfying the return condition.
+  Irrationality is essential for the transcendence conclusion. For
+  instance $x=1$ satisfies every return test with $a=D$.
   This compares the binary and ternary shifts of $ρ$ on the circle.
   It does not evaluate $F(1/3)$.
 * Take $D=2^n$ and $a=⌊2^nρ⌋$, the integer spelled by the first $n$

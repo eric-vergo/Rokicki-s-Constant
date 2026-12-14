@@ -20,7 +20,9 @@ its hypotheses, and record a proof or the precise remaining obstacle.
    $q≤D^{1-ε}$ or $2^{v_2(a)}≥D^ε$ for $a≠0$ (Ridout). Test ordinary
    convergents and fixed integer translates. Compare [finite certificates
    and lower bounds](verified-program.md#approximations-to-the-original-value)
-   against these existence conditions.
+   against these existence conditions. The [native proofs](mixed-powers.md#rational-places-in-the-native-verification)
+   supply the Diophantine theorems. Focus on infinite occurrence for
+   this value, including the [binary–ternary test](MixedReturnTargets.lean).
 2. **Digit repetitions and complexity.** Seek arbitrarily long periods
    $P$ with a repeated prefix after at most $CP$ digits, continuing at
    least $δP$ digits beyond one copy, for fixed $C,δ>0$. Alternatively

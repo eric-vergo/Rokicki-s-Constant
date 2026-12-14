@@ -25,9 +25,10 @@ fixed $ε$ would suffice. The [two-adic convergent criterion](RidoutAtTwo.lean#L
 also allows large powers of two in the numerator. Both tests require
 reduced denominator greater than one. [Integer exceptions](RidoutBoundary.lean)
 explain why. The [single-form reduction](RidoutSubspace.lean) at `ef6af9e`
-passed author elaboration on 4.36 and 4.37.0-rc2, with standard axioms.
-Run `bash research/check-ridout.sh` for the 17-module 4.36 chain, including
-the fixed-shift criterion. The infinite-occurrence hypothesis is open.
+passed author elaboration and stock replay on 4.36 in the 17-module
+chain including the fixed-shift criterion. Run `bash research/check-ridout.sh`
+to include two further modules on [ordinary Roth](RothFinitenessTargets.lean).
+The infinite-occurrence hypothesis is open.
 
 **Finite check.** Of 116,439 certified convergents with $D>1$ from the
 400,000-bit interval, at $ε=1/100$ the numerator test has 28 hits
@@ -40,10 +41,21 @@ coordinates. The [4.36 proof](MixedPower.lean) at `62dd976` has two
 [explicit inputs](MixedPowerTargets.lean#L23-L47), the one-form
 Subspace Theorem and infinitely many qualifying approximations.
 Independent elaboration and stock replay of all three modules passed with
-the standard three axioms. Run `bash research/check-mixed-power.sh` for the implication.
+the standard three axioms. Run `bash research/check-mixed-power.sh` to
+include the two [binary–ternary return](MixedReturn.lean) modules.
 [Independent finite checks](mixed-powers.md#exact-check) cover
 10,584,064 binary–ternary shifts and 2,281,582 products of three and
-five. The cases found at finite height do not supply either premise.
+five. These finite checks cannot establish infinite occurrence.
+
+**Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
+at `98dd802` proves the single-form theorem, Ridout at two and ordinary
+Roth finiteness. For $ρ$ the mixed, binary–ternary, two-part and fixed-shift
+implications each need only their respective infinite-occurrence hypothesis.
+Author elaboration passed on the 895 imported Tau Ceti modules at
+`22551463964c5558f34eb05c0bf847b3daa36760`. The ten axiom checks
+including the imported theorem gave only `propext`, `Classical.choice`
+and `Quot.sound`. Fresh kernel replay is pending.
+[Isolated preparation and rerun commands](mixed-powers.md#rational-places-in-the-native-verification)
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
@@ -349,7 +361,7 @@ The inherited quadratic theorem covers every nonprincipal quadratic character, i
 | 1. Baseline | The 13 inherited declarations have a recorded 4.34.1 replay. The 4.36 default build and original comparator theorem pass, with only the three standard axioms for `rho_irrational`. [Inherited declarations](AuditInherited.lean) | External results use the pins and licensing arrangements in §6. |
 | 2. Encoding | Exact digits, prime-race leads, gap residues, full-prime recovery below the bit cutoff, certified truncation, and error extrema, mean and exponential rate have Lean proofs. [Decoding](../RokickiConstant/General/Decoding.lean) · [Error rates](../RokickiConstantPNT/Errors.lean) | Limiting frequencies of the finer error bins depend on prime-word frequencies. |
 | 3. Bases and characters | Rational weights at each integer base, the native/common enumeration correction, higher character encodings, quartic independence and the natural boundary of the digit series have proofs. Signed dyadic slopes are excluded for every sparse base. The coefficient 341 gives a proved two-scale obstruction with an odd part containing two distinct primes. [Character rank](external/CharacterCoordinateRank.lean) · [Common moduli](external/CommonModulusRelations.lean) · [Composite coefficient](external/CrossBaseTwoScale.lean) | Full numerical independence at rational slopes with odd denominator remains open. The formal Mahler theorem covers rational class weights. |
-| 4. Original ρ | Normality is equivalent to equidistribution of prime words and normalized errors. Bias censuses, repeated-prefix bounds, certified convergents and all-radix formal Mahler exclusions address the proposed routes to transcendence. [Experiments](error-and-character-experiments.md) · [Exact hypotheses for each route](transcendence.md) | Normality and transcendence of ρ remain open. The Ridout route takes a Diophantine theorem and an unproved infinite-occurrence condition; the short-window transfer names its Maynard premise explicitly. |
+| 4. Original ρ | Normality is equivalent to equidistribution of prime words and normalized errors. Bias censuses, repeated-prefix bounds, certified convergents and all-radix formal Mahler exclusions address the proposed routes to transcendence. [Experiments](error-and-character-experiments.md) · [Exact hypotheses for each route](transcendence.md) | Normality and transcendence of ρ remain open. The Ridout route still requires infinite occurrence. The short-window transfer names its Maynard premise explicitly. |
 | 5. Verification | The inherited and extended Lean audit entry points, the separate external-pin runs, and exact CLI tests exercise the declared statements and numerical conventions. The original comparator axiom report is reproduced by importing `Comparator.Solution` and running `#print axioms rho_irrational`. [Commands](../RESEARCH.md) · [Prime-start phases](../tests/test_cli.py) · [Stammering census](../tests/test_prime_stammering.py) | Each result below carries its own pin and hypotheses. |
 | 6. Least nonsquares and the prime series | The actual rank distribution, conditional tails, mean, predictor spectrum and budget, finite sections, prime-count expansions at every fixed order, prime-power section thresholds, and H(i) and radial H′(1) have Lean proofs. The gap-tail equivalence, fixed-tuple rarity and finite rational-exclusion certificates also have proofs. [Mean](LeastNonresidueFullMean.lean) · [Prediction](PredictionBudget.lean) · [Thresholds and hand checks](prime-count-thresholds.md) · [Gap evidence](gap-wheel.md) | `rationalSumWithDisplacement_proof` realizes each prescribed proportional displacement in a rational countermodel. The secondary dyadic threshold law is unconditional on the prepared 4.33 pin and follows from the prime-window estimate on 4.36. [Closed adapter](external/ThresholdDisplacement.lean) The second moment is an external theorem. Irrationality of the true prime sum and arbitrarily fine approaches of its gap tails to six remain open. |
 
