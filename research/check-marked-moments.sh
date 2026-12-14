@@ -23,7 +23,7 @@ for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagon
     RaceProjectionTargets RaceProjection ShellShiftTargets ShellShift \
     RaceCorrelationTargets RaceCorrelationCRT RaceCorrelation \
     ShellProgressionTargets ShellProgression DivisorBudgetTargets DivisorBudget \
-    MeanProgressionTargets MeanProgression; do
+    MeanProgressionTargets MeanProgression RaceLatticeTargets RaceLattice; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
