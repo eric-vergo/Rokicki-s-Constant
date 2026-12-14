@@ -603,6 +603,24 @@ The included `python3 -I -B research/check-gap-mean.py` independently
 reproduced both rational controls and 84 finite comparisons. At
 $N=262144$, $L=17$, $b=1$ the residue sum is $17218587856$.
 
+### One future gap and matching packets
+
+The [uncapped test](gap-prediction.md#one-future-gap) charges a
+class-specific price and a surcharge for each half-gap above that price.
+One minimum above the shell budget excludes every reduced denominator
+through B. The [proof](GapThreshold.lean) and [exact capacity
+comparison](GapForecastWrap.lean) use the extended positive residue.
+The [pair certificate](GapPairFixture.lean) checks two open lower
+endpoints and excludes through 41 by kernel reduction.
+Author elaboration at `ad94dda` passed on Lean 4.36 with only the
+three standard axioms for all ten endpoints. Run
+`bash research/check-gap-prediction.sh` for 21 modules and the CLI.
+Independent replay is pending. The [finite shell checks](gap-prediction.md#checks)
+at `b0ba5d9` exclude through 173 at $N=262144,L=12$ with one future
+gap, using a separate upper bound on the shell budget. The required
+[conditional spread](gap-prediction.md#where-prime-information-is-missing)
+over preceding residues remains open.
+
 ### How rare can the prime-gap witnesses be?
 
 Use zero-based primes p₀ = 2. Let Tₙ be the weighted average of pₙ, pₙ₊₁, … with weights 1/2, 1/4, … . Then 2ⁿS differs from Tₙ by an integer, and Gₙ = Tₙ − pₙ. Thus all three numbers have the same fractional part. If S = a/b, those parts lie on the grid of multiples of 1/b. Conversely, if two fractional parts repeat at distinct indices u and v, then (2ᵘ−2ᵛ)S is an integer, so S is rational. Lean also proves that arbitrarily close approaches to an integer from either fixed side force an infinite set of fractional parts. The special case of approaches to six from above gives the criterion used in the scan. At n = 0 one can check the normalization directly, since T₀ = S and G₀ = S−2. [Lean proof](../RokickiConstant/General/ErdosTailOrbit.lean)

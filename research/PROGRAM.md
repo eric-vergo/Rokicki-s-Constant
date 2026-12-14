@@ -113,8 +113,12 @@ The link to problem 251 is an exact identity. If S₂ keeps the initial term 2/2
    $\sum_{N≤n<2N}(D-((bA_n)\bmod D))>(1+δ)bN\log N$ for arbitrarily
    large $N$. A zero residue contributes $D$. Test
    $L≈(1+ε)\log_2\log N$ using only finite gaps.
-   Test whether a short finite future packet can be predicted from the
-   preceding gap residue. Require any proposed prime-specific input to
+   [Group starts by $A_n\bmod D$](gap-prediction.md#one-future-gap).
+   Within each class C minimize $|C|t+(D/B)\#\{n∈C:g_{n+L}>2t\}$
+   over $t≥0$. Seek a summed minimum above $(1+δ)N\log N$ with
+   $B→∞$ on a subsequence. This tests all denominators through B with
+   one future gap. Quantify how widely long gaps occur across classes.
+   Require any proposed prime-specific input to
    distinguish the [sparse rational models](gap-sparse-model.md#lean-proof-and-a-non-dyadic-change),
    which preserve ρ, any fixed finite initial family of coordinates,
    and every fixed bounded gap pattern eventually.

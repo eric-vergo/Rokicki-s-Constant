@@ -25,6 +25,11 @@ requires the digits of $S$. Each denominator may have its own sequence
 of successful shells. This condition implies irrationality. It does
 not follow from any fixed-depth prime pattern theorem in this project.
 
+A [simultaneous test](gap-prediction.md#one-future-gap) groups the
+same starts by the unmultiplied residue and charges for the very next
+gap. A single shell can exclude every denominator through a cutoff
+without redoing the sum for each multiplier.
+
 ## Exact obstruction and scale
 
 Use the discounted tails $T_n=\sum_{j≥0}p_{n+j}/2^{j+1}$ and
