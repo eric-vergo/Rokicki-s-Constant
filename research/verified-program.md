@@ -547,12 +547,34 @@ The [short gap test](gap-mean.md#short-gap-test) uses a strictly positive
 representative even for a zero residue. The [Lean criterion](GapCarryMeanTargets.lean)
 requires a fixed proportional excess over $bN\log N$ on arbitrarily
 late shells for **every** integer $b≥1$, allowing the excess and the
-sublinear packet depth to depend on $b$. [Author proof](GapMeanScale.lean#L28-L38)
-on 4.36. The prime input remains open. The [orbit comparison](gap-mean.md#binary-orbit-comparison)
-separates finite residues from the unknown binary phases.
-Run `python3 -I -B research/check-gap-mean.py` for two rational controls
-and 84 finite comparisons. At $N=262144$, $L=17$, $b=1$ the residue sum
-is $17218587856$.
+sublinear packet depth to depend on $b$. The [scale theorem](GapMeanScale.lean#L28-L38) proves the
+implication on Lean 4.36. The prime input remains open. The
+[orbit comparison](gap-mean.md#binary-orbit-comparison) separates
+finite residues from unknown binary phases. The [threshold bounds](GapTracking.lean)
+control the discrepancy at 1/4. The [lower threshold](GapSparseSwitch.lean)
+allows a comparison even when an o(N) error would swamp a sparse signal.
+The [edit estimate](GapPrimeEdit.lean) bounds how much changing a few
+gaps can affect the centered mean.
+
+[Exact reading](GapModelDigits.lean) and [coordinate comparison](GapCoordinate.lean)
+give a rational weighted sum of strictly increasing natural numbers
+starting at two with the first K bit coordinates exactly preserved,
+for any fixed K. With K ≥ 2 this includes ρ. Each higher coordinate
+differs from the prime coordinate by a dyadic rational. [All coordinates
+together](GapCoordinateRecovery.lean) recover the sequence within the
+class with fixed first entry and eventual agreement with primes at each
+binary precision. The [sparse construction](gap-sparse-model.md) also
+preserves each fixed bounded gap in both directions eventually, changing
+only O(N/log H(N)) entries on [N,2N) for a suitable diverging displacement
+ceiling H. This stronger conclusion has an independently reviewed proof
+on paper and a [staged Lean statement](GapSparseModelTargets.lean).
+
+Run `bash research/check-gap-mean.sh` on the prepared 4.36 checkout
+for the 23 modules and twelve axiom checks. Author elaboration passed
+with only the three standard axioms. Independent kernel replay is pending.
+The included `python3 -I -B research/check-gap-mean.py` independently
+reproduced both rational controls and 84 finite comparisons. At
+$N=262144$, $L=17$, $b=1$ the residue sum is $17218587856$.
 
 ### How rare can the prime-gap witnesses be?
 
