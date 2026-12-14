@@ -8,7 +8,6 @@ import Mathlib.NumberTheory.Height.NumberField
 /-! # The exact rational instance required from Tau Ceti -/
 
 open NumberField Finset Module
-open TauCeti.NumberField (approxProd)
 namespace RokickiConstant.MixedPower
 
 /-- Rational points, one common real coefficient field, all infinite places,
