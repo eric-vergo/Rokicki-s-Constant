@@ -84,8 +84,22 @@ def variation(x, n, length, upper, rational):
     return f"{hits} {float(tv):.6f} {sqrt(fourier):.6f} {cutoff}"
 
 
+def check_small(p):
+    # N=8, x=8, k=L=3. Only i=12,14 have positive weight, both 1/8.
+    terms = []
+    for i in range(8, 16):
+        a = sum(2**(2-j)*(p[i+j+1]-p[i+j]) for j in range(3))
+        assert a == packet(p, i, 3)
+        w = max(0, Fraction(6-(8-a%8), 8))**3
+        if w:
+            terms.append((i, p[i+3], w, [q for q in p if p[i+3] < q <= p[i+3]+6]))
+    assert terms == [(12, 53, Fraction(1, 8), [59]), (14, 61, Fraction(1, 8), [67])]
+    print("Endpoint check: two weights of 1/8, both next primes exactly six units away.")
+
+
 def main():
     p = list(islice(helpers["primes_from"](2), 2*(1 << 18)+432))
+    check_small(p)
     x = sparse_control(p)
     lo, hi = helpers["prime_tails"](p)
     tails = [4]

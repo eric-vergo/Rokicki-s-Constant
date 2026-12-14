@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Released under Apache 2.0 license as described in LICENSE.
+# Authors: Eric Vergo, OpenAI Codex
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 -I -B research/check-gap-intensity.py
+out=$(mktemp -d "$PWD/.lake/gap-intensity.XXXXXX")
+trap 'rm -rf "$out"' EXIT
+mkdir -p "$out/research"
+bin="$(lean --print-prefix)/bin"
+lp=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$out:$lp"
+"$bin/lean" --version
+for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
+    GapMeanScaleTargets GapPrimeScale GapTailScale GapMeanScale \
+    PrimeSeriesTailBound PrimeSeriesCertificate GapTailWitness GapCarryPackets \
+    GapPairTargets GapPair GapForecastTargets GapForecastWrapTargets \
+    GapThresholdTargets GapForecastWrap GapThreshold GapSpreadTargets \
+    GapSpread PrimeTupleSelberg PrimeTupleLocalCounts PrimeTupleKernel \
+    PrimeTupleKernelCRT PrimeTupleGoodKernel PrimeTupleColoring PrimeTupleHarmonic \
+    PrimeTupleCollisions PrimeTupleDenominator PrimeTupleSieveAsymptotic GapWheelTargets \
+    PrimeGapDensity PrimeGapSieveRate PrimeTupleUpperBound GapIntensityTargets \
+    PrimePairBandTargets PrimePairLoss PrimePairSupport PrimePairUniform \
+    GapIntensity GapWeightMass GapIntensityLimit PrimePairBand \
+    GapMangoldtTargets GapMangoldt \
+    PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
+  "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
+  "$bin/leanchecker" -v "research.$m"
+done
+cat > "$out/Check.lean" <<'LEAN'
+import research.GapSpread
+import research.GapMangoldt
+open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
+#print axioms spreadLaw_proof
+#print axioms variationLaw_proof
+#print axioms intensityLaw_proof
+#print axioms weightMassLaw_proof
+#print axioms intensityCriterion_proof
+#print axioms uniformPairLaw_proof
+#print axioms pairLossLaw_proof
+#print axioms narrowBandLaw_proof
+#print axioms gapDeviation_proof
+#print axioms irrational_of_weighted_counts
+#print axioms weightedCount_le
+#print axioms adaptiveCriterion_proof
+LEAN
+"$bin/lean" "$out/Check.lean"
