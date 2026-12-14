@@ -19,7 +19,7 @@ for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagon
     PrimeRaceEnergy SmoothedMomentTargets SmoothedMomentTransfer SmoothedRace \
     FiniteMomentObstructionTargets FiniteMomentObstruction RaceLowerBoundTargets RaceLowerBound \
     RaceShellTargets RaceShell TwistedDivisorTargets TwistedDivisor \
-    RamanujanRaceTargets RamanujanRace; do
+    RamanujanRaceTargets RamanujanRace RaceShiftTargets RaceShift; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
