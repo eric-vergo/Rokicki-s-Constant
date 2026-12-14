@@ -27,7 +27,8 @@ theorem primeCharacterGram (hχ : χ ≠ 1) (a b : ZMod ℓ) :
         1 - (if x = b then 1 else 0) := by
       by_cases hx : x = b
       · simp [hx, MulChar.map_zero]
-      · rw [hc, ← map_mul, mul_inv_cancel₀ (sub_ne_zero.mpr hx), map_one, ite_eq_right hx, sub_zero]
+      · rw [hc, ← map_mul, mul_inv_cancel₀ (sub_ne_zero.mpr hx), map_one]
+        simp [hx]
     simp_rw [he]
     simp [sum_sub_distrib, ZMod.card]
   let c := b-a
@@ -39,7 +40,8 @@ theorem primeCharacterGram (hχ : χ ≠ 1) (a b : ZMod ℓ) :
     by_cases hx : x = b
     · simp [hx, he, MulChar.map_zero]
     have hm : x-b ≠ 0 := sub_ne_zero.mpr hx
-    rw [hc, ← map_mul, ite_eq_right hx, sub_zero, he]
+    rw [hc, ← map_mul, he]
+    simp only [hx, ↓reduceIte, sub_zero]
     congr 1
     dsimp [c]
     field_simp
