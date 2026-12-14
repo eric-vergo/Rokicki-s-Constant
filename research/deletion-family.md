@@ -76,8 +76,7 @@ The proof above is direct and makes no priority claim.
 
 ## What a dependence would imply
 
-[Conditional target](DeletionAlgebraicTargets.lean). The following is a
-mathematical argument pending formal verification. **No dependence among
+[Conditional target](DeletionAlgebraicTargets.lean) and [proof](DeletionAlgebraic.lean). **No dependence among
 these actual readings is known.** A dependence would imply transcendence
 of $ρ$.
 
@@ -129,7 +128,7 @@ For instance the third cutoff tests source index 12 (prime 43 followed
 by 47, both ones), then index 13 (47 followed by 53). All 128 masks
 on the first seven pairs are tested by literal deletion, divisibility
 by $b$, the selector formula and the integer numerator difference
-on 11,139 output bits. For the unconditional proofs on the prepared
+on 11,139 output bits. For the unconditional and conditional proofs on the prepared
 Lean 4.36 checkout run `bash research/check-deletion-family.sh`.
 
 Independent verification through `0543bd3` covered all 14 modules of

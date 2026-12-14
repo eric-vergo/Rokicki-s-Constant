@@ -60,7 +60,7 @@ theorem pderiv_vanish (hy : ∀ i, Tendsto (fun n ↦ y n i) atTop (𝓝 (x i)))
   filter_upwards [hu.eventually hP, ht.tendsto_atTop.eventually hP] with n hn hn'
   simp only [Function.comp_apply, hn, hn', sub_zero, zero_div]
 
-private theorem degree_step (i : ι) {P : MvPolynomial ι ℚ} (h : 0 < P.totalDegree) :
+theorem degree_step (i : ι) {P : MvPolynomial ι ℚ} (h : 0 < P.totalDegree) :
     (pderiv i P).totalDegree < P.totalDegree := by
   apply Nat.lt_of_le_pred h
   apply Finset.sup_le

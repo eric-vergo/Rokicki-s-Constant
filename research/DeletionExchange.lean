@@ -14,7 +14,7 @@ private theorem algebraic_member {S : Set ℝ} {x : ℝ} (hx : x ∈ S) :
     IsAlgebraic (adjoin ℚ S) x :=
   isAlgebraic_algebraMap (⟨x, subset_adjoin hx⟩ : adjoin ℚ S)
 
-private theorem translate_option {ι : Type} (b : ℝ) (y : ι → ℝ)
+theorem translate_option {ι : Type} (b : ℝ) (y : ι → ℝ)
     (h : AlgebraicIndependent ℚ (fun o : Option ι ↦ o.elim b (fun i ↦ y i - b))) :
     AlgebraicIndependent ℚ (fun o : Option ι ↦ o.elim b y) := by
   let x := fun o : Option ι ↦ o.elim b (fun i ↦ y i - b)

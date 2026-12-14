@@ -11,7 +11,7 @@ namespace RokickiConstant.SparseDeletion
 
 variable {ι : Type*} {x : ι → ℝ} {y : ℕ → ι → ℝ} {e : ℕ → ℕ}
 
-private theorem clear_grid (h : fastGrid x y e) (P : MvPolynomial ι ℚ) :
+theorem clear_grid (h : fastGrid x y e) (P : MvPolynomial ι ℚ) :
     ∃ b : ℕ, 0 < b ∧ ∃ D : ℕ, ∀ n, ∃ z : ℤ,
       (b : ℝ) * 2 ^ (D * e n) * aeval (y n) P = z := by
   induction P using MvPolynomial.induction_on with
@@ -46,7 +46,9 @@ theorem fastGrid.limit (h : fastGrid x y e) (i : ι) :
     Tendsto (fun n ↦ y n i) atTop (𝓝 (x i)) := by
   simpa using (h.2 i 0).add_const (x i)
 
-private theorem fast_eval (h : fastGrid x y e) (D : ℕ) (P : MvPolynomial ι ℚ) :
+theorem fast_eval (h : ∀ i (D : ℕ),
+    Tendsto (fun n ↦ (2 : ℝ) ^ (D * e n) * (y n i - x i)) atTop (𝓝 0))
+    (D : ℕ) (P : MvPolynomial ι ℚ) :
     Tendsto (fun n ↦ (2 : ℝ) ^ (D * e n) * (aeval (y n) P - aeval x P)) atTop (𝓝 0) := by
   induction P using MvPolynomial.induction_on with
   | C a => simp
@@ -55,14 +57,16 @@ private theorem fast_eval (h : fastGrid x y e) (D : ℕ) (P : MvPolynomial ι �
     rw [add_zero] at ht
     exact ht.congr fun n ↦ by simp only [map_add]; ring
   | mul_X p i hp =>
-    have ht := (hp.mul (h.limit i)).add ((h.2 i D).mul_const (aeval x p))
+    have hl : Tendsto (fun n ↦ y n i) atTop (𝓝 (x i)) := by
+      simpa using (h i 0).add_const (x i)
+    have ht := (hp.mul hl).add ((h i D).mul_const (aeval x p))
     rw [zero_mul, zero_mul, add_zero] at ht
     exact ht.congr fun n ↦ by simp only [map_mul, aeval_X]; ring
 
 theorem fastGrid.vanish (h : fastGrid x y e) (P : MvPolynomial ι ℚ) (hP : aeval x P = 0) :
     ∀ᶠ n in atTop, aeval (y n) P = 0 := by
   obtain ⟨b, hb, D, hd⟩ := clear_grid h P
-  have ht := ((fast_eval h D P).const_mul (b : ℝ)).abs
+  have ht := ((fast_eval h.2 D P).const_mul (b : ℝ)).abs
   rw [mul_zero, abs_zero] at ht
   filter_upwards [ht.eventually (gt_mem_nhds zero_lt_one)] with n hn
   obtain ⟨z, hz⟩ := hd n

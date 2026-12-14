@@ -14,13 +14,15 @@ export LEAN_PATH="$out:$lp"
 for m in SparseDeletionTargets SparseDeletion DeletionIndependenceTargets \
     DeletionDerivative DeletionGrid DeletionLacunary DeletionLiouville \
     DeletionPairs DeletionSelector DeletionFamily DeletionPathTargets \
-    DeletionPath DeletionExchangeTargets DeletionExchange; do
+    DeletionPath DeletionExchangeTargets DeletionExchange DeletionAlgebraicTargets \
+    DeletionHeight DeletionNorm DeletionEvaluation DeletionAffine DeletionSingleStep \
+    DeletionBaseline DeletionConvergence DeletionAlgebraic; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
 cat > "$out/Check.lean" <<'LEAN'
 import research.SparseDeletion
-import research.DeletionExchange
+import research.DeletionAlgebraic
 open RokickiConstant.SparseDeletion
 #print axioms transferLaw_proof
 #print axioms independentGridLaw_proof
@@ -29,5 +31,7 @@ open RokickiConstant.SparseDeletion
 #print axioms pathLaw_proof
 #print axioms translatedLaw_proof
 #print axioms path_exchange
+#print axioms fullSelectorLaw_proof
+#print axioms dependenceCriterion_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
