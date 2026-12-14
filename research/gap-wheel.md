@@ -287,9 +287,10 @@ fixed box constant. [Finite counting theorems](GapExitCounting.lean).
 At two points one unit apart, the tensor sharing one index of size $d$ is
 the identity matrix $I_d$ and has wire cost $\log_2 d$. The arithmetic tensor
 theorem considers tensor powers of a *fixed* target. It needs a decomposition
-into a sum of restrictions of wire products, a term divisible entrywise by a
-growing power of two, and a real error small relative to the target's
-Frobenius norm. To get a contradiction a rationality assumption would have
+into a sum of $2^{o(n)}$ restrictions of wire products with total entries in
+$2^{-b_n}\mathbb Z$, a term divisible entrywise by $2^{q_n}$ ($q_n\ge1$,
+$b_n/q_n\to0$), and a real error tending to zero relative to the norm of the
+tensor power. To get a contradiction a rationality assumption would have
 to supply a strict cost saving that persists under tensor powers.
 [Arithmetic tensor geometry, Theorem 1.1 and Corollary 1.2](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2)
 
