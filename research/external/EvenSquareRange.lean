@@ -99,7 +99,7 @@ theorem dense_probabilities (x y : ℝ) (hx : 0 ≤ x) (h : x < y) (hy : y ≤ 1
     | zero => rw [← classMass_eq, remnant, pow_zero, one_mul]
     | succ n ih =>
       have hm : (bit b n : ℝ) = if 1 / 2 ≤ remnant z n then 1 else 0 := by
-        by_cases e : 1 / 2 ≤ remnant z n <;> simp [bit, hbit n hle, e]
+        simp [bit, hbit n hle]
       rw [binaryTail_succ (bit_le b), remnant, hm, pow_succ, mul_right_comm, ← ih (by omega)]
       ring
   have he : classMass b - z =
