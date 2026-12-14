@@ -56,7 +56,13 @@ private theorem width_bounds :
   apply (div_le_iff₀ (by positivity)).mp
   linarith [one_le_pow₀ hl₁ (n := 12)]
 
-theorem powerScaleLaw_proof : powerScaleLaw := by
+theorem scaled_width (K : ℝ) (hK : 0 < K) :
+    Tendsto powerWidth atTop atTop ∧
+    ∀ C : ℝ, 0 ≤ C → ∀ᶠ X : ℕ in atTop,
+      let H := powerWidth X
+      2 ≤ H ∧ 4 * H^3 ≤ X ∧ 2 * H < X ∧ ((8 * H : ℕ) : ℝ) ≤ sqrt X ∧
+      (X : ℝ) ^ (1/3 : ℝ) ≤ 2 * H * log X ^ 13 ∧
+      powerCost C X H ≤ (H : ℝ) * X / (16 * (K * log X) ^ 2) := by
   have ht : Tendsto (fun X : ℕ ↦ log X) atTop atTop :=
     tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   have hw : Tendsto powerWidth atTop atTop := by
@@ -68,7 +74,7 @@ theorem powerScaleLaw_proof : powerScaleLaw := by
   refine ⟨hw, ?_⟩
   intro C hc
   filter_upwards [width_bounds, hw.eventually (eventually_ge_atTop 2),
-    ht.eventually (eventually_ge_atTop (64 * (32000*C + 512))),
+    ht.eventually (eventually_ge_atTop (64 * (32000*C + 512) * K^2)),
     eventually_ge_atTop 1] with X hx hh hcl hx'
   obtain ⟨hl,hs,he₆,he₂,ha,hb,hc'⟩ := hx
   let S := (X : ℝ) ^ (1/6 : ℝ)
@@ -104,7 +110,15 @@ theorem powerScaleLaw_proof : powerScaleLaw := by
       exact (mul_le_mul_of_nonneg_left
         (pow_le_pow_right₀ hl₁ (by decide : 6*2 ≤ 13)) h₁.le).trans hb
     simpa only [sq_sqrt h₁.le] using
-      powerCost_le hx₁ hs' he₆ (sqrt_pos.mpr h₁) hl₁ ha' hb' hc hcl
+      powerCost_le_scaled hK hx₁ hs' he₆ (sqrt_pos.mpr h₁) hl₁ ha' hb' hc hcl
+
+theorem powerScaleLaw_proof : powerScaleLaw := by
+  obtain ⟨ht,h⟩ := scaled_width 1 zero_lt_one
+  refine ⟨ht, fun C hc ↦ ?_⟩
+  filter_upwards [h C hc] with X hx
+  obtain ⟨ha,hb,hd,he,hf,hg⟩ := hx
+  exact ⟨ha,hb,hd,he.trans (sqrt_le_sqrt (by linarith [Nat.cast_nonneg (α := ℝ) X])),
+    hf, by simpa using hg⟩
 
 end RokickiConstant.MarkedMoments
 

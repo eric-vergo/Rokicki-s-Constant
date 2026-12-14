@@ -25,7 +25,7 @@ theorem powerContainment_of_deficit
   push_cast at hn ht
   linarith
 
-private theorem digit_sign (i : ℕ) :
+theorem prime_sign_digit (i : ℕ) :
     (ZMod.χ₄ (oddPrime i) : ℝ) = 1 - 2 * (rokickiDigit i : ℝ) := by
   rcases oddPrime_mod_four i with hv | hv
   · rw [ZMod.χ₄_nat_one_mod_four hv, rokickiDigit_eq_zero_iff.mpr hv]
@@ -33,9 +33,9 @@ private theorem digit_sign (i : ℕ) :
   · rw [ZMod.χ₄_nat_three_mod_four hv, rokickiDigit_eq_one_iff.mpr hv]
     norm_num
 
-private theorem digit_reduce {P n : ℕ} (hp : 0 < P)
-    (hper : ∀ i : ℕ, i + P < n → rokickiDigit (n+i+P) = rokickiDigit (n+i))
-    (i : ℕ) (hi : i < n) : rokickiDigit (n+i) = rokickiDigit (n+i%P) := by
+theorem period_digit_reduce {P n k : ℕ} (hp : 0 < P)
+    (hper : ∀ i : ℕ, i + P < k → rokickiDigit (n+i+P) = rokickiDigit (n+i))
+    (i : ℕ) (hi : i < k) : rokickiDigit (n+i) = rokickiDigit (n+i%P) := by
   induction i using Nat.strong_induction_on
   rename_i i ih
   by_cases he : i < P
@@ -43,21 +43,28 @@ private theorem digit_reduce {P n : ℕ} (hp : 0 < P)
   rw [Nat.mod_eq_sub_mod (by omega : P ≤ i), ← ih (i-P) (by omega) (by omega),
     ← hper (i-P) (by omega), Nat.add_assoc, Nat.sub_add_cancel (by omega)]
 
-theorem powerDigit_of_excursion (hc : powerContainment) (he : powerExcursionLaw) :
-    powerDigitLaw := by
-  filter_upwards [hc, oddPrime_strictMono.tendsto_atTop.eventually he]
-    with n hn hx P hp hper
+theorem digit_period_centered {n k Z P : ℕ} (hp : 0 < P)
+    (hz : Z ≤ oddPrime (n+k))
+    (hper : ∀ i : ℕ, i + P < k → rokickiDigit (n+i+P) = rokickiDigit (n+i)) :
+    ∃ m : ℝ, |m| ≤ 1 ∧ ∀ H x : ℕ, |primeSegment (oddPrime n) Z H x m| ≤ 4 * P := by
   let s := fun i : ℕ ↦ (ZMod.χ₄ (oddPrime (n+i%P)) : ℝ)
   have hs (i : ℕ) : |s i| ≤ 1 := by
     unfold s
     rw [ZMod.χ₄_nat_eq_if_mod_four]
     split_ifs <;> norm_num
   have hr (i : ℕ) : s (i+P) = s i := by simp [s]
-  have hmatch (i : ℕ) (hi : i < n) :
+  have hmatch (i : ℕ) (hi : i < k) :
       (ZMod.χ₄ (oddPrime (n+i)) : ℝ) = s i := by
     unfold s
-    rw [digit_sign, digit_sign, digit_reduce hp hper i hi]
-  obtain ⟨hm,hw⟩ := centeredPeriodLaw_proof n P s hp hn hs hr hmatch
+    rw [prime_sign_digit, prime_sign_digit, period_digit_reduce hp hper i hi]
+  exact ⟨_, centeredPeriod_at hp hz hs hr hmatch⟩
+
+theorem powerDigit_of_excursion (hc : powerContainment) (he : powerExcursionLaw) :
+    powerDigitLaw := by
+  filter_upwards [hc, oddPrime_strictMono.tendsto_atTop.eventually he]
+    with n hn hx P hp hper
+  rw [two_mul n] at hn
+  obtain ⟨m,hm,hw⟩ := digit_period_centered hp hn hper
   obtain ⟨x,_,hs⟩ := hx _ hm
   have hb := pow_le_pow_left₀ (abs_nonneg _) (hw (powerWidth (oddPrime n)) x) 2
   rw [sq_abs] at hb

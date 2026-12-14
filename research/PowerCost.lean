@@ -74,10 +74,10 @@ private theorem frame_height {X S h : ℝ} (hx : 1 ≤ X) (hs : 0 < S)
       _ ≤ log X ^ 2 * (2 * (2*S^3) * (2*log X) * (8*h^2)^2) := by gcongr
       _ ≤ _ := by linarith only [he]
 
-theorem powerCost_le {X S h C : ℝ} (hx : 1 ≤ X) (hs : 0 < S) (hsx : S^6 = X)
+theorem powerCost_le_scaled {X S h C K : ℝ} (hK : 0 < K) (hx : 1 ≤ X) (hs : 0 < S) (hsx : S^6 = X)
     (hh : 0 < h) (hl : 1 ≤ log X) (ha : log X ^ 6 ≤ h) (hb : h * log X ^ 6 ≤ S)
-    (hc : 0 ≤ C) (hcl : 64 * (32000 * C + 512) ≤ log X) :
-    powerCost C X (h^2) ≤ h^2 * X / (16 * log X ^ 2) := by
+    (hc : 0 ≤ C) (hcl : 64 * (32000 * C + 512) * K^2 ≤ log X) :
+    powerCost C X (h^2) ≤ h^2 * X / (16 * (K * log X) ^ 2) := by
   obtain ⟨hf,hg⟩ := frame_height hx hs hsx hh hl ha hb
   have hl' : 0 < log X := by linarith
   have hr : sqrt (2*h^2) ≤ 2*h := by
@@ -93,8 +93,14 @@ theorem powerCost_le {X S h C : ℝ} (hx : 1 ≤ X) (hs : 0 < S) (hsx : S^6 = X)
     (show (0 : ℝ) ≤ 2 by norm_num)) (by positivity)) ?_
   rw [← mul_div_assoc, div_le_div_iff₀ hl' (by positivity)]
   rw [hsx] at hf hg
-  linarith only [mul_le_mul_of_nonneg_left hf (show 0 ≤ C*h by positivity),
-    mul_le_mul_of_nonneg_left hg hh.le, mul_le_mul_of_nonneg_left hcl
+  linarith only [mul_le_mul_of_nonneg_left hf (show 0 ≤ C*h*K^2 by positivity),
+    mul_le_mul_of_nonneg_left hg (show 0 ≤ h*K^2 by positivity), mul_le_mul_of_nonneg_left hcl
       (show 0 ≤ h^2 * X by positivity)]
+
+theorem powerCost_le {X S h C : ℝ} (hx : 1 ≤ X) (hs : 0 < S) (hsx : S^6 = X)
+    (hh : 0 < h) (hl : 1 ≤ log X) (ha : log X ^ 6 ≤ h) (hb : h * log X ^ 6 ≤ S)
+    (hc : 0 ≤ C) (hcl : 64 * (32000 * C + 512) ≤ log X) :
+    powerCost C X (h^2) ≤ h^2 * X / (16 * log X ^ 2) := by
+  simpa using powerCost_le_scaled (by norm_num : (0:ℝ) < 1) hx hs hsx hh hl ha hb hc (by simpa)
 
 end RokickiConstant.MarkedMoments

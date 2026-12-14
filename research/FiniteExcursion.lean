@@ -64,23 +64,35 @@ private theorem excursion_algebra {H X A L V : ℝ} (hh : 0 < H) (hx : 0 < X)
   rw [div_le_iff₀ (by positivity)] at ha
   linarith only [mul_le_mul_of_nonneg_left ha hh.le, mul_le_mul_of_nonneg_left ht hl.le]
 
-theorem finiteExcursionLaw_proof : finiteExcursionLaw := by
-  intro X H L m hx hh hs hl ha hm
+/-- The prime support may stop at any height up to twice the base.
+The test norm is still bounded on the entire dyadic range. -/
+theorem finiteExcursion_at {X Z H : ℕ} {L m : ℝ} (hx : 3 ≤ X) (hz : Z ≤ 2 * X)
+    (hh : 2 ≤ H) (hs : 4 * H^3 ≤ X) (hl : 0 < L) (ha : 1 / (4 * L) ≤ primeMass H)
+    (hm : H * X * primeMass H / (4 * L) ≤ ∑ ℓ ∈ testPrimes H, primeKernel X Z H ℓ m) :
+    ∃ x < 2 * X, (H : ℝ) ≤ 1024 * L^3 * (primeSegment X Z H x m)^2 := by
   have hH : H ≤ X := by nlinarith [Nat.le_self_pow (by decide : 3 ≠ 0) H]
   have hp : 0 < primeMass H := lt_of_lt_of_le (by positivity) ha
   have hh' : (0 : ℝ) < H := by positivity
   have hx' : (0 : ℝ) < X := by positivity
-  let f := fun x ↦ primeSegment X (2 * X) H x m
+  let f := fun x ↦ primeSegment X Z H x m
   let g := fun x ↦ (Complex.I^x * primeProbe H x).im
   obtain ⟨x,hx₁,hmax⟩ := exists_max_image (range (2*X)) (fun x ↦ f x ^ 2)
     (nonempty_range_iff.mpr (by omega))
   refine ⟨x, mem_range.mp hx₁, excursion_algebra hh' hx' hl ha ?_⟩
-  rw [← primeWindowLaw_proof X (2*X) H m hx hH] at hm
+  rw [← primeWindowLaw_proof X Z H m hx hH] at hm
   refine (pow_le_pow_left₀ (by positivity) hm 2).trans
-    ((sum_mul_sq_le_sq_mul_sq (range (2*X)) f g).trans ?_)
+    ((sum_mul_sq_le_sq_mul_sq (range Z) f g).trans ?_)
+  have hsum (u : ℕ → ℝ) : ∑ i ∈ range Z, u i ^ 2 ≤ ∑ i ∈ range (2*X), u i ^ 2 :=
+    sum_le_sum_of_subset_of_nonneg (range_mono hz) (fun _ _ _ ↦ sq_nonneg _)
+  refine (mul_le_mul (hsum f) (hsum g) (sum_nonneg fun _ _ ↦ sq_nonneg _)
+    (sum_nonneg fun _ _ ↦ sq_nonneg _)).trans ?_
   refine mul_le_mul ?_ (probe_total hh hs hp) (sum_nonneg fun _ _ ↦ sq_nonneg _) (by positivity)
   refine (sum_le_sum hmax).trans_eq ?_
   simp [f]
+
+theorem finiteExcursionLaw_proof : finiteExcursionLaw := by
+  intro X H L m hx hh hs hl ha hm
+  exact finiteExcursion_at hx le_rfl hh hs hl ha hm
 
 end RokickiConstant.MarkedMoments
 

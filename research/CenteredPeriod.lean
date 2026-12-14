@@ -40,25 +40,24 @@ private theorem initial_range (n t k : ℕ) :
     · obtain ⟨j,hj⟩ := ih
       exact ⟨j, by rw [range_add_one, filter_insert]; simp [hk, hj]⟩
 
-private theorem shell_sum (n : ℕ) (f : ℕ → ℝ) :
-    ∑ p ∈ Ico (oddPrime n) (oddPrime (2*n)) with p.Prime, f p =
-      ∑ i ∈ range n, f (oddPrime (n+i)) := by
-  rw [sum_filter, sum_Ico_eq_sub _ (oddPrime_strictMono.monotone (by omega : n ≤ 2*n)),
+theorem prime_index_shell_sum (n k : ℕ) (f : ℕ → ℝ) :
+    ∑ p ∈ Ico (oddPrime n) (oddPrime (n+k)) with p.Prime, f p =
+      ∑ i ∈ range k, f (oddPrime (n+i)) := by
+  rw [sum_filter, sum_Ico_eq_sub _ (oddPrime_strictMono.monotone (by omega : n ≤ n+k)),
     ← sum_filter, ← sum_filter, PNT.sum_range_oddPrime, PNT.sum_range_oddPrime,
-    show 2*n = n+n from two_mul _, sum_range_add]
+    sum_range_add]
   ring
 
-private theorem segment_eq {n : ℕ} (hc : 2 * oddPrime n ≤ oddPrime (2*n))
-    {s : ℕ → ℝ} (hs : ∀ i < n, (ZMod.χ₄ (oddPrime (n+i)) : ℝ) = s i)
+private theorem segment_eq {n k Z : ℕ} (hc : Z ≤ oddPrime (n+k))
+    {s : ℕ → ℝ} (hs : ∀ i < k, (ZMod.χ₄ (oddPrime (n+i)) : ℝ) = s i)
     (H x : ℕ) (m : ℝ) :
-    ∃ a b, primeSegment (oddPrime n) (2 * oddPrime n) H x m =
+    ∃ a b, primeSegment (oddPrime n) Z H x m =
       (∑ i ∈ range a, (s i - m)) - ∑ i ∈ range b, (s i - m) := by
-  let Z := 2 * oddPrime n
-  obtain ⟨a,ha⟩ := initial_range n (min Z (x+H)) n
-  obtain ⟨b,hb⟩ := initial_range n (min Z x) n
+  obtain ⟨a,ha⟩ := initial_range n (min Z (x+H)) k
+  obtain ⟨b,hb⟩ := initial_range n (min Z x) k
   let f (p : ℕ) := if p < Z ∧ x ≤ p ∧ p < x+H then (ZMod.χ₄ p : ℝ) - m else 0
   have he : primeSegment (oddPrime n) Z H x m =
-      ∑ p ∈ Ico (oddPrime n) (oddPrime (2*n)) with p.Prime, f p := by
+      ∑ p ∈ Ico (oddPrime n) (oddPrime (n+k)) with p.Prime, f p := by
     unfold primeSegment
     rw [← sum_subset (filter_subset_filter (fun p ↦ p.Prime)
       (Ico_subset_Ico_right hc)) (f := f) ?_]
@@ -71,15 +70,18 @@ private theorem segment_eq {n : ℕ} (hc : 2 * oddPrime n ≤ oddPrime (2*n))
         ⟨(mem_Ico.mp hp'.1).1,h⟩,hp'.2⟩)
       simp [f,hz]
   refine ⟨a,b,?_⟩
-  rw [he, shell_sum, ← ha, ← hb, sum_filter, sum_filter, ← sum_sub_distrib]
+  rw [he, prime_index_shell_sum, ← ha, ← hb, sum_filter, sum_filter, ← sum_sub_distrib]
   apply sum_congr rfl
   intro i hi
   unfold f
   rw [hs i (mem_range.mp hi)]
   split_ifs <;> first | omega | ring
 
-theorem centeredPeriodLaw_proof : centeredPeriodLaw := by
-  intro n P s hp hc hs hr he
+theorem centeredPeriod_at {n k Z P : ℕ} {s : ℕ → ℝ} (hp : 0 < P)
+    (hc : Z ≤ oddPrime (n+k)) (hs : ∀ i, |s i| ≤ 1) (hr : ∀ i, s (i+P) = s i)
+    (he : ∀ i < k, (ZMod.χ₄ (oddPrime (n+i)) : ℝ) = s i) :
+    let m := (∑ i ∈ range P, s i) / (P : ℝ)
+    |m| ≤ 1 ∧ ∀ H x : ℕ, |primeSegment (oddPrime n) Z H x m| ≤ 4 * P := by
   let m := (∑ i ∈ range P, s i) / (P : ℝ)
   have hp' : 0 < (P : ℝ) := by exact_mod_cast hp
   have hm : |m| ≤ 1 := by
@@ -98,6 +100,11 @@ theorem centeredPeriodLaw_proof : centeredPeriodLaw := by
   rw [h]
   exact (abs_sub _ _).trans ((add_le_add (centered_prefix hp hs hr hm hz a)
     (centered_prefix hp hs hr hm hz b)).trans_eq (by ring))
+
+theorem centeredPeriodLaw_proof : centeredPeriodLaw := by
+  intro n P s hp hc hs hr he
+  rw [two_mul n] at hc
+  exact centeredPeriod_at hp hc hs hr he
 
 end RokickiConstant.Stammer
 
