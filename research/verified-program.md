@@ -593,6 +593,10 @@ The 4.33 result uses the closed prime-count estimate. The project pin proves
 the power-scale transfer from an explicit prime-window premise. At depth three
 the exact horizon is 24. At every fixed depth, with $M=2^k$, the horizon
 is finite and at most $1+\prod_{p\le2M}p\le 1+4^{2M}$.
+On 4.36, **K with input**, if every sufficiently large integer $x$ has more
+than $\sqrt{x}$ primes in $(x,x+3\sqrt{x}\log x]$, every marker through
+$\lfloor M/(100(\log M)^2)\rfloor$ decodes simultaneously at sufficiently
+large depths. [Proof and reproducible check](prime-count-thresholds.md#square-log-horizon-from-an-rh-interval-count).
 [Exact finite horizon](ThresholdHorizon.lean) · [Literal depth-three check](ThresholdHorizonEight.lean).
 [Uniform theorem](external/GrowingThresholdDecoding.lean) ·
 [Sharp finite example and sources](prime-count-thresholds.md#binary-positions-in-the-omitted-value).

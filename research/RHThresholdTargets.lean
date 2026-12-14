@@ -10,7 +10,7 @@ open Filter Real
 namespace RokickiConstant.ErdosPrimeSeries
 
 /-- The eventually valid integer-endpoint consequence of Carneiro, Milinovich and
-Soundararajan, Corollary 4, under RH, specialized to interval constant three. -/
+Soundararajan, Theorem 3, under RH, specialized to interval constant three. -/
 def sqrtLogIntervalCount : Prop :=
   ∀ᶠ x : ℕ in atTop, Real.sqrt x <
     ((⌊(x : ℝ) + 3 * Real.sqrt x * Real.log x⌋₊.primeCounting - x.primeCounting : ℕ) : ℝ)

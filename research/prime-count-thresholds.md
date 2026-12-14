@@ -107,3 +107,36 @@ The closed hand check $T_3=24$ applies the general definition directly.
 Dividing the 46-bit integer prefix by powers of two gives the exact
 floor at each of the 25 predicted positions. The first 24 pass, and
 the 25th fails. [Exact horizon at depth three](ThresholdHorizonEight.lean).
+
+## Square-log horizon from an RH interval count
+
+Let $M=2^k$, $b_k=\lfloor M/(100(\log M)^2)\rfloor$ with natural
+logarithm, and let $T_k$ be the first zero-based marker index at which
+decoding fails. On Lean 4.36 the following single input suffices. For every
+sufficiently large integer $x$,
+$$\pi(\lfloor x+3\sqrt{x}\log x\rfloor)-\pi(x)>\sqrt{x}.$$
+Then for all sufficiently large $k$, every prefix through $h\le b_k$
+decodes exactly and $T_k>b_k$.
+[Precise target](RHThresholdTargets.lean) · [Proof](RHThreshold.lean)
+
+On RH, Theorem 3, equation (1.13), with $\alpha=1$ gives an infimum
+of admissible interval constants below $63/25$. Monotonicity in interval
+length therefore makes 3 admissible, with normalized lower limit strictly
+above one. Restricting to integer left endpoints yields the input above.
+The proof in Lean begins with this prime-count inequality. The one-prime
+gap estimate in Corollary 4 governs a different statistic.
+[Carneiro, Milinovich and Soundararajan, p. 5](https://arxiv.org/pdf/1708.04122#page=5)
+
+For $x=(j+1)M$ and $j\le b_k$, the width $3\sqrt{x}\log x$ is at most
+$(0.6+o(1))M$ uniformly. The formal proof uses the weaker sufficient bound
+of $M$. Each bin $((j+1)M,(j+2)M]$ then has at least $k+4$ primes,
+including the bin following the final decoded marker. This controls the
+carry from later markers. At $k=16$, $M=65{,}536$ and $b_k=5$. The six
+successive bin counts are 5709, 5453, 5296, 5223, 5112 and 5033.
+This finite count illustrates the bin convention. The formal theorem
+provides an eventual bound without an explicit first depth.
+[Carry criterion](UniformThresholdDecoding.lean)
+
+From a checkout with the default core targets built, run
+`bash research/check-rh-threshold.sh` to compile the research modules
+in isolation, replay the headline and print its axioms.
