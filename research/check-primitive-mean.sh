@@ -20,7 +20,8 @@ done
 export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix"
 ulimit -s 65520
 "$prefix/bin/lean" --version
-for m in PrimitiveMeanTargets external/PrimitiveMean; do
+for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwist PrimeTwistMean \
+    external/PrimeTwistMean; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
 done
-"$prefix/bin/leanchecker" --fresh -v research.external.PrimitiveMean
+"$prefix/bin/leanchecker" --fresh -v research.external.PrimeTwistMean
