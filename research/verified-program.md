@@ -6,6 +6,8 @@ This file lists what the branch `research/general-character` establishes and how
 lists the conditional inputs and the open questions. It makes no claim of novelty. Many items
 are formal versions of classical facts.
 
+The [arithmetic tensor geometry and companion RH research directions](PROGRAM.md#arithmetic-tensor-geometry-and-the-companion-rh-results) record proposed transfers, prototype tests and their independent verification gates. Their verification levels will be recorded here as each target is checked.
+
 **Check levels**
 
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
