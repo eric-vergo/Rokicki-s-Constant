@@ -97,3 +97,39 @@ short last chunk. Thus the total changed entry count is O(N/log H(N)).
 Each changed gap has a changed endpoint, so the same bound holds for gaps,
 including the one possible extra endpoint at 2N. These bounds hold uniformly
 over the interval, since the partition never depends on the chosen bits.
+
+## Preserving bounded pairs instead
+
+**Variant on paper.** Fix D ≥ 1 and prescribe any disjoint collection of
+adjacent index pairs (n,n+1) with gₙ ≤ D. One may replace the conclusion
+that the model gaps tend to infinity by preservation of **every** prescribed
+gap and divergence of the remaining gaps. In particular the fixed-offset
+count for the model is still O_d(X/log² X) for each fixed d > 0. Infinite
+preservation requires an infinite prescribed family as input.
+
+Use 10μ(s)φ(Q(s)) ≤ Q(s), 3μ(s) ≤ 2^⌊j/2⌋ and start so late that
+μⱼ ≥ D throughout. Replace the virtual binary lift everywhere by 3μⱼ,
+including in singleton compression. No prescribed pair can straddle a stage
+or component boundary. Inside a nonsingleton component regard each designated
+pair as a single group and each remaining prime as its own group. Use the
+same windows for **group starts** p, assigning a whole group to the window
+of its start even if the second prime crosses the right endpoint. There are
+still at most φ(Q) groups per window. Give rank r the base
+
+    z = c + Q + 10μr + ((p−c−Q) mod μ).
+
+An ordinary group takes z+3με. A pair (p,p+d) takes
+
+    (z+t, z+d+t),    t = μ(2ε₀+ε₁).
+
+All displacements are nonnegative multiples of μ bounded by 2Q, including
+for the second member since its displacement equals that of the first.
+The largest occupied value is less than c+Q+10μr+5μ. Thus distinct groups
+are separated by more than 5μ within and across windows. In units of the
+second member's weight the increment is 3t, exactly the virtual contribution
+of the two independent 3μ lifts. Hence the interval proof and counts survive.
+Prescribed pairs in the initial prefix are unchanged. For each fixed d all
+sufficiently late pairs at distance d must be prescribed pairs, since the
+gaps between groups tend to infinity. Each such pair with model start below
+X comes from a genuine pair with prime start below X by nonnegative
+displacement, proving the stated upper bound.
