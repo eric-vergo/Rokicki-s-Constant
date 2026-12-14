@@ -203,6 +203,8 @@ For each fixed discounted-tail bound, the reciprocals of all qualifying starting
 
 The higher-character target has rational rank $1+φ(h)$ for one and the coefficient readings of a character of exact order $h>1$ in any rational basis of the cyclotomic field. The local 4.33 adapter supplies the original-prime run hypotheses. [Rank proof](CharacterCoordinateRank.lean) · [Original-prime theorem](external/CharacterCoordinateRank.lean)
 
+The trace readings equal explicit weighted sums of conjugate character-power readings, and for the order-five character modulo eleven with $\chi(2)=\zeta_5$, at least one of the readings for $\chi$ and $\chi^2$ lies outside $\mathbf Q(\zeta_5)$ in every integer base $b\ge2$. [Closed trace and field-exclusion theorems](external/CharacterTraceRank.lean)
+
 A follow-on to the least-nonresidue mean is the moment of order $1+ε$ for $0<ε<1/99$. The verified individual exponent gives $(33/100)(1+ε)<1/3$ in this range. Extending the three tail estimates to the weighted statistic remains a separate target.
 
 Investigate least higher-power nonresidues among prime moduli splitting in a cyclotomic field. Start with fourth powers after conditioning on 2 being a fourth power, test the candidate class-three density $3F(1/4)$, and isolate the necessary finite Kummer splitting law. For radix eight Lean proves the absolute degree 16 and actual eligible density 1/16 on the prepared 4.33 pin. The [octic and higher dyadic target](DyadicSplittingTargets.lean) records the corrected denominator before conditioning. For other bases account for ramification, conditioning and deleted primes before identifying the series.
