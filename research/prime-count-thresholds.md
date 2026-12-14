@@ -122,8 +122,10 @@ decodes exactly and $T_k>b_k$.
 On RH, Theorem 3, equation (1.13), with $\alpha=1$ gives an infimum
 of admissible interval constants below $63/25$. Monotonicity in interval
 length therefore makes 3 admissible, with normalized lower limit strictly
-above one. Restricting to integer left endpoints yields the input above.
-The proof in Lean begins with this prime-count inequality. The one-prime
+above one. The Lean wrapper also accepts the literal real lower limit above one at any
+constant $c\le3$ and proves the restriction to integer left endpoints,
+monotonicity in the length and the final horizon. The analytic lower-limit
+estimate itself remains external. The one-prime
 gap estimate in Corollary 4 governs a different statistic.
 [Carneiro, Milinovich and Soundararajan, p. 5](https://arxiv.org/pdf/1708.04122#page=5)
 

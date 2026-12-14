@@ -15,6 +15,12 @@ def sqrtLogIntervalCount : Prop :=
   ∀ᶠ x : ℕ in atTop, Real.sqrt x <
     ((⌊(x : ℝ) + 3 * Real.sqrt x * Real.log x⌋₊.primeCounting - x.primeCounting : ℕ) : ℝ)
 
+/-- The normalized prime count on a real interval, with the endpoint convention of
+Carneiro, Milinovich and Soundararajan, Theorem 3. -/
+noncomputable def sqrtLogCountRatio (c x : ℝ) : ℝ :=
+  ((⌊x + c * Real.sqrt x * Real.log x⌋₊.primeCounting - ⌊x⌋₊.primeCounting : ℕ) : ℝ) /
+    Real.sqrt x
+
 /-- Index up to which the prime-count markers are to be decoded. -/
 noncomputable def sqrtLogMarker (k : ℕ) : ℕ :=
   ⌊(2 ^ k : ℝ) / (100 * Real.log (2 ^ k : ℝ) ^ 2)⌋₊

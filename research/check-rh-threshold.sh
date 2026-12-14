@@ -20,4 +20,5 @@ done
 "$lean_bin/lean" --stdin <<'LEAN'
 import research.RHThreshold
 #print axioms RokickiConstant.ErdosPrimeSeries.sqrtLogThresholdLaw_of_intervalCount
+#print axioms RokickiConstant.ErdosPrimeSeries.sqrtLogThresholdLaw_of_liminf
 LEAN

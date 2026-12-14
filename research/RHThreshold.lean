@@ -106,4 +106,23 @@ theorem sqrtLogThresholdLaw_of_intervalCount (H : sqrtLogIntervalCount) :
     exact hhct.trans (Nat.sub_le_sub_right hp _)
   exact ⟨hall, lt_of_not_ge fun he ↦ (decodingHorizon_spec k).1.2 (hall _ he)⟩
 
+/-- A real liminf above one at any admissible constant below three gives the
+integer interval estimate and hence the simultaneous horizon. -/
+theorem sqrtLogThresholdLaw_of_liminf {c : ℝ} (hc : c ≤ 3)
+    (H : 1 < liminf (sqrtLogCountRatio c) atTop) : sqrtLogThresholdLaw := by
+  apply sqrtLogThresholdLaw_of_intervalCount
+  have hev := eventually_lt_of_lt_liminf H (isBoundedUnder_of_eventually_ge (a := 0)
+    (Eventually.of_forall fun x ↦ show 0 ≤ sqrtLogCountRatio c x by
+      unfold sqrtLogCountRatio
+      positivity))
+  filter_upwards [tendsto_natCast_atTop_atTop.eventually hev, eventually_ge_atTop 1] with n hn hn1
+  have hp : 0 < Real.sqrt (n:ℝ) := Real.sqrt_pos.mpr (by exact_mod_cast hn1)
+  have hlog : 0 ≤ Real.log (n:ℝ) := Real.log_nonneg (by exact_mod_cast hn1)
+  unfold sqrtLogCountRatio at hn
+  rw [Nat.floor_natCast, lt_div_iff₀ hp, one_mul] at hn
+  apply hn.trans_le
+  exact_mod_cast Nat.sub_le_sub_right (Nat.monotone_primeCounting (Nat.floor_mono
+    (add_le_add_right (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hc hp.le) hlog) (n:ℝ)))) _
+
 end RokickiConstant.ErdosPrimeSeries
