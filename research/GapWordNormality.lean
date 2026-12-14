@@ -209,6 +209,20 @@ private theorem shift_error (f : ℕ → ℝ) (hf : ∀ m, |f m| ≤ 1) (N t : �
   simp only [Nat.add_zero] at h₀
   linarith [abs_sub (∑ j ∈ range t, f (j + N)) (∑ j ∈ range t, f j), h N]
 
+/-- Collision probability for two starts sampled with replacement, divided by
+the uniform collision probability at the same word length. -/
+noncomputable def collisionRatio (d : ℕ → Bit) (L N : ℕ) : ℝ :=
+  (2 : ℝ) ^ L * ∑ w : Word L, ((count d w N : ℝ) / N) ^ 2
+
+/-- The same bound applies to all lengths. The cutoff may depend on length. -/
+def boundedCollision (d : ℕ → Bit) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ K : ℕ, 0 < K → ∀ᶠ N : ℕ in atTop, collisionRatio d K N ≤ C
+
+/-- An unbounded sequence of block multiples may be tested separately for each word length. -/
+def sublinearCollision (d : ℕ → Bit) : Prop :=
+  ∀ L : ℕ, 0 < L → ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, 0 < M ∧
+    ∀ᶠ N : ℕ in atTop, collisionRatio d (M * L) N ≤ ε * M
+
 /-- A finite second-moment transfer. If every length-ML word has empirical frequency at
 most C times uniform, then each length-L word is within sqrt(C/M) plus a boundary term
 of its uniform frequency. Counts use the same first N starting positions. -/
