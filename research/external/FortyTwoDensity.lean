@@ -40,18 +40,27 @@ private theorem scaled {f : ℤ[X]} (hf : f.Monic) (A : ℕ → Prop)
       (fun hd ↦ he (Nat.le_of_dvd (by decide) hd)))
   simpa [primeCount, count, eligible, and_assoc] using H
 
-private theorem mod_four_density : HasDensity eligible (fun p ↦ p % 4 = 1) (1 / 2) := by
+/-- Relative density from a splitting polynomial with a specified relative degree. -/
+theorem density_from_degree {f : ℤ[X]} (hf : f.Monic) (A : ℕ → Prop)
+    (h : ∀ p, p.Prime → ¬ p ∣ 42 → ((reduction p f).Splits ↔ eligible p ∧ A p))
+    (n : ℕ) (hdeg : Module.finrank ℚ (FieldOf f) = Module.finrank ℚ (FieldOf tests) * n) :
+    HasDensity eligible A (1 / n) := by
   have H := scaled tests_monic (fun _ ↦ True) (fun p hp hn ↦ by
     simpa using tests_split hp hn)
-  have G := scaled positiveTests_monic (fun p ↦ p % 4 = 1) (fun _ ↦ positiveTests_split)
-  rw [positiveTests_degree, Nat.cast_mul, Nat.cast_ofNat] at G
+  have G := scaled hf A h
+  rw [hdeg, Nat.cast_mul] at G
   have hd : (Module.finrank ℚ (FieldOf tests) : ℝ) ≠ 0 := by exact_mod_cast Module.finrank_pos.ne'
   have T := G.div H (inv_ne_zero hd)
-  rw [show ((Module.finrank ℚ (FieldOf tests) : ℝ) * 2)⁻¹ /
-    (Module.finrank ℚ (FieldOf tests) : ℝ)⁻¹ = 1 / 2 by field_simp] at T
+  rw [show ((Module.finrank ℚ (FieldOf tests) : ℝ) * n)⁻¹ /
+    (Module.finrank ℚ (FieldOf tests) : ℝ)⁻¹ = 1 / n by
+      rw [mul_inv_rev, mul_div_cancel_right₀ _ (inv_ne_zero hd), one_div]] at T
   apply T.congr'
   filter_upwards [erdos980Scale_eventually_ne_zero] with X hX
   exact div_div_div_cancel_right₀ hX _ _
+
+private theorem mod_four_density : HasDensity eligible (fun p ↦ p % 4 = 1) (1 / 2) := by
+  simpa using density_from_degree positiveTests_monic (fun p ↦ p % 4 = 1)
+    (fun _ ↦ positiveTests_split) 2 positiveTests_degree
 
 private theorem count_pos {X : ℕ} (hX : 2143 < X) {A : ℕ → Prop} (ha : A 2143) :
     0 < count eligible A X := by
