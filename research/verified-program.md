@@ -54,8 +54,19 @@ implications each need only their respective infinite-occurrence hypothesis.
 Author elaboration passed on the 895 imported Tau Ceti modules at
 `22551463964c5558f34eb05c0bf847b3daa36760`. The ten axiom checks
 including the imported theorem gave only `propext`, `Classical.choice`
-and `Quot.sound`. Fresh kernel replay is pending.
+and `Quot.sound`. Author and independent stock `leanchecker --fresh` runs
+passed on the 34 local modules and their imported closure.
 [Isolated preparation and rerun commands](mixed-powers.md#rational-places-in-the-native-verification)
+
+**Early words.** [Repeated words and the linear complexity test](external/DyadicRepeat.lean)
+and [close sums of two pairs of words](external/BlockSum.lean) each
+suffice at unbounded lengths with starts at most a fixed multiple
+of the length. At `83520bc` all six additional 4.37.0-rc2 modules
+passed author elaboration and incremental stock kernel replay with
+only the standard axioms. The four portable modules also elaborated
+on 4.36. The native command includes these additional modules.
+The [separation model and finite test](block-sums.md) explain why
+a repeated word is unnecessary. Run `python3 -I -B research/check-block-sums.py`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
@@ -616,8 +627,10 @@ and [joint corollary](GapJoint.lean) have author Lean 4.36 proofs at
 has rational sum q greater than S with non-dyadic difference, and changes
 infinitely many entries and higher coordinates. Run
 `bash research/check-gap-sparse-model.sh` for the 41 modules and sixteen
-axiom checks. Independent review covers the construction on paper.
-Independent replay of the stronger Lean result is pending.
+axiom checks. Independent review passed on paper and in Lean.
+Stock replay covers all 41 modules, 36 freshly checked and five
+identical to the independent `e22169a` run. All sixteen axiom
+checks reported only the standard three.
 
 Run `bash research/check-gap-mean.sh` on the prepared 4.36 checkout
 for the 23 modules and twelve axiom checks. Independent fresh elaboration and stock

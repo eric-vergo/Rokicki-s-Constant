@@ -4,7 +4,10 @@ Authors: Eric Vergo, OpenAI Codex.
 
 **Status.** The [Lean implication](MixedPower.lean) on 4.36 assumes
 [one form of the Subspace Theorem](MixedPowerTargets.lean#L23-L34).
-The occurrence hypotheses below are open for $ρ$. No novelty is asserted.
+The [4.37.0-rc2 application](external/MixedSubspace.lean) proves that theorem
+and specializes it to $ρ$. [Close sums of early blocks](block-sums.md)
+are one resulting test. The occurrence hypotheses below are open for
+$ρ$. No novelty is asserted.
 The two bases in the finite test act on the **same** number $ρ=F(1/2)$.
 
 ## A symmetric test

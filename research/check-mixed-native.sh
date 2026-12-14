@@ -63,13 +63,16 @@ for m in RokickiConstant/{BinaryExpansion,Defs,General/Expansion,PartialSums,Chi
     research/{ShiftedRidoutTargets,ShiftedRidout,RidoutBoundaryTargets,RidoutBoundary} \
     research/{RidoutScale,RidoutSubspace,RothFinitenessTargets,RothFiniteness} \
     research/external/{MixedSubspaceTargets,MixedStrip,MixedNorm,MixedForms,MixedHyperplane} \
-    research/external/{MixedLocalTargets,MixedLocal,MixedConsequences,MixedSubspace}; do
+    research/external/{MixedLocalTargets,MixedLocal,MixedConsequences,MixedSubspace} \
+    research/{DyadicRepeatTargets,DyadicRepeat,BlockSumTargets,BlockSum} \
+    research/external/{DyadicRepeat,BlockSum}; do
   mkdir -p "$out/$(dirname "$m")"
   echo "Elaborating $m"
   "$bin/lean" -DautoImplicit=false -R "$root" -o "$out/$m.olean" "$root/$m.lean"
 done
 cat > "$out/CheckMixed.lean" <<'LEAN'
-import research.external.MixedSubspace
+import research.external.DyadicRepeat
+import research.external.BlockSum
 import research.RidoutBoundary
 LEAN
 "$bin/lean" -R "$out" -o "$out/CheckMixed.olean" "$out/CheckMixed.lean"
