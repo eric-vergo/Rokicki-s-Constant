@@ -93,9 +93,9 @@ non-slot position with the baseline. Conversely, if one binary expansion
 agrees there, its slot digits specify a mask giving $β$. The exponent
 condition on $ρ$ alone does not supply those digits.
 
-Run `python3 -I -B research/check-deletion-height.py`. Each row excludes
-every nonzero integer polynomial within **both** bounds from vanishing
-at **every** switched reading, including noncomputable infinite masks.
+Run `python3 -I -B research/check-deletion-height.py`. For each row, for **every**
+mask $a$ and every nonzero integer polynomial $P$ satisfying **both**
+bounds, the test gives $P(Y_a)≠0$. This includes noncomputable masks.
 Height is the largest absolute coefficient, including the constant term.
 The test allows the entire closed prefix interval, so it covers all
 possible later mask bits.
