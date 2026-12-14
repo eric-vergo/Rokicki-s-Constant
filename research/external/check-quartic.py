@@ -81,8 +81,14 @@ def main():
     if args.forty_two:
         prefix = 'RokickiConstant.FortyTwoNonresidue.'
         inputs['research.FortyTwoSquares'] = prefix + 'both_patterns_occur'
+        inputs['research.external.FortyTwoWitness'] = prefix + 'separating_prime'
+        inputs['research.external.FortyTwoFrobenius'] = prefix + 'nonsquare_of_residue'
         inputs['research.external.FortyTwoDegree'] = prefix + 'positiveTests_degree'
         inputs['research.external.FortyTwoDensity'] = prefix + 'jointSquareLaw_proof'
+        inputs['research.external.FortyTwoPatterns'] = prefix + 'pattern_degree'
+        inputs['research.external.FortyTwoSigns'] = prefix + 'independentSquareLaw_proof'
+        inputs['research.external.FortyTwoRanks'] = prefix + 'leastSquareLaw_of_independent'
+        inputs['research.external.FortyTwoLeast'] = prefix + 'leastSquareLaw_proof'
     check_revision(PREPARED / 'source', '8822f7ddef30fadbd92e1c6ab4ed897af356af5e')
     check_revision(AINTLIB, '1c1c74664e40071c2c2165bc55ca2616a67ccd6b')
     sources = [PROJECT, UPSTREAM, UPSTREAM / 'ErdosProblems/Erdos980/External',

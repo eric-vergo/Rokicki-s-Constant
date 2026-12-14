@@ -164,8 +164,18 @@ def main():
         assert direct[2143][:2] == '--' and direct[21169][:2] == '++'
         signs = forty_two_signs(primes)
         assert all(s[:2] == ('++' if p % 4 == 1 else '--') for p, s in signs.items())
+        least = Counter(next(q for q in range(1, p) if pow(q, (p - 1) // 2, p) == p - 1)
+                        for p in signs)
+        assert least[3] == sum(s.startswith('--') for s in signs.values())
+        assert least[5] == sum(s == '++-' for s in signs.values()) and not least[7]
+        class_three = sum(c for q, c in least.items() if q % 4 == 3)
+        bounds = prefix_interval(primes[1:args.prefix + 1], 2, Fraction(1, 2))
+        lo, hi = (2 * x - Fraction(3, 4) for x in bounds)
         print(f'Direct 42nd-power oracle P < 22000 (3, 7, 5): {direct}')
-        print(f'42nd-power eligible P < {args.limit}: {len(signs)}, (3, 7, 5): {sorted(Counter(signs.values()).items())}')
+        print(f'42nd-power eligible P < {args.limit}: {len(signs)}, '
+              f'(3, 7, 5): {sorted(Counter(signs.values()).items())}')
+        print(f'  least nonsquare counts {sorted(least.items())}, class three {class_three}/{len(signs)}')
+        print(f'  limiting class-three enclosure from {args.prefix} odd primes [{lo}, {hi}]')
 
     oracle = check_small(args.oracle_limit)
     print(f'Direct power-set oracle P < {args.oracle_limit}: {oracle}')
