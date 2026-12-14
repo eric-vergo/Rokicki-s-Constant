@@ -25,9 +25,10 @@ fixed $ε$ would suffice. The [two-adic convergent criterion](RidoutAtTwo.lean#L
 also allows large powers of two in the numerator. Both tests require
 reduced denominator greater than one. [Integer exceptions](RidoutBoundary.lean)
 explain why. The [single-form reduction](RidoutSubspace.lean) at `ef6af9e`
-passed author elaboration and stock replay on 4.36 in the 17-module
-chain including the fixed-shift criterion. Run `bash research/check-ridout.sh`
-to include two further modules on [ordinary Roth](RothFinitenessTargets.lean).
+is included in `bash research/check-ridout.sh`. Independent elaboration
+and stock replay passed on 4.36 for all 19 modules through [ordinary
+Roth](RothFinitenessTargets.lean), including the fixed-shift criterion.
+All twelve axiom checks reported only the standard three.
 The infinite-occurrence hypothesis is open.
 
 **Finite check.** Of 116,439 certified convergents with $D>1$ from the
@@ -40,9 +41,10 @@ rational forms for numerator and denominator on shared integer
 coordinates. The [4.36 proof](MixedPower.lean) at `62dd976` has two
 [explicit inputs](MixedPowerTargets.lean#L23-L47), the one-form
 Subspace Theorem and infinitely many qualifying approximations.
-Independent elaboration and stock replay of all three modules passed with
-the standard three axioms. Run `bash research/check-mixed-power.sh` to
-include the two [binary–ternary return](MixedReturn.lean) modules.
+Independent elaboration and stock replay passed on all five 4.36
+modules in `bash research/check-mixed-power.sh`, including the
+[binary–ternary return](MixedReturn.lean) implication. Both axiom checks
+reported only the standard three.
 [Independent finite checks](mixed-powers.md#exact-check) cover
 10,584,064 binary–ternary shifts and 2,281,582 products of three and
 five. These finite checks cannot establish infinite occurrence.
@@ -52,19 +54,23 @@ at `98dd802` proves the single-form theorem, Ridout at two and ordinary
 Roth finiteness. For $ρ$ the mixed, binary–ternary, two-part and fixed-shift
 implications each need only their respective infinite-occurrence hypothesis.
 Author elaboration passed on the 895 imported Tau Ceti modules at
-`22551463964c5558f34eb05c0bf847b3daa36760`. The ten axiom checks
-including the imported theorem gave only `propext`, `Classical.choice`
-and `Quot.sound`. Author and independent stock `leanchecker --fresh` runs
-passed on the 34 local modules and their imported closure.
+`22551463964c5558f34eb05c0bf847b3daa36760`. Author and independent
+stock `leanchecker --fresh` runs passed on the 34 local modules and
+their imported closure. All 25 axiom checks, including the imported
+theorem and nine endpoints in `MixedSubspace.lean`, reported only
+`propext`, `Classical.choice` and `Quot.sound`.
 [Isolated preparation and rerun commands](mixed-powers.md#rational-places-in-the-native-verification)
 
 **Early words.** [Repeated words and the linear complexity test](external/DyadicRepeat.lean)
 and [close sums of two pairs of words](external/BlockSum.lean) each
 suffice at unbounded lengths with starts at most a fixed multiple
-of the length. At `83520bc` all six additional 4.37.0-rc2 modules
-passed author elaboration and incremental stock kernel replay with
-only the standard axioms. The four portable modules also elaborated
-on 4.36. The native command includes these additional modules.
+of the length. The native command at `3139594` passed author fresh
+kernel replay on all 40 local modules and their imported closure,
+including the six additional modules at `83520bc`. All 30 axiom
+checks reported only the standard three. Independent fresh elaboration
+and individual stock replay passed for the six additional modules,
+with the same three axioms in all five checks. The four portable
+modules also elaborated on 4.36.
 The [separation model and finite test](block-sums.md) explain why
 a repeated word is unnecessary. Run `python3 -I -B research/check-block-sums.py`.
 
@@ -90,7 +96,8 @@ is weighted by the product of their odd parts. The [closed theorem](external/Sig
 at `2f9acc0` passed author 4.33 elaboration and stock kernel replay
 with standard axioms.
 The [4.36 implication](SignedGrid.lean) assumes proportional separation.
-Independent kernel replay for the signed-sum extension is pending.
+Independent incremental stock replay passed all four portable modules
+on 4.36 and all five including the closed prime adapter on 4.33.
 [Quantifiers and two-sided example](prime-modulus-race.md#uniform-separation-and-root-limits)
 
 The [four closed endpoints](external/PowerDenominator.lean#L13-L24)
