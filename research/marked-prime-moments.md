@@ -157,6 +157,9 @@ A prime contributes to $H$ translates. The number of common translates
 is the overlap length in $T_0$. A pair at gap exactly $H$ contributes
 zero to $T_0(H)$ and one sign product to the sum in the difference.
 [Definitions](PrimeRaceTargets.lean) · [Finite identities](PrimeRaceEnergy.lean#L59-L85).
+An [unconditional lower bound](prime-race-lower-bound.md) gives
+$\liminf E(H)/(HN)≥1/2$ for widths through every fixed power of
+the logarithm of the prime cutoff.
 An asymptotic for $E(H)$ cannot simply be differenced without an
 appropriate error estimate.
 
@@ -255,7 +258,10 @@ $$
  =\frac{(1-τ/λ)_+}{D\,2^{K+1}}
    \sum_{d=0}^{K+1}(-1)^d\binom{K+1}d\binom dk.
 $$
-The sum vanishes for $k≤K$ by the binomial theorem. At $k=K+1$
+The sum vanishes for $k≤K$ by the binomial theorem.
+[Lean checks exactly this finite cancellation](FiniteMomentObstruction.lean)
+and the first surviving term. The passage to the limiting model is a
+mathematical argument outside Lean. At $k=K+1$
 only the last term remains, nonzero when $λ>τ$. An adjacent pair of
 these two special points occurs precisely for $d=0$, giving limiting
 adjacent correlation $1/(D·2^{K+1})$. For instance $K=0$ gives three

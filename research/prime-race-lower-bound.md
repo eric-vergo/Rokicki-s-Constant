@@ -169,13 +169,126 @@ be absorbed in the error for $C_P$.
 [Lean inputs](RaceLowerBoundTargets.lean#L29-L42) ·
 [Conditional implication](RaceLowerBound.lean#L58-L81) ·
 [Shell inputs](RaceShellTargets.lean#L27-L42).
-The alternating sum, its contribution to the model, the comparison by
-squared distance and the limiting implication are formalized. The
-construction just given and the analytic estimates are mathematical
+The [divisor fold and exact triangular multiplicities](TwistedDivisor.lean),
+alternating sum, comparison by squared distance and [shell implication](RaceShell.lean)
+are formalized. The construction of the test from the primes, its
+analytic estimates and the wider-window argument below are mathematical
 arguments outside Lean.
 
 For an exact check take $X=13$ inclusive, $H=5$, $R=3$, $N=5$.
 Then $L(n)=7/2-2\mathbf1_{2∣n}-(3/2)\mathbf1_{3∣n}$. Directly
 $E=11$, $W(C_P)=19$, $W(C_L)=579/4$, and $W(S_R)=11/2$.
 The energy ratio is $11/25$, illustrating the distinction between a
-lower limit and a bound at every sample size.
+lower limit and a bound at every sample size. The independent
+[finite projection check](check-race-projection.py) runs with
+`python3 -I -B research/check-race-projection.py`.
+
+## Other fixed character races
+
+This deduction uses a different test, to avoid interference between
+additive frequencies. Let $q$ be fixed and $f$ a complex-valued
+function modulo $q$, supported on units, with $\sum_a f(a)=0$.
+Define
+$$
+ D(h)=\frac{1}{φ(q)}\sum_{a\bmod q} f(a)\overline{f(a+h)},
+ \qquad c=q/φ(q).
+$$
+Then on any of the preceding shells, replacing $χ_4$ by $f$ and
+using the squared modulus, the lower bound is $D(0)/2$. This is
+$1/2$ for any nonprincipal Dirichlet character, including primitive
+quadratic signs. The constant is zero only for the zero function.
+The denominator can use all primes or only primes coprime to $q$.
+
+To see this, restrict the sums defining $L,S_R,G$ to $(r,q)=1$ and
+mark them with a superscript $(q)$. Take the translated sums of
+$f(n)P(n)$ and $cf(n)L^{(q)}(n)$, where $P$ now counts all primes.
+There is no extra modulation. After division by $N$ for the mixed
+coefficient and $M$ for the test square, the common main term is
+$$
+ cD(h)S_R^{(q)}(h).
+$$
+For the mixed coefficient, fix $n≡a\pmod q$ in the support of $f$.
+A divisor $d$ at $n+h$ is coprime to $q$, so its congruence combines
+with $a$ to give one residue modulo $qd$. This residue is reduced
+exactly when $(d,h)=1$. Apply Bombieri–Vinogradov with a slightly
+larger fixed exponent below one half to cover $qR$. The factor
+$1/φ(q)$ is precisely the denominator of $D(h)$. In the test square,
+the average over $n\bmod q$ factors out by the Chinese remainder
+theorem and equals $D(h)/c$. The two copies of $c$ then give the
+stated main term. Remainders change by at most fixed factors.
+
+The mean of $D$ over a period is zero. In the divisor expansion the
+partial sum of $D$ over positive multiples of $d$ is therefore
+bounded in terms of $q,f$, since $(d,q)=1$. The same applies to
+negative shifts. This gives the same logarithmic off-diagonal bound.
+For the diagonal, $G^{(q)}(R)=c^{-1}\log R+O_q(1)$ by the earlier
+convolution proof with local factors of $g$ at $p∣q$ replaced by
+$g(p)=-1/p$, $g(p^j)=0$ for $j≥2$. Thus $c$ cancels, and the real
+part comparison yields $θD(0)$ before sending $θ$ to one half.
+
+## Wider windows
+
+For some $η>0$, on the index shell $[n,2n)$ the lower limit is at
+least **one third** uniformly for $1≤H≤\exp(η\sqrt{\log n})$.
+This uses an additional analytic input. The preceding half bound at
+polylogarithmic widths stands separately.
+
+Use [Maynard, *Dense clusters of primes in subsets*, p. 1526](https://compositio.nl/Content/prize2018_maynard.pdf#page=11),
+the assertion **between (6.15) and (6.16)** about Hypothesis 1(2).
+Fix a sufficiently large constant $k$ and one of the forms $n+h_i$
+used in that proof. Translation back to the interval $[x,2x)$ costs
+$O_k(1)$ for each modulus, including the change of main term. For some
+$c_3>0$, writing $N_x$ for its prime count, we obtain
+$$
+ \sum_{d≤x^{1/3},\ (d,B)=1}
+ \max_{(a,d)=1}
+ \left|\#\{x≤p<2x:p≡a\pmod d\}-N_x/φ(d)\right|
+ ≪x\exp(-c_3\sqrt{\log x}).
+$$
+Taking a strict modulus cutoff instead changes the sum by at most
+$O(x^{2/3}\log x)$ by elementary counting and the totient bound.
+Here $B=1$ or a single prime depending on $x$, with
+$B/φ(B)=1+O(1/\log\log x)$. No uniform choice of $B$ over different
+intervals is required. We use the actual count, so no conversion from
+a logarithmic integral or von Mangoldt weights is needed.
+
+In both divisor expansions choose $R=⌊x^{1/3}⌋$ and omit $r$ sharing
+a prime factor with $B$. Every divisor modulus that remains meets
+$(d,B)=1$. For $B$ prime, the lost diagonal is at most
+$G(R)/(B-1)=o(\log R)$ by (6.15). The alternating estimate is
+unchanged because its bound used absolute values on the divisor
+coefficients. Even divisors were allowed in that estimate. If $B=2$
+the cancellation still works, but a fixed loss of this size would
+not give the same diagonal. Equation (6.15) excludes that case for
+large $x$.
+
+The mixed product error, divided by $HN_x\log R$, is
+$O(H\log^2(2R)\exp(-c_3\sqrt{\log x}))$ plus the endpoint and
+noncoprime errors, which cost $O(H(H+1)R\log^2(2R)/x)$.
+The test-square relative error is
+$O(H(H+1)R^2\log^4(2R)/x)$. All vanish for
+$H≤\exp(η\sqrt{\log x})$ with $0<η<c_3$. Since
+$\log(2H)=o(\log R)$, the comparison gives the factor $1/3$ on
+$[x,2x)$.
+
+Set $x=p_n$, so $π(x)=n+2$. The two-term prime number theorem gives
+$2π(x)-π(2x)∼2(\log 2)x/\log^2x$, hence the physical interval
+$[x,2x)$ lies inside the index shell in the sense of prime membership,
+and $N_x∼n$. Keep only translates fully inside $[x,2x)$. The discarded
+ones contributing to its energy number at most $2H$ and each costs
+at most $H^2$. The retained translates see exactly the same primes
+in the index shell. The $O(H^3)$ loss is $o(Hn)$ and all additional
+terms of the shell energy are nonnegative.
+
+Take $H=⌊\exp(η\sqrt{\log n})⌋$. Since $p_{2n}∼2n\log n$,
+$$
+ \frac{E_{[n,2n)}(H)}{p_{2n}+H}≫\frac{H}{\log n}>
+ (2\exp(c\sqrt{\log n}))^2
+$$
+eventually for any fixed $0<c<η/2$, even after allowing any fixed
+positive factor on $H/\log n$. This supplies the
+[mean-square hypothesis](RaceShellExcursionTargets.lean#L15-L19)
+on paper. A segment lead is the difference of two prefix leads,
+so one prefix has absolute lead exceeding $\exp(c\sqrt{\log n})$.
+A balanced period of length $P$ bounds every such lead by $P$.
+This is the input needed for the [uniform denominator conclusion](ShellExcursionTargets.lean#L17-L29).
