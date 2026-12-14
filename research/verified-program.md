@@ -104,6 +104,28 @@ every stream. Allowing any prime offsets in the strips produces at least
 $(1/4-o(1))N^2$ ordered matching pairs even after deduplication.
 [Quantifiers, fixed-tuple sieve limitation and CLI checks](prime-strips.md).
 
+The [same threshold](EditPairThreshold.lean#L113-L139) holds with the
+first digit fixed for [Hamming mismatches, unit-cost alignments and
+insertions per side](WordEditTargets.lean#L14-L45). Independent stock
+replay passed [all three comparisons](WordEdit.lean#L179-L180) on
+Lean 4.36 through `5a513a5`. The converse obstruction needs the
+[common-prefix condition](prime-strips.md#substitutions-and-insertions).
+
+### Fixed-order marked selections
+
+For marked selections of $L$ primes among all the odd primes in a
+logarithmic window, center the word indicator by $2^{-L}$. Weight it
+by the number of ways to choose $k$ extra unmarked primes between the
+endpoints, and sum over selections and starts. Cancellation to $o(N)$
+for each fixed $k$ in [suitable windows](marked-prime-moments.md#the-signed-input)
+would imply binary normality of ρ. This is open. The [individual-word
+and sparse-length implications](PrimeMomentNormality.lean#L77-L110) use
+[finite inversion](MarkedMomentFinite.lean) and [short translations](MarkedMomentGeometric.lean).
+All seven new modules passed independent Lean 4.36 stock replay through
+`7dda4c0`. The explicit geometric envelope in Lean follows on paper from
+[Gallagher’s unconditional sieve estimates](marked-prime-moments.md#why-the-absolute-estimate-is-available).
+The proof never assumes an unmarked Poisson limit.
+
 **Check levels**
 
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
