@@ -113,7 +113,7 @@ the path differences is invertible when the baseline is included.
 
 Run `bash research/check-deletion-family.sh` on the prepared Lean 4.36
 checkout. The formal endpoints are `patternLaw_proof`,
-`patternRankLaw_proof` `relativeRankLaw_proof` and `patternIdealLaw_proof`. The deductions
+`patternRankLaw_proof`, `relativeRankLaw_proof` and `patternIdealLaw_proof`. The deductions
 about actual readings in the last two sections are written arguments. The fixed-grid
 exclusion used there is a separate Lean 4.33 result, reproducible with
 `bash research/check-deletion-linear.sh`.

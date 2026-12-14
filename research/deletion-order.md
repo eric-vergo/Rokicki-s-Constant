@@ -123,11 +123,40 @@ The script checks interval endpoints by integer arithmetic and full
 determinants, then separately rounds at the left endpoint using exact
 fractions and checks rank modulo two. It compares trial division with
 the segmented sieve. Controls include the positive root of $X^2+X-1$
-inside a test interval and $1/2$ at both possible endpoints. These are
-finite computations outside Lean. The Lean proof of the
-[general row criterion](PolynomialHeightCertificate.lean) does not
-kernel-check these particular masks or matrices. The computations neither
-exclude unbounded height nor produce an algebraic reading.
+inside a test interval and $1/2$ at both possible endpoints. The
+Python computation is separate from the kernel proof. Neither method
+excludes unbounded height or produces an algebraic reading.
+
+## Quadratic kernel certificate
+
+Run `bash research/check-deletion-height.sh` on the prepared Lean 4.36
+checkout. The [target](DeletionWitnessTargets.lean) uses the
+[integer coefficient vector](PolynomialHeightTargets.lean) of length
+three, with the constant term first. It applies to **every** mask.
+Only the degree-two row in the table has this Lean certificate.
+
+The proof first [extracts prefixes](DeletionPrefix.lean) from the
+[verified 12,288-bit prime input](PolynomialHeightPrimeInput.lean).
+A strict bound on the original truncation error identifies its prefix
+integer even though the input enclosure is closed. Reading pairs as
+two-bit residues modulo four then [certifies](DeletionSlots.lean) the
+seven least slots, including the absence of any earlier eligible pair
+after each cutoff. Between successive slots a [block identity](DeletionBlocks.lean)
+appends the unchanged input digits by integer shifts and subtraction.
+The resulting [six-bit case split](DeletionIntervals.lean) covers every
+mask and leaves its tail unrestricted.
+
+The [offline generator](generate-deletion-height.py) writes three proposed
+multipliers per interval to a private build directory. The kernel computes
+each numerator from the six choices, reconstructs each matrix, checks
+the exact determinant and both endpoint residuals with denominator
+$2^{22276}$ by `decide +kernel`, then applies the
+[interval criterion](DeletionCertificate.lean). No correctness assumption
+on the floating-point search is needed. The temporary
+`research.DeletionQuadratic` module contains the closed theorem
+`RokickiConstant.SparseDeletion.quadraticMaskLaw_proof`. The launcher
+checks its type again after stock kernel replay. The large generated
+numerals are not tracked.
 
 ## Reproduction
 
