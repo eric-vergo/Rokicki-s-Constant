@@ -23,13 +23,14 @@ for m in SparseDeletionTargets SparseDeletion DeletionIndependenceTargets \
     DeletionRationalTargets DeletionRational DeletionExactTargets DeletionHeightGap \
     DeletionGapBound DeletionPolyEstimate DeletionSeparation DeletionInverse \
     DeletionInverseDegree DeletionNormBound DeletionExact DeletionPatternTargets DeletionPattern \
-    DeletionRankTargets DeletionRow DeletionRank DeletionIdealTargets DeletionIdeal; do
+    DeletionRankTargets DeletionRow DeletionRank DeletionIdealTargets DeletionIdeal \
+    DeletionActualTargets DeletionActual; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
 cat > "$out/Check.lean" <<'LEAN'
 import research.SparseDeletion
-import research.DeletionIdeal
+import research.DeletionActual
 open RokickiConstant.SparseDeletion
 #print axioms transferLaw_proof
 #print axioms independentGridLaw_proof
@@ -50,5 +51,7 @@ open RokickiConstant.SparseDeletion
 #print axioms patternRankLaw_proof
 #print axioms relativeRankLaw_proof
 #print axioms patternIdealLaw_proof
+#print axioms baseline_transcendental
+#print axioms actualMaskLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
