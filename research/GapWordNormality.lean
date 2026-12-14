@@ -124,7 +124,7 @@ private theorem eventual_domination {d : ℕ → Bit} (h : Normal (delta d)) {K 
     (Nat.cast_nonneg N)).trans hN.le
 
 /-- Sum a block statistic by grouping the observed starting positions according to the word. -/
-private theorem sum_by_word (d : ℕ → Bit) (F : Word K → ℝ) (N : ℕ) :
+theorem sum_by_word (d : ℕ → Bit) (F : Word K → ℝ) (N : ℕ) :
     ∑ m ∈ range N, F (block d K m) = ∑ w, (count d w N : ℝ) * F w := by
   classical
   simp only [count, card_filter, Nat.cast_sum, sum_mul, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
@@ -235,6 +235,70 @@ def collisionGrowthLaw (d : ℕ → Bit) : Prop :=
     4 * L * M ≤ δ * N → δ ≤ |(count d a N : ℝ) / N - 1 / 2 ^ L| →
     exp (δ ^ 2 / 16 * M) ≤ collisionRatio d (M * L) N
 
+/-- Sum of centered occurrence indicators over M disjoint length-L chunks. -/
+noncomputable def chunkScore (a : Word L) (M : ℕ) (v : Word (M * L)) : ℝ :=
+  ∑ i : Fin M, centered a (chunks M L v i)
+
+private theorem abs_centered_le (a w : Word L) : |centered a w| ≤ 1 := by
+  have hcard : (1 : ℝ) ≤ Fintype.card (Word L) := by exact_mod_cast Fintype.card_pos
+  have h₁ : (1 : ℝ) / Fintype.card (Word L) ≤ 1 := by rwa [div_le_one (by positivity)]
+  have h₀ : (0 : ℝ) ≤ 1 / Fintype.card (Word L) := by positivity
+  unfold centered
+  split <;> exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+private theorem chunkScore_shift (d : ℕ → Bit) (a : Word L) (N M : ℕ) :
+    |(∑ m ∈ range N, chunkScore a M (block d (M * L) m)) -
+      M * (∑ m ∈ range N, centered a (block d L m))| ≤ M * (2 * L * M : ℝ) := by
+  let f := fun m ↦ centered a (block d L m)
+  let F := chunkScore a M
+  let B := ∑ m ∈ range N, F (block d (M * L) m)
+  let A := ∑ m ∈ range N, f m
+  have hf (m) : |f m| ≤ 1 := abs_centered_le _ _
+  have hBA : |B - M * A| ≤ M * (2 * L * M : ℝ) := by
+    dsimp [B, F, chunkScore]
+    simp_rw [chunks_block]
+    change |(∑ m ∈ range N, ∑ i : Fin M, f (m + L * i)) - M * A| ≤ _
+    rw [sum_comm, ← nsmul_eq_mul, ← Fin.sum_const, ← sum_sub_distrib]
+    apply (abs_sum_le_sum_abs _ _).trans
+    calc
+      _ ≤ ∑ _ : Fin M, (2 * L * M : ℝ) := by
+        apply sum_le_sum
+        intro i _
+        have hs := shift_error f hf N (L * i)
+        push_cast at hs
+        rw [← mul_assoc] at hs
+        exact hs.trans (mul_le_mul_of_nonneg_left (by exact_mod_cast i.isLt.le) (by positivity))
+      _ = _ := by simp
+  exact hBA
+
+/-- The score aggregated over overlapping starts differs from M times the centered
+word count by at most a boundary term. -/
+theorem chunkScore_bound (d : ℕ → Bit) (a : Word L) (N M : ℕ) :
+    |(∑ m ∈ range N, chunkScore a M (block d (M * L) m)) -
+      M * ((count d a N : ℝ) - N * (1 / 2 ^ L))| ≤ M * (2 * L * M : ℝ) := by
+  rw [← sum_centered_eq]
+  exact chunkScore_shift d a N M
+
+/-- Under uniform counting the exponential moment factors over disjoint chunks. -/
+theorem chunkScore_exp (a : Word L) (M : ℕ) {t : ℝ} (ht : |t| ≤ 1) :
+    (∑ v, exp (t * chunkScore a M v)) ≤ (2 : ℝ) ^ (M * L) * exp (t ^ 2 * M) := by
+  have h : (∑ w : Word L, exp (t * centered a w)) ≤ (2 : ℝ) ^ L * exp (t ^ 2) := by
+    calc
+      _ ≤ ∑ w : Word L, (exp (t ^ 2) + t * centered a w) := by
+        apply sum_le_sum
+        intro w _
+        have hc := abs_centered_le a w
+        have hx : |t * centered a w| ≤ |t| := by
+          rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) hc
+        have hs := (abs_le.mp (abs_exp_sub_one_sub_id_le (hx.trans ht))).2
+        have hsq := sq_le_sq.mpr hx
+        linarith [add_one_le_exp (t ^ 2)]
+      _ = _ := by simp [sum_add_distrib, ← mul_sum, centered_sum, ZMod.card]
+  have hh := pow_le_pow_left₀ (by positivity) h M
+  rw [Fintype.sum_pow, ← (chunks M L).sum_comp, mul_pow, ← pow_mul,
+    Nat.mul_comm L M, ← exp_nat_mul, mul_comm (M : ℝ)] at hh
+  simpa only [chunkScore, mul_sum, Real.exp_sum] using hh
+
 /-- A finite second-moment transfer. If every length-ML word has empirical frequency at
 most C times uniform, then each length-L word is within sqrt(C/M) plus a boundary term
 of its uniform frequency. Counts use the same first N starting positions. -/
@@ -273,27 +337,7 @@ theorem finite_transfer (d : ℕ → Bit) (a : Word L) {N M : ℕ} (hN : 0 < N) 
     rw [sq_abs, mul_pow, hroot]
     apply hsq.trans_eq
     field_simp [hm.ne']
-  have hf (m) : |f m| ≤ 1 := by
-    have hcard : (1 : ℝ) ≤ Fintype.card (Word L) := by exact_mod_cast Fintype.card_pos
-    have h₁ : (1 : ℝ) / Fintype.card (Word L) ≤ 1 := by rwa [div_le_one (by positivity)]
-    have h₀ : (0 : ℝ) ≤ 1 / Fintype.card (Word L) := by positivity
-    dsimp [f, centered]
-    split <;> exact abs_le.mpr ⟨by linarith, by linarith⟩
-  have hBA : |B - M * A| ≤ M * (2 * L * M : ℝ) := by
-    dsimp [B, F]
-    simp_rw [chunks_block]
-    change |(∑ m ∈ range N, ∑ i : Fin M, f (m + L * i)) - M * A| ≤ _
-    rw [sum_comm, ← nsmul_eq_mul, ← Fin.sum_const, ← sum_sub_distrib]
-    apply (abs_sum_le_sum_abs _ _).trans
-    calc
-      _ ≤ ∑ _ : Fin M, (2 * L * M : ℝ) := by
-        apply sum_le_sum
-        intro i _
-        have hs := shift_error f hf N (L * i)
-        push_cast at hs
-        rw [← mul_assoc] at hs
-        exact hs.trans (mul_le_mul_of_nonneg_left (by exact_mod_cast i.isLt.le) (by positivity))
-      _ = _ := by simp
+  have hBA : |B - M * A| ≤ M * (2 * L * M : ℝ) := chunkScore_shift d a N M
   have hA : |M * A| ≤ N * M * Real.sqrt (C / M) + M * (2 * L * M) := by
     have ht := abs_sub (B : ℝ) (B - M * A)
     rw [sub_sub_cancel] at ht
