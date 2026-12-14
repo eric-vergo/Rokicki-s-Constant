@@ -217,12 +217,19 @@ with an algebraic input.
 [Bailey, Borwein, Crandall and Pomerance](https://math.dartmouth.edu/~carlp/PDF/algebraic13.pdf#page=1)
 give a lower bound of order $N^{1/d}$ for the number of ones through
 position $N$ of an algebraic irrational of degree $d$. The prime word
-already has about $N/2$ ones. A useful contradiction would require an
-explicit irrational number algebraic over $ℚ(ρ)$ whose ones count is
-below every such lower bound along suitable cutoffs. Another sufficient
-target is a **specific** deletion pattern with unbounded ratios and
-a provably algebraic output. The norm argument would then exclude
-algebraicity of $ρ$. Neither target is established. The
+already has about $N/2$ ones. Two separate sufficient targets are open.
+
+1. Construct an irrational number algebraic over $ℚ(ρ)$ whose ones
+   count falls below every such bound along suitable cutoffs. This
+   digit-count test does not require a deletion representation.
+2. Construct $β$ by deleting infinitely many digits of $ρ$ at positions
+   $n_1<n_2<\cdots$ with unbounded $n_{k+1}/n_k$, retaining infinitely
+   many digits, and prove that **this output** is algebraic over $ℚ(ρ)$.
+   If $ρ$ were algebraic, $β$ would then be algebraic over $ℚ$, contradicting
+   the norm bound. Zero deletion density alone does not give the required
+   ratios, as deletion at the squares illustrates.
+
+The
 [local prime race](prime-race-lower-bound.md) supplies information on
 the actual digit order, but an obstruction to short repeated periods
 does not supply the exceptional approximations or repeated prefixes
