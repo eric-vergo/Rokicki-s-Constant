@@ -152,3 +152,39 @@ test the deterministic construction only. They give lower bounds on
 all matches with the same skip budget. An independent trial-division
 census reproduced both rows. These finite counts establish no bound
 on the asymptotic exact prime statistic.
+
+## Substitutions and insertions
+
+Fix any integer budgets $0≤t(j)<j$ for $j>0$. Both inputs now have
+length $j$. Keep their first digit, which must agree. On the two
+suffixes consider any of the following tests.
+
+1. At most $t(j)$ coordinates disagree.
+2. A single alignment spends at most $t(j)$ operations in total.
+   Each substitution, deletion or insertion costs one, each copy zero.
+3. Insert up to $t(j)$ arbitrary digits **per side** so both suffixes
+   become the same word. Each original digit must survive.
+
+For each comparison the dyadic estimate on a dense retained family
+holds exactly when the trimmed exact estimate holds and $t(j)/j→0$.
+The [comparison principle](EditPairThreshold.lean#L113-L140)
+requires that a common prefix of length $j-t$ implies acceptance and
+that every accepted pair has a common subsequence of length $j-t$
+containing the first digit on both sides. Both requirements are
+[verified for the three tests](WordEdit.lean#L179-L180).
+The lower bound follows by grouping prefixes into $2^{j-t}$ bins.
+For the upper bound the factor relative to exact matches is at most
+$(\binom{j-1}{t}2^t)^2$, by comparing the retained subsequences and
+bounding the gain from dropping the final $t$ digits.
+
+For example, `0011` and `0110` have suffixes `011` and `110`.
+They disagree twice and have minimum alignment cost two. Both fit
+into `0110` by one insertion each. So only the insertion test accepts
+at budget one. The pair `0011`, `1011` always fails because the initial
+bits differ.
+
+If extra candidate positions have prescribed arithmetic locations or
+residues, the common-subsequence bound still applies when they obey the
+same length and insertion budgets. The converse obstruction needs
+prefix inclusion, which such restrictions can break. Many matches in
+the relaxed comparison do not imply many exact matches.
