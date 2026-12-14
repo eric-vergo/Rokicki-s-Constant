@@ -30,18 +30,32 @@ infinite-occurrence hypothesis are explicit in Lean.
 (last index 180) and the denominator test 37 (last index 343).
 [Reproduction and thresholds](transcendence.md#a-two-adic-test-at-the-ordinary-convergents)
 
-**Lower bound.** The mathematical argument gives
-$q≥\exp(c\sqrt{\log\log D})$ for some $c>0$ and all sufficiently
-large reduced quadratic-quality denominators. This lower bound is
-$D^{o(1)}$ and is compatible with either outcome of the Ridout test.
-The balanced case uses [prime-shell energy](prime-race-lower-bound.md#wider-windows)
-at wider windows via [Maynard, p. 1526](https://compositio.nl/Content/prize2018_maynard.pdf#page=11).
-That analytic estimate is outside Lean. The [Lean 4.36 transfer](RaceShellTransfer.lean#L12-L16)
-assumes the shell mean square and the macroscopic period bound. On
-4.33 the [prime adapter](external/ShellDenominator.lean#L12-L15)
+**Lower bounds.** For all sufficiently large reduced quadratic-quality
+denominators the [prime-modulus argument](prime-modulus-race.md) gives
+$q\gg(\log D)^{1/6}/(\log\log D)^8$ on paper, for both balanced
+and unbalanced periods. It uses a primitive character mean and a
+finite Fourier identity. The [exact test](check-prime-modulus-race.py)
+checks the single-prime example and 105 further cases. The
+[finite completion](PrimeCompletion.lean) passed independent 4.36 stock
+replay at `f2b9c1b`. The [primitive mean](external/PrimitiveMean.lean)
+passed independent cached 4.33 replay at `bd4ccc3`, including the source
+digest check. The [verification boundary](prime-modulus-race.md#verification-boundary)
+separates these components from the power bound, which remains outside Lean.
+This restriction is compatible with either outcome of the Ridout test.
+
+The [4.36 prime-height implication](HeightRace.lean) gives
+$q≥\exp(c\sqrt{\log\log D})$ with two [explicit inputs](HeightRaceTargets.lean#L20-L38).
+One is the [closed 4.33 endpoint estimate](external/DyadicPrimeDeficit.lean#L170-L180).
+The other is a modified Bombieri–Vinogradov estimate for one interval
+at each prime height, supplied on paper by [Maynard, p. 1526](https://compositio.nl/Content/prize2018_maynard.pdf#page=11).
+No separate period law is assumed. Fourteen additional 4.36 modules
+through `fc810b7` passed independent stock replay. Run
+`bash research/check-marked-moments.sh --denominator` to include them.
+[Exact scales and derivation](prime-race-lower-bound.md#specialization-at-a-prime-height)
+The [4.33 prime adapter](external/ShellDenominator.lean#L12-L15)
 requires only a [shell excursion](ShellExcursionTargets.lean#L13-L18).
-Independent stock replay covered the two groups at `0862475`.
-The unbalanced case has the closed proof below.
+Independent stock replay covered the two original transfer groups at
+`0862475`. The unbalanced case has the closed proof below.
 
 #### Unbalanced rational approximations to ρ
 
@@ -914,6 +928,10 @@ baseline are algebraically independent. Removing at most one reading,
 including the baseline among the candidates, gives an independent family.
 The 14 modules through `0543bd3` passed independent 4.36 stock replay.
 This gives no dependence witness for the original value.
+See the [conditional Mahler index argument](deletion-order.md#exact-index)
+and [recurrent pattern criterion for finite tuples](deletion-patterns.md#complete-substitution-test).
+The 4.33 polynomial and linear deletion criteria passed independent replay
+through `174c9da`. No algebraic reading is known.
 
 The [finite check](check-even-frequency.py) covers all 50 single-index
 restorations on 32 parity and divisor patterns from a period of 2310.

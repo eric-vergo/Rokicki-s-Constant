@@ -198,7 +198,7 @@ including zero-shift contribution $8/3$. The two squared norms
 are $64/9$ and $77/4$. These finite identities do not test an asymptotic estimate.
 
 Run `python3 -I -B research/check-prime-modulus-race.py` for
-105 exact rational cases, including fifteen with all primes $H<\ell≤2H$,
+the single-prime fixture and 105 further exact rational cases, including fifteen with all primes $H<\ell≤2H$,
 and cyclotomic checks of Gauss magnitudes and both shifted Fourier sums.
 For example $[41,89)$, $H=6$, $\ell=7,11$ and $m=1/3$ give
 $766/45=96/5+136/75-898/225$ for the mixed product, split into its
@@ -208,9 +208,31 @@ diagonal, constant off-diagonal and character contribution.
 
 The [exponential-width proof](prime-race-lower-bound.md#choosing-a-smaller-cutoff)
 uses different tests. Its formal implication does not verify this power
-bound. The cached Apache-2.0 [FormalPantheon development](https://github.com/frenzymath/FormalPantheon/blob/ffbb65c21afc8a36ace67720f1b0df1c63d26bd1/BoundedGaps/BoundedGaps/BombieriVinogradov/Analytic/VaughanPrimitiveMeanEquationOneOne.lean#L144)
-states the needed primitive mean at natural endpoints for $Q≤\sqrt U$,
-which holds eventually for $Q=8H$. The weight sums the raw maximum on
-$2≤y≤U$ over primitive characters with factor $d/φ(d)$. This is source
-inspection only. Its declared Lean pin is 4.32.0. There is no compiled
-copy of that module in the checked local package, and no port is assumed.
+bound. The [finite completion](PrimeCompletion.lean#L77-L84) does hold
+on 4.36 for each complex nonprincipal character at prime level and every
+$H≤\ell$. Its [pair sum](PrimeCompletionTargets.lean#L15-L29) includes
+the entire signed triangle, without assuming $2H≤\ell$.
+
+The [portable mean](PrimitiveMeanTargets.lean) and its
+[4.33 proof](external/PrimitiveMean.lean) remove the factor $d/φ(d)≥1$.
+The Apache-2.0 [FormalPantheon theorem](https://github.com/frenzymath/FormalPantheon/blob/ffbb65c21afc8a36ace67720f1b0df1c63d26bd1/BoundedGaps/BoundedGaps/BombieriVinogradov/Analytic/VaughanPrimitiveMeanEquationOneOne.lean#L144)
+has $4≤U$, $Q≤\sqrt U$ and natural endpoints $2≤y≤U$. These suffice
+since $Q=8H≤\sqrt Z$ eventually. Its source package declares Lean 4.32.
+The prepared 4.33 BoundedGaps build has the same source for the main
+theorem. The [manifest](primitive-mean-sources.sha256) pins all 95
+transitive project sources, including nine files with proof-only changes
+to local instances, supremum bounds and an interval-sum proof by induction.
+The checked adapter imports compiled dependencies. It does not rebuild
+them from the manifest or import any 4.33 artifact into 4.36.
+
+The [interval transfer](PrimeTwist.lean) bounds each unweighted prime
+sum by $(2B_\chi+2\sqrt Z\log Z)/\log X$ via the mathlib inequality
+$\psi(Z)-\vartheta(Z)≤2\sqrt Z\log Z$ and finite summation by parts.
+The [resulting mean](PrimeTwistTargets.lean) pays this remainder at most
+$Q^2$ times. The [4.33 application](external/PrimeTwistMean.lean)
+uses the checked primitive-mean adapter. The character-family selection,
+mixed product, norm estimate and final power bound still require a
+formal composition.
+
+Run `bash research/check-prime-modulus-race.sh` for the portable 4.36 components
+and `bash research/check-primitive-mean.sh` for the prepared 4.33 application.

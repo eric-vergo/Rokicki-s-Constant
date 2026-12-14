@@ -131,7 +131,11 @@ Good rational approximations to `ρ` are periodic stretches in the binary digits
 residue patterns over stretches of consecutive primes. The dyadic case is runs of congruent
 primes: Breusch's Bertrand postulate for `4k+3` gives runs of length `O(position)` and hence
 `|ρ − a/2^m| ≥ 2^{-Cm}` (no dyadic Liouville behaviour); short-interval results give
-`m^{7/12+ε}`. For general denominators nothing is proved. Deliverables: certified statistics of
+`m^{7/12+ε}`. For all reduced quadratic-quality approximations, the
+[prime-modulus argument](prime-modulus-race.md) gives a power lower bound
+on the odd part on paper. The [formal implication](HeightRaceTargets.lean)
+uses two explicit prime-count hypotheses for a weaker bound. These results
+leave the approximation exponent open. Deliverables include certified statistics of
 periodic stretches (all periods `P ≤ 64`) in `10^7` digits versus the random model, as evidence
 for `μ(ρ) = 2`; a precise formulation of the run-length theorem with its exact inputs; an
 assessment of what it would take to formalize Breusch (Mathlib has Bertrand's postulate but not

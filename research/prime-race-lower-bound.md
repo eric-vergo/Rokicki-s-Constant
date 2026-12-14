@@ -420,8 +420,54 @@ assumes $θ>0$ and $H≥\exp(η\sqrt{\log n})$ eventually for some $η>0$.
 The [elementary prime bound](RaceGuard.lean) gives
 $p_{2n}≤(192/\log 2)n\log n$. Since $H≤p_{2n}$, the mean over all
 $p_{2n}+H$ translates eventually exceeds $(2\exp((η/4)\sqrt{\log n}))^2$.
-This proves the shell excursion. The 4.36 implication to all reduced
-denominators still assumes the macroscopic period law.
+This proves the shell excursion. The generic implication to all denominators in that file takes a
+separate macroscopic period law. The next argument dispenses with it.
+
+### One interval for both kinds of period
+
+The [local theorem](LocalRace.lean) uses exactly the logarithmic
+criterion, $θ>0$ and the stated lower bound on $H$. Its conclusion
+includes all sufficiently large reduced denominators $D$ with
+$|ρ-a/D|<D^{-2}$ and all ordinary convergents. The odd part is at
+least $\exp(c\sqrt{\log\log D})$ for some $c>0$.
+
+Here is how the same test deals with unbalanced periods.
+Eventually $R≥4$ since $w→0$ and $w\log R→θ>0$.
+Also $B≠2$ eventually, so [modulus four is available](LocalRaceCost.lean).
+If $N_x$ primes lie in the whole interval $[Y,Z)$, the [count in class three](LocalRaceCount.lean)
+bounds the absolute excess of this consecutive subword by $2V$.
+Within a periodic shell of period $P≤n$, each endpoint prefix of length
+$k$ consists of $⌊k/P⌋$ copies and a remainder with absolute excess at
+most $P$. A nonzero copy excess has magnitude at least one. Subtracting
+the two prefix identities gives the [finite inequality](LocalPeriod.lean)
+$$
+ N_x≤P(1+2P+2V).
+$$
+Write $E=\exp((η/4)\sqrt{\log n})$. Small logarithmic error implies
+$R≤n$, $E^4≤H≤n$ and $HV≤n$. Since $w≤N_x/n$ and $w\log R≥θ/2$,
+[eventually $E N_x≥6n$](LocalRaceScale.lean). If $P<E$, the displayed
+inequality gives $E N_x≤3E^3+2E^2V≤5n$, impossible.
+
+### Specialization at a prime height
+
+The [height theorem](HeightRace.lean) takes two [explicit inputs](HeightRaceTargets.lean#L20-L38).
+Let $X=p_n$, $T=\exp(b\sqrt{\log X})$, $H=⌈T⌉$ and $R=⌈X^{1/4}⌉$.
+For some fixed $b>0$ require the reduced-class error on $[X,2X)$,
+summed through $R$ with the same exclusions as above, to be at most
+$X/T^8$ for all sufficiently large $n$. This follows on paper from the
+[wider-window estimate](#wider-windows) by taking $8b<c_3$.
+The second input $2π(x)-π(2x)→∞$ gives the physical containment. This
+is the exact [closed endpoint theorem on 4.33](external/DyadicPrimeDeficit.lean#L170-L180).
+The 4.36 proof uses it as a premise. There is no cross-version kernel import.
+
+First-order PNT at modulus one gives [the actual normalization](HeightRaceDensity.lean)
+$w\log X→1$ on 4.36. The [rounding bounds](HeightRaceGrowth.lean)
+give $X≤nT$ eventually together with the index asymptotic,
+$R^2 T^{12}≤X$, $L≤T$, $1+2H≤T^2$. The [logarithmic error](HeightRaceCost.lean)
+is then at most $2/T^3+1/T^5$. This supplies the criterion with $θ=1/4$,
+sufficient for the denominator theorem. The sharper first- and second-moment
+questions retain their own constants. A [different test with prime moduli](prime-modulus-race.md)
+gives a stronger denominator bound on paper.
 
 Run `bash research/check-marked-moments.sh` on the prepared Lean 4.36 pin.
 Append `--denominator` to include the shell excursion and denominator transfer.
