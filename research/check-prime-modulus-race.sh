@@ -15,7 +15,12 @@ for m in PrimeCompletionTargets PrimeGram PrimeCompletion PrimitiveMeanTargets P
     PrimeRemainder PrimeKernelTargets PrimeKernel PrimeKernelLowerTargets PrimeKernelLower \
     PrimeWindowTargets PrimeWindow PrimeCovarianceTargets PrimeCovariance PrimeProbe \
     PrimeExcursionTargets FiniteExcursion PowerScaleTargets PowerCost PowerScale \
-    PowerDensityTargets PowerDensity PowerExcursion; do
+    PowerDensityTargets PowerDensity PowerExcursion \
+    RootGridPrefixTargets RootGridPrefix StammerDiscrepancyTargets StammerDiscrepancy \
+    RootDiscrepancyTargets RootDiscrepancy RootPrimeIndex RootAPTransfer RootGridGrowthTargets \
+    RootGridGrowth ConvergentError UnbalancedGridTargets UnbalancedGrid UnbalancedDenominator \
+    ShellExcursionTargets ShellScale PowerDenominatorTargets PowerOrderTargets CenteredPeriod \
+    PowerPeriod PowerOrder PowerDenominator; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done

@@ -8,6 +8,7 @@ v="$root/.lake/shiu-check"
 up="$v/source/src/latest"
 prefix="$v/elan/toolchains/leanprover--lean4---v4.33.0"
 pkg="$up/.lake/packages/BoundedGaps/BoundedGaps"
+test "$(git -C "$up" rev-parse HEAD)" = 8822f7ddef30fadbd92e1c6ab4ed897af356af5e
 test "$(git -C "$pkg" rev-parse HEAD)" = ffbb65c21afc8a36ace67720f1b0df1c63d26bd1
 (cd "$pkg" && shasum -a 256 -c "$root/research/primitive-mean-sources.sha256")
 out="$(mktemp -d "$root/.lake/primitive-mean.XXXXXX")"
@@ -20,6 +21,12 @@ done
 export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix"
 ulimit -s 65520
 "$prefix/bin/lean" --version
+mkdir -p "$out/ErdosProblems/Erdos696"
+for name in AnalyticDefinitions SiegelWalfiszScales PrimeCounting; do
+  m="ErdosProblems/Erdos696/$name"
+  git -C "$up" diff --exit-code HEAD -- "$m.lean"
+  "$prefix/bin/lean" -R "$up" -o "$out/$m.olean" "$up/$m.lean"
+done
 for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwist PrimeTwistMean \
     external/PrimeTwistMean QuarterFamilyTargets QuarterFamily external/QuarterFamily \
     PrimeCompletionTargets PrimeGram PrimeCompletion PrimeRemainderTargets PrimeRemainder \
@@ -27,7 +34,14 @@ for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwis
     PrimeKernelLower external/PrimeKernelLower \
     PrimeWindowTargets PrimeWindow PrimeCovarianceTargets PrimeCovariance PrimeProbe \
     PrimeExcursionTargets FiniteExcursion PowerScaleTargets PowerCost PowerScale \
-    PowerDensityTargets PowerDensity PowerExcursion external/PowerExcursion; do
+    PowerDensityTargets PowerDensity PowerExcursion external/PowerExcursion \
+    RootGridPrefixTargets RootGridPrefix StammerDiscrepancyTargets StammerDiscrepancy \
+    RootDiscrepancyTargets RootDiscrepancy RootPrimeIndex RootAPTransfer RootGridGrowthTargets \
+    RootGridGrowth ConvergentError UnbalancedGridTargets UnbalancedGrid UnbalancedDenominator \
+    ShellExcursionTargets ShellScale PowerDenominatorTargets PowerOrderTargets CenteredPeriod \
+    PowerPeriod PowerOrder PowerDenominator \
+    FixedGridLossTargets DyadicPrimeDeficitTargets external/DyadicPrimeDeficit \
+    external/PowerDenominator; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
 done
-"$prefix/bin/leanchecker" --fresh -v research.external.PowerExcursion
+"$prefix/bin/leanchecker" --fresh -v research.external.PowerDenominator
