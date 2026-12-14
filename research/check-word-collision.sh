@@ -10,7 +10,8 @@ bin="$(lean --print-prefix)/bin"
 lp=$(lake env printenv LEAN_PATH)
 export LEAN_PATH="$out:$lp"
 "$bin/lean" --version
-for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagonal; do
+for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagonal \
+    DyadicCollisionTargets DyadicCollision; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
