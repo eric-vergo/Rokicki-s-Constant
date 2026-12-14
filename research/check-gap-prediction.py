@@ -93,6 +93,34 @@ def classes(x, n, length):
     return list(groups.values())
 
 
+def passes(a, b, scale, bound):
+    """Both inner and outer inequalities allow equality for (lo, hi] tails."""
+    assert a[0] < a[1] and b[0] < b[1]
+    return a[1] <= b[0] and bound*(b[1]-a[0]) <= scale
+
+
+def check_endpoints(p):
+    assert passes((1, 2), (2, 5), 8, 2)
+    assert not passes((1, 3), (2, 5), 8, 2)
+    assert not passes((1, 2), (2, 5), 8, 3)
+    assert not passes((2, 5), (1, 2), 8, 2)
+
+    def direct(i, k):
+        return sum(Fraction(p[i+t+1]-p[i+t], 2**(t+1)) for t in range(k))
+
+    assert [direct(i, 4)*16 for i in [11, 13]] == [54, 70]
+    endpoints = []
+    for i in (15, 17):
+        lower = direct(i, 17) * 2**17
+        u = i+17
+        endpoints.append((lower, lower+16*((u+5)**2+2)))
+    assert endpoints == [(620422, 642358), (646694, 671062)]
+    assert passes(*endpoints, 2**21, 41)
+    assert not passes(*endpoints, 2**21, 42)
+    assert pair_check(p, [[15, 17]], 8, 4, 17, 1) == (11, 13, 50640, 41)
+    print("Endpoint checks passed, starts 11 and 13 exclude through 41.")
+
+
 def pair_check(x, groups, n, length, depth, factor):
     # Numerators for the forward intervals, relative to each terminal index.
     values = {}
@@ -116,7 +144,8 @@ def pair_check(x, groups, n, length, depth, factor):
     b = (1 << (length+depth))//width
     assert packet(x, i-length, length) % (1 << length) == packet(x, j-length, length) % (1 << length)
     assert packet(x, i, depth) == values[i][0] and packet(x, j, depth) == values[j][0]
-    assert values[i][1] <= values[j][0]
+    assert passes(values[i], values[j], 1 << (length+depth), b)
+    assert not passes(values[i], values[j], 1 << (length+depth), b+1)
     assert b*width <= 1 << (length+depth) < (b+1)*width
     return i-length, j-length, width, b
 
@@ -143,7 +172,13 @@ def sample(label, x, n, length, tail_cap=None):
             # total/(2N) > U(1 + K * (2 span / N) * b / D), U = tail_cap/SCALE.
             top = (total*SCALE-2*n*tail_cap) * (1 << length)
             bottom = 4*capacity*span*tail_cap
-            cutoffs.append(max(0, (top-1)//bottom))
+            b = max(0, (top-1)//bottom)
+            score = Fraction(total, 2*n)
+            upper = Fraction(tail_cap, SCALE)
+            fee = Fraction(2*capacity*span, n*(1 << length))
+            assert not b or score > upper*(1+fee*b)
+            assert score <= upper*(1+fee*(b+1))
+            cutoffs.append(b)
         print(f" {total/(2*n*span):.5f}/{bounded/(2*n*span):.5f}", end="")
     for k in (1, 2, 3, 4, 6):
         median = 0
@@ -170,6 +205,7 @@ def sample(label, x, n, length, tail_cap=None):
 def main():
     check_losses()
     p = list(islice(helpers["primes_from"](2), 2*(1 << 18)+432))
+    check_endpoints(p)
     x = sparse_control(p)
     lo, hi = helpers["prime_tails"](p)
     period = [2]
