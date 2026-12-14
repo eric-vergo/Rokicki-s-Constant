@@ -295,6 +295,10 @@ the radix varies. Their rational span has dimension two.
 Among even exponents, after taking the prime limit separately for each,
 an irrational fraction near 0.1337642792736 give a downward bias. Its
 mixed-radix expansion encodes the prime word. Every dyadic interval
-has positive limiting frequency.
+has positive limiting frequency. The limiting law has full interval
+support and no atoms, yet gives mass one to a set of Hausdorff dimension
+zero. Almost every sample is transcendental and has the same binary
+normality status as Rokicki’s constant.
 [Lean statements and counts](even-square-frequency.md) ·
-[Separate mathematical distribution argument](even-square-distribution.md).
+[Distribution, proof and scope](even-square-distribution.md) ·
+[Combined Lean theorem](external/EvenSquareDistribution.lean).

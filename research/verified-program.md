@@ -812,7 +812,23 @@ finite residue computations also passed independent checks.
 [Cell limits](external/EvenSquareCells.lean) ·
 [Exact counts and reproduction](even-square-frequency.md).
 
-The [distribution argument](even-square-distribution.md) gives weak
-convergence to a singular continuous probability law with full support
-and a full-measure set of Hausdorff dimension zero. This is an independently
-reviewed mathematical argument separate from the Lean cell laws.
+### Distribution of the individual prime limits
+
+The [empirical measures](external/EvenSquareWeak.lean) of $M_2,M_4,\ldots,M_{2X}$
+converge weakly to a single probability measure with full interval support,
+[no atoms](external/EvenSquareNoAtoms.lean) and a measurable carrier of
+[Hausdorff dimension zero](external/EvenSquareDimension.lean).
+Almost every sample is transcendental, differs from every finite-exponent
+value, and is binary normal if and only if Rokicki’s constant is.
+[Fixed-word transfer](SparseDeletion.lean) holds at matching cutoffs for
+each sparse subsequence, independently of atomlessness.
+[Combined theorem](external/EvenSquareDistribution.lean) ·
+[Proof, caveats and checks](even-square-distribution.md).
+
+Independent Lean 4.33.0 compilation and stock kernel replay covered four
+sparse-transfer modules through `6e6c789`, nine product and convergence
+modules through `df38876`, five carrier and sample modules through
+`057eb6f` and nine atomlessness and dimension modules through `90608f0`.
+All 40 audited declarations used only the standard three axioms.
+The [finite check](check-even-frequency.py) covers all 50 single-index
+restorations on 32 parity and divisor patterns from a period of 2310.

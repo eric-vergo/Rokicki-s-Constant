@@ -2,8 +2,10 @@
 
 Authors: Eric Vergo, OpenAI Codex.
 
-This is an independently reviewed mathematical argument. The
-[formal dyadic cell laws](even-square-frequency.md) are separate.
+The [distribution theorem](external/EvenSquareDistribution.lean) gives
+an atomless limiting law with full interval support and a measurable
+carrier of Hausdorff dimension zero. The [dyadic cell laws](even-square-frequency.md)
+also give explicit finite bounds.
 Write $p_i$ for the odd primes starting at three and $d_i$ for their
 class-three indicators. The parameter $m$ runs through the positive
 integers and each $M_{2m}$ is already a prime limit.
@@ -39,7 +41,112 @@ classes, and prescribe deletions of exactly the unchosen primes through
 its last member. Each of those finitely many requirements has positive
 probability and they are independent.
 
-## No atoms
+## The Lean construction
+
+The [product measure](external/EvenSquareProduct.lean) samples independent
+uniform residues at all primes, including the parity coordinate at two.
+[Finite equidistribution](external/EvenSquareCRT.lean) and the
+[stream identity](external/EvenSquareStream.lean) identify the empirical
+samples. The [weak convergence proof](external/EvenSquareWeak.lean) uses
+upper envelopes on finite cylinders for both $f$ and $-f$. These converge
+almost surely by continuity at any stream retaining infinitely many digits.
+Dominated convergence and the finite residue averages then give the desired
+limit. The [support proof](external/EvenSquareSupport.lean) places a whole
+cylinder around a suitable actual finite-exponent value in each open interval.
+
+The [weighted sum](external/EvenSquareWeights.lean) of
+$1/\sqrt{i+1}$ over indices where $B_i$ occurs has finite expectation,
+bounded by $\sum_{i\ge0}(i+1)^{-3/2}$. When this sum is bounded by an
+integer $K$, at most $K\sqrt n$ of the first $n$ digits are deleted.
+The [carrier](external/EvenSquareCarrier.lean) is the countable union of
+the compact images of these closed bounded sets. For $m\ge K$, each
+[pattern](external/EvenSquareCover.lean) of at most $2Km$ deletions among
+the first $4m^2$ positions fixes at least $m^2$ digits. Padding the list
+of deletions gives at most $(4m^2+1)^{2Km}$ sets of diameter at most
+$2^{-m^2}$. For every positive dimension parameter the sum of these
+diameters raised to that power tends to zero. This proves
+[dimension zero](external/EvenSquareDimension.lean) on each piece and
+their union.
+
+### Why no single value carries mass
+
+Fix $x$ and $K$. Let $A$ be the streams of weight at most $K$ reading
+$x$, and $E_n$ the [excess](external/EvenSquareEnvelope.lean) of streams
+agreeing with some representation of $x$ on the initial coordinates
+through $n$ but reading a different value. Almost sure continuity
+gives $\Pr(E_n)\to0$. For each $i\ge n$, let $A_i$ consist of streams
+in $A$ deleting digit $i$. Changing that zero residue to any nonzero
+value [restores just that digit](external/EvenSquareInsertion.lean).
+The tail $y$ at the insertion point lies strictly between zero and one,
+so $(d_i+y)/2\ne y$. The $p_i-1$ [disjoint translates](external/EvenSquareTranslation.lean)
+of $A_i$ therefore lie in $E_n$, giving $\Pr(A_i)\le 2\Pr(E_n)/p_i$.
+
+For a finite set of indices beyond the cutoff let $u$ be the sum of
+their reciprocal primes. The number of zero residues has mean $u$ and
+[variance at most $u$](external/EvenSquareVariance.lean). At most one
+hit is spared. The resulting [second-moment bound](external/EvenSquareConcentration.lean)
+gives $u\Pr(A)\le 3+2\sum_i\Pr(A_i)\le3+4u\Pr(E_n)$.
+The divergent prime reciprocal sum lets $u$ grow arbitrarily large
+for each $n$. Thus $\Pr(A)=0$. Taking the countable union over $K$
+[excludes atoms](external/EvenSquareNoAtoms.lean).
+
+### Digits and arithmetic
+
+For any strictly increasing retained index sequence $s$, deleting digits
+changes the number of occurrences of a fixed length-$L$ word among the
+first $n$ starts by at most $(L+1)(s(n+L)-n-L)$.
+The [deterministic transfer](SparseDeletion.lean) therefore preserves all
+fixed-word frequency limits along every subsequence of cutoffs when
+$s(n)-n=o(n)$. This holds for every sparse sample on the same event.
+The single-digit mean is one half, so no tail can be constant. Hence
+[for almost every sample](external/EvenSquareSample.lean), binary normality
+is equivalent to binary normality of Rokicki's constant. This transfer
+uses no atomlessness hypothesis and does not settle normality.
+
+By contrast, atomlessness excludes every prescribed countable set.
+[Almost every sample](external/EvenSquareNoAtoms.lean) is transcendental
+and differs from every $M_{2m}$ simultaneously. This is a statement
+about the limiting probability measure. The empirical samples themselves
+always belong to the countable set of finite-exponent values.
+
+### Frequency of exact arithmetic relations
+
+The [null-boundary law](external/EvenSquareBoundary.lean) applies to
+every set with boundary of measure zero. In particular every fixed finite
+set occurs with limiting frequency zero. For each fixed finite family of
+nonzero polynomials over a real subfield, the union of their real root
+sets is finite. This covers bounded-degree, bounded-height integer
+polynomial relations between $M_{2m}$ and $ρ$ **after** discarding
+polynomials that become identically zero upon substituting $ρ$.
+
+The [field separation law](external/EvenSquareSeparation.lean) uses
+$K=ℚ(ρ)$. It is countable, being the set of ratios of rational
+polynomials evaluated at $ρ$ with nonzero denominator. The affine
+formula puts every $M_{2m}$ in $K$. Almost every draw from the limiting
+law is transcendental over $K$. This alone does not prove algebraic
+independence of the pair since transcendence of $ρ$ is open.
+One cannot exchange the countable union and the empirical limit.
+The tests $X-M_{2j}$, for all positive $j$, collectively vanish at
+every empirical value. Their combined root set has probability zero
+under the limiting law. Its closure is the full interval.
+
+### Reproduction
+
+Use the [prepared dependency pins](even-square-laws.md#reproduction-and-scope).
+The offline launcher includes the additional theorem checks.
+
+```sh
+python3 -I -B research/external/check-quartic.py --even-squares
+python3 -I -B research/check-even-frequency.py
+```
+
+Verification used direct CLI builds and stock kernel replay on prepared
+dependencies. The combined launcher was inspected separately. The finite
+check covers every parity and divisor pattern through 11 against the
+2310 residue classes. It verifies the second moment and all 50 cases
+where restoring an omitted prime must leave all other decisions fixed.
+
+## Alternative mathematical argument for no atoms
 
 Partition the prime **indices** into blocks $[L,2L)$ for $L=2^j$.
 By the [mean of the actual digits](../RokickiConstantPNT/DigitDensity.lean),
@@ -79,7 +186,7 @@ Each real has at most two binary expansions, so the law has no atoms.
 Consequently the empirical frequencies converge for **every** interval,
 regardless of its endpoint convention.
 
-## A full-measure set of Hausdorff dimension zero
+## Alternative cover of dimension zero
 
 Among the first $2n$ tests the expected number of $B_i$ is at most
 $\sum_{i<2n}1/(i+1)≤1+\log(2n)$. Markov's inequality bounds the

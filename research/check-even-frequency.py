@@ -7,7 +7,7 @@ Authors: Eric Vergo, OpenAI Codex
 
 from collections import Counter
 from fractions import Fraction
-from math import isqrt
+from math import isqrt, prod
 
 
 def odd_primes():
@@ -106,9 +106,38 @@ def check_words(primes):
             print(f'Undecided at length {k} after 32 primes: {float(Fraction(counts[None], d)):.4g}')
 
 
+def check_restorations(primes):
+    """Check the product weights, translation counts and the spare-digit exception."""
+    d = 2 * prod(primes)
+    counts = Counter((m % 2, frozenset(p for p in primes if m % p == 0))
+                     for m in range(1, d + 1))
+    assert len(counts) == 2 ** (len(primes) + 1)
+
+    def indices(parity, hits):
+        spare = next((q for q in primes if parity and q in hits and q % 4 == 3), None)
+        return [q for q in primes if q not in hits or q == spare]
+
+    total = 0
+    mean = sum(Fraction(1, p) for p in primes)
+    variance = Fraction()
+    for (parity, hits), count in counts.items():
+        assert count == prod(p - 1 for p in primes if p not in hits)
+        variance += count * (len(hits) - mean) ** 2 / d
+        kept = indices(parity, hits)
+        assert len(hits) - 1 <= len(primes) - len(kept) <= len(hits)
+        for p in primes:
+            if p not in kept:
+                assert counts[parity, hits - {p}] == (p - 1) * count
+                assert indices(parity, hits - {p}) == sorted(kept + [p])
+                total += 1
+    assert variance == sum(Fraction(p - 1, p * p) for p in primes) <= mean
+    print(f'Checked {total} restorations on {len(counts)} masks against all {d} residues.')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run without -O to enable all checks')
     odd = list(odd_primes())
     check_orbit(odd, *check_frequency(odd, 1_000_000))
     check_words(odd)
+    check_restorations(odd[:4])
