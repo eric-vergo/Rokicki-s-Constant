@@ -47,7 +47,10 @@ theorem finite_grid (k : ℕ) :
   have he : binaryTail (finiteDigits k) m = binaryTail rokickiDigit (m + (k + 1)) := by
     unfold binaryTail
     refine tsum_congr fun i ↦ ?_
-    rw [finiteDigits, ite_eq_right (by unfold m; omega), add_right_comm m]
+    rw [finiteDigits]
+    split
+    · unfold m at *; omega
+    rw [add_right_comm m]
   refine ⟨((∑ i ∈ range m, finiteDigits k (0 + i) * 2 ^ (m - 1 - i) : ℕ) : ℤ) -
     ((∑ i ∈ range (m + (k + 1)), rokickiDigit (0 + i) * 2 ^ (m + (k + 1) - 1 - i) : ℕ) : ℤ), ?_⟩
   rw [mul_sub, ← mul_assoc, ← pow_add, finiteValue, rokickiConstant, ← binaryTail_zero,
