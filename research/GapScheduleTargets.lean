@@ -33,7 +33,7 @@ def Scales.ready {M : ℕ} (S : Scales M) (h : ℕ → ℕ) (i n : ℕ) : Prop :
 /-- A seam into stage i has a gap larger than twice the new ceiling. -/
 structure Schedule (M N : ℕ) (h : ℕ → ℕ) extends Scales M where
   cut : ℕ → ℕ
-  protected : N < cut 0
+  prefix_lt : N < cut 0
   spread : ∀ i, 4*cut i ≤ cut (i+1)
   seam : ∀ i, 2 * 2^(J i) < step primes (cut i - 1)
   valid : ∀ i n, cut i ≤ n → toScales.ready h i n
