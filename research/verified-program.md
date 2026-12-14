@@ -653,3 +653,11 @@ single order-five character modulo eleven with $\chi(2)=\zeta_5$, either
 its reading or the reading for $\chi^2$ lies outside $\mathbf Q(\zeta_5)$.
 The prepared 4.33 adapter supplies Shiu’s theorem.
 [Trace and field-escape theorems](external/CharacterTraceRank.lean).
+
+Among prime moduli $P\equiv1\pmod{42}$ with two a 42nd power, 3 and
+7 are always squares together or nonsquares together. Each case has
+relative natural density $1/2$. A fresh independent Lean 4.33 build
+and stock kernel replays checked the reciprocity, degree and density
+modules at e5c8a19. The independent finite census matched every count.
+[Joint law](external/FortyTwoDensity.lean) ·
+[Proof and census](quartic-nonresidues.md#the-tied-signs-at-three-and-seven).

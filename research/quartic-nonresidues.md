@@ -154,3 +154,31 @@ $2\rho-1$, strict-event mass $10/11$, and conditional class-three
 probability $(11/5)(\rho-6F(1/12))$. The first exceptional rank differs
 from the second-rank correction at ten. The mixed splitting law and its
 consequences at twelve remain to be verified.
+
+### The tied signs at three and seven
+
+Take primes $P\equiv1\pmod{42}$ for which two is a 42nd power. Both
+3 and 7 divide 42 and are 3 modulo 4. Reciprocity makes each a square
+precisely when $P\equiv1\pmod4$. The two possible sign pairs each
+have relative natural density $1/2$. This rules out a model assigning
+independent signs to all odd primes in this population.
+
+The splitting field $E$ of $(X^{42}-1)(X^{42}-2)$ acquires degree two
+on adjoining $i$. A witness is $P=2143$, where $26^{42}=2$ modulo
+$P$. Frobenius fixes every defining root after reduction. Two roots of
+the same binomial coinciding after reduction must already be equal,
+because the divided difference reduces to $42x^{41}\ne0$. Thus
+Frobenius fixes $E$ but would negate $i$ after reduction. This local
+calculation avoids any need to place 2143 outside an unspecified finite
+exceptional set. Applying the complete-splitting asymptotic to each
+field and taking the ratio proves the result. [Degree proof](external/FortyTwoDegree.lean) ·
+[Relative natural densities](external/FortyTwoDensity.lean).
+
+For a hand check, $213^{42}=2$ modulo 21169 realizes the opposite
+sign pair. The direct enumeration below 22,000 finds the five primes
+2143, 6679, 8191, 20959 and 21169. Below one million there are 131
+eligible primes. In the order 3, 7, 5 the counts are 28 for +++,
+34 for ++−, 33 for −−+ and 36 for −−−. These cutoffs are finite
+checks. Run `python3 -I -B research/check-quartic-nonresidues.py --forty-two`
+and, on the prepared Lean 4.33 pin,
+`python3 -I -B research/external/check-quartic.py --forty-two`.

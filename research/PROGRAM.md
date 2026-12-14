@@ -274,3 +274,8 @@ The actual normalized truncation error reveals a growing prefix of prime-count
 positions, with an unconditional square-root exponential range on the prepared
 4.33 pin. At bit depth three its maximal initial matching prefix has 24 markers.
 [Formal statements and finite checks](prime-count-thresholds.md#binary-positions-in-the-omitted-value).
+
+The two ramified signs at three and seven coincide on the 42nd-power
+eligible population. Both signs occur with relative natural density
+one half. [Joint law](external/FortyTwoDensity.lean) ·
+[Remaining sign and least-value targets](external/FortyTwoLeastTargets.lean).
