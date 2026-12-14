@@ -56,7 +56,8 @@ theorem fastGrid.liouville {ι : Type} {x : ι → ℝ} {y : ℕ → ι → ℝ}
 
 theorem supported_grid {ι : Type} {t : ℕ → ℕ} {f : ι → ℕ → ℕ} (ht : rapid t)
     (hf : ∀ i j, f i j ≤ 1) (hs : ∀ i j, j ∉ Set.range t → f i j = 0)
-    (hm : ∀ i, ∃ᶠ k in atTop, f i (t k) = 1 ∧ ∀ j, j ≠ i → f j (t k) = 0) :
+    (hm : ∀ S : Set ι, S.Finite → ∀ i ∈ S, ∃ᶠ k in atTop,
+      f i (t k) = 1 ∧ ∀ j ∈ S, j ≠ i → f j (t k) = 0) :
     let x := fun i ↦ binaryTail (f i) 0
     AlgebraicIndependent ℚ x ∧ (∀ i, Liouville (x i)) ∧
       ∀ i j, i ≠ j → Liouville (x i - x j) := by
@@ -64,17 +65,17 @@ theorem supported_grid {ι : Type} {t : ℕ → ℕ} {f : ι → ℕ → ℕ} (h
   have hg : fastGrid (fun i ↦ binaryTail (f i) 0) y (fun k ↦ t k + 1) :=
     ⟨fun k i ↦ trunc_grid (hf i) _, fun i ↦ trunc_fast ht (hf i) (hs i)⟩
   have he : individualSteps y := by
-    intro S _ i _
+    intro S hS i hiS
     rw [frequently_atTop]
     intro K
-    obtain ⟨k, hk, hi, hj⟩ := frequently_atTop.mp (hm i) (K + 1)
+    obtain ⟨k, hk, hi, hj⟩ := frequently_atTop.mp (hm S hS i hiS) (K + 1)
     obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
-    refine ⟨n, by omega, sub_ne_zero.mp ?_, fun j _ hji ↦ sub_eq_zero.mp ?_⟩
+    refine ⟨n, by omega, sub_ne_zero.mp ?_, fun j hjS hji ↦ sub_eq_zero.mp ?_⟩
     · unfold y
       rw [trunc_step ht (hf i) (hs i), hi]
       positivity
     · unfold y
-      rw [trunc_step ht (hf j) (hs j), hj j hji, Nat.cast_zero, zero_div]
+      rw [trunc_step ht (hf j) (hs j), hj j hjS hji, Nat.cast_zero, zero_div]
   exact ⟨independentGridLaw_proof _ _ _ hg he, hg.liouville (fun _ ↦ Nat.succ_pos _) he⟩
 
 end RokickiConstant.SparseDeletion

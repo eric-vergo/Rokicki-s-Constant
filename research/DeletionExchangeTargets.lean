@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex
 -/
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-import Mathlib.Data.Real.Basic
+import research.DeletionIndependenceTargets
 
 /-! # One possible exception among translated independent values -/
 
