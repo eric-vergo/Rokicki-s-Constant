@@ -112,6 +112,11 @@ The link to problem 251 is an exact identity. If S₂ keeps the initial term 2/2
    $\sum_{N≤n<2N}(D-((bA_n)\bmod D))>(1+δ)bN\log N$ for arbitrarily
    large $N$. A zero residue contributes $D$. Test
    $L≈(1+ε)\log_2\log N$ using only finite gaps.
+   Test whether a short finite future packet can be predicted from the
+   preceding gap residue. Require any proposed prime-specific input to
+   distinguish the [sparse rational models](gap-sparse-model.md#lean-proof-and-a-non-dyadic-change),
+   which preserve ρ, any fixed finite initial family of coordinates,
+   and every fixed bounded gap pattern eventually.
    [Exact criterion](GapCarryMeanTargets.lean) · [Short gap test](gap-mean.md#short-gap-test) · [Binary orbit comparison](gap-mean.md#binary-orbit-comparison)
 
 Lean 4.36 proves the [logarithmic budget rate](PredictionBudgetLog.lean) and the [sharp adaptive bounds](AdaptivePrediction.lean) for both odd-prime tests and arbitrary signed rational square tests. Every admissible error occurs at all sufficiently large canonical levels, with a finite first-level test. [Proof](CanonicalEventual.lean) The exact budget frontier and least modulus at each strict improvement have a [Lean proof](PredictionBudget.lean). Both threshold expansions and every fixed-order remainder have independent kernel checks on 4.36 and 4.33. The same checks cover the first irrational bit depth of every positive prime power, H(i), and the inward radial derivative H′(1). [Theorems and hand checks](prime-count-thresholds.md) Every proportional displacement in [0,1] occurs in a rational countermodel on Lean 4.36. The dyadic threshold deficit has the prescribed second-order limit, conditional on a prime-window estimate on 4.36 and unconditional on the prepared 4.33 pin. Both headline proofs passed independent kernel replay. [Construction and endpoint checks](erdos-series-countermodels.md) · [Unconditional threshold law](external/ThresholdDisplacement.lean)

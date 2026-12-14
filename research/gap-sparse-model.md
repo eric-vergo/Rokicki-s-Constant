@@ -210,11 +210,44 @@ use the known x₀. Exact knowledge of a finite family plus agreement
 modulo dyadic rationals for the rest therefore has different force from
 knowing **all** coordinates exactly.
 
-The [rational reading](GapModelDigits.lean), [coordinate comparison](GapCoordinate.lean)
-and [recovery](GapCoordinateRecovery.lean) have Lean proofs via the existing
-multiscale interval construction and elementary binary arithmetic. These
-Lean existence proofs do not impose sparsity. The stronger
-[bounded-pattern target](GapSparseModelTargets.lean) is proved on paper above.
-Its proof was independently reviewed, including both directions of bounded
-gap preservation. Run `bash research/check-gap-mean.sh` for the Lean modules
-and the finite packet checks.
+## Lean proof and a non-dyadic change
+
+The [joint theorem](GapJointTargets.lean#L18-L31) combines the conclusions
+in one sequence. For any K, prefix through index N, positive modulus M
+and diverging allowance, choose the modulus $4M2^K$ in the
+[bounded-pattern interval](GapSparseModel.lean). Every sum in that
+interval is at least the prime sum S by termwise comparison. Take an
+interior rational r and another interior rational $r+1/(3·2^t)$ for large
+enough t. Their difference is not dyadic, so at least one choice q has
+$q-S$ non-dyadic. In particular $q>S$. This uses no irrationality
+assumption about S. [Grid argument](GapNondyadic.lean) · [Joint proof](GapJoint.lean)
+
+If only finitely many entries differed then $q-S$ would be dyadic.
+If all coordinates from some j onward were equal, finite binary
+cancellation at each high coordinate would give exact agreement of all
+high bits at **every** positive index. The single eventual congruence
+modulo $2^j$ supplies the remaining low bits simultaneously. Thus the
+entries would be eventually equal. Consequently infinitely many entries
+and infinitely many coordinates change in this same model.
+[High-bit argument](GapHighBits.lean)
+
+The formal [schedule](GapSchedule.lean) uses an oversized factorial
+multiple for all group lengths. The [group rule](GapGroupTargets.lean)
+tries a full isolated chunk, then takes one maximal bounded chain when
+the chunk does not fit. [Exact sums](GapVirtual.lean) agree at every
+group boundary. For a shell starting at n with $J=\log_2 H(n)$,
+[packed entries](GapEvents.lean) lie within J indices of a short gap
+or a stage boundary. Isolated edits are ends of disjoint full chunks,
+separated by at least $⌊J/2⌋$. The [count](GapCount.lean) gives at most
+$81n/\log H(n)$ entry and gap edits combined for all sufficiently large n,
+uniformly over the interval. The distinction between the two scales
+matters here. The allowable displacement H can grow much more slowly
+than the prescribed bound h.
+
+Run `bash research/check-gap-sparse-model.sh` on the prepared Lean 4.36
+checkout. At `7343525` the author elaborated the proof and checked sixteen
+endpoints with only the three standard axioms. Independent kernel replay
+of this stronger construction is pending. The paper construction has
+independent review. The [rational reading](GapModelDigits.lean),
+[coordinate comparison](GapCoordinate.lean) and [recovery](GapCoordinateRecovery.lean)
+also have independent kernel replay via `bash research/check-gap-mean.sh`.

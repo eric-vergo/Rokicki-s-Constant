@@ -575,8 +575,14 @@ class with fixed first entry and eventual agreement with primes at each
 binary precision. The [sparse construction](gap-sparse-model.md) also
 preserves each fixed bounded gap in both directions eventually, changing
 only O(N/log H(N)) entries on [N,2N) for a suitable diverging displacement
-ceiling H. This stronger conclusion has an independently reviewed proof
-on paper and a [staged Lean statement](GapSparseModelTargets.lean).
+ceiling H. The [full interval](GapSparseModel.lean)
+and [joint corollary](GapJoint.lean) have author Lean 4.36 proofs at
+`7343525`. One sequence preserves all requested coordinates and ρ,
+has rational sum q greater than S with non-dyadic difference, and changes
+infinitely many entries and higher coordinates. Run
+`bash research/check-gap-sparse-model.sh` for the 41 modules and sixteen
+axiom checks. Independent review covers the construction on paper.
+Independent replay of the stronger Lean result is pending.
 
 Run `bash research/check-gap-mean.sh` on the prepared 4.36 checkout
 for the 23 modules and twelve axiom checks. Independent fresh elaboration and stock
