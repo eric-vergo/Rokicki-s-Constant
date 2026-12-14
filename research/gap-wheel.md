@@ -282,6 +282,46 @@ For a mask of dilation $W$ this leaves $H/(3W)+O(1)$ parameter values
 at height comparable to $X/W$, sufficient for both masks on increasing the
 fixed box constant. [Finite counting theorems](GapExitCounting.lean).
 
+### Can a shared diagonal in the gap tails detect irrationality?
+
+At two points one unit apart, the tensor sharing one index of size $d$ is
+the identity matrix $I_d$ and has wire cost $\log_2 d$. The arithmetic tensor
+theorem considers tensor powers of a *fixed* target. It needs a decomposition
+into a sum of restrictions of wire products, a term divisible entrywise by a
+growing power of two, and a real error small relative to the target's
+Frobenius norm. To get a contradiction a rationality assumption would have
+to supply a strict cost saving that persists under tensor powers.
+[Arithmetic tensor geometry, Theorem 1.1 and Corollary 1.2](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2)
+
+One direct construction takes consecutive discounted tails $G_n$ and stacks
+overlapping windows as the rows of a matrix. A single rational model realizes
+the exact diagonal for *every* dimension. Put $C_n=6$ at squares (including
+zero) and $C_n=4$ elsewhere. Set $g_n=2C_n-C_{n+1}$ and
+$x_n=3+\sum_{i<n}g_i$. These positive even gaps are at most eight. Discounted
+telescoping gives $G_n=C_n$ at every index and
+$\sum_{n\ge0}x_n/2^{n+1}=3+C_0=9$.
+For $d\ge1$, set $t=2d+1$ and $a=t^2-(d-1)$. The window
+$[a,a+2d-2]$ contains the single square $t^2$. Row $i$, column $j$ uses
+$G_{a+i+d-1-j}$ for $0\le i,j<d$. At $d=3$ this takes indices 47 through
+51, with 6 at 49. The matrix has diagonal 6 and all six off-diagonal
+entries 4. Subtracting four entrywise and dividing by two gives $I_3$.
+Lean proves the exact identity at every dimension. In the zero-error integral
+case, reducing $I_d=Z+2B$ modulo two also shows $\det Z$ is odd. Thus integer
+carries can realize the positive-cost target itself and any exact such $Z$
+still has full rank. The general approximate cost bound is used only from
+the cited paper.
+[Model, identity windows and determinant](GapTensor.lean) ·
+[Offline replay](check-gap-tensor.sh)
+
+The prime-like countermodel above answers a different question. Prescribing
+a sufficiently long prime prefix fixes the integer numerators of any finite
+collection of specified gap packets, while a rational completion can still
+preserve the given residues. Its *infinite* exit tails need not agree with
+the prime tails. The outstanding test is to use additional arithmetic of
+the actual primes to construct a cheaper decomposition with controlled
+exit tails. The square model constrains the proposed rank test and supplies
+no conclusion about the value of the actual prime series.
+
 ### The generating series of the full primes
 
 Write $H_0(z)=3+5z+7z^2+11z^3+\cdots$ and $H_1(z)=zH_0(z)$.

@@ -601,6 +601,12 @@ large depths. [Proof and reproducible check](prime-count-thresholds.md#square-lo
 [Uniform theorem](external/GrowingThresholdDecoding.lean) ·
 [Sharp finite example and sources](prime-count-thresholds.md#binary-positions-in-the-omitted-value).
 
+**K.** A single increasing odd-integer sequence with weighted sum nine and
+positive even gaps at most eight has integral discounted gap tails. Centered
+and scaled reversed-column windows of those tails realize every identity
+matrix. The integral, zero-error remainder congruent to the identity modulo
+two has odd determinant. [Proof and hand check](gap-wheel.md#can-a-shared-diagonal-in-the-gap-tails-detect-irrationality).
+
 The odd parts of the denominators of the ordinary convergents of the original
 constant tend to infinity unconditionally on the prepared 4.33 pin. The
 proof uses the second-order dyadic prime-count deficit. A power of the
