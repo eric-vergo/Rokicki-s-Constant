@@ -8,7 +8,38 @@ are formal versions of classical facts.
 
 The [arithmetic tensor geometry and companion RH research directions](PROGRAM.md#arithmetic-tensor-geometry-and-the-companion-rh-results) record proposed transfers, prototype tests and their independent verification gates. Their verification levels will be recorded here as each target is checked.
 
-### Unbalanced rational approximations to ρ
+### Approximations to the original value
+
+**Open.** The [headline question](PROGRAM.md#transcendence-of-the-original-value)
+concerns the value $ρ=F(1/2)$. The [formal-series results](external/CharacteristicZero.lean)
+do not decide it. Multiplication by $1-2z$ preserves transcendence of a
+series over the rational function field while forcing its value to vanish
+at $1/2$.
+
+Write the reduced denominator as $D=2^nq$ with $q$ odd. For every
+algebraic irrational, [Ridout’s theorem](https://doi.org/10.1112/S0025579300001182)
+forces $q>D^{1-ε}$ eventually for each fixed $ε>0$ among approximations
+of error below $D^{-2}$. Otherwise multiplication by $|D|_2=q/D$ gives
+error below $D^{-2-ε}$. Thus **infinitely many** exceptions for one
+fixed $ε$ would suffice. The [two-adic convergent criterion](RidoutAtTwo.lean#L18-L76)
+also allows large powers of two in the numerator. Ridout and the
+infinite-occurrence hypothesis are explicit in Lean.
+
+**Finite check.** Of 116,439 certified convergents with $D>1$ from the
+400,000-bit interval, at $ε=1/100$ the numerator test has 28 hits
+(last index 180) and the denominator test 37 (last index 343).
+[Reproduction and thresholds](transcendence.md#a-two-adic-test-at-the-ordinary-convergents)
+
+**Lower bound.** The mathematical argument gives
+$q≥\exp(c\sqrt{\log\log D})$ for some $c>0$ and all sufficiently
+large reduced quadratic-quality denominators. This lower bound is
+$D^{o(1)}$ and is compatible with either outcome of the Ridout test.
+The balanced case uses [prime-shell energy](prime-race-lower-bound.md#wider-windows)
+at wider windows via [Maynard, p. 1526](https://compositio.nl/Content/prize2018_maynard.pdf#page=11).
+That analytic estimate is outside Lean. The unbalanced case has the
+closed proof below.
+
+#### Unbalanced rational approximations to ρ
 
 For reduced $a/D$ with $|ρ-a/D|<D^{-2}$, write $D=2^n q$ with $q>1$ odd.
 Take the repeating binary digits of the fractional part of $a/q$, keeping
@@ -125,6 +156,30 @@ All seven new modules passed independent Lean 4.36 stock replay through
 `7dda4c0`. The explicit geometric envelope in Lean follows on paper from
 [Gallagher’s unconditional sieve estimates](marked-prime-moments.md#why-the-absolute-estimate-is-available).
 The proof never assumes an unmarked Poisson limit.
+
+### Short intervals and consecutive signs
+
+[Summing over every translate](PrimeRaceEnergy.lean#L59-L85) gives
+$E=HN+2T_0$, with $E$ the total squared difference between the two
+odd-prime counts. The four pair frequencies tend to $1/4$ exactly
+when the mean adjacent sign product tends to zero. The [smoothed
+transfer](SmoothedRace.lean#L144-L170) suffices under [explicit
+all-order inputs](SmoothedMomentTargets.lean#L15-L54). Independent
+Lean 4.36 replay passed through `8d1c404`. A [deterministic
+countermodel](marked-prime-moments.md#why-a-fixed-truncation-can-fail-at-every-width)
+separates every fixed truncation from adjacent cancellation. Only its
+[finite binomial identity](FiniteMomentObstruction.lean) was formalized
+and independently replayed at `bfbd7bb`.
+
+The [mathematical lower bound](prime-race-lower-bound.md) gives
+$\liminf E/(HN)≥1/2$ uniformly for integer widths through each fixed
+power of $\log X$, also on proportional shells. The order-zero target
+is a limit of one. The [odd-step test](RaceLowerBound.lean),
+[shell implication](RaceShell.lean) and [triangular divisor fold](TwistedDivisor.lean)
+passed independent 4.36 stock replay at `61bfe61`, `a30c812` and
+`ebe0930`. The [test estimates](RaceShellTargets.lean#L26-L42) use PNT
+and Bombieri–Vinogradov outside Lean. Run
+`bash research/check-marked-moments.sh` for the formal modules.
 
 **Check levels**
 
@@ -321,7 +376,7 @@ The word-count proof has a published analogue in Dykstra, Ormes and Pavlov, §4.
 3. `Ω₊` and sign changes of `S` within this framework (needs zeros of `L(s, χ)`).
 4. For individual characters of order at least four, how large must the discrepancy be as a function of the prime index? Prime runs rule out bounded discrepancy for every nonprincipal character. [Run argument](higher-order.md#a-prime-run-proof-for-individual-characters-of-every-order)
 5. Irrationality measure: is `μ(ρ) < ∞`? Is `μ(ρ) = 2`?
-6. Transcendence of `ρ`: no applicable criterion is known.
+6. Can any [sufficient criterion](transcendence.md) be established for the original value $ρ$?
 7. For even unions with `ν(A) = |A|`, which prime-counting discrepancy bounds hold? The classification settles irrationality for every nonempty proper union of reduced residue classes. The parity argument for quantitative bounds covers a narrower family.
 
 For every fixed L ≥ 1 and either bit a, the words aᴸ(1−a) and (1−a)aᴸ each have at least a constant times X^(14/15−ε) starting primes below X for every ε > 0 and sufficiently large X. This is a deduction on paper from Maynard's Theorem 3.3 and Koukoulopoulos's Theorem 1.3 with Q = 4. Counting each completed transition once requires controlling the number of short intervals that witness it. Positive lower proportion for either mixed pair remains a separate target. [Counting argument and hypotheses](transcendence.md#how-many-mixed-words-can-be-proved-to-occur)
@@ -347,7 +402,7 @@ For the original digits read in any integer base B ≥ 2, fix q ≥ 1 and K > 0.
 
 For the base-six prime-digit reading, the scan of all dyadic depths 1 through 65,536 finds one reduced quadratic-quality endpoint, 11/64. Lean proves its strict quadratic error and excludes it from the ordinary convergents. The six-prime hand check identifies it as an intermediate fraction. The other endpoint, 0/2, is unreduced. Successive distinct reduced hits at positive depths must at least double their depths under the checked spacing condition. Infinitude remains open. [Finite certificate](BaseSixHandCheck.lean) · [Census and exact endpoint tests](transcendence.md)
 
-For any irrational real, a fixed ε > 0 with 2^v₂(pd) ≥ d^ε infinitely often along its reduced convergents p/d implies transcendence by Ridout's theorem. Lean checks this implication for ρ with the one-place theorem and the infinite-occurrence condition explicit. Neither an unrestricted exponent nor transcendence of ρ follows from the fixed-grid results. The 400,000-bit prime interval certifies 116,441 convergents. At ε = 1/100 the last hit in this prefix is n = 343. [Lean criterion](RidoutConvergents.lean) · [Source, sharpness and finite counts](transcendence.md#a-two-adic-test-at-the-ordinary-convergents)
+The [two-adic test and finite counts](#approximations-to-the-original-value) distinguish the required infinite family from denominator lower bounds.
 
 For q = 3, Lean proves an exact criterion for the full root limit. It holds if and only if the number of alternating transitions from digit N before the first equal pair is o(N). Either equal pair suffices. Every alternating prefix of length L transitions gives a third-grid error at most 2⁻ᴺ⁻ᴸ. Lean also checks the deduction of the full root limit from one explicit short-interval prime-cluster input. This includes construction of an admissible tuple, a sieve ensuring consecutivity and the change from prime height to prime index. Maynard’s Theorem 3.4 supplies that input on paper with m = 2 and exponent 2/3. [Checked short-interval adapter](ThirdGridPrimeClusters.lean) [Formal equivalence](ThirdGridApproximation.lean) · [Quantifiers and hand check](transcendence.md#an-exact-test-for-the-factor-three)
 
@@ -830,5 +885,11 @@ sparse-transfer modules through `6e6c789`, nine product and convergence
 modules through `df38876`, five carrier and sample modules through
 `057eb6f` and nine atomlessness and dimension modules through `90608f0`.
 All 40 audited declarations used only the standard three axioms.
+The [field separation](external/EvenSquareSeparation.lean) and
+[boundary results](external/EvenSquareBoundary.lean) passed independent
+4.33 stock replay at `770e12e` for all seven audited statements. Every
+individual value belongs to $ℚ(ρ)$ while almost every sample is
+transcendental over that field. The [algebraic-input test](even-square-distribution.md#what-if-the-input-is-algebraic)
+asks what could distinguish the particular input.
 The [finite check](check-even-frequency.py) covers all 50 single-index
 restorations on 32 parity and divisor patterns from a period of 2310.

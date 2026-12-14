@@ -6,6 +6,41 @@ The active goal replaces the original one-agent cap with two teams that share re
 
 Keep proofs, evidence and reproducible commands on this branch. Verification is local. The paper and blueprint are deferred.
 
+## Transcendence of the original value
+
+Target the real value $ρ=F(1/2)$. Its irrationality is proved. Transcendence
+of the series over a function field leaves this value open. Pursue the
+following tests alongside normality, Erdős #251 and all six milestones.
+For each route identify the implication for this particular value, test
+its hypotheses, and record a proof or the precise remaining obstacle.
+
+1. **Rational approximations.** For reduced $a/D$ write $D=2^nq$ with
+   $q$ odd. Seek a fixed $ε>0$ and infinitely many denominators with
+   $|ρ-a/D|<D^{-2-ε}$ (Roth), or with error below $D^{-2}$ and either
+   $q≤D^{1-ε}$ or $2^{v_2(a)}≥D^ε$ for $a≠0$ (Ridout). Test ordinary
+   convergents and fixed integer translates. Compare [finite certificates
+   and lower bounds](verified-program.md#approximations-to-the-original-value)
+   against these existence conditions.
+2. **Digit repetitions and complexity.** Seek arbitrarily long periods
+   $P$ with a repeated prefix after at most $CP$ digits, continuing at
+   least $δP$ digits beyond one copy, for fixed $C,δ>0$. Alternatively
+   bound $p(L)/L$ along infinitely many lengths, where $p(L)$ counts all
+   distinct length-$L$ words. [Exact criteria and counterexamples](transcendence.md)
+3. **Arithmetic tensor geometry.** Under algebraicity of $ρ$, test a
+   construction tied to that same number at every place. Check the
+   theorem’s rank gap, approximation errors, heights, place weights and
+   uniform certificate together. Prove an obstruction to a proposed
+   family when these requirements conflict. [Matrix tests](character-matrix.md)
+4. **Bias distributions.** Investigate whether algebraicity of the input
+   forces a restriction on the [even-exponent law](even-square-distribution.md#what-if-the-input-is-algebraic)
+   contradicted by its proved properties. Test any proposed restriction
+   on other inputs. Almost-everywhere transcendence of samples alone
+   leaves the input undecided. For the actual prime race, pursue the
+   [signed estimates](marked-prime-moments.md#the-short-prime-race)
+   and distinguish a word-frequency conclusion from a value theorem.
+
+## Six milestones
+
 | Milestone | Required outcome |
 |---|---|
 | 1. Establish the baseline | Reproduce the inherited proofs on their original pin, port to Lean and Mathlib 4.36.0, check the original irrationality theorem, and inventory every claimed result with its hypotheses, source and proof dependencies. |
