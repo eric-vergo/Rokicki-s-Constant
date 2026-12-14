@@ -317,8 +317,14 @@ the cited paper.
 The prime-like countermodel above answers a different question. Prescribing
 a sufficiently long prime prefix fixes the integer numerators of any finite
 collection of specified gap packets, while a rational completion can still
-preserve the given residues. Its *infinite* exit tails need not agree with
-the prime tails. The outstanding test is to use additional arithmetic of
+preserve the given residues. On the same completion, for *each fixed* modulus
+$m$, there is a cutoff $n_m$ such that **all** starts $n\ge n_m$ and **all**
+lengths $L$ have packet numerator congruent to that of the genuine primes
+modulo $m$. The cutoff is independent of $L$; it may depend on $m$. This
+still allows the varying modulus $2^L$ in the terminal test to escape control.
+The model can obey any prescribed diverging upward displacement allowance.
+Its *infinite* exit tails need not agree with the prime tails.
+[Finite and all-length modular packet transfer](GapTensorPackets.lean). The outstanding test is to use additional arithmetic of
 the actual primes to construct a cheaper decomposition with controlled
 exit tails. The square model constrains the proposed rank test and supplies
 no conclusion about the value of the actual prime series.

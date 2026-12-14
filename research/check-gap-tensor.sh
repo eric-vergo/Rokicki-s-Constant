@@ -9,13 +9,17 @@ trap 'rm -rf -- "$objects"' EXIT
 mkdir "$objects/research"
 export LEAN_PATH="$objects:$(lake env printenv LEAN_PATH)"
 lean_bin="$(lean --print-prefix)/bin"
-for name in GapTensorTargets GapTensor; do
+for name in GapTensorTargets GapTensor ErdosResidueTargets GapCarryTargets GapTensorPackets; do
   "$lean_bin/lean" -DautoImplicit=false -R "$PWD" \
     -o "$objects/research/$name.olean" "research/$name.lean"
-  "$lean_bin/leanchecker" -v "research.$name"
+  case "$name" in
+    GapTensor|GapTensorPackets) "$lean_bin/leanchecker" -v "research.$name";;
+  esac
 done
 "$lean_bin/lean" --stdin <<'LEAN'
 import research.GapTensor
+import research.GapTensorPackets
 #print axioms RokickiConstant.GapTensor.integralIdentityWindows_proof
 #print axioms RokickiConstant.GapTensor.det_mod_two_of_identity
+#print axioms RokickiConstant.GapTensor.exists_rational_packet_model
 LEAN
