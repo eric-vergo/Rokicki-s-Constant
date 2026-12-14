@@ -15,12 +15,13 @@ for m in GapSparseModelTargets GapWheelTargets PrimeGapDensity GapStageTargets G
     GapLevelTargets GapLevels GapScheduleTargets GapScales GapSchedule GapIndex \
     GapGroupTargets GapGroup GapOutputTargets GapCodeSum GapGroupOutput GapOutput GapVirtual \
     GapCandidateTargets GapLocalBounds GapRealizes GapLocalStep GapCandidate GapEditCount \
-    GapEvents GapCount GapSparseModel; do
+    GapEvents GapCount GapSparseModel GapModelDigits GapCoordinateTargets GapCoordinate \
+    GapCoordinateRecovery GapJointTargets GapNondyadic GapHighBits GapJoint; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
 cat > "$out/Check.lean" <<'LEAN'
-import research.GapSparseModel
+import research.GapJoint
 open RokickiConstant.GapModel
 #print axioms stageInputLaw_proof
 #print axioms boundedChainLaw_proof
@@ -34,5 +35,9 @@ open RokickiConstant.GapModel
 #print axioms Schedule.Partition.countLaw_proof
 #print axioms intervalLaw_proof
 #print axioms sparseModelLaw_proof
+#print axioms exists_rat_off_grid
+#print axioms eventuallyEq_of_high
+#print axioms frequent_changes
+#print axioms jointSparseLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
