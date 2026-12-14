@@ -13,7 +13,9 @@ export LEAN_PATH="$out:$lp"
 for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagonal \
     DyadicCollisionTargets DyadicCollision WordMultiplicityTargets WordMultiplicity \
     TypicalMultiplicityTargets TypicalMultiplicity TrimmedCollisionTargets TrimmedCollision \
-    SeparatedCollisionTargets SeparatedCollision; do
+    SeparatedCollisionTargets SeparatedCollision PrimeStripTargets PrimeStripHeight \
+    SkipPairTargets OrderedPairCounting SkipPairLower SkipPairUpper PrimeStripReduction \
+    SkipThresholdTargets SkipThreshold PrimeStripObstruction; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
