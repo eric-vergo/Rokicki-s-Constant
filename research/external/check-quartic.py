@@ -78,6 +78,14 @@ def main():
             ('Collisions', 'collision_iff'),
             ('Range', 'globalLaw_proof'),
             ('Relations', 'spanLaw_proof'),
+            ('Cantor', 'downward_irrational'),
+            ('Cutoff', 'cutoff_bounds'),
+            ('Frequency', 'frequencyLaw_proof'),
+            ('Orbit', 'orbitLaw_proof'),
+            ('PeriodicMean', 'periodic_limit'),
+            ('Period', 'decided_period'),
+            ('CellBounds', 'undecided_bound'),
+            ('Cells', 'cellLaw_proof'),
         ]:
             inputs['research.external.EvenSquare' + module] = 'RokickiConstant.EvenSquares.' + theorem
     if args.octic or args.dyadic:
