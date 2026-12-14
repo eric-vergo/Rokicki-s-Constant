@@ -8,6 +8,26 @@ are formal versions of classical facts.
 
 The [arithmetic tensor geometry and companion RH research directions](PROGRAM.md#arithmetic-tensor-geometry-and-the-companion-rh-results) record proposed transfers, prototype tests and their independent verification gates. Their verification levels will be recorded here as each target is checked.
 
+### Unbalanced rational approximations to ρ
+
+For reduced $a/D$ with $|ρ-a/D|<D^{-2}$, write $D=2^n q$ with $q>1$ odd.
+Take the repeating binary digits of the fractional part of $a/q$, keeping
+leading zeros. Unbalanced means a full period has unequal numbers of zeros
+and ones. For some $c>0$ and every sufficiently large $D$, uniformly in
+such signed numerators, an unbalanced period implies
+$q≥\exp(c\sqrt{\log\log D})$. This includes ordinary convergents with that
+property. Odd order of two modulo $q$ suffices. The bound for this subfamily
+strengthens qualitative escape and grows faster than any fixed power of
+$\log\log D$. The stronger $q\gg\sqrt{\log D}/(\log\log D)^{3/2}$ requires
+the [square-root prime-count premise](RootAPTransfer.lean).
+
+Independent stock replay on the prepared caches passed for the
+[closed 4.33 results](external/UnbalancedDenominator.lean) and
+[4.36 transfers](UnbalancedDenominator.lean) at `92a3dc3`, with only the
+three standard axioms in the audited conclusions. Run
+`bash research/check-root-discrepancy.sh 4.33` or use `4.36` for the
+transfers alone. [Argument and actual convergent 5/7](transcendence.md).
+
 **Check levels**
 
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
