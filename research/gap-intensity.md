@@ -1,0 +1,263 @@
+# One weighted prime count for Erdős problem 251
+
+Authors: Eric Vergo, OpenAI Codex.
+
+The [finite recurrence](GapIntensity.lean), [uniform pair sieve](PrimePairUniform.lean),
+[deviation bound](PrimePairBand.lean) and both implications below have
+Lean 4.36 proofs. **The required upper estimate is open.** No prime-gap
+distribution conjecture or positive proportion of large gaps enters
+the deterministic implications.
+
+## The remaining estimate
+
+Count all primes from $p_0=2$ and set $S=∑_{i≥0}p_i/2^{i+1}$.
+Fix a positive integer $b$. For starts $N≤i<2N$ define
+$$
+ g_i=p_{i+1}-p_i,\qquad D=2^L,\qquad
+ R_i=D-\left(b∑_{j<L}2^{L-1-j}g_{i+j}\bmod D\right).
+$$
+The representative of zero is $D$. Put $x=\log N$, $c=1-2^{1-k}$ for
+$k≥2$, $H=⌊cx⌋$, and
+$$
+ w_i=(c-R_i/(bx))_+^k,\qquad
+ M_i=\#\{p\text{ prime}:p_{i+L}<p≤p_{i+L}+H\}.
+$$
+Here $u_+=\max(u,0)$. Every weight is known when the anchor $p_{i+L}$
+is reached. Write $W=∑w_i$ and $F=∑w_iM_i$ over this shell.
+
+[**Sufficient condition.**](PrimePairBand.lean#L136-L144)
+For every $b≥1$, for arbitrarily large fixed integers $k$, find a
+function $L=L(N)$ and $δ>0$ such that $L/N→0$, $x/D→0$, and for
+every $ε>0$, at arbitrarily large $N$,
+$$
+ F≤(1-2^{-k}-δ)W+εN. \tag{1}
+$$
+This implies $S$ irrational. The depth and saving can depend on $b,k$
+and are fixed before $ε$. It suffices to use positive $δ<2^{-k}$.
+The argument also works on paper with $M_i$ replaced by
+$\mathbf1_{M_i>0}$ throughout. The count formulation permits a linear
+sum over shifts at the next step.
+
+There is no positive-mass assumption in (1). For a given $b,k$,
+$W=o(N)$ on a subsequence would itself violate the rationality
+lower bound below at sufficiently large fixed $k$. On such shells
+the indicator version of (1) is automatic. A small $W$ alone need
+not give the inequality for the unbounded counts. On shells of
+positive mass the assertion requires a strict saving relative to
+$1-2^{-k}$ in the weighted average count.
+
+## Correlation in prime positions
+
+Let $\Lambda(n)=\log p$ for powers $n=p^j$ with $j≥1$, and zero
+otherwise. For $p=p_{i+L}$ put $W_b(p)=w_i$. The following
+[one-sided estimate](GapMangoldtTargets.lean) with the same quantifiers
+suffices:
+$$
+ \sum_{1≤h≤H}
+ \sum_{\substack{p\text{ prime}\\p_{N+L}≤p<p_{2N+L}}}
+ W_b(p)\big(\Lambda(p+h)-1\big)
+ ≤ \big((2^{-k}-δ)W+εN\big)\log N. \tag{2}
+$$
+Indeed every counted prime contributes at least $\log N$, since
+$p≥p_N≥N$. Prime powers only increase the sum before centering.
+Thus $F\log N$ is at most the left side plus $HW$. The inequality
+$H≤(1-2^{1-k})\log N$ gives (1), including its sign and constant.
+[Lean implication](GapMangoldt.lean)
+
+The difficulty is the dependence of $W_b(p)$ on the actual preceding
+$L$ consecutive gaps. PNT in a fixed progression does not evaluate
+this sum. The unweighted pair upper bound below controls a band of
+shifts but gives neither the needed coefficient nor an estimate
+relative to this particular weight. Even an estimate on all prime
+anchors together can leave a large bias at low-price anchors. A
+possible falsification is a fixed $b$ for which this bias persists
+at every allowed depth on all sufficiently large shells. Finding
+a finite excess at one choice of $L$ does not do that.
+
+## Why rationality forces a high count
+
+With the [tail notation](gap-mean.md#exact-obstruction-and-scale) put
+$Y_i=G_{i+L}/x$, $u_i=(c-Y_i)_+^k$ and
+$U=∑G_{i+L}=T_{2N+L}-T_{N+L}$. If $bS$ is integral, $bG_{i+L}$
+is $R_i$ plus a nonnegative multiple of $D$. Therefore $w_i≥u_i$
+and the two agree unless $bG_{i+L}>D$. There are at most $bU/D$
+exceptional visits. At an empty forward interval, $g_{i+L}>cx$
+and $Y_{i+1}=2Y_i-g_{i+L}/x$, so $u_{i+1}≥2^k u_i$.
+At every start this gives
+$$
+ w_i≤ w_i\mathbf1_{M_i>0}+2^{-k}w_{i+1}+ bG_{i+L}/D.
+$$
+Summing with the terminal boundary bounded by one proves
+$$
+ (1-2^{-k})W≤F+1+bU/D.
+$$
+[Finite proof](GapIntensity.lean#L76-L111) This holds for every positive
+scale $x$. The Lean law takes $b$ to be the reduced denominator of
+the proposed rational value. The same argument works on paper for
+any positive integer multiple. For $x=\log N$ the last two terms
+are $o(N)$ under the stated depth conditions since $U∼N\log N$.
+
+## Why the weights cannot disappear under rationality
+
+The [uniform pair theorem](PrimePairBandTargets.lean) gives constants
+$C,A>0$ independent of the shift, such that for **all** sufficiently
+large $X$ and **every** integer $h≥1$,
+$$
+ \#\{p<X:p,p+h\text{ prime}\}\log^2 X≤CX V(h),\quad
+ V(h)=∑_{d∣h}d^{-1/2},\qquad
+ ∑_{a<h≤b}V(h)≤A(b-a+\sqrt b).
+$$
+Here $0≤a≤b$ are integers. These are existence bounds without optimized
+numerical constants. Start from the [finite tuple sieve](PrimeTupleUpperBound.lean)
+and its squarefree denominator with primes through 8 removed. For
+the pair $0,h$ additionally remove primes dividing $h$. At each
+remaining prime the two shifts give distinct residue classes,
+regardless of the size of $h$. Split each old squarefree divisor $d$
+into $m=\gcd(d,h)$ and $e=d/m$. The new support contains $e$, and
+$2^{ω(m)}≤\sqrt m$ since each prime factor is larger than 8. Thus
+the old denominator is at most $V(h)$ times the new one.
+[Denominator proof](PrimePairSupport.lean) For the interval sum count
+multiples of $d$ by $(b-a)/d+1$, then use convergence of
+$∑d^{-3/2}$ and $∑_{d≤b}d^{-1/2}≤2\sqrt b$.
+[Loss proof](PrimePairLoss.lean)
+
+With $X=p_{2N}≤4N\log N$ eventually and
+$γ=\min(1,1/(32CA))$, at most half the shell satisfies
+$|g_i/\log N-1|<γ$. Indeed the floor endpoints of the candidate band
+give $b-a+\sqrt b≤4γ\log N$ eventually, and $\log X≥\log N$.
+Consequently
+$$
+ \sum_{N≤i<2N}\min(1,|g_i/\log N-1|)≥γN/2.
+$$
+[Proof for actual consecutive primes](PrimePairBand.lean#L71-L134)
+
+Under rationality put $d=1-c$. Since $w_i≥u_i$,
+$|Y_i-1|≤Y_i-1+4d+2w_i/d^k$. This follows by splitting at
+$Y_i=1-2d$. By the gap recurrence the displayed sum of capped
+deviations is at most
+$$
+ 3\big(U/x-N+4dN+2W/d^k\big)+1+L.
+$$
+The boundary cost comes from shifting by $L$ starts and then by one.
+Thus for every sufficiently large **fixed** $k$, $W≥η_k N$ eventually
+with some $η_k>0$. For example the proof permits
+$η_k=γd^k/32$ once $d<γ/200$.
+[Finite estimate](GapWeightMass.lean) · [Limit and contradiction](GapIntensityLimit.lean)
+Choose $ε<δη_k/2$ in (1) to contradict the forced count.
+
+## Measuring the spread of long gaps
+
+Here is an alternative to the first-count method. Use the
+[signature classes](gap-prediction.md#one-future-gap) of sizes $s_C$,
+and count $h_C$ visits followed by a gap $>2a$. Write $H_*=∑ h_C$,
+$α=H_*/N$ and $U=∑G_{i+L}$. Under $bS$ integral, every $η≥0$ satisfies
+$$
+ ∑_C\min(ηs_C,h_C)≤\max(η/a,b/D)U.
+$$
+Split at price $R_i/b=a$. Above this price each visit costs at least
+$a$ and at or below it each hit costs at least $D/b$. The cap
+$η=ba/D$ charges the two alternatives at equal rates. Taking
+$η=α$ instead gives
+$$
+ H_*(1-\mathrm{TV})≤\max(α/a,b/D)U,\qquad
+ \mathrm{TV}=\frac{∑_C|h_C-αs_C|}{2H_*}
+$$
+when $H_*>0$. This is the total variation distance between the
+distributions of the preceding signature at a uniformly chosen hit
+and at a uniformly chosen visit. [Exact Lean bounds](GapSpread.lean)
+For $2a=A\log N$, fixed $A>2$, $α$ bounded below, $L=o(N)$ and
+$D/\log N→∞$, rationality forces $\mathrm{TV}≥1-2/A-o(1)$.
+The cap test permits all $η$, including unequal hit rates across
+classes. This variation test only uses the global hit rate.
+
+For $L≥1$ and late prime anchors, $z_i=(A_{i,L}÷2)\bmod Q$ with
+$Q=D/2$ indexes all possible signatures since all these gaps are
+even. Write $e(t)=e^{2π\mathrm{i}t}$ and $u_i=\mathbf1_{g_{i+L}>2a}-α$.
+By finite Parseval and Cauchy,
+$$
+ \mathrm{TV}≤\frac1{2H_*}
+ \left(∑_{r=1}^{Q-1}\left|∑_i u_i e(rz_i/Q)\right|^2\right)^{1/2}.
+$$
+The zero frequency vanishes. The CLI computes this right side from
+$Q∑_C(h_C-αs_C)^2$ under the square root. For the control it uses
+all $D$ possible signatures because those gaps need not be even.
+At the largest shell and $A=3$ with empirical mean scale, TV was
+0.193692 versus 0.923177 for the control. The prime Fourier upper
+bound was 0.242221. The finite TV inequality excluded through 6.
+A bound on these exponentially weighted **consecutive** prime
+packets is an additional analytic target. The sieve above uses only
+pairs of primes with a given difference and supplies no such estimate.
+
+## Scope and controls
+
+These consequences also apply to the [sparse rational models](gap-sparse-model.md)
+on replacing future prime counts by actual counts of later entries.
+They preserve the growth scale, and the capped deviation changes by
+$o(N)$ because only $o(N)$ gaps in a shell are edited. Formula (2)
+is genuinely about primes. Testing $\Lambda$ on model integers would
+not count their later entries.
+
+On paper the criterion asks for more than irrationality in this
+general class. Begin with the [sum-four control](gap-prediction.md#checks).
+Increase a single entry by one at each of an infinite sequence of
+indices $n_j$ with $n_{j+1}>n_j^2$ and outgoing gap at least two.
+There are arbitrarily late such indices by the growth law. This
+strictly increasing sequence has Liouville sum
+$4+∑_j2^{-n_j-1}$ by direct truncation. Each shell and its extender
+of length $L=o(N)$ see at most one late edit. At most $L+2$ weights
+or nonempty indicators change, so the weighted nonempty lower bound
+and positive mass survive for $b=1$. The count is at least this
+indicator. Hence (1) fails even though the sum is irrational.
+
+There is also a direct orbit limitation. Suppose for one fixed $b$
+that, for every $J=o(N)$, only $o(N)$ starts have a switch between
+the first $J$ binary digits of $\{2^i bS\}$. Take $J=L+2$.
+At every other start the phase lies within $1/(4D)$ of an integer.
+Since $DG_i=A_{i,L}+G_{i+L}$, the terminal $bG_{i+L}$ is then within
+$1/4$ of $R_i$ modulo $D$. Outside $o(N)$ further starts,
+$2≤bG_{i+L}≤D/2$ by even gaps and the shell budget. Thus ordinary
+distance to $R_i$ is at most $1/4$ there. The fixed-power weights
+differ from $u_i$ by $O_k(1/(bx))$ at those starts. The preceding
+mass and nonempty arguments still apply with $o(N)$ total error.
+Consequently success would require positive shell coverage by
+sublinear neighborhoods of switches for every $b$ along some
+subsequence. This argument does not require positive switch density.
+
+A separate route to conditional long gaps uses
+$f(t)=e^{t-A}\mathbf1_{0≤t≤A}$. With $T$ the next scaled gap and
+$Z$ the sum of $f$ over all future scaled prime distances,
+$Z-\mathbf1_{T≤A}e^T Z_{\rm next}^{(A-T)}=\mathbf1_{T≤A}e^{T-A}$
+when the second sum uses the same $e^{t-A}$ with cutoff $A-T$.
+Adding $\mathbf1_{T≤A}\int_0^{A-T} f(T+s)ds$ gives the nonempty
+indicator exactly. This is only an identity. Bounding the two
+first-count errors separately would need the shifted past event and
+the immediately preceding gap. A bound on their difference alone
+just reformulates the desired void probability.
+
+## Reproduction
+
+Run `python3 -I -B research/check-gap-intensity.py`. The CLI uses
+$x=(p_{2N+L}-p_{N+L})/N$ or its model counterpart to make every
+comparison rational. This finite scale has the same asymptotic ratio
+to $\log N$, but no substitution in (1) is being inferred. At
+$N=262144,L=12,b=1,k=5$ the weighted fractions and means were
+
+| Stream | $W/N$ | Weighted nonempty fraction | $F/W$ |
+|---|---:|---:|---:|
+| Primes | 0.000270375 | 0.594043 | 0.800982 |
+| Sum-four control | 0.00491734 | 0.998646 | 2.110463 |
+
+All 54 finite comparisons with the explicit error term were
+inconclusive. For a [hand check](check-gap-intensity.py) use $N=8$,
+$x=8$, $L=k=3$, $b=1$. The eight packet numerators are
+$34,24,34,24,22,34,38,34$. Only the anchors 53 and 61 have positive
+weight, each $1/8$. Both windows of length six contain exactly one
+prime at the **included** endpoint, 59 and 67 respectively.
+
+Run `bash research/check-gap-intensity.sh` for 50 Lean 4.36 modules,
+including direct callers of the generalized sieve, and twelve axiom
+checks. The statements are in [GapIntensityTargets](GapIntensityTargets.lean),
+[PrimePairBandTargets](PrimePairBandTargets.lean),
+[GapMangoldtTargets](GapMangoldtTargets.lean) and
+[GapSpreadTargets](GapSpreadTargets.lean). The controls, orbit
+limitation and exponential-weight identity are on paper.

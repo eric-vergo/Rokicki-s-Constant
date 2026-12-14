@@ -120,6 +120,11 @@ The link to problem 251 is an exact identity. If S₂ keeps the initial term 2/2
    over $t≥0$. Seek a summed minimum above $(1+δ)N\log N$ with
    $B→∞$ on a subsequence. This tests all denominators through B with
    one future gap. Quantify how widely long gaps occur across classes.
+   Pursue the [single weighted first count](gap-intensity.md#the-remaining-estimate).
+   Each weight uses only preceding gaps. Seek an upper bound on its
+   [correlation with future primes](gap-intensity.md#correlation-in-prime-positions)
+   over shifts up to $(1-2^{1-k})\log N$ for arbitrarily large fixed $k$.
+   The uniform prime-pair sieve and anti-concentration input are proved.
    Require any proposed prime-specific input to
    distinguish the [sparse rational models](gap-sparse-model.md#lean-proof-and-a-non-dyadic-change),
    which preserve ρ, any fixed finite initial family of coordinates,

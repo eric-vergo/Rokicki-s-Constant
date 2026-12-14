@@ -633,6 +633,26 @@ gap, using a separate upper bound on the shell budget. The required
 [conditional spread](gap-prediction.md#where-prime-information-is-missing)
 over preceding residues remains open.
 
+### One weighted count of future primes
+
+For every positive shift $h$ at every sufficiently large prime cutoff
+$X$, the [uniform pair bound](PrimePairUniform.lean) costs
+$O(X\sum_{d∣h}d^{-1/2}/\log^2 X)$ with a common constant. Averaging
+this [divisor loss](PrimePairLoss.lean) proves [positive mean deviation](PrimePairBand.lean#L114-L134)
+of the actual gaps from $\log N$ on every sufficiently late index
+shell. Together with the [finite recurrence](GapIntensity.lean), this
+gives an [irrationality criterion](PrimePairBand.lean#L136-L144)
+requiring only a weighted count upper bound. The [centered Mangoldt
+estimate](GapMangoldtTargets.lean) suffices by [direct comparison](GapMangoldt.lean).
+The upper estimate remains open. [Quantifiers, controls and hand check](gap-intensity.md)
+
+Author elaboration passed at `8bbd187` on Lean 4.36, including the
+three direct callers of the generalized sieve. All twelve listed
+endpoints had only the three standard axioms. Run
+`bash research/check-gap-intensity.sh` for 50 modules and
+`python3 -I -B research/check-gap-intensity.py` for the finite
+checks alone. Independent replay is pending.
+
 ### How rare can the prime-gap witnesses be?
 
 Use zero-based primes p₀ = 2. Let Tₙ be the weighted average of pₙ, pₙ₊₁, … with weights 1/2, 1/4, … . Then 2ⁿS differs from Tₙ by an integer, and Gₙ = Tₙ − pₙ. Thus all three numbers have the same fractional part. If S = a/b, those parts lie on the grid of multiples of 1/b. Conversely, if two fractional parts repeat at distinct indices u and v, then (2ᵘ−2ᵛ)S is an integer, so S is rational. Lean also proves that arbitrarily close approaches to an integer from either fixed side force an infinite set of fractional parts. The special case of approaches to six from above gives the criterion used in the scan. At n = 0 one can check the normalization directly, since T₀ = S and G₀ = S−2. [Lean proof](../RokickiConstant/General/ErdosTailOrbit.lean)
