@@ -124,7 +124,7 @@ $L$. Changing entry $n$ leaves those summands intact and adds exactly
 one summand for length $n+1$. Different choices of the entry give distinct
 new codes, hence distinct increments. The concrete [list encoding](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Logic/Equiv/List.lean)
 uses zero for the empty list and one plus the natural pairing of the head
-and tail codes otherwise. The finite-function encoding uses the list of
+and tail codes otherwise. The finite-function encoding uses a list of indexed
 entries. Pairing dominates each input, so a sufficiently large new entry
 forces its label and **every future descendant label** above any prescribed
 threshold. The same bound applies when splitting binary nodes. Alternatively,
