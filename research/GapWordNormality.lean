@@ -218,10 +218,22 @@ noncomputable def collisionRatio (d : ℕ → Bit) (L N : ℕ) : ℝ :=
 def boundedCollision (d : ℕ → Bit) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ K : ℕ, 0 < K → ∀ᶠ N : ℕ in atTop, collisionRatio d K N ≤ C
 
-/-- An unbounded sequence of block multiples may be tested separately for each word length. -/
+/-- Test a multiple separately at each word length and tolerance. -/
 def sublinearCollision (d : ℕ → Bit) : Prop :=
   ∀ L : ℕ, 0 < L → ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, 0 < M ∧
     ∀ᶠ N : ℕ in atTop, collisionRatio d (M * L) N ≤ ε * M
+
+/-- Arbitrarily small positive exponential rates suffice, with one block
+multiple allowed for each length and rate. -/
+def subexponentialCollision (d : ℕ → Bit) : Prop :=
+  ∀ L : ℕ, 0 < L → ∀ c : ℝ, 0 < c → ∃ M : ℕ, 0 < M ∧
+    ∀ᶠ N : ℕ in atTop, collisionRatio d (M * L) N ≤ exp (c * M)
+
+/-- A fixed bias forces exponential collision growth up to the finite boundary scale. -/
+def collisionGrowthLaw (d : ℕ → Bit) : Prop :=
+  ∀ (L : ℕ) (a : Word L) (N M : ℕ) (δ : ℝ), 0 < N → 0 < δ → δ ≤ 1 →
+    4 * L * M ≤ δ * N → δ ≤ |(count d a N : ℝ) / N - 1 / 2 ^ L| →
+    exp (δ ^ 2 / 16 * M) ≤ collisionRatio d (M * L) N
 
 /-- A finite second-moment transfer. If every length-ML word has empirical frequency at
 most C times uniform, then each length-L word is within sqrt(C/M) plus a boundary term
