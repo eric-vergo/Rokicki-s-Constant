@@ -133,3 +133,43 @@ sufficiently late pairs at distance d must be prescribed pairs, since the
 gaps between groups tend to infinity. Each such pair with model start below
 X comes from a genuine pair with prime start below X by nonnegative
 displacement, proving the stated upper bound.
+
+## Preserving every fixed bounded pattern
+
+**Corollary on paper.** The pair variant extends to simultaneous eventual
+preservation of all fixed bounded gaps. Precisely, for every fixed d ≥ 1,
+eventually at every index where either gap is ≤ d the two gaps are equal.
+The same follows for every fixed finite tuple of consecutive bounded gaps.
+
+For each positive integer s choose Pₛ with sφ(Pₛ) < Pₛ by dilution. A chain
+of primes above Pₛ joined by gaps ≤ s has at most Kₛ=φ(Pₛ) entries. Otherwise
+the first Kₛ+1 span at most sKₛ < Pₛ and are distinct reduced residues modulo
+Pₛ, impossible. Set
+
+    Aₛ = lcm {2ᵏ−1 : 1 ≤ k ≤ Kₛ},
+    λₛ = M·s!·Aₛ·(1+sKₛ).
+
+Take Q(s) with 10λₛ φ(Q(s)) ≤ Q(s). At stage j choose the largest s ≤ j
+with 2Q(s) ≤ 2ʲ and max_{i≤s} λᵢ ≤ 2^⌊j/2⌋, starting late enough for
+existence. To ensure monotonicity of the lifts, take the Pₛ recursively
+with φ(Pₛ) nondecreasing, for example by multiplying a dilute period by
+sufficiently high powers of a prime already dividing it. This leaves the
+totient ratio unchanged. Use Λⱼ=λₛ as the lift. Increase Nⱼ to require pₙ > Pₛ as
+well as pₙ > Q(s) on stage j.
+
+Inside each nonsingleton component group maximal chains joined by gaps ≤ s.
+The stage seams and component seams have larger gaps. Use the preceding
+window construction for group starts with μ replaced by Λⱼ throughout the
+base formula. In a group of length k, give every prime its original offset
+from the first, plus the same translation of the first prime to z+t, where
+
+    t = Λⱼ (Σ_{r=0}^{k−1} εᵣ 2^(k−1−r)) / (2ᵏ−1).
+
+This is a multiple of M·s! between zero and Λⱼ. The diameter is < Λⱼ,
+so the window and displacement estimates hold. In last-bit units the shift
+adds (2ᵏ−1)t, exactly the contribution of k virtual Λⱼ lifts. Use Λⱼ also
+for singleton compression. The interval and sparsity arguments therefore
+apply. At late stages the preserved internal gaps are exact, and between
+groups both gaps exceed any previously fixed d since s and Λⱼ diverge.
+This conclusion concerns fixed bounded patterns. It gives no agreement
+on a prescribed growing scale.
