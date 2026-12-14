@@ -95,7 +95,7 @@ def character_error(primes, q, weight, h_weight):
     return rem[0]
 
 
-def check(n, primes, width, moduli, mean):
+def check(n, primes, width, moduli, mean, expected=None):
     x, y = primes[n], primes[2*n]
     shell = primes[n:2*n]
     assert width < min(moduli) <= max(moduli) < x and all(map(prime, moduli))
@@ -123,6 +123,8 @@ def check(n, primes, width, moduli, mean):
     off = -(sum(hw.values())-width)*mass*sum(F(1, (q-1)**2) for q in moduli)
     error = -sum(F(q, (q-1)**2)*character_error(shell, q, weight, hw) for q in moduli)
     assert mixed == diagonal + off + error
+    if expected is not None:
+        assert (mixed, diagonal, energy, norm) == expected
     main = sum(w*(len(test)-abs(h))*sum(F(q*(h == 0)-1, (q-1)**2) for q in moduli)
                for h, w in hw.items())
     assert abs(norm-main) <= 9*len(moduli)**2 * width**2
@@ -133,6 +135,9 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable all checks")
     ps = [p for p in range(3, 3000, 2) if prime(p)]
+    check_completion(4, 5)
+    check(3, ps, 4, (5,), F(1, 3), (F(10, 3), F(8, 3), F(64, 9), F(77, 4)))
+    print("Single-prime example [11, 19) passed.")
     for n, qs in [(11, (7, 11, 13)), (51, (11, 13, 17)), (137, (13, 17, 19))]:
         for h in (1, 2, 3, 4, 5, min(qs)-1):
             for m in (-1, F(-2, 5), 0, 1, F(1, 3)):
