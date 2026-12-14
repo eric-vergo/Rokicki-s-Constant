@@ -17,7 +17,8 @@ for m in GapWordNormality WordCollision CollisionDiagonalTargets CollisionDiagon
     MarkedMomentTargets MarkedMomentFinite MarkedMomentGeometric PrimeMomentTargets \
     PrimeMomentSparseTargets PrimeMomentBridge PrimeMomentNormality PrimeRaceTargets \
     PrimeRaceEnergy SmoothedMomentTargets SmoothedMomentTransfer SmoothedRace \
-    FiniteMomentObstructionTargets FiniteMomentObstruction RaceLowerBoundTargets RaceLowerBound; do
+    FiniteMomentObstructionTargets FiniteMomentObstruction RaceLowerBoundTargets RaceLowerBound \
+    RaceShellTargets RaceShell; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done

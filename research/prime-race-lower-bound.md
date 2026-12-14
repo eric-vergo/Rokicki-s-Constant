@@ -113,3 +113,69 @@ $$
 $$
 Cauchy–Schwarz now gives $E(H)/(HN)≥θ+o(1)$ uniformly at fixed $θ$.
 Take the lower limit first and then let $θ$ increase to $1/2$.
+
+## Localizing to a shell
+
+The same argument holds on any interval of integers $(Y,Z]$ with
+$0≤Y<Z≪X$ and $M=Z-Y≫X$. Count the $N$ odd primes in that interval.
+All implicit bounds can depend on the two fixed comparison constants.
+Restrict **both** sequences before taking the translated sums. The
+overlap at shift $h$ loses at most $|h|$ integers, the divisor-square
+main factor becomes $M$, and the mixed main factor is $N$.
+For the last statement one can subtract the two prime counts in a
+progression, replacing $π(Z)-π(Y)$ by $N$ at a cost of at most one per
+modulus. At each endpoint $U=Y,Z$, if $U≥X/\log^{D+5} X$, use
+Bombieri–Vinogradov at $U$ with exponent strictly between $θ$ and $1/2$.
+Otherwise use the elementary bound
+$\sum_{d≤R}(U/d+1+U/φ(d))≪U\log^2(2R)+R$ before the coefficient
+factor. The prime number theorem gives $N∼M/\log X$.
+Thus the same half bound holds, in particular for any fixed
+$0≤a<b$ on $aX<p≤bX$.
+
+For the exact index shell $[n,2n)$ choose $X=Z=p_{2n-1}$ and
+$Y=p_{n-1}$ with odd primes numbered from zero, so $N=n$.
+Then $Y/Z→1/2$ and $\log X∼\log n$ by the prime number theorem.
+The width $(⌊\log_2 n⌋+1)^A$ for each fixed natural $A$ is eventually
+bounded by $(\log X)^{A+1}$. Thus the
+[quarter bound](RaceShellTargets.lean#L22-L25) holds eventually.
+At most $M+H$ translates have nonzero lead. For
+$H=(⌊\log_2 n⌋+1)^{2A+2}$ one of these has absolute lead
+$≫\sqrt{H/\log X}≫(\log n)^{A+1/2}$. Its contributing primes
+are consecutive inside the shell, including at either cutoff.
+A balanced repeating word of period at most $(\log n)^A$ on the whole
+shell would have absolute lead at most its period on every such segment,
+since each complete period has zero sum.
+
+## The normalized Lean hypotheses
+
+For either interval, use $u,v$ equal to the real and imaginary parts
+of $(N/M)V$, with $M=X$ in the initial case. Write
+$$
+ w_d=d\sum_{d∣r≤R}\frac{μ^2(r)μ(r/d)}{φ^2(r)},\qquad
+ D_N=\frac NM G(R),\qquad
+ b_N(k)=\frac NM (w_{2k+1}+w_{4k+2}).
+$$
+Here $w_d=0$ for $d>R$ and for nonsquarefree $d$. In $S_R(2j)$
+the divisors $2k+1,4k+2$ therefore merge into a single condition
+$2k+1∣j$. Summing over $0≤t<H$ with $1≤j≤⌊t/2⌋$ gives multiplicity
+$H-2j$ for $2j<H$. Hence
+$\text{twistedModel}=(N/M)W(S_R)/H$ exactly.
+The absolute coefficient sum through $k<H$ is
+$O((N/M)\log(2H))=o(1)$ by the divisor estimate above.
+The mixed and squared normalized tests each differ from this model by
+$o(1)$, and $D_N→θ$. In the initial case $π(X)-N=1$ can equally
+be absorbed in the error for $C_P$.
+
+[Lean inputs](RaceLowerBoundTargets.lean#L29-L42) ·
+[Conditional implication](RaceLowerBound.lean#L58-L81) ·
+[Shell inputs](RaceShellTargets.lean#L27-L42).
+The alternating sum, its contribution to the model, the comparison by
+squared distance and the limiting implication are formalized. The
+construction just given and the analytic estimates are mathematical
+arguments outside Lean.
+
+For an exact check take $X=13$ inclusive, $H=5$, $R=3$, $N=5$.
+Then $L(n)=7/2-2\mathbf1_{2∣n}-(3/2)\mathbf1_{3∣n}$. Directly
+$E=11$, $W(C_P)=19$, $W(C_L)=579/4$, and $W(S_R)=11/2$.
+The energy ratio is $11/25$, illustrating the distinction between a
+lower limit and a bound at every sample size.
