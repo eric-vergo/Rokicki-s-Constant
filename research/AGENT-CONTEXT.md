@@ -226,8 +226,8 @@ short notes after verification. Route paper results below to Lean.
   at `66be741` give positive lower density for each direction in both
   shells and prefixes at gap one for $7ρ-1/7$ and $3ρ-1/3$, and at
   every fixed positive $h∣H$ for $ρ-1/(2^H-1)^2$ with fixed $H≥2$.
-  Constants may depend on $H,h$. Direct Lean checks passed. Stock and
-  independent checks are pending. See the [uniform bounds](verified-program.md#directed-unequal-pairs).
+  Constants may depend on $H,h$. All 17 modules passed author stock replay.
+  Independent checks are pending. See the [uniform bounds](verified-program.md#directed-unequal-pairs).
   Positive density of switches at $ρ$ remains open.
   For every $ε>0$ one $c_ε>0$ works for all fixed
   real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the
