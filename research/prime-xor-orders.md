@@ -9,66 +9,120 @@ The algebra also works with arbitrary signs. Throughout, **order** counts
 distinct formal sign indices after cancellation of repetitions.
 It does not count distinct numerical values or distinct prime gaps.
 
-## An equivalent limit at arbitrarily high fixed order cutoffs
+## Exactly which sign orders suffice
 
-In the [score](PrimeXorTargets.lean) write $L=⌊\log_2N⌋+1$, $d=n-m$
-and $W_{mn}=2^{-⌈(p_n-p_m)/L⌉}$. Expand the collision excess into
-squares as in the [finite sign identity](PrimeXorExpansion.lean).
-For $J⊆[0,r)$ nonempty, define $I=J\triangle(J+d)$ and
+Let $S⊆\mathbf N$ be fixed. On the first $N$ odd primes use an
+arbitrary binary stream for the marks while keeping the physical
+weights. Rewrite the [score](PrimeXorTargets.lean) by its
+[finite sign expansion](PrimeXorExpansion.lean), with $L=⌊\log_2N⌋+1$,
+$d=n-m$, $W_{mn}=2^{-⌈(p_n-p_m)/L⌉}$. For a nonempty
+$J⊆[0,r)$ put $I=J\triangle(J+d)$ and
 $y_t=\prod_{a∈I}σ_{t+a}$. This contributes
 $$
  \frac{W_{mn}}{N4^rL^2}\sum_{i,j<L}y_{m+i}y_{m+j}.
 $$
 Its summand at $(i,j)$ has order $|(I+i)\triangle(I+j)|$.
-For a fixed integer $R≥0$, write $S_N^{>R}$ for the sum retaining
-only summands of order strictly greater than $R$.
+Let $S_N(S)$ retain precisely the summands whose orders belong to $S$.
 
-**Claim.** For each fixed $R$, binary normality is equivalent to
-$S_N^{>R}→0$, and also to $\limsup_N S_N^{>R}≤0$.
+**Classification.** For every binary stream, normality is equivalent to
+$S_N(S)→0$ if and only if $S$ contains a positive multiple of every
+positive integer. One can replace convergence to zero by
+$\limsup_N S_N(S)≤0$. This is a paper result. The
+[staged Lean statement](PrimeXorOrderTargets.lean) gives the version
+with convergence to zero.
 
-To prove this, let $A_N$ retain the *whole square* at $(d,r,J)$ if
-$2|I|>R$, and zero otherwise. Then $0≤A_N≤S_N$. If $|i-j|≥r+d$ the
-supports are disjoint, and the two rules agree. The discrepancy for
-one mask before multiplying by $W_{mn}/(N4^r)$ is at most $2(r+d)/L$,
-since at most that proportion of ordered shift pairs are close.
-At bounded $d,r$ this gives $o(1)$ after summation. Both rules
-are bounded in absolute value by one per mask, before its weight.
-Thus the [unconditional tails](prime-xor.md#unconditional-truncation-bounds)
-give $S_N^{>R}=A_N+o(1)$ by first truncating $r,d$ and then taking
-$N→∞$. In particular a nonpositive upper limit forces $A_N→0$.
-Normality suffices by $A_N≤S_N$.
+For example every tail $S=\{R+1,R+2,\ldots\}$ works with $R$ fixed.
+Even the factorials alone work. The powers of two fail, as tested
+by the length-three parity example below. The classification concerns
+a fixed set, with no uniformity over varying cutoffs.
 
-Now suppose $A_N→0$. For $d=1$, every finite nonempty even-cardinality
-set $I$ is $J\triangle(J+1)$ for some finite nonempty $J$. In fact
-pair its elements in increasing order and take the union of the
-half-open integer intervals from each first element to its mate.
-If $2|I|>R$, the full square for this $J$ survives. Use a fixed
+### Replacing filtered products by whole squares
+
+Let $A_N(S)$ retain the whole square at $(d,r,J)$ if $2|I|∈S$, and
+zero otherwise. Then $0≤A_N(S)≤S_N$ for the unfiltered score $S_N$.
+If $|i-j|≥r+d$ the supports are disjoint, and the two rules agree.
+The discrepancy for one mask before multiplying by $W_{mn}/(N4^r)$
+is at most $2(r+d)/L$, since at most that proportion of ordered shift
+pairs are close. At bounded $d,r$ this gives $o(1)$ after summation.
+Both rules are bounded in absolute value by one per mask before
+its weight. Thus the [unconditional tails](prime-xor.md#unconditional-truncation-bounds)
+give $S_N(S)=A_N(S)+o(1)$ by first truncating $r,d$ and then taking
+$N→∞$. In particular a nonpositive upper limit forces $A_N(S)→0$.
+Normality suffices by $A_N(S)≤S_N$, since the
+[forward argument](prime-xor.md#from-normality-to-small-scores)
+applies to any normal stream at the same prime positions.
+
+### Why meeting the multiples suffices
+
+Suppose $A_N(S)→0$. For $d=1$, every finite nonempty even-cardinality
+set $I$ is $J\triangle(J+1)$ for some finite nonempty $J$. Pair its
+elements in increasing order and take the union of the half-open
+integer intervals from each first element to its mate.
+If $2|I|∈S$, the full square for this $J$ survives. Use a fixed
 $r>\max J$. The [lag-one argument](prime-xor.md#from-a-small-score-to-normality)
 bounds the absolute mean of $y_t$ by
-$L/N+p_N/(BLN)+2^r\sqrt{2^BA_N}$ for each integer $B≥1$.
+$L/N+p_N/(BLN)+2^r\sqrt{2^BA_N(S)}$ for each integer $B≥1$.
 It tends to zero by sending $N→∞$ and then $B→∞$.
 
-Suppose some nonempty finite set $E$ of offsets gives a sign product
-$f(t)=\prod_{a∈E}σ_{t+a}$ with positive upper absolute mean.
-Pass to a subsequence with absolute mean at least $δ>0$.
-Choose integers $D>\max E$ and $M>4/δ^2$. Each of the $M$ translates
-$f(t+iD)$ has mean differing from that of $f$ by at most $2MD/N$.
-By Jensen the mean square of their average is at least $δ^2/4$
-eventually along the subsequence. The diagonal contributes exactly
-$1/M$, so some fixed distinct $i,j$ have product mean with positive
-upper limit by finite pigeonholing. Their supports are disjoint.
-This doubles the support size and produces an even set. Finitely
-many applications give an even set with twice its size greater than
-$R$, contradicting the preceding paragraph. Every nonempty sign
-product has mean tending to zero, which gives normality by
-[sign inversion](DampedRaceWalsh.lean).
+Suppose some nonempty finite set $E$ of offsets with $e=|E|$
+gives a sign product $f(t)=\prod_{a∈E}σ_{t+a}$ with upper absolute
+mean positive. Pass to a subsequence with absolute mean at least
+$δ>0$. Choose an **even** $k≥2$ with $2ke∈S$ by taking a positive
+multiple of $4e$ there. Fix integers $D>\max E$ and
+$M>\binom{k}2(2/δ)^k$. Each of the $M$ translates $f(t+iD)$
+has mean differing from that of $f$ by at most $2MD/N$.
+By Jensen the mean of the $k$th power of their average is at least
+$(δ/2)^k$ eventually along the subsequence. Tuples with a repeated
+index contribute in absolute value at most $\binom{k}2/M$, by
+the union bound. Some fixed tuple of distinct indices therefore
+has product mean with positive upper limit by finite pigeonholing.
+The supports are disjoint and their union has size $ke$, even
+with twice that size in $S$. This contradicts the preceding paragraph.
+Every nonempty sign product has mean tending to zero, which gives
+normality by [sign inversion](DampedRaceWalsh.lean).
 
-This argument concerns any **fixed** cutoff. It gives no rate
-uniform in $R$, and no unconditional vanishing of the individual
-four-sign contribution. For example, under constant signs, even the
-$r=1,d=1$ terms with $|i-j|>1$ have order four and all equal one.
-Their total is bounded below by a positive constant by telescoping
-the adjacent gaps and using $p_N≤32NL$ eventually.
+### Why missing a family of multiples fails
+
+Suppose $S$ contains no positive multiple of $t$. Choose $s≥2$ a
+multiple of $t$. Use a normal sequence on the alphabet of all
+$(s-1)$-tuples of signs. To be explicit, for $j=1,2,\ldots$
+concatenate all length-$j$ alphabet words in lexicographic order
+and repeat that cycle $2^{j^2}$ times. Every fixed word of length
+$k$ occurs with its uniform frequency up to $O(k/j)$ in a cycle,
+by counting starts inside the length-$j$ pieces and bounding the
+boundary starts. An incomplete final cycle is negligible because its
+length $j(2^{s-1})^j$ is little-oh of the previous stage length.
+Weighted averaging over the complete cycles proves normality.
+
+Append each tuple's product as its last sign, so each length-$s$
+block has product one. For each fixed starting residue modulo $s$,
+finite windows of blocks have the limiting law of independent uniform
+product-one blocks by alphabet normality. Any proper nonempty subset
+of the signs of one block has mean product zero by counting completions.
+Consequently any sign product with support size indivisible by $s$
+has limiting mean zero at every starting residue. In contrast,
+$s$ consecutive signs have limiting mean product $1/s$, since their
+product is one at block starts and has mean zero at the other phases.
+This stream is not normal.
+
+For any retained $I$ in the whole-square test, $I$ is nonempty by
+the largest element of $J+d$, and $2|I|∈S$ forces $s\nmid |I|$.
+Thus $y_m$ has zero limiting mean at every phase. When
+$|i-j|≥s+\max I+1$, $y_{m+i}$ and $y_{m+j}$ involve disjoint
+blocks. Their product has limiting mean zero by the same finite
+block law. For every fixed $K$ the mean square of the $K$-shift
+average has upper limit at most $2(s+\max I+1)/K$ by counting the
+remaining pairs. The [moving average argument](PrimeXorMoving.lean)
+bounds the mean square at length $L$ by that at $K$ plus
+$2L/N+4K/L$. Send $N→∞$ then $K→∞$. Since $W≤1$ and the square is
+nonnegative, the physically weighted term also vanishes. Finite
+truncation gives $A_N(S)→0$, completing the counterexample.
+
+This classification gives no unconditional vanishing of the
+individual four-sign contribution. For example, under constant
+signs even the $r=1,d=1$ terms with $|i-j|>1$ have order four and
+all equal one. Their total is bounded below by a positive constant
+by telescoping adjacent gaps and using $p_N≤32NL$ eventually.
 
 ## Exact two-sign terms
 
