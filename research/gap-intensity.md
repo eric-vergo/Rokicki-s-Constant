@@ -366,3 +366,49 @@ including their quotients modulo $2^L$. On blocks of bounded total
 span in units of $\log N$ each quotient has boundedly many choices.
 The [prime tuple sieve](GapPacketSieve.lean) then rules out too few
 codes. This does not yet supply the required constant.
+
+## Fixed signature words
+
+Keep the short-test depth and period $U_N$ above. For stride $d$ and
+$k=h+1$ letters, count starts $N≤i<2N-dh$ by phase $r=i\bmod U_N$
+and word $w=(s_i,s_{i+d},…,s_{i+dh})$. Include self-pairs in
+$$
+M_d(c,h,N)=\frac{(c\log N)^{h+1}U_N}{N^2}\sum_{r,w}n_{r,w}^2.
+$$
+The [open input](GapRankStrideTargets.lean) asks for **some** $c>e/2$
+and **arbitrarily large fixed** $h$, each with **arbitrarily late**
+$N$ satisfying $M_2(c,h,N)≤1$.
+
+For total word rank at most $A$, adding a slack coordinate gives
+[at most](GapRankWord.lean) $U_N\binom{A+k}{k}$ phase-tagged words.
+Each start contributes to at most $k$ word costs. Choose
+$A=⌊k(\log N/2-1)⌋$. The binomial is at most $(e\log N/2)^k$,
+so Cauchy–Schwarz [bounds](GapRankMoment.lean) the fraction with rank
+sum at most $A$ by $(e/(2c))^{k/2}$ under the moment hypothesis.
+The boundary costs $2h/N$. This gives the rank criterion.
+
+**Why skip every other start?** At stride one, for any fixed $c>0$,
+a [fixed wheel](GapRankWheel.lean) of modulus $P$ bounds possible
+offset sets of span $H$ by $\binom{φ(P)(⌊H/P⌋+1)}h$ given the initial
+prime residue. Here $φ(P)$ counts invertible residue classes.
+For suitable $P$ and $H$ proportional to $h\log N$, the
+[uniform bound](GapRankWheelLimit.lean) covers at least half the
+starts on at most $C\log N(c\log N/4)^h$ words, for all large $N$
+and $1≤h≤N/4$. The leading $\log N$ pays for the initial letter.
+Hence [for every $c,B>0$](GapRankFixed.lean), $M_1(c,h,N)>B$
+for all sufficiently large fixed $h$ and then all sufficiently late $N$.
+The separate bound with $\log N≤2^h$ would not imply this order.
+
+At stride two the additive contribution to the new residue is
+$2g+g'$ modulo $D=2^L$. For any fixed positive $P$, even $D>4P$,
+current $p$ coprime to $2P$, and any even $0≤q<D$, the
+[local construction](GapRankLocal.lean) gives positive even gaps
+with $2g+g'=q+D$, $g≤2P$, $g+g'<2D$ and both new entries coprime
+to $2P$. It does not give primes or frequencies.
+
+Run `python3 -I -B research/check-gap-rank-words.py`. At $N=65536$,
+$U_N=2$, $L=6$, $c=7/5$, $h=2$, the tagged moments are $1.016735…$
+at stride one and $0.298686…$ at stride two. The latter includes
+$0.114220…$ from self-pairs, versus a total of $156.835513…$
+on the rational control. At $h=3$ the self-pairs alone contribute
+$1.773389…$ at stride two. These are downward-truncated finite checks.

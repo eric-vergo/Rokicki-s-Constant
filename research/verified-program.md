@@ -895,7 +895,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 129 modules, 59 axiom checks and
+`bash research/check-gap-intensity.sh` for 142 modules, 69 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -1054,6 +1054,19 @@ $\log R_N/\log\log N→1$ unconditionally and the implication from
 $\limsup R_N/\log N≥1/2$. The author stock replay at `185bd42`
 covered twenty modules with 54 axiom checks, followed by four modules
 and 59 checks at `ae5a8b8`. All reported only the standard three axioms.
+Independent replay is pending.
+
+At `e879e65`, the [packing bound](GapRankWord.lean) holds for every
+stride. Write $k=h+1$ for the number of letters. The [second moment
+criterion](GapRankMoment.lean#L51) asks for some $c>e/2$ and arbitrarily
+large fixed $h$, each with arbitrarily large $N$ and
+$(c\log N)^kU_N∑_{r,w}n_{r,w}^2≤N^2$ for stride two. This is open.
+The [consecutive obstruction](GapRankFixed.lean#L22) proves the opposite
+at stride one even for arbitrary fixed $c>0$ and any fixed positive
+multiple of $N^2$. The [local two-step construction](GapRankLocal.lean#L27)
+preserves coprimality alone. [Exact definitions, boundary and finite checks](gap-intensity.md#fixed-signature-words)
+include `python3 -I -B research/check-gap-rank-words.py`.
+Author Lean 4.36 elaboration and all 69 standard axiom checks passed.
 Independent replay is pending.
 
 ### How rare can the prime-gap witnesses be?

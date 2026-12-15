@@ -130,6 +130,12 @@ short notes after verification. Route paper results below to Lean.
   logarithmic. The [attained minimum](GapRankMinimum.lean) has exponent
   one. A [limsup of at least $1/2$](GapRankMinimumTargets.lean) after
   division by $\log N$ remains open. [Hand check](gap-intensity.md#past-signature-rank)
+  [Stride two](GapRankMoment.lean) leaves a phase-tagged second moment
+  open for arbitrarily large fixed word lengths and then arbitrarily
+  late shells. [Stride one fails](GapRankFixed.lean) in that same order.
+  [Local coprimality](GapRankLocal.lean) suffices to realize every even
+  two-step transition but does not give prime frequencies.
+  [Formulas and controls](gap-intensity.md#fixed-signature-words)
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)
