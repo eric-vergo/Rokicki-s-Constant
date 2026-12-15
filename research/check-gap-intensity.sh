@@ -28,7 +28,7 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapSwitchTargets GapOrbit GapSwitch GapSparseSwitch GapLogScaleTargets \
     GapLogSwitch GapLogScale GapLogTransport GapLogEquivalence \
     GapThinTargets PrimeMovingTuple PrimeDifferenceCutoff \
-    GapPacketCode GapPacketSieve GapPacketUniform GapPacketThin \
+    GapPacketCode GapPacketSieve GapPacketUniform GapPacketThin GapPacketPairs GapMovingTail \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -37,7 +37,7 @@ cat > "$out/Check.lean" <<'LEAN'
 import research.GapSpread
 import research.GapMangoldt
 import research.GapLogEquivalence
-import research.GapPacketThin
+import research.GapMovingTail
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -62,5 +62,6 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms movingTupleLaw_proof
 #print axioms bad_anchor_bound
 #print axioms thinPacketLaw_proof
+#print axioms movingTailLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
