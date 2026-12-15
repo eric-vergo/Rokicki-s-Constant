@@ -77,14 +77,12 @@ private theorem square_le (J : Finset ℕ) (D M N : ℕ) (hn : 0 < N) :
   rw [card_range] at h
   exact (mul_le_mul_of_nonneg_right h (Nat.cast_nonneg N)).trans_eq (by ring)
 
-/-- The width is at least any requested multiple of log N. Only the rank weights
-and the bound on the unmarked sum depend on the particular test. -/
-theorem normal_of_tests
+/-- A single average over all ordered pairs of shifts suffices. -/
+theorem normal_of_average
     (tests : ∀ J : Finset ℕ, J.Nonempty → ∀ K : ℕ,
-      ∃ (B : ℕ → ℕ) (D : ℕ) (t C : ℝ), 1/3 ≤ t ∧
-      (∀ᶠ N in atTop, K ≤ B N ∧ offDiag (fun _ ↦ 1) (width (B N) N) N t ≤ C) ∧
-      ∀ i j : ℕ, i ≠ j → ∀ ε : ℝ, 0 < ε → ∀ᶠ N in atTop,
-        offDiag (duplicate J D i j) (width (B N) N) N t ≤ ε) :
+      ∃ (B : ℕ → ℕ) (D : ℕ) (t : ℝ), 1/3 ≤ t ∧
+      ∀ ε : ℝ, 0 < ε → ∀ᶠ M in atTop, ∀ᶠ N in atTop,
+        K ≤ B N ∧ tally J D M (width (B N) N) N t ≤ ε) :
     rokickiConstant.IsNormal 2 := by
   rw [normal_digits, ← normal_delta_iff, normal_iff_bias]
   intro J hj
@@ -94,25 +92,15 @@ theorem normal_of_tests
   have hd : 0 < δ := by unfold δ; positivity
   obtain ⟨K,hk,hk'⟩ := ((eventually_gt_atTop 0).and
     ((tendsto_const_div_atTop_nhds_zero_nat 32).eventually (gt_mem_nhds hd))).exists
-  obtain ⟨B,D,t,C,ht,hc,hu⟩ := tests J hj K
-  obtain ⟨M,hm,hm'⟩ := ((eventually_gt_atTop 0).and
-    ((tendsto_const_div_atTop_nhds_zero_nat C).eventually (gt_mem_nhds hd))).exists
-  have hf : ∀ᶠ N in atTop, ∀ i ∈ range M, ∀ j ∈ range M, i ≠ j →
-      offDiag (duplicate J D i j) (width (B N) N) N t ≤ δ := by
-    apply (Finset.eventually_all _).mpr
-    intro i _
-    apply (Finset.eventually_all _).mpr
-    intro j _
-    by_cases h : i = j
-    · exact Eventually.of_forall fun _ h' ↦ (h' h).elim
-    · exact (hu i j h δ hd).mono fun _ hh _ ↦ hh
-  filter_upwards [hf, hc, guard_le, eventually_gt_atTop 0,
+  obtain ⟨B,D,t,ht,hu⟩ := tests J hj K
+  obtain ⟨M,hm,hc⟩ := ((eventually_gt_atTop 0).and (hu δ hd)).exists
+  filter_upwards [hc, guard_le, eventually_gt_atTop 0,
     (tendsto_const_div_atTop_nhds_zero_nat 1).eventually (gt_mem_nhds hd),
     Metric.tendsto_nhds.mp (score_shift J D M hm) (ε/2) (by positivity)]
-    with N hf ⟨hb,hc⟩ hg hn hn' hs
+    with N ⟨hb,hc⟩ hg hn hn' hs
   let H := width (B N) N
   have ht' : 0 < t := lt_of_lt_of_le (by norm_num) ht
-  have ha := (first_le J D M H N t ht'.le hn).trans (tally_le J hm hd.le hc hf)
+  have ha := (first_le J D M H N t ht'.le hn).trans hc
   have hw := remove_weight (fun m ↦ score J D M m 0 ^ 2) (fun m ↦ by
     rw [abs_of_nonneg (sq_nonneg _)]
     exact (sq_le_sq.mpr ((score_bound J D M m 0).trans_eq (abs_one.symm))).trans_eq (one_pow _))
@@ -121,7 +109,7 @@ theorem normal_of_tests
     div_le_div_of_nonneg_left (by norm_num) (by positivity) (Nat.cast_le.mpr hb)
   have hh := square_le J D M N hn
   have ha' := (le_div_iff₀ ht').mpr ((mul_comm ..).trans_le ha)
-  have ha'' : (C / M + δ) / t ≤ 6 * δ := by
+  have ha'' : δ / t ≤ 3 * δ := by
     rw [div_le_iff₀ ht']
     nlinarith
   simp only [Nat.cast_one, mul_one] at hw
@@ -131,7 +119,6 @@ theorem normal_of_tests
     unfold H at ha'
     have h₁ := ha'.trans ha''
     have h₂ := (abs_le.mp hw).2
-    change C / M < δ at hm'
     change 32 / (K:ℝ) < δ at hk'
     change 1 / (N:ℝ) < δ at hn'
     unfold δ at *
@@ -140,6 +127,39 @@ theorem normal_of_tests
   have hu'' := abs_sub ((∑ m ∈ range N, score J D M m 0) / N)
     (((∑ m ∈ range N, score J D M m 0) / N) - bias (delta digits) J N)
   rw [sub_sub_cancel] at hu''
+  linarith
+
+/-- The width is at least any requested multiple of log N. Only the rank weights
+and the bound on the unmarked sum depend on the particular test. -/
+theorem normal_of_tests
+    (tests : ∀ J : Finset ℕ, J.Nonempty → ∀ K : ℕ,
+      ∃ (B : ℕ → ℕ) (D : ℕ) (t C : ℝ), 1/3 ≤ t ∧
+      (∀ᶠ N in atTop, K ≤ B N ∧ offDiag (fun _ ↦ 1) (width (B N) N) N t ≤ C) ∧
+      ∀ i j : ℕ, i ≠ j → ∀ ε : ℝ, 0 < ε → ∀ᶠ N in atTop,
+        offDiag (duplicate J D i j) (width (B N) N) N t ≤ ε) :
+    rokickiConstant.IsNormal 2 := by
+  apply normal_of_average
+  intro J hj K
+  obtain ⟨B,D,t,C,ht,hc,hu⟩ := tests J hj K
+  refine ⟨B,D,t,ht,?_⟩
+  intro ε he
+  let δ := ε/2
+  have hd : 0 < δ := by unfold δ; positivity
+  filter_upwards [eventually_gt_atTop 0,
+    (tendsto_const_div_atTop_nhds_zero_nat C).eventually (gt_mem_nhds hd)] with M hm hm'
+  have hf : ∀ᶠ N in atTop, ∀ i ∈ range M, ∀ j ∈ range M, i ≠ j →
+      offDiag (duplicate J D i j) (width (B N) N) N t ≤ δ := by
+    apply (Finset.eventually_all _).mpr
+    intro i _
+    apply (Finset.eventually_all _).mpr
+    intro j _
+    by_cases h : i = j
+    · exact Eventually.of_forall fun _ h' ↦ (h' h).elim
+    · exact (hu i j h δ hd).mono fun _ hh _ ↦ hh
+  filter_upwards [hf,hc] with N hf ⟨hb,hc⟩
+  refine ⟨hb,(tally_le J hm hd.le hc hf).trans ?_⟩
+  change C / M < δ at hm'
+  unfold δ at *
   linarith
 
 end RokickiConstant.DampedRace

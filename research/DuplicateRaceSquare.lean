@@ -23,7 +23,8 @@ theorem score_bound (J : Finset ℕ) (D M m k : ℕ) :
   rw [score, abs_div, Nat.abs_cast, div_le_iff₀ (by positivity)]
   exact (abs_sum_le_sum_abs _ _).trans_eq (by simp [abs_mul, abs_marked])
 
-private theorem tally_eq (J : Finset ℕ) (D M H N : ℕ) (t : ℝ) :
+/-- Every lag contributes an average of squares with fixed physical weights. -/
+theorem tally_eq (J : Finset ℕ) (D M H N : ℕ) (t : ℝ) :
     tally J D M H N t =
       ∑ k ∈ range N, t ^ (k+1) * ((∑ m ∈ range (N - (k+1)),
         (overlap H m (m+(k+1)) : ℝ) * score J D M m k ^ 2) / (H * (N : ℝ))) := by
