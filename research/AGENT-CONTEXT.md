@@ -333,8 +333,21 @@ short notes after verification. Route paper results below to Lean.
   are composite. No uniform logarithmic rate and no conclusion on the
   actual sums. Author and independent strict and stock passed on 13
   new modules, 307 prior modules and closures matched, seven CLI hashes,
-  270 standard-only reports and 11 × 14 × 4 exact controls. Next test growing
-  moduli, prefix counting and local prime clustering.
+  270 standard-only reports and 11 × 14 × 4 exact controls.
+  [Growing moduli](GapModTargets.lean) at `9fb4f51` give an
+  unconditional interval at $Q(i)≤c\log\log i$, a simultaneous
+  [wheel](GapModWheel.lean#L95), and nullity below edit rate
+  $\log 2/(1-θ)$ for moduli of logarithmic order $θ<1$. Matching
+  upper bounds at intermediate powers require [uniform prime
+  spans](GapModTargets.lean#L21). [Local clusters](GapModLocal.lean)
+  can exclude positive measure with unrestricted edits. For increasing
+  replacements with logarithmic displacement, an [aligned dyadic
+  modulus](GapModDyadicTargets.lean#L31) at least a constant times
+  $\log i$ gives nullity unconditionally in [one 4.33 kernel](external/GapModDyadic.lean#L27).
+  No exclusion of individual rationals. Author 4.36 strict on all 25
+  modules and stock on the first 20, 299 standard-only queries in two
+  groups. Native 4.33 strict and stock passed with five standard-only
+  reports. Combined independent review pending.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

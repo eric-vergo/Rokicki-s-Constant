@@ -98,6 +98,7 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapModFill GapModInterval GapModWheelTargets GapModWheel \
     GapModCompress GapModShell GapModConverse GapModClusterTargets \
     GapModOrder GapModBlock GapModTail GapModLocal \
+    GapModDyadicTargets GapModPrefix GapModGrid GapModDivisor GapModDyadic \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -139,6 +140,7 @@ import research.GapChannelControls
 import research.GapModWheel
 import research.GapModConverse
 import research.GapModLocal
+import research.GapModDyadic
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms MovingMod.allStarts
@@ -161,6 +163,15 @@ open RokickiConstant.GapModel
 #print axioms MovingMod.free_prefix
 #print axioms MovingMod.local_volume
 #print axioms MovingMod.localLaw_proof
+#print axioms MovingMod.finiteRateLaw_proof
+#print axioms MovingMod.prefix_congr
+#print axioms MovingMod.grid_prefix
+#print axioms MovingMod.numerators_bound
+#print axioms MovingMod.gridBoundLaw_proof
+#print axioms MovingMod.common_divisor
+#print axioms MovingMod.late_grid
+#print axioms MovingMod.null_grid
+#print axioms MovingMod.binaryGridLaw_proof
 #print axioms liftBaseLaw_proof
 #print axioms LiftPlan.local_sum
 #print axioms LiftPlan.interval

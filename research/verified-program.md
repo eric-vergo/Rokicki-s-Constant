@@ -2328,35 +2328,120 @@ prior modules and closures and seven CLI hashes. The launcher passed
 syntax checks. Of 270 reports, 267 use the standard three axioms,
 `retry_controls` uses only `propext`, and `Bases.period_le` and
 `modelValue_inj` omit choice. Exact controls covered 11 rows across
-14 bases and four digit choices. Run
-`bash research/check-gap-intensity.sh` for 320 modules and four CLIs.
+14 bases and four digit choices.
 
-**Next targets, open.** For simultaneous congruence through a growing
-cutoff, use the least common multiple $Q$ of the required moduli.
-Once $Q$ exceeds the displacement cap, identity is forced at that
-index. For $Q(i)=(\log i)^{θ+o(1)}$ with $0<θ<1$, test the typical
-binary threshold $\log 2/(1-θ)$ by counting choices per changed entry.
-Check local prime clustering separately. On a block with common divisor
-$Q$, write $x_i=p_i+Qe_i$. Strict order gives
-$e_{i+1}≥e_i-\lfloor(p_{i+1}-p_i-1)/Q\rfloor$. Adding cumulative drop
-allowances makes the sequence nondecreasing. This may rule out interval
-coverage on dense clusters without excluding any particular rational.
+**A growing modulus and the cost per edit.** Take $p_0=2$ and write
+$u_i=\log\log i$. At `9fb4f51`, let the [modulus](GapModTargets.lean)
+$Q:\mathbb N\to\mathbb N_{>0}$ be nondecreasing. For some absolute
+$c>0$, every $Q(i)≤c u_i$ eventually gives this [unconditional
+interval](GapModInterval.lean#L33). Choose any initial segment through
+$N$. A nondegenerate interval of totals $\sum x_i/2^{i+1}$ can be
+realized by strictly increasing natural numbers $x_i≥p_i$ preserving that
+segment and agreeing modulo $Q(i)$ at **every** index. Each realization
+can satisfy $x_i-p_i=o(\log i/u_i)$ and
+$$\limsup_{n\to\infty}\frac{u_n}{n}\#\{n≤i<2n:x_i≠p_i\}≤\log 2.$$
+The analogous rate for changes to a prime value is zero. There is
+[one such modulus](GapModWheel.lean#L95) comparable to $u_i$, always
+a multiple of four and eventually divisible simultaneously by every
+$m≥1$ with $\operatorname{lcm}(1,\ldots,m)≤a u_i$ for some $a>0$.
+It admits a rational total $q>S$ with $q-S$ non-dyadic, the exact
+reading $ρ$ from index one, and infinitely many composites strictly
+between $p_i$ and $p_{i+1}$.
 
-For a slower benchmark $Q(i)≤c\log\log i$ with $c$ small, try
-$K=\lfloor\sqrt{\log i}\rfloor$. A uniform $CX/\log X$ bound on all
-translates of an interval of length $X=3Q(i)K$ would put fewer than
-$K$ primes there if $6Cc<1$. The public tuple count requires a prime
-anchor. Isolate the [earlier sieve estimate](PrimeTupleUpperBound.lean#L59)
-on all integer starts before that restriction. Then test variable
-rounding in [the lift baseline](GapLiftBase.lean#L42), using the fixed
-$3Q(i)$ span bound on all preceding anchors. For the larger
-$Q(i)≈(\log i)^θ$, this route would need correspondingly stronger
-local control, for instance fewer than $K$ primes in every such interval
-with $Q(i)K=o(\log i/\log\log i)$. No such estimate is asserted.
+The [sieve](GapModSieve.lean#L52) counts every integer start $0≤n<X$,
+without requiring $n$ prime. It gives
+$\#\{n<X:a+n\text{ prime}\}≤CX/\log X$ for every $a≥0$ and
+all large $X$. The resulting [span estimate](GapModRoom.lean#L34)
+$p_j+D(i-j)≤p_i+X_0+\lfloor e^{CD}\rfloor$ for $j≤i$ pays for
+[rounding](GapModBase.lean#L15) each raised entry on its own grid.
+For $0≤θ<1$ and $Q(i)≤C' u_i(\log i)^θ$ eventually, the
+[interval theorem](GapModInterval.lean#L15) holds with rate
+$R_θ=\log 2/(1-θ)$ **assuming** the [span condition](GapModTargets.lean#L21)
+with $D=4Q(i)$ and uniform error $o(\log i/u_i)$. This condition
+remains open for the higher scales here.
 
-A separate extension would repeat the polynomial factors by multiplicity
-to control derivatives at reciprocal integers, in order of increasing
-derivative at each base. Neither extension is part of the theorem.
+Conversely, assume $\log Q(i)≥b u_i$ eventually for every $b<θ$.
+At any fixed eventual rate cap $0≤r<R_θ$, the attainable totals form a
+[null set](GapModConverse.lean) even for unordered natural replacements,
+eventual congruence and $|x_i-p_i|=O(\log i)$. Quotients by $Q(i)$
+reduce the [shell exponent](GapModShell.lean#L56) to any number above
+$(1-θ)r$. This lower bound concerns positive-measure sets of targets.
+It leaves open every specific rational.
+
+**A local obstruction without edit counts.** Assume the [cluster
+condition](GapModClusterTargets.lean#L15). For every $A>0$, arbitrarily
+large $k$ admit $n≥k$ and one $q>0$ dividing $Q(i)$ throughout
+$[n,n+k)$ with $\log(n+k)≤(11/10)^k$ and
+$$8(p_{n+k}-p_n+2A\log(n+k)+q)≤qk.$$
+Then increasing replacements with the same eventual congruence and
+two-sided displacement have a null set of totals. The ordered quotients
+$\lfloor x_i/q\rfloor$ give [at most $(5/3)^k$ possible
+words](GapModBlock.lean#L40). For totals at most $D$, displacement
+multiple $A$ and cutoff at most $n$, even allowing all $D2^n+1$
+prefix numerators, [volume is bounded](GapModLocal.lean#L18) by
+$4(D+1)A(11/12)^k$ for integer $D$. No such clusters are assumed
+known at intermediate powers of $\log i$.
+
+**Aligned binary congruences at the logarithmic scale.** At
+[2374e1d](GapModDyadicTargets.lean) take a nondecreasing sequence
+$a_i$ of natural exponents increasing by at most one per step, with
+$\log i≤C2^{a_i}$ eventually for some $C>0$. Under the eventual
+condition $x_i≡p_i\bmod 2^{a_i}$, the possible totals for strictly
+increasing natural $x$ with $|x_i-p_i|=O(\log i)$ form a null set.
+No bound on the number of changes or agreement on a prescribed prefix
+is required. Any modulus divisible by this moving grid eventually
+also works. Eventual agreement for each fixed modulus alone does
+not give the moving congruence.
+
+For a cutoff $m$, the [divisor](GapModDivisor.lean#L19)
+$q=2^{\max(0,a_n-a_m-1)}$ divides every earlier scaled modulus
+$2^{n-1-i}Q(i)$ for $m≤i<n$, divides $2^{n-m}$, and divides every
+block modulus for $i≥n$. These are the actual divisibility requirements
+of the [finite bound](GapModGrid.lean#L14) for general $Q$.
+The [prefix numerators](GapModPrefix.lean#L28) lie in a single class
+modulo $q$, including the contribution of arbitrary earlier entries.
+Under the same span bound the volume estimate becomes
+$$2(D+1)A\frac{1+\log(n+k)}q(5/6)^k.$$
+For fixed $m$ the quotient is bounded uniformly when $n≥k$ is large.
+Use arbitrarily late bounded spans for each fixed $k$ and then take
+$k$ to infinity. The [simpler finite-rate result](GapModPrefix.lean#L15)
+already excludes positive measure for **any** eventual rate cap when
+$\liminf\log Q(i)/u_i≥1$, without requiring order or alignment.
+
+For a finite check, $n=64,k=16,m=57,A=1,Q(i)=q=128$ gives
+$p_{64}=313,p_{80}=419$ counting two at index zero. Since
+$\log 80<9/2<(11/10)^{16}$, the left side of the span bound is
+below $8(106+9+128)=1944<2048$. The prefix is fixed modulo
+$2^7$ and the monotone quotient count is at most
+$\binom{18}{16}=153$. This illustrates the bounds for one block.
+
+Lean 4.36 proves the [implication from fixed clusters](GapModDyadic.lean#L43).
+The [4.33 theorem](external/GapModDyadic.lean#L27) closes this input
+in one kernel. It specializes the pinned
+[bounded-span theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean#L20)
+to length $k+1$ and residue one modulo one. The separate bound of
+600 for pairs would not suffice. Run `bash research/check-gap-grid.sh`
+with the existing Shiu checkout and prepared `ErdosPrimeSeries`.
+The script [checks hashes](gap-grid-sources.sha256) and assembles
+complete project declarations using two proof-only compatibility
+changes, the former `StrictMono.range_inj` name and `convert!`.
+It imports the external result without redistributing its source,
+whose redistribution terms are unclear. Author strict and stock
+checks passed on both 4.33 modules and all five reports used the
+standard three axioms. This uses prepared imports without a fresh
+kernel replay of those imports.
+
+For 4.36 run `bash research/check-gap-intensity.sh` for 345 modules
+and the four existing CLIs. Author strict checks passed for all 25 new
+modules, with stock replay through `GapModLocal` at `9fb4f51`. The
+five-module addendum at `2374e1d` awaits separate 4.36 stock replay.
+The 290 reports through the first pin and nine addendum reports were
+standard-only. Combined independent review is pending.
+
+**Open.** For intermediate powers of the logarithm, test the
+uniform span bound or its failure on clusters with an aligned grid.
+Repeating polynomial factors in the countable construction to control
+derivatives at reciprocal integers also remains open.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
