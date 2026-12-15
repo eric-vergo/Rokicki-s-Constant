@@ -438,20 +438,25 @@ Run `bash research/check-prime-lag.sh --power` for all 105 local modules
 and combined stock replay through the prefix proof. Independent review
 of the improvement is pending.
 
-**Next Lean target, open.** With the same $H$, $Y=p_n$, $Z=p_{2n}$,
-$c=n/(Z-Y)$, try $1≤R≤⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
+**Quadratic lag target, conditional.** With the same $H$, $Y=p_n$, $Z=p_{2n}$,
+$c=n/(Z-Y)$, use $1≤R≤⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
 $L=\texttt{divisorTest}\ R\ 1\ Y\ Z\ c$. Put
 $T_x=\texttt{testWindow}\ Z\ H\ \texttt{turnIm}\ L\ x$
 and let $D_x$ be the shell lead.
-Seek $\sum_{0≤x<Z+H} M_x T_x^2 ≪ d^2 H n$ uniformly in the same lag range.
-Weighted Cauchy with [charge](PrimeLagFinite.lean) $0≤F_x≤M_x$ gives
-$(\sum F_x|T_x|)^2≤H\cdot\texttt{lagMatches}\ n\ d\cdot\sum M_x T_x^2$.
-Since $2D_xT_x-T_x^2≤d^2+2F_x|T_x|$, also seek
-$\sum(2D_xT_x-T_x^2)≥Hn/8$ for some such $R$ via the existing projections
-at cutoff exponent $1/6$. The prime progression bound covers moduli
-$\operatorname{lcm}(q,r)≤R^2≤⌊n^{1/3}⌋$. The new mixed second moment
-still needs control of the weighted discrepancies and off-diagonal
-cancellation of $(-1)^{a/2}$ over even offsets $a$ from an odd prime.
+The [prime application](external/PrimeLagSquare.lean) proves
+$\sum(2D_xT_x-T_x^2)≥Hn/8$ for some such $R$ at every fixed
+polylogarithmic physical width range. The [cutoff](PrimeLagSixth.lean)
+ensures $\operatorname{lcm}(q,r)≤R^2≤⌊n^{1/3}⌋$ for $q,r≤R$.
+[Completing two squares](PrimeLagWeighted.lean) and
+[balancing signs](PrimeLagSquare.lean) give $cn/d^2$ assuming the single
+[open estimate](PrimeLagSquareTargets.lean) $\sum_{0≤x<Z+H} M_x T_x^2 ≪ d^2 H n$
+uniformly in these cutoffs and the same lag range.
+The [reduced-residue identity](PrimeLagUnitTargets.lean) for its main term
+[holds for every squarefree pair](PrimeLagUnit.lean). The prime
+application and identity passed author direct Lean 4.33 checks at
+`a4e67b6` and `8f22a87` with standard axioms. Stock and independent
+checks are pending. Still needed are estimates on weighted progression
+errors and off-diagonal cancellation of $(-1)^{a/2}$ over even offsets $a$.
 
 ### Averaged short prime races and a single numerical test
 

@@ -91,7 +91,10 @@ short notes after verification. Route paper results below to Lean.
   The [Lean 4.33 application](external/PrimeLag.lean) also gives the
   quarter lower bound for every polylogarithmic physical window width.
   [Author and independent stock replays](verified-program.md#short-intervals-and-consecutive-signs)
-  passed for the $d^4$ result through `24f6e73`. Limiting pair frequencies remain open.
+  passed for the $d^4$ result through `24f6e73`.
+  The [quadratic reduction](external/PrimeLagSquare.lean) passed direct
+  checks. Its [prime-weighted second moment](PrimeLagSquareTargets.lean)
+  and limiting pair frequencies remain open.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
   The limit for the actual prime signs remains open. The
