@@ -165,6 +165,18 @@ research/CrossBaseThirdDivision.lean
 research/CrossBaseThirdCollision.lean
 research/CrossBaseOddDifference.lean
 research/CrossBaseQuarterPeriod.lean
+research/CrossBaseEighthTargets.lean
+research/CrossBaseEighthMachine.lean
+research/CrossBaseEighthCertificate.lean
+research/CrossBaseEighthCoverage.lean
+research/CrossBaseEighthExclusion.lean
+research/CrossBaseEighthDivision.lean
+research/CrossBaseEighthSource.lean
+research/CrossBaseEighthFraction.lean
+research/CrossBaseEighthCoupling.lean
+research/CrossBaseEighthRotation.lean
+research/CrossBaseEighthCollision.lean
+research/CrossBaseEighthPeriod.lean
 research/CrossBaseFifteenths.lean
 research/CrossBaseFifteenthsWord.lean
 research/CrossBasePrimeWord.lean
@@ -331,7 +343,7 @@ audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGr
   audit_adapter CrossBaseRelations 5 && audit_adapter CrossBaseRunGrowth 2 &&
   audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseRepunit 1 && audit_adapter CrossBaseIrrationality 12 && audit_adapter CrossBaseBias 1 && audit_adapter CrossBaseBiasExcess 2 && audit_adapter CrossBaseBiasRunEnd 1 &&
   audit_adapter CrossBaseCoprimeGrid 7 && audit_adapter CrossBaseHalfPeriod 2 &&
-  audit_adapter CrossBaseQuarterPeriod 2 || exit 1
+  audit_adapter CrossBaseQuarterPeriod 2 && audit_adapter CrossBaseEighthPeriod 2 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

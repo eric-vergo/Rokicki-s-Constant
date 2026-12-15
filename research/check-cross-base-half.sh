@@ -21,6 +21,7 @@ mkdir -p "$out/research/external"
 for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
   case "$f" in
     */CrossBaseCoprimeGrid.olean|*/CrossBaseHalfPeriod*.olean|*/CrossBaseSignedPeriod.olean) continue ;;
+    */CrossBaseEighth*.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
   ln -s "$f" "$out/${f#"$tree/"}"
@@ -35,12 +36,28 @@ ulimit -s 65520
 for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     CrossBaseHalfPeriod external/CrossBaseHalfPeriod CrossBaseThirdTargets \
     CrossBaseThirdMachine CrossBaseThirdWrap CrossBaseThirdDivision CrossBaseThirdCollision \
-    CrossBaseOddDifference CrossBaseQuarterPeriod external/CrossBaseQuarterPeriod; do
+    CrossBaseOddDifference CrossBaseQuarterPeriod external/CrossBaseQuarterPeriod \
+    CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
+    CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
+    CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \
+    CrossBaseEighthRotation CrossBaseEighthCollision CrossBaseEighthPeriod \
+    external/CrossBaseEighthPeriod; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
     tee "$out/reports"
   expected=1
   case "$m" in
     *Targets|CrossBaseThirdWrap|CrossBaseThirdDivision) expected=0 ;;
+    CrossBaseEighthMachine|CrossBaseEighthDivision|CrossBaseEighthSource) expected=0 ;;
+    CrossBaseEighthFraction|CrossBaseEighthRotation) expected=0 ;;
+    CrossBaseEighthCertificate)
+      if [[ $(grep -c 'depends on axioms:' "$out/reports") -ne 2 ]] ||
+          ! grep -q 'starts_checked.*depends on axioms: \[propext, Quot.sound\]' "$out/reports" ||
+          ! grep -q 'windows_checked.*depends on axioms: \[propext\]' "$out/reports" ||
+          grep -q 'sorry' "$out/reports"; then
+        echo "Unexpected axiom report for $m" >&2
+        exit 1
+      fi
+      continue ;;
     external/*) expected=2 ;;
   esac
   actual=$(tr -d '\n' < "$out/reports" |
@@ -52,3 +69,5 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
 done
 "$prefix/bin/leanchecker" -v research.external.CrossBaseHalfPeriod
 "$prefix/bin/leanchecker" -v research.external.CrossBaseQuarterPeriod
+"$prefix/bin/leanchecker" -v research.CrossBaseEighthCertificate
+"$prefix/bin/leanchecker" -v research.external.CrossBaseEighthPeriod
