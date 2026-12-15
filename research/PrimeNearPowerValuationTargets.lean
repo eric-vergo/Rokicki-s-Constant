@@ -20,8 +20,8 @@ def trailingLaw : Prop :=
 /-- Quadratic accuracy excludes the exact power and controls both binary factors.
 The fixed admissible fraction of unspecified bits depends only on ε. -/
 def productLaw : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ J : ℕ in atTop, ∀ L D : ℕ,
-    near D J L → ((J-L:ℕ):ℝ) ≤ δ*J → ∀ a : ℤ,
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ J : ℕ in atTop, ∀ L D : ℕ,
+    near D J L → ((J-L:ℕ):ℝ) ≤ min (1/2) (ε/8)*J → ∀ a : ℤ,
       |rokickiConstant - a/(D:ℝ)| ≤ 1/(D:ℝ)^2 →
         D ≠ 2^J ∧ a ≠ 0 ∧ (2:ℝ)^((a.natAbs*D).factorization 2) < (D:ℝ)^ε
 
