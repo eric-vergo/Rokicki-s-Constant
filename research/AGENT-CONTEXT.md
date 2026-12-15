@@ -215,6 +215,13 @@ short notes after verification. Route paper results below to Lean.
   The [binary input target](PrimeClassTargets.lean) also requires a local
   budget bound. The [projection target](external/PrimeClassMixedTargets.lean)
   uses primes longer than the physical window. Combined replay pending.
+* **Balanced binary readings.** [Transfer and indexing](verified-program.md#binary-readings-of-reduced-classes)
+  at `641f5dd`, `50f7cf8` and `9881acc` passed direct 4.33 checks
+  through [floor decoding](PrimeClassDecoding.lean). The [word law](PrimeBinaryWordTargets.lean)
+  uses one threshold for omitted starts and multiplicity. Both reduced
+  and full prime streams are covered, including imprimitive quadratic
+  readings. The [final application](external/PrimeClassWords.lean)
+  awaits the combined check of [inputLaw](PrimeClassTargets.lean).
 * **Frequent prime words.** [Shell counts](verified-program.md#frequent-prime-words)
   at `d0fab84` give $k+3$ different complete words for $k≥3$, each with
   at least $T=\exp(c\sqrt{\log n})$ overlapping starts whenever $2^k≤n/T^2$,

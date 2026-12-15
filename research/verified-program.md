@@ -1240,6 +1240,58 @@ replace the fixed index shift by a bound of $q$ deleted primes, allow
 $q\ell$ through a larger log power and absorb the $q$ classes into the
 exponential error. The present claims fix $q$.
 
+### Binary readings of reduced classes
+
+The [transfer](PrimeBinaryWords.lean) at `641f5dd` uses [two inputs](PrimeBinaryTargets.lean)
+for a stream $z$ with signs $1-2z_i$. Its prefix sums through $3n$ must
+be $O(n\exp(-c_0\sqrt{\log n}))$, with $c_0>0$. For every fixed $A≥0$
+there must also be $b>0,B≥0$ such that eventually for all $1≤P≤(\log n)^A$,
+every $0≤f≤2$ bounding the absolute sign sum on every subinterval of
+$[n,2n)$ by $4P$ plus the sum of $f$ there costs at least
+$bn/(\log n)^B$ on the whole shell.
+
+The [conclusion](PrimeBinaryWordTargets.lean#L28-L43) has one $c>0$ and
+$T=\exp(c\sqrt{\log n})$. For every fixed $A≥0$, eventually for all
+$1≤k≤(\log n)^A$, a list of at most $k+t$ words with $t^2+1<2k$
+misses at least $T$ complete starts. Eventually for all $k≥1$ with
+$2^k≤n/T^2$ there are at least $k+⌈\sqrt{2k-1}⌉$ distinct words with
+at least $T$ overlapping occurrences each, wholly in $[n,2n)$.
+The [run labels](PrimeBinaryRuns.lean) count exits from the list, with
+two possible successors per word. The proof uses the
+[opposite-return bound](#opposite-returns).
+
+The [partition proof](PrimeClassWords.lean#L17-L70) at `50f7cf8`
+assumes [inputLaw](PrimeClassTargets.lean). It applies both to the
+ordered primes coprime to fixed $q>0$ and to **all primes** starting
+at $p_0=2$, with arbitrary bits at primes dividing $q$. A balanced
+partition puts half the unit classes on each side. Two readings with
+$y_{a+i}=z_{b+i}$ for all $i$ have prefix sums differing by at most
+$2(a+b)$. The [shift proof](PrimeBinaryShift.lean) replaces $P$ by
+$P+a+b$ and uses log power $A+1$, keeping the same shell endpoints.
+The [prime alignment](../RokickiConstant/General/ResidueRuns.lean#L415-L425)
+supplies such shifts. No uniformity over moduli is asserted.
+
+Multiplication by a unit of negative character interchanges the two
+signs for every nonprincipal quadratic character, including imprimitive
+ones. Every binary reading separating those signs works. At `9881acc`
+[decoding](PrimeClassDecoding.lean) uses the length-one conclusion
+to exclude an eventual tail of ones. The [Legendre target](PrimeClassWordTargets.lean)
+thus covers both the coefficients of $x=$ `Real.legendreConstant ℓ 2`
+for odd prime $ℓ$ and $⌊2^{i+1}x⌋\bmod 2$. The inherited definition
+uses bit zero at $p=ℓ$.
+
+**Check by hand.** Use primes $2,3,5,7,11,13,17,19,23,29$ and bit
+$[χ(p)=-1]$. Modulo five the nonsquares are 2 and 3. The first eight
+bits are `11010110` (214), or `11101101` (237) omitting 5. Inflate
+that character to modulus 20, so both 2 and 5 now have character zero.
+The first eight are `01010110` (86), or `11011010` (218) omitting both.
+These examples check indexing. No frequency limit follows.
+
+Direct author Lean 4.33 checks passed through decoding with standard
+axioms. The [final application](external/PrimeClassWords.lean) is
+staged. Only its version with the explicit input premise has passed
+so far. The combined check requires the [prime class inputs](#prime-class-inputs).
+
 ### Frequent prime words
 
 At `d0fab84` the [closed 4.33 endpoints](external/PrimeWordSix.lean#L15-L24)
