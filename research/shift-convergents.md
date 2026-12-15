@@ -68,3 +68,56 @@ $t=5$ and $4096/5849$ at $t=-12$. The [controls](../tests/test_shift_convergents
 compare all reduced pairs through 256 for five exponents, check every
 reported large-run hit and its convergent flag using 300 trial-division
 digits, and exercise ambiguous prefixes and the exact Legendre boundary.
+
+## How sparse must hits be?
+
+For a finite set of primes $S$, let $U(n)$ be the product of the
+prime-power parts of $n$ in $S$. The [exact identities](SmoothBridge.lean)
+hold for any nonzero integer $a$, $D>0$ and real $x$ with
+
+$$R_S=|Dx-a|D/(U(|a|)U(D)).$$
+
+The two-coordinate [mixed test](MixedPowerTargets.lean) charges
+$|x-a/D|$ times the two outside parts. This equals $(|a|/D)R_S$
+even without reduction. For $1≤a≤D$, this factor is at most one,
+so $R_S≤D^{-η}$ suffices for that mixed inequality. The same size
+restriction bounds the numerator bins in the counting theorem.
+For positive $a=Tu$, $D=Vq$ with $T=U(a)$ and $V=U(D)$, the residual is
+$q^2|(V/T)x-u/q|$. Taking $S=\{2\}$ gives precisely the signed binary
+test above.
+
+The [finite bound](SmoothPacking.lean) divides $B^M≤D<B^{M+1}$ into
+at most $(2M+1)^{|S|}$ classes for any real $B>1$ and integer $M≥0$.
+Each prime contributes the bin $i$ when its power in the numerator
+lies in $[B^i,B^{i+1})$, or $-i$ for the denominator. Reduction means
+at most one side has a nontrivial power. Powers below $B$, including
+one, give zero on either side. With no primes there is just one class.
+
+For two pairs $(a,D),(c,E)$ in one class put
+$G=\gcd(a,c)\gcd(D,E)$. The [prime-by-prime estimate](SmoothBins.lean)
+gives $U(a)U(D)≤B^{|S|}G$ and the analogous bound for $c,E$.
+If both residuals are at most $1/(2B^{|S|+1})$, then
+$|Dx-a|E<G/2$ since $E/D<B$. Similarly $|Ex-c|D<G/2$.
+The determinant $aE-cD$ is a multiple of $G$ of magnitude below $G$.
+The reduced pairs therefore coincide.
+
+For each $η>0$ choose an integer $M$ with $Mη>|S|+2$ and use
+$B_i=\exp(((M+1)/M)^i)$. Each interval ends where the next begins.
+In it $2B_i^{|S|+1}≤D^η$. Only $O_{S,η}(1+\log\log X)$ intervals can
+start below $X$, and only finitely many pairs lie below
+the first. The [uniform result](SmoothCount.lean) bounds the total by
+$C(S,η)\log\log X$ for $X≥3$.
+
+This growth rate is attained by a [model irrational](SmoothModel.lean).
+For any integer $m≥η+3$ put ones at positions $m^j$ for $j≥0$ and
+zeros elsewhere. Each truncation through $m^j$ has odd numerator,
+denominator $D=2^{m^j}$ and tail at most $2/D^m$. Thus
+$R_S≤2D^{2-m}≤D^{-η}$ even for empty $S$. At $X=2^{m^n}$ there are
+at least $n+1$ hits, and $\log\log X=n\log m+\log\log 2$.
+This establishes sharpness for a bound uniform in the real input.
+
+For [the actual prime reading](SmoothExample.lean), the digits from
+$3,5,7$ give $5/8≤ρ≤6/8$. At $8/9$ the joint $S=\{2,3\}$ residual is
+$(8-9ρ)/8≤19/64<9^{-1/2}$. Dropping either prime gives a residual
+above one. This distinguishes finite witnesses. The occurrence of
+infinitely many qualifying hits for $ρ$ remains open.

@@ -41,7 +41,10 @@ short notes after verification. Route paper results below to Lean.
   through $2^{64}$ for $η=1/4$ and $1/100$ and both low-precision failures.
   The [finite-prime bound](SmoothPackingTargets.lean) at `670f0e6`
   limits reduced residual hits to $O_{S,η}(\log\log X)$ through height $X$,
-  uniformly in the real input. Infinite occurrence remains open.
+  uniformly in the real input. The [sharp model and joint 8/9 test](shift-convergents.md#how-sparse-must-hits-be)
+  distinguish a general obstruction from evidence for $ρ$. The
+  [weight bridge](SmoothBridge.lean) costs exactly $|a|/D$ for the
+  mixed test. Infinite occurrence remains open.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

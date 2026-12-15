@@ -204,10 +204,24 @@ For fixed $η>0$ the [global theorem](SmoothCount.lean) gives at most
 $C(S,η)\log\log X$ hits with $R_S≤D^{-η}$ and $D≤X$ for $X≥3$.
 Choose a positive integer $M$ with $Mη>|S|+2$ and use consecutive shells
 $B_i=\exp(((M+1)/M)^i)$, bounding smaller heights separately.
-At `670f0e6` Lean 4.37.0-rc2 author elaboration and targeted stock
-replay passed on these four modules, with two standard-only reports.
-Independent verification is pending. This upper bound allows infinitely
-many isolated hits for $ρ$.
+The [example for every exponent](SmoothModel.lean) at `fd24805` attains
+this order along unbounded heights. [Exact weight identities](SmoothBridge.lean)
+at `6155d96` give the dyadic specialization and factor $|a|/D$ in the
+mixed-power test. The [joint $8/9$ witness](SmoothExample.lean) at
+`b25e64e` uses the first three digits of $ρ$. [Details](shift-convergents.md#how-sparse-must-hits-be)
+The upper bound leaves infinite occurrence open.
+
+Run `bash research/check-smooth.sh` on Lean 4.36.0 or
+`bash research/check-mixed-native.sh --smooth` on the prepared
+4.37.0-rc2 environment at `70a0bb7`. Both build 37 local modules,
+the native command also builds eight Mathlib modules, and each
+stock-replays the ten `Smooth*` modules. The other Mathlib dependencies
+are cached. Neither closure imports Tau Ceti or BoundedGaps proofs.
+Author elaboration passed on both pins with seven standard-only axiom
+reports. Stock replay passed on 4.37.0-rc2 in two stages, the eight
+core modules and the two example modules. See
+`.lake/scratch/wide437/{smooth437,smoothE3}.log`. Independent
+verification is pending.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
