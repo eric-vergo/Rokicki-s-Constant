@@ -11,20 +11,20 @@ open Filter Finset Real
 namespace RokickiConstant.GapCarry
 open ErdosTailOrbit
 
-theorem visits_shell (N : ℕ) (T : Finset ℝ) (r : ℝ) : visits N T r ⊆ Ico N (2*N) :=
+theorem visits_shell (N : ℕ) (T : Finset ℝ) (r : ℝ) : tailCoverVisits N T r ⊆ Ico N (2*N) :=
   filter_subset _ _
 
-theorem visits_mem {N i : ℕ} {T : Finset ℝ} {r : ℝ} (hi : i ∈ visits N T r) :
+theorem visits_mem {N i : ℕ} {T : Finset ℝ} {r : ℝ} (hi : i ∈ tailCoverVisits N T r) :
     ∃ t ∈ T, |gapTail i - t| ≤ r := (mem_filter.mp hi).2
 
 theorem cover_returns {h k : ℕ} (hk : k ≤ h) {K R ε : ℝ}
     (hK : 0 < K) (hR : 1 ≤ R) (hε : 0 < ε) :
     ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, ∀ r : ℝ, 0 ≤ r → ∀ T : Finset ℝ,
       (T.card:ℝ)^(k+1) * (r+1)^k ≤ c * (log N)^k →
-      ∀ J ∈ powersetCard k (univ : Finset (Fin h)), ∀ I ⊆ visits N T r,
+      ∀ J ∈ powersetCard k (univ : Finset (Fin h)), ∀ I ⊆ tailCoverVisits N T r,
       (∀ i ∈ I, primeOffset i h ≤ ⌊K*log N⌋₊) →
       (∀ i ∈ I, controlled h ⌊K*log N⌋₊ R i) →
-      (∀ i ∈ I, ∀ j ∈ J, i+(j.val+1) ∈ visits N T r) →
+      (∀ i ∈ I, ∀ j ∈ J, i+(j.val+1) ∈ tailCoverVisits N T r) →
       (I.card:ℝ) ≤ ε*N := by
   obtain ⟨C,hC,hc⟩ := controlled_tuple_count h
   have hr' := zero_lt_one.trans_le hR

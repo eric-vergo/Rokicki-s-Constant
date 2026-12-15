@@ -35,7 +35,7 @@ theorem coverLaw_proof : coverLaw := by
   obtain ⟨c,hc,hv⟩ := cover_returns hk' hK hR hη
   refine ⟨c,hc,?_⟩
   filter_upwards [hb,hu,hv,eventually_ge_atTop h] with N hb' hu' hv' hn r hr T ht
-  let I := visits N T r
+  let I := tailCoverVisits N T r
   have hi : I ⊆ Ico N (2*N) := visits_shell N T r
   let H := ⌊K*log N⌋₊
   let B := (Ico N (2*N)).filter fun i ↦ H < primeOffset i h
