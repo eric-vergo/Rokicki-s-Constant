@@ -46,6 +46,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapSignatureTargets GapSignaturePhase GapSignatureCollision GapSignatureRank \
     GapSignatureCompare GapRankTargets GapRankScale GapRankCode GapRankPacking GapRankLower \
     GapRankCeilingTargets GapRankCeiling GapRankMinimumTargets GapRankMinimum \
+    GapRankWordTargets GapRankWord GapRankWheel GapRankWheelLimitTargets \
+    GapRankWheelScale GapRankWheelLimit GapRankStrideTargets GapRankStride \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -60,7 +62,8 @@ import research.GapBlockEntropy
 import research.GapPacketCollision
 import research.GapSignatureCompare
 import research.GapRankLower
-import research.GapRankMinimum
+import research.GapRankWheelLimit
+import research.GapRankStride
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -121,5 +124,9 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms shortRankSum_attained
 #print axioms shortRankExponent_proof
 #print axioms shortRankLimsup_proof
+#print axioms rankWordLaw_proof
+#print axioms wheelWordLaw_proof
+#print axioms wheelWordLimit_proof
+#print axioms strideCriterion_proof
 LEAN
 "$bin/lean" "$out/Check.lean"

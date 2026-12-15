@@ -1,0 +1,98 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
+-/
+import research.GapRankWordTargets
+import research.GapRankMinimum
+import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+
+/-! # A finite rank-word bound at arbitrary stride -/
+
+open Finset
+namespace RokickiConstant.GapCarry
+
+theorem image_count_by_code {α β : Type} [DecidableEq α] (I : Finset ℕ)
+    (f : ℕ → α) (g : ℕ → β) {S : Finset β} (hs : ∀ i ∈ I, g i ∈ S)
+    (he : ∀ i ∈ I, ∀ j ∈ I, g i = g j → f i = f j) : (I.image f).card ≤ S.card := by
+  classical
+  let a (u : α) := if hu : u ∈ I.image f then (mem_image.mp hu).choose else 0
+  have ha (u) (hu : u ∈ I.image f) : a u ∈ I ∧ f (a u) = u := by
+    simpa only [a,hu,dite_true] using (mem_image.mp hu).choose_spec
+  refine card_le_card_of_injOn (fun u ↦ g (a u)) (fun u hu ↦ hs _ (ha u hu).1) ?_
+  intro u hu v hv h
+  exact (ha u hu).2.symm.trans ((he _ (ha u hu).1 _ (ha v hv).1 h).trans (ha v hv).2)
+
+private def scoreWord (d h : ℕ) (f : ℕ → ℕ) (i : ℕ) (j : Fin (h+1)) := f (i+d*j.val)
+
+private noncomputable def packedWord (A d h : ℕ) (f : ℕ → ℕ) (i : ℕ) :
+    Fin (h+2) →₀ ℕ :=
+  Finsupp.equivFunOnFinite.symm (Fin.cons (A-∑ j, scoreWord d h f i j) (scoreWord d h f i))
+
+private theorem packed_mem {A d h i : ℕ} {f : ℕ → ℕ}
+    (ha : ∑ j, scoreWord d h f i j ≤ A) :
+    packedWord A d h f i ∈ (univ : Finset (Fin (h+2))).finsuppAntidiag A := by
+  refine mem_finsuppAntidiag.mpr ⟨?_,subset_univ _⟩
+  rw [Fin.sum_univ_succ]
+  simpa [packedWord] using Nat.sub_add_cancel ha
+
+private theorem packed_decode {N d h A i k : ℕ} {f : ℕ → ℕ}
+    (hf : shortCode N f) (hi : N ≤ i) (hi' : i+d*h < 2*N)
+    (hk : N ≤ k) (hk' : k+d*h < 2*N) (hp : i ≡ k [MOD rankPeriod N])
+    (he : packedWord A d h f i = packedWord A d h f k) :
+    signatureWord (rankDepth N) d h i = signatureWord (rankDepth N) d h k := by
+  funext j
+  have hj := Nat.mul_le_mul_left d (Nat.le_of_lt_succ j.isLt)
+  have hv := DFunLike.congr_fun he j.succ
+  simp [packedWord,scoreWord] at hv
+  exact hf _ (mem_Ico.mpr ⟨by omega,by omega⟩) _ (mem_Ico.mpr ⟨by omega,by omega⟩)
+    (hp.add_right _) hv
+
+theorem rankWordLaw_proof : rankWordLaw := by
+  intro N d h A hN
+  obtain ⟨f,hf,he⟩ := shortRankSum_attained N
+  let D := Ico N (2*N-d*h)
+  let w (i) := ∑ j, scoreWord d h f i j
+  let I := D.filter fun i ↦ w i ≤ A
+  have hh (i) (hi : i ∈ D) : N ≤ i ∧ i+d*h < 2*N := by
+    have := mem_Ico.mp hi
+    omega
+  have hi (i) (hu : i ∈ I) := hh i (mem_filter.mp hu).1
+  refine ⟨I,fun i h ↦ mem_Ico.mpr ⟨(hi i h).1,by have := (hi i h).2; omega⟩,
+    fun _ h ↦ (hi _ h).2,?_,?_⟩
+  · have hs : ∑ i ∈ D, w i ≤ (h+1)*shortRankSum N := by
+      unfold w
+      rw [sum_comm]
+      have hb (j : Fin (h+1)) (_ : j ∈ univ) : ∑ i ∈ D, scoreWord d h f i j ≤ shortRankSum N := by
+        unfold scoreWord D
+        rw [sum_Ico_add',← he]
+        refine sum_le_sum_of_subset ?_ (f := f)
+        have := Nat.mul_le_mul_left d (Nat.le_of_lt_succ j.isLt)
+        exact Ico_subset_Ico (by omega) (by omega)
+      exact (sum_le_sum hb).trans_eq (by simp)
+    have ht : (D \ I).card = N-d*h-I.card := by
+      rw [card_sdiff_of_subset (filter_subset _ _)]
+      unfold I D
+      rw [Nat.card_Ico]
+      omega
+    rw [← ht,← smul_eq_mul,← sum_const]
+    refine (sum_le_sum ?_).trans ((sum_le_sum_of_subset (sdiff_subset (s := D) (t := I))
+      (f := w)).trans hs)
+    intro i hm
+    obtain ⟨hx,hy⟩ := mem_sdiff.mp hm
+    exact Nat.lt_of_not_ge fun h ↦ hy (mem_filter.mpr ⟨hx,h⟩)
+  · let S := (univ : Finset (Fin (h+2))).finsuppAntidiag A
+    have hc : S.card = (A+h+1).choose (h+1) := by
+      rw [show A+h+1=A+(h+1) by omega,← Nat.choose_symm_add]
+      unfold S
+      rw [card_finsuppAntidiag_nat_eq_choose,card_univ,Fintype.card_fin]
+      congr 1
+      omega
+    rw [← hc,← card_range (n := rankPeriod N),← card_product]
+    refine image_count_by_code I _ (fun i ↦ (i%rankPeriod N,packedWord A d h f i)) ?_ ?_
+    · exact fun i hu ↦ mem_product.mpr ⟨mem_range.mpr (Nat.mod_lt _ (rankPeriod_pos _)),
+        packed_mem (mem_filter.mp hu).2⟩
+    · intro i hi' j hj h
+      exact packed_decode hf (hi _ hi').1 (hi _ hi').2 (hi _ hj).1 (hi _ hj).2
+        (congrArg Prod.fst h) (congrArg Prod.snd h)
+
+end RokickiConstant.GapCarry
