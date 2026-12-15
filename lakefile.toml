@@ -87,3 +87,11 @@ weak.linter.mathlibStandardSet = false
 weak.linter.style.longLine = false
 # Make a misspelled `(lean := "...")` declaration name an error rather than a warning.
 weak.verso.blueprint.externalCode.strictResolve = true
+
+[[lean_lib]]
+name = "PrimeSeriesChallenge"
+roots = ["Comparator.PrimeSeries.Challenge"]
+
+[[lean_lib]]
+name = "PrimeSeriesSolution"
+roots = ["Comparator.PrimeSeries.Solution"]

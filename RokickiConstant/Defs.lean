@@ -66,6 +66,16 @@ noncomputable def rokickiDigit (k : ℕ) : ℕ := if Nat.nth Nat.Prime (k + 1) %
 `A362583 n / 2 ^ (n - 1)`, as observed by Tom Rokicki. -/
 noncomputable def rokickiConstant : ℝ := ∑' k : ℕ, (rokickiDigit k : ℝ) / 2 ^ (k + 1)
 
+/-- The series with a real indicator is Rokicki's constant. -/
+theorem primeSeries_eq_rokickiConstant :
+    (∑' k : ℕ, (if Nat.nth Nat.Prime (k + 1) % 4 = 3 then (1 : ℝ) else 0) / 2 ^ (k + 1)) =
+      rokickiConstant := by
+  unfold rokickiConstant rokickiDigit
+  congr 1
+  funext k
+  split_ifs <;> simp
+
+
 @[inherit_doc] scoped[RokickiConstant] notation "ρ" => Real.rokickiConstant
 
 /-- The primes after `2` are `1` or `3` modulo `4`. -/
@@ -103,8 +113,8 @@ theorem rokickiConstant_mem_Icc : rokickiConstant ∈ Set.Icc (0 : ℝ) 1 := by
   rw [rokickiConstant, ← binaryTail_zero]
   exact binaryTail_mem_Icc rokickiDigit_le_one 0
 
-/-- The integer whose binary digits are `rokickiDigit 0, …, rokickiDigit (n - 1)`. For `n ≥ 1` this is
-the term `A362583 (n + 1)` (offset `2`). At `n = 0` the empty sum is zero. -/
+/-- The integer whose binary digits are `rokickiDigit 0, …, rokickiDigit (n - 1)`. For `n ≥ 1`,
+this is the term `A362583 (n + 1)` (offset `2`). At `n = 0` the empty sum is zero. -/
 noncomputable def oeisA362583 (n : ℕ) : ℕ := ∑ k ∈ Finset.range n, rokickiDigit k * 2 ^ (n - 1 - k)
 
 /-- Tom Rokicki's observation: `oeisA362583 n / 2 ^ n` converges, and its limit is `ρ`. -/

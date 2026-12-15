@@ -8,7 +8,7 @@ set -euo pipefail
 # The development and the comparator solution (the default targets), the challenge on its own,
 # and the second proof.
 lake build
-lake build ComparatorChallenge RokickiConstantPNT
+lake build ComparatorChallenge RokickiConstantPNT PrimeSeriesChallenge PrimeSeriesSolution
 
 # The layout of the Comparator challenge (Comparator/<Name>/), checked from the files alone.
 lake exe vbp comparator-check

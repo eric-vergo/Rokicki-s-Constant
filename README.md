@@ -79,12 +79,12 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `vendor/PrimeNumberTheoremAnd/` | vendored part of PrimeNumberTheoremAnd proving `WeakPNT_AP`; generated, do not edit |
 | `scripts/vendor-pnt.py` | regenerates `vendor/PrimeNumberTheoremAnd/` from the pinned upstream commit |
 | `Comparator/RhoIrrational/Challenge.lean` | the comparator as a challenge: `rho` defined directly from the specification and `theorem rho_irrational : Irrational rho := by sorry` |
-| `Comparator/RhoIrrational/Solution.lean` | the same file with the proof filled in, by identifying `rho` with `Real.rokickiConstant` |
+| `Comparator/RhoIrrational/Solution.lean` | the Euler product proof, identifying `rho` with `Real.rokickiConstant` |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
 | `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
 | `scripts/test_rho.py` | checks that every value `scripts/rho.py` prints, and every value of `ρ` stated in this repository, is a true bound |
 
-The files of `RokickiConstant/` and `Comparator/` are Lean
+The files of `RokickiConstant/` and `Comparator/RhoIrrational/` are Lean
 [modules](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#module-scopes), as
 in Mathlib: `module`, `public import` for what the statements need (`import` for what only the
 proofs need), and `@[expose] public section` in the files with definitions, so that their bodies
@@ -94,13 +94,24 @@ unfold in downstream proofs. The blueprint chapters are not modules; see `bluepr
 
 `Comparator/RhoIrrational/Challenge.lean` states the problem in the most direct terms, with no
 reference to the development: `rho` as the specified series over `Nat.nth Nat.Prime`, and
-`Irrational rho` left as `sorry`. `Comparator/RhoIrrational/Solution.lean` is the same file with
-the proof filled in. The two files differ only in imports, docstring prose and the proof body, so
-`diff` on them is the audit. `Comparator/RhoIrrational/comparator.json` names the judged theorem
-`rho_irrational` and the permitted axioms, `propext`, `Quot.sound` and `Classical.choice`, in the
-form `lake comparator --config Comparator/RhoIrrational/comparator.json` reads. The second proof
-below proves the same statement about the same `rho`; it is a second proof, not a second
-challenge.
+`Irrational rho` left as `sorry`. `Comparator/RhoIrrational/Solution.lean` proves this statement.
+The equality `rho_eq_rokickiConstant` identifies the two definitions, so the result also
+gives `Real.irrational_rokickiConstant`.
+
+The second challenge, `Comparator/PrimeSeries/Challenge.lean`, writes the series directly
+in the statement of `RokickiConstant.PNT.irrational_prime_series`. Its solution uses
+`Real.primeSeries_eq_rokickiConstant` and `RokickiConstant.PNT.irrational_rokickiConstant`.
+This argument shares the bounded-sums contradiction with the first proof. It imports
+neither the first solution nor the wrapper `RokickiConstant.PNT.rho_irrational`, which
+uses the first solution's definition of `rho`.
+
+On Linux with the sandbox available, check each challenge with the same permitted axioms
+(`propext`, `Quot.sound` and `Classical.choice`).
+
+```sh
+lake comparator --config Comparator/RhoIrrational/comparator.json
+lake comparator --config Comparator/PrimeSeries/comparator.json
+```
 
 ## Status
 
@@ -246,7 +257,8 @@ With [elan](https://github.com/leanprover/elan) installed:
 lake exe cache get              # Mathlib's prebuilt files
 lake build                      # the development and the comparator solution
 lake build RokickiConstantPNT   # the second proof, with the vendored PrimeNumberTheoremAnd files
-lake build ComparatorChallenge  # the challenge alone; reports its one intentional `sorry`
+lake build ComparatorChallenge PrimeSeriesChallenge  # one intentional `sorry` per challenge
+lake build PrimeSeriesSolution  # the direct series statement via the second proof
 ```
 
 ## Licence

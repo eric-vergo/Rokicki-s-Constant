@@ -21,7 +21,8 @@ The comparator file
 {repoFile "Comparator/RhoIrrational/Challenge.lean"}[`Comparator/RhoIrrational/Challenge.lean`]
 states the problem without reference to the development;
 {repoFile "Comparator/RhoIrrational/Solution.lean"}[`Comparator/RhoIrrational/Solution.lean`]
-is the same file with the proof filled in.
+proves the claim and identifies the series with the library constant via
+`rho_eq_rokickiConstant`.
 
 :::definition "rho" (lean := "rho")
 $$`\rho = \sum_{k \geq 0} \frac{[\,p_{k+2} \equiv 3 \pmod 4\,]}{2^{k+1}}.`
