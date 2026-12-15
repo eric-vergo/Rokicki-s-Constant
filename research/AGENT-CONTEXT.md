@@ -82,14 +82,14 @@ short notes after verification. Route paper results below to Lean.
 * **Actual prime pairs.** At each rank lag $1≤d≤(\log n)^A$ the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each
   at least $c_ε n/d^{2+ε}$ for every fixed $ε>0$, fixed real $A≥0$
-  and all sufficiently large $n$. The [stronger bound](external/PrimeLagPower.lean)
-  passed direct Lean 4.33 checking at `947797e`. The $d^4$
-  [prefix theorem](external/PrimeLagReal.lean) gives positive lower
-  density for each fixed lag.
+  and all sufficiently large $n$. The [shell bound](external/PrimeLagPower.lean)
+  and its [fixed-lag prefix version](external/PrimeLagPowerPrefix.lean)
+  passed author Lean 4.33 stock checks through `065942c`.
+  Independent review of this improvement is pending.
   The [Lean 4.33 application](external/PrimeLag.lean) also gives the
   quarter lower bound for every polylogarithmic physical window width.
   [Author and independent stock replays](verified-program.md#short-intervals-and-consecutive-signs)
-  passed through `24f6e73`. Limiting pair frequencies remain open.
+  passed for the $d^4$ result through `24f6e73`. Limiting pair frequencies remain open.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
   The limit for the actual prime signs remains open. The

@@ -420,15 +420,29 @@ satisfy $\sum_x M_x^{k+2}≪_k Hn d^{2(k+1)}$.
 gives the [energy transfer](PrimeLagPowerEnergy.lean).
 [Balancing the two signs](PrimeLagPower.lean) costs a smaller error.
 
+The [fixed-lag statement](PrimeLagPowerPrefixTargets.lean) and
+[prefix proof](external/PrimeLagPowerPrefix.lean) give $c'_ε N/d^{2+ε}$
+for each fixed $d≥1$ and all sufficiently large $N$, counting
+$0≤i<i+d<N$. The constants are independent of $d$. Author run
+`51161` exited 0 on the full compiled closure of
+`research.external.PrimeLagPower` with `--fresh`. At `065942c`
+run `23920` exited 0 on both prefix modules with direct checking and
+individual stock replay. All new axiom reports used the standard three.
+Run `bash research/check-prime-lag.sh --power` for all 105 local modules
+and combined stock replay through the prefix proof. Independent review
+of the improvement is pending.
+
 **Next Lean target, open.** With the same $H$, $Y=p_n$, $Z=p_{2n}$,
-$c=n/(Z-Y)$, try $R=⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
+$c=n/(Z-Y)$, try $1≤R≤⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
 $L=\texttt{divisorTest}\ R\ 1\ Y\ Z\ c$. Put
-$T_x=\texttt{testWindow}\ Z\ H\ \texttt{turnIm}\ L\ x$.
+$T_x=\texttt{testWindow}\ Z\ H\ \texttt{turnIm}\ L\ x$
+and let $D_x$ be the shell lead.
 Seek $\sum_{0≤x<Z+H} M_x T_x^2 ≪ d^2 H n$ uniformly in the same lag range.
 Weighted Cauchy with [charge](PrimeLagFinite.lean) $0≤F_x≤M_x$ gives
 $(\sum F_x|T_x|)^2≤H\cdot\texttt{lagMatches}\ n\ d\cdot\sum M_x T_x^2$.
-For the exact $d^2$ result also instantiate the mixed and square projections
-at this smaller cutoff. The prime progression bound covers moduli
+Since $2D_xT_x-T_x^2≤d^2+2F_x|T_x|$, also seek
+$\sum(2D_xT_x-T_x^2)≥Hn/8$ for some such $R$ via the existing projections
+at cutoff exponent $1/6$. The prime progression bound covers moduli
 $\operatorname{lcm}(q,r)≤R^2≤⌊n^{1/3}⌋$. The new mixed second moment
 still needs control of the weighted discrepancies and off-diagonal
 cancellation of $(-1)^{a/2}$ over even offsets $a$ from an odd prime.
