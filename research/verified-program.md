@@ -1254,9 +1254,20 @@ $32p(2n)P^2+4H^2\sum f$. The [controls](PrimeClassFiniteCheck.lean)
 give moment 32 at $q=H=2$, $S=\{3,5\}$ and $Z=30$, energy 4 and pairing
 $-6$ on a separate shell, and failure without an origin guard.
 
-The [standalone launcher](check-prime-class-words.sh) at `755d885`
-replaces the prime-number-theorem scale by a
-[Chebyshev bound](external/PrimeClassRate.lean). Combined replay pending.
+Run `bash research/check-prime-class-words.sh` at `cf70e4e` with
+the prepared Lean 4.33 packages. Its
+[Chebyshev bound](external/PrimeClassRate.lean) avoids a dependency on
+the prime number theorem at native ranks. The launcher rebuilds 12
+local library modules, four unchanged upstream modules and 43 research
+modules. It uses no earlier project build or Wiener module. Of 272
+checked BoundedGaps source hashes, exactly 227 modules occur as prepared
+compiled imports. The author compiled all 59 fresh modules at `755d885`.
+The original report check rejected line wrapping after compilation.
+The corrected launcher at `cf70e4e` checks 53 ordered axiom triples,
+including a wrapped positive fixture and a fourth-axiom rejection.
+The corrected checks passed on the preserved output, including the
+comparison of all 286 compiled paths. Stock and independent joint
+checks remain pending.
 
 **Open.** For $q≤(\log n)^D$, make the height cutoff uniform, enlarge the
 progression range for $q\ell$ and absorb $q$ into the exponential error.
@@ -1282,7 +1293,9 @@ potential range by $2V$. Consecutive good starts use genuine edges.
 On each run charge $|d_C|$ per start, costing at most twice the uniform
 lead bound plus $O(V)$ by telescoping. Charge missing starts and run
 boundaries separately. This avoids needing any lower bound on nonzero
-drifts. The lead estimate must be uniform in the weights.
+drifts. The [uniform lead target](PrimeClassUniformTargets.lean) at
+`58480a7` is staged, unchecked. Try bounding total absolute class-count
+error before choosing the weight.
 
 ### Binary readings of reduced classes
 
@@ -1331,10 +1344,10 @@ that character to modulus 20, so both 2 and 5 now have character zero.
 The first eight are `01010110` (86), or `11011010` (218) omitting both.
 These examples check indexing. No frequency limit follows.
 
-Direct author Lean 4.33 checks passed through decoding with standard
-axioms. The [final application](external/PrimeClassWords.lean) is
-staged. Only its version with the explicit input premise has passed
-so far. The combined check requires the [prime class inputs](#prime-class-inputs).
+The [final application](external/PrimeClassWords.lean) passed direct
+author Lean 4.33 checks, including `legendre_five_digits`, with the
+three standard axioms. See [prime class inputs](#prime-class-inputs)
+for the scope of the combined check.
 
 ### Frequent prime words
 
