@@ -79,9 +79,16 @@ export LEAN_SYSROOT="${bin%/bin}" PATH="$bin:$PATH" LEAN_NUM_THREADS=1
   done
 } > "$out/research/GapGridSharp.lean"
 
-cp research/external/{GapModDyadic,GapGridRigid}.lean "$out/research/external/"
+{
+  echo 'import research.GapGridSharp'
+  for f in GapGridUnionTargets GapGridMinorant GapGridUnion; do
+    sed '/^import /d' "research/$f.lean"
+  done
+} > "$out/research/GapGridUnion.lean"
+
+cp research/external/{GapModDyadic,GapGridRigid,GapGridFamily}.lean "$out/research/external/"
 cd "$out"
-for m in GapModDyadic external/GapModDyadic GapGridSharp external/GapGridRigid; do
+for m in GapModDyadic external/GapModDyadic GapGridSharp external/GapGridRigid GapGridUnion external/GapGridFamily; do
   "$bin/lean" -DautoImplicit=false -o "research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.${m//\//.}"
 done
