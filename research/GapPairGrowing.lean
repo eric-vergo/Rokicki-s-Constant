@@ -7,7 +7,7 @@ import research.GapPairRate
 
 /-! # The leading entropy term for increasing pair lengths -/
 
-open Filter Real
+open Filter Real Topology
 namespace RokickiConstant.GapCarry
 
 private theorem shell_upper :
@@ -64,5 +64,30 @@ theorem pairGrowingLaw_proof : pairGrowingLaw := by
   · exact (hu k hp).trans (by
       linarith only [mul_le_mul_of_nonneg_left ((div_le_iff₀ hε).mp hN')
         (Nat.cast_nonneg k : (0:ℝ) ≤ k)])
+
+theorem pairSequenceLaw_proof : pairSequenceLaw := by
+  obtain ⟨C,hC,h⟩ := pairUniformLoss_proof
+  intro k hk ht
+  have he : ∀ᶠ N : ℕ in atTop, (k N:ℝ) ≤ log (log N) := by
+    filter_upwards [hk,ht.eventually_le_const zero_lt_one,
+      loglog_atTop.eventually_gt_atTop 0] with N hn hu hx
+    exact (le_self_pow₀ (by exact_mod_cast hn : 1 ≤ (k N:ℝ)) (by decide : (5:ℕ) ≠ 0)).trans
+      ((div_le_one hx).mp hu)
+  refine tendsto_order.mpr ⟨?_,?_⟩
+  · intro b hb
+    filter_upwards [hk,he,h,loglog_atTop.eventually_gt_atTop 0,
+      ht.eventually_lt_const (div_pos (sub_pos.mpr hb) hC)] with N hn hu hl hx hv
+    apply (lt_div_iff₀ (by positivity)).mpr
+    refine lt_of_lt_of_le ?_ (hl _ hn hu)
+    linarith only [mul_lt_mul_of_pos_left ((div_lt_div_iff₀ hx hC).mp hv)
+      (by exact_mod_cast hn : 0 < (k N:ℝ))]
+  intro b hb
+  have hd := sub_pos.mpr hb
+  filter_upwards [hk,he,shell_upper,loglog_atTop.eventually_gt_atTop 0,
+    loglog_atTop.eventually_gt_atTop (4/(b-1))] with N hn hu hl hx hv
+  apply (div_lt_iff₀ (by positivity)).mpr
+  refine lt_of_le_of_lt (hl _ hu) ?_
+  linarith only [mul_lt_mul_of_pos_left ((div_lt_iff₀ hd).mp hv)
+    (by exact_mod_cast hn : 0 < (k N:ℝ))]
 
 end RokickiConstant.GapCarry

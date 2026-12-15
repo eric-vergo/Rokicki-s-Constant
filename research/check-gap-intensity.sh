@@ -209,5 +209,6 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms uniform_pair_sets
 #print axioms pairUniformLoss_proof
 #print axioms pairGrowingLaw_proof
+#print axioms pairSequenceLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
