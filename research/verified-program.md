@@ -316,29 +316,38 @@ For any fixed cap on the number of marked offsets, an
 passes those tests without normality. Every term differs from the
 corresponding odd prime by at most two.
 
-On paper the tests combine into [one limit of a weighted collision
-score](prime-xor.md) of binary differences, using all pairs of the
-first $N$ odd primes and $L=⌊\log_2 N⌋+1$ shifts. The
-[Lean target](PrimeXorTargets.lean) states this separate equivalence.
+Independent stock replay at `20330d6` passed for 14 race modules
+after 71 fresh elaborations on Lean 4.36. The accompanying test
+checked 240 finite cases.
+
+The [single-limit theorem](PrimeXor.lean) combines the tests into
+[one weighted collision score](prime-xor.md) of binary differences
+using all pairs of the first $N$ odd primes and $L=⌊\log_2 N⌋+1$ shifts.
+The [exact statement](PrimeXorTargets.lean) is equivalent to binary
+normality with no auxiliary hypothesis. The
+[finite sign expansion](PrimeXorExpansion.lean),
+[weighted rank estimate](PrimeXorRank.lean),
+[growing shift averages](PrimeXorMoving.lean) and
+[two truncations](PrimeXorForward.lean) give one direction.
+The converse uses lag one. Direct Lean 4.36 checks at `5e0a7a4`
+reported only the three standard axioms. Showing the limit is zero
+for the actual primes remains open.
+
 At $N=16384$ the score is between 0.06219837 and 0.06219886.
 The expectation for independent fair bits at the same prime positions
 is between 0.05683912 and 0.05683961. The
 [numerical check](check-prime-xor.py) includes exact small samples
 and periodic controls. These intervals do not imply convergence.
+On paper [deleting all bounded sign orders](prime-xor-orders.md)
+preserves the criterion for every fixed cutoff. The exact two-sign
+terms alone are unconditionally $O(1/L)$.
 
-**High-priority Lean follow-on.** Prove `RokickiConstant.PrimeXor.scoreLaw`
-in [research/PrimeXorTargets.lean](PrimeXorTargets.lean) using the
-[paper proof](prime-xor.md). The [finite sign expansion](PrimeXorExpansion.lean)
-and [weighted rank bound](PrimeXorRank.lean) have passed direct Lean
-4.36 checks with standard axioms. The passage to a growing number of
-shifts and the final two implications remain to be formalized.
-The separate iterated-limit theorem
-in [research/AveragedRace.lean](AveragedRace.lean) is proved.
-From the repository root on the prepared Lean 4.36 pin run
-`bash research/check-duplicate-race.sh` for that theorem,
-`bash research/check-prime-xor.sh` for the score **definitions and
-statement only**, and `python3 -I -B research/check-prime-xor.py`
-for the finite estimates.
+On the prepared Lean 4.36 checkout run
+`bash research/check-duplicate-race.sh` for the iterated limits,
+`bash research/check-prime-xor.sh` for the isolated score statement,
+and `bash research/check-prime-xor-proof.sh` for the single-limit proof.
+The numerical tests are `python3 -I -B research/check-prime-xor.py`
+and `python3 -I -B research/check-prime-xor-pairs.py`.
 
 **Check levels**
 
@@ -718,8 +727,8 @@ endpoints and excludes through 41 by kernel reduction.
 Author elaboration at `ad94dda` passed on Lean 4.36 with only the
 three standard axioms for all ten endpoints. Run
 `bash research/check-gap-prediction.sh` for 21 modules and the CLI.
-Independent elaboration and the finite CLI checks passed. Stock
-replay is pending. The [finite shell checks](gap-prediction.md#checks)
+Independent stock replay and the finite CLI checks passed at
+`5cdde6b` as part of the combined audit below. The [finite shell checks](gap-prediction.md#checks)
 at `b0ba5d9` exclude through 173 at $N=262144,L=12$ with one future
 gap, using a separate upper bound on the shell budget. The required
 [conditional spread](gap-prediction.md#where-prime-information-is-missing)
@@ -740,8 +749,11 @@ The upper estimate remains open. [Quantifiers, controls and hand check](gap-inte
 
 Author elaboration passed at `8bbd187` on Lean 4.36, including the
 three direct callers of the generalized sieve. All twelve listed
-endpoints had only the three standard axioms. Independent elaboration
-and both CLI checks for this and the preceding section passed.
+endpoints had only the three standard axioms. The independent
+Lean 4.36 stock audit at `5cdde6b` covered 52 modules for this and
+the preceding section, with 42 fresh replays and ten identical files
+carried over from prior checks. All 22 endpoints used only the three
+standard axioms and both command-line tests passed.
 
 At `63f15ad` the [uniform triple estimate](PrimeTripleUniform.lean) and
 [second moment](PrimeTripleMoment.lean) give $F^2≤CNW$ for every
@@ -751,7 +763,9 @@ exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
 `bash research/check-gap-intensity.sh` for 56 modules, sixteen axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
-checks alone. Independent replay is pending.
+checks alone. At `63f15ad` six additional triple modules passed
+fresh independent stock replay. All four additional axiom checks
+reported only the three standard axioms.
 
 ### How rare can the prime-gap witnesses be?
 
@@ -1156,6 +1170,15 @@ through `174c9da`. The [quadratic kernel certificate](deletion-order.md#quadrati
 covers every mask up to degree two and height $2^{3690}$. The
 [actual-reading criterion](deletion-patterns.md#actual-readings) requires
 a relation beyond the forced affine identities. No algebraic reading is known.
+
+At `c05c121` independent stock replay passed for
+[DeletionActualTargets](DeletionActualTargets.lean) and
+[DeletionActual](DeletionActual.lean). Both axiom checks used only
+the standard three. The separate [quadratic check](check-deletion-height.sh)
+at `b02be1e` used nine previously checked modules and eleven fresh
+strict elaborations with stock replay. The generated
+`DeletionQuadratic` compiled and passed stock replay for all 64
+masks at height $2^{3690}$.
 
 The [finite check](check-even-frequency.py) covers all 50 single-index
 restorations on 32 parity and divisor patterns from a period of 2310.
