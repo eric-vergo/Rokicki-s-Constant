@@ -2,6 +2,10 @@
 # Released under Apache 2.0 license as described in LICENSE.
 # Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 set -euo pipefail
+if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --power ) ]]; then
+  echo "Usage: bash research/check-prime-lag.sh [--power]" >&2
+  exit 2
+fi
 cd "$(dirname "$0")/.."
 root="$PWD"
 out="$(mktemp -d "$root/.lake/prime-lag.XXXXXX")"
@@ -102,4 +106,15 @@ for m in GapWordNormality external/PrimeLagCompat \
     external/PrimeLagBV external/PrimeLag PrimeLagRealTargets PrimeLagReal external/PrimeLagReal; do
   check_module "research/$m"
 done
-"$prefix/bin/leanchecker" --fresh -v research.external.PrimeLagReal
+target=research.external.PrimeLagReal
+if [[ ${1:-} == --power ]]; then
+  sed 's/one_le_prod₀/one_le_prod/g' research/PrimeMovingTuple.lean > "$src/PrimeMovingTuple.lean"
+  for m in GapThinTargets PrimeMovingTuple PrimeDifferenceCutoff PrimeLagPowerTargets \
+      PrimeLagLoss PrimeLagTuples PrimeLagForward PrimeLagWindowPower PrimeLagPowerBridgeTargets \
+      PrimeLagCap PrimeLagPowerEnergy PrimeLagPower external/PrimeLagPower \
+      PrimeLagPowerPrefixTargets external/PrimeLagPowerPrefix; do
+    check_module "research/$m"
+  done
+  target=research.external.PrimeLagPowerPrefix
+fi
+"$prefix/bin/leanchecker" --fresh -v "$target"

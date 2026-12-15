@@ -6,7 +6,7 @@ import research.PrimeLagPowerTargets
 
 /-! # Lower density at a fixed positive lag with a near-quadratic loss -/
 
-open Finset Filter
+open Finset Filter Real
 namespace RokickiConstant.MarkedMoments
 
 /-- Both zero-based odd-prime indices lie below N. The positive constant
