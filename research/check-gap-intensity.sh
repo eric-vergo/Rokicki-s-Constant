@@ -61,8 +61,11 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapPredictiveTargets GapPredictive GapUnfoldedTargets GapUnfolded \
     GapPairRateTargets GapPairLower GapPairScale GapPairRanks \
     GapPairRetainedTargets GapPairRetained GapPairRate \
-    GapPairLossTargets GapPairLifts GapPairScales GapPairSmallSets \
+    GapPairLossTargets GapPairLifts GapPairScales \
+    PrimeTupleVariableTargets PrimeTupleConstant PrimeTupleVariable \
+    GapPairOrdered GapPairSieveRange GapPairSmallSets \
     GapInformationLayers GapPairAdditive \
+    GapPairGrowingTargets GapPairPolynomial GapPairGrowing \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -86,7 +89,7 @@ import research.GapWheelBudget
 import research.GapShannonMoment
 import research.GapUnfolded
 import research.GapPairRate
-import research.GapPairAdditive
+import research.GapPairGrowing
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -199,5 +202,12 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms pairSmallSetLaw_proof
 #print axioms entropy_of_scales
 #print axioms pairAdditiveLaw_proof
+#print axioms variable_tuple_bound
+#print axioms variableDimensionLaw_proof
+#print axioms difference_budget
+#print axioms ordered_packet_count
+#print axioms uniform_pair_sets
+#print axioms pairUniformLoss_proof
+#print axioms pairGrowingLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
