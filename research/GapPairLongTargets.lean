@@ -5,7 +5,7 @@ Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 import research.GapPairRateTargets
 import research.PrimeTupleHarmonic
 
-/-! # Open estimates at and beyond the necessary length for the pair test -/
+/-! # Estimates at and beyond the necessary length for the pair test -/
 
 open Filter Real
 namespace RokickiConstant

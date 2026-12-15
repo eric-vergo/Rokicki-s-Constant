@@ -1529,8 +1529,11 @@ through $k≤ℓ^2$. For every fixed $0<α<1/19$, all late shells have
 $4k≤N$ and $H_k≥k(1−19α)ℓ$ uniformly for $1≤k≤(\log N)^α$.
 Thus [the ratio](GapPairExtendedTargets.lean) tends to one along
 every eventually positive sequence with $\log k=o(ℓ)$.
-Author strict Lean 4.36 elaboration passed. Stock and independent checks
-pending. Run `bash research/check-gap-intensity.sh` for all 209 modules,
+At `0e47f60` author strict Lean 4.36 elaboration and stock replay
+passed for all twelve additions to the verified `8dbf4a9` modules.
+Of 133 reports, 132 use the standard three axioms and
+`modelValue_inj` omits choice. Independent review is pending.
+Run `bash research/check-gap-intensity.sh` for all 209 modules,
 133 queries and four CLIs.
 
 For full retention the sufficient lower target is
@@ -1544,6 +1547,20 @@ the target per pair is $ℓ+1−\log 2+1/c−ε+o(1)$. The proved
 $ℓ−38\log ℓ$ reaches these lengths but lacks additive precision.
 The elementary constraint
 $H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
+
+**Where the loss occurs (paper analysis).** Each observed value
+$w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
+Bounding the mean log of this count by the log of its mean should
+remove the common span-box loss. A larger obstruction remains in the
+[sieve](PrimeShortTuple.lean). It takes $r=2k+1$ independent harmonic
+factors of size at most $Y$ with $Y^r$ at the sieve level. The
+fourth-power error is bounded by discarding its denominator, so
+$\log Y$ is only of order $(\log X)/r$. Even without bad primes
+this construction pays $r\log r$ in log count. Averaging the same
+bound over short shifts cannot remove that common factor. A useful
+replacement would control concentration on small sets of observed
+words and use the absence of intervening primes, which an upper
+bound counting all prime translates ignores.
 
 At `ec5f220` the [retained bound](GapPairRetained.lean) takes
 geometric scale $3N\log N/(2m)$ for a sample of $m>0$ starts.
