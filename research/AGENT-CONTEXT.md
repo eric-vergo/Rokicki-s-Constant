@@ -210,11 +210,13 @@ short notes after verification. Route paper results below to Lean.
   can hold without a third. The [sixteenth-period test](check-cross-base-sixteenth.lean)
   is diagnostic only. The [branch results](CrossBaseEscapeCheck.lean)
   leave occurrence in the prime stream open. Neither sign is known irrational.
-* **Prime class inputs.** [Native progressions and centered leads](verified-program.md#prime-class-inputs)
-  at `c414b85` passed direct Lean 4.33 for every fixed positive modulus.
-  The [binary input target](PrimeClassTargets.lean) also requires a local
-  budget bound. The [projection target](external/PrimeClassMixedTargets.lean)
-  uses primes longer than the physical window. Combined replay pending.
+* **Prime class inputs.** [Centered leads and local costs](verified-program.md#prime-class-inputs)
+  passed direct Lean 4.33 at `a5b9806`. Every fixed $q>0$ and every binary
+  partition of its reduced classes satisfy [the cost bound](external/PrimeClassPacketTargets.lean)
+  with exponent $2A+6$ for natural $A$. Only the lead needs centering.
+  [Finite energy and variance](PrimeClassFiniteCheck.lean) independently
+  passed at `2f4ea61`. The standalone [Chebyshev assembly](check-prime-class-words.sh)
+  at `755d885` awaits combined replay.
 * **Balanced binary readings.** [Transfer and indexing](verified-program.md#binary-readings-of-reduced-classes)
   at `641f5dd`, `50f7cf8` and `9881acc` passed direct 4.33 checks
   through [floor decoding](PrimeClassDecoding.lean). The [word law](PrimeBinaryWordTargets.lean)

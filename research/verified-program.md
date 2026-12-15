@@ -1217,28 +1217,53 @@ are positive. For $e=2d$ or $d=2e$ use the gcd factor.
 
 ### Prime class inputs
 
-On Lean 4.33, [native progression counts](external/PrimeClassRate.lean)
-and the [centered lead](external/PrimeClassLead.lean) at `c414b85` passed
-direct author checks with the three standard axioms. The first omitted
-eligible prime minus one gives the exact
-[inclusive counting endpoint](external/PrimeClassCount.lean).
-For fixed positive $q$, every real weight $w$ summing to zero on the units
-modulo $q$ has prefix sums bounded by $K n \exp(-c\sqrt{\log n})$
-at all ranks through $3n$ for sufficiently large $n$. The
-[progression estimate](external/PrimeClassLeadTargets.lean) uses
-`Erdos696.exists_eventually_piMod_sw_nat` at every fixed positive log power
-and allows all reduced classes of moduli divisible by $q$. The pinned
-[Siegel–Walfisz source](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos696/SiegelWalfisz.lean#L178)
-is accessed through the sealed switch build. Stock replay and independent
-checks of these extensions are pending.
+Direct Lean 4.33 checks at `a5b9806` proved both [inputs](PrimeClassTargets.lean)
+with the three standard axioms. The [native order](external/PrimeClassCount.lean)
+is the increasing sequence of primes coprime to fixed $q>0$, starting at
+index zero. The first omitted eligible prime minus one gives the inclusive
+endpoint. Every real weight summing to zero on the units has
+[prefix sums](external/PrimeClassLead.lean) bounded by
+$K n \exp(-c\sqrt{\log n})$ at all ranks through $3n$ for sufficiently large
+$n$. The [progression estimate](external/PrimeClassLeadTargets.lean)
+uses `Erdos696.exists_eventually_piMod_sw_nat` for reduced classes of
+moduli divisible by $q$, through any fixed positive power of the logarithm.
+The [pinned source](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos696/SiegelWalfisz.lean#L178)
+works for composite moduli too.
 
-The [binary target](PrimeClassTargets.lean) combines this with a local
-discrepancy budget for arbitrary partitions. The
-[projection target](external/PrimeClassMixedTargets.lean) tests divisibility
-by primes larger than the physical window. A later uniform-$q$ check should
-replace the fixed index shift by a bound of $q$ deleted primes, allow
-$q\ell$ through a larger log power and absorb the $q$ classes into the
-exponential error. The present claims fix $q$.
+For every natural $A$, eventually all partitions and all $P≤(\log n)^A$
+satisfy [the explicit budget estimate](external/PrimeClassInput.lean)
+$n≤1200(\log n)^{2A+6}\sum_{n≤i<2n} f(i)$ under the
+[interval condition](PrimeBinaryTargets.lean). Even constant partitions
+are allowed. For physical width $H=\lfloor(\log n)^{2A+4}\rfloor$ the
+[packet](external/PrimeClassPacket.lean) contains the primes at native
+ranks $[H^2,2H^2)$. Each auxiliary prime $\ell>8H$ contributes
+$1/\ell-1_{\ell\mid t}$ at integer $t$, multiplied by its periodic sign.
+For unequal shifts each [mixed term](external/PrimeClassMixed.lean) costs
+at most $2n/\ell^2+2qE$, where $E$ bounds [shell errors](external/PrimeClassShell.lean)
+at $q$ and $q\ell$. Thus the [projection](external/PrimeClassProjection.lean)
+keeps at least half its diagonal.
+
+Run `bash research/check-prime-class-finite.sh` for the independent finite
+part at `2f4ea61`. Author and independent Lean 4.33 checks each passed
+11 strict builds and 11 stock replays with 12 standard-only reports.
+For weights of period $q$ bounded by one in absolute value and primes
+$q,H<\ell≤R$, [the second moment](PrimeClassVariance.lean) is at most
+$ZH\sum_{\ell\in S}1/\ell+2qR^4H^2$. For strictly increasing positions $p$
+and $H≤p(n)$, the [energy](PrimeClassEnergy.lean) is at most
+$32p(2n)P^2+4H^2\sum f$. The [controls](PrimeClassFiniteCheck.lean)
+give moment 32 at $q=H=2$, $S=\{3,5\}$ and $Z=30$, energy 4 and pairing
+$-6$ on a separate shell, and failure without an origin guard.
+
+The [standalone launcher](check-prime-class-words.sh) at `755d885`
+replaces the prime-number-theorem scale by a
+[Chebyshev bound](external/PrimeClassRate.lean). Combined replay pending.
+
+**Open.** For $q≤(\log n)^D$, make the height cutoff uniform, enlarge the
+progression range for $q\ell$ and absorb $q$ into the exponential error.
+For unequal parts of sizes $a,b>0$ with $m=a+b$, try centered steps
+$b,-a$ divided by $m$, real rank weights and $\ell>8m^2H$. Check overshoots
+by following the integer height divided by $m$ and rounded down. The
+[rational-slope return](PrimeWordSlopeTargets.lean) has a separate target.
 
 ### Binary readings of reduced classes
 
