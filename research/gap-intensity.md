@@ -304,3 +304,26 @@ checks. The statements are in [GapIntensityTargets](GapIntensityTargets.lean),
 [GapSpreadTargets](GapSpreadTargets.lean), with second moments in
 [PrimeTripleTargets](PrimeTripleTargets.lean). The controls, orbit
 limitation and exponential-weight identity are on paper.
+
+## Finite collision control
+
+Run `python3 -I -B research/check-gap-entropy.py` for the
+[packet test](GapPacketCollisionTargets.lean). At $N=8$ the depth
+is eight and the period is one. For starts $8,…,15$ the numerators
+are $1202,870,1234,936,850,1194,1368,1206$. Adding 64 and dividing
+by 256 with downward rounding gives $4,3,5,3,3,4,5,4$, hence collision
+probability $(3^2+3^2+2^2)/8^2=11/32$. The reported score multiplies
+this by $\log N$. Entropies use natural logarithms.
+
+The rational control starts at $x_0=2,x_1=3$. On each dyadic shell
+$N≤i<2N$ repeat the even values $G_i=4,6,…,2(M+1)$ with respective
+multiplicities $M,M-1,…,1$, where $M=\max(1,⌊3\log N/2⌋)$.
+Fill the remainder with fours. Set $x_{i+1}-x_i=2G_i-G_{i+1}$ for $i≥1$.
+All jumps in $G_i$ are at most two upwards, including seams, so the
+entries increase. Since $G_i=O(\log i)$, the recurrence telescopes to
+sum $(2+3+4)/2=9/2$. A full cycle has mean $2(M+5)/3$ and collision
+probability $2(2M+1)/(3M(M+1))$. The incomplete cycle costs
+$O(M^2/N)$ in shell mass. Thus the unconditioned true-tail score on
+these shells tends to $8/9$, but the mass at four is of order
+$1/\log N$, violating the [quadratic estimate](GapSmallTail.lean).
+This sharpness check is on paper. It gives no prime liminf estimate.
