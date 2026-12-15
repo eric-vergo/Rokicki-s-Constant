@@ -43,7 +43,8 @@ private theorem span_total (K N : ℕ) (hk : K ≤ N) :
   unfold f at *
   linarith
 
-private theorem weighted_error (f : ℕ → ℝ) (hf : ∀ m, |f m| ≤ 1) (K H N : ℕ) (hk : K ≤ N) :
+/-- Removing all overlap weights costs at most the sum of spans and the final K starts. -/
+theorem weighted_error (f : ℕ → ℝ) (hf : ∀ m, |f m| ≤ 1) (K H N : ℕ) (hk : K ≤ N) :
     |(H : ℝ) * ∑ m ∈ range N, f m -
       ∑ m ∈ range (N - K), (overlap H m (m + K) : ℝ) * f m| ≤
       K * (oddPrime N : ℝ) + K * (H : ℝ) := by
@@ -65,7 +66,8 @@ private theorem weighted_error (f : ℕ → ℝ) (hf : ∀ m, |f m| ≤ 1) (K H 
     exact mul_le_mul_of_nonneg_left ((abs_sum_le_sum_abs _ _).trans
       ((sum_le_sum fun i _ ↦ hf (N - K + i)).trans_eq (by simp))) (by positivity)
 
-private theorem guard_le : ∀ᶠ N : ℕ in atTop, oddPrime N ≤ 32 * N * (Nat.log 2 N + 1) := by
+/-- An eventual upper bound on the next prime outside the support. -/
+theorem guard_le : ∀ᶠ N : ℕ in atTop, oddPrime N ≤ 32 * N * (Nat.log 2 N + 1) := by
   filter_upwards [eventually_ge_atTop 4] with N hN
   let j := Nat.log 2 N + 1
   have hj : 2 ≤ j := Nat.le_succ_of_le
