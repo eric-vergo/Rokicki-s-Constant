@@ -1330,6 +1330,32 @@ $a=⌊r/2⌋$, $b=r-a$. Only two opposite corner triangles can contribute.
 Their total is at most $a(a+1)+b(b+1)$ and at least $P+Q$. Thus
 $2(j+r+1)≤2(P+Q)≤(r+1)^2$, giving $2j<s^2$ as required.
 
+**Sharpness of the finite argument.** For each $k≥1$ the
+[minimum](PrimeWordExtremal.lean#L70) over arbitrary binary streams
+and two returns with opposite signed sums to a common $k$-word is
+$k+⌈\sqrt{2k-1}⌉$ distinct words. A [return](PrimeWordExtremalTargets.lean#L16)
+means equal endpoint words. Intervening visits are allowed.
+Both endpoints count as starts, and the sign sum omits the last one.
+This gives no upper bound for the primes.
+
+For excess $t≥1$, set $m=⌊t/2⌋$, $a=⌊(t-1)/2⌋$,
+$U=1^m0^{m+1}$ and $V=U^a1^{a+1}$, of lengths $P,Q$.
+The [construction](PrimeWordExtremalPeak.lean#L56) uses $UUVVU^\infty$.
+With $0$ weighted $+1$ and $1$ weighted $-1$, the returns at starts
+$0,P,2P+2Q$ have sums $+1,-1$. The periodic $U$ stream and $V$
+agree through the first $K-1=aP+m$ letters, where $K=⌊(t^2+1)/2⌋$.
+Thus the [first copies](PrimeWordExtremalSplice.lean#L38) of the two
+blocks represent all observed $K$-words, giving at most $P+Q=K+t$.
+[Strict growth](PrimeWordExtremal.lean#L32) bounds every shorter count
+by $k+t$ on these same returns. Choose the least eligible $t$.
+
+The [kernel controls](PrimeWordExtremalControls.lean#L17) use blocks
+$0,1$ and $100,1$ at $t=1,2$, giving counts two and four at $k=1,2$.
+Run `bash research/check-prime-word-extremal.sh` on prepared Lean 4.33.
+At `41a8b9e` all eight generic inputs matched `7e5697b`. Author strict
+builds and stock replay passed all 14 modules with 16 standard-only
+axiom reports. Independent replay is pending.
+
 The [actual prime statements](PrimeWordVisitTargets.lean#L54-L80)
 at `7e5697b` give the following eventual bounds, with $T=\exp(c\sqrt{\log n})$.
 

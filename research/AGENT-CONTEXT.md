@@ -230,8 +230,11 @@ short notes after verification. Route paper results below to Lean.
   with $t^2+1<2k$ through every fixed polylogarithmic length.
   Direct 4.33 elaboration passed, full replay pending. The weaker
   $k+\sqrt{k/3}$ assembly at `0244ef0` passed independent fresh and
-  stock replay of 39 modules. Matching finite examples would concern
-  the two-return argument alone, without proving sharpness for $ρ$.
+  stock replay of 39 modules. The [matching construction](PrimeWordExtremal.lean#L70)
+  at `41a8b9e` attains the exact minimum for arbitrary binary streams
+  under the two-return hypothesis. Intervening visits are allowed.
+  No sharpness is claimed for $ρ$. Author 4.33 strict builds and
+  stock replay passed all 14 modules, independent review pending.
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
