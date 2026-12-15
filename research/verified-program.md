@@ -1348,8 +1348,15 @@ At `5510a76` the launcher `bash research/check-gap-intensity.sh`
 covers 181 modules and 104 queries. Author Lean 4.36 strict and
 stock checks passed for all 13 additions to the 168 matched
 modules at `644a657`. The 14 new queries used exactly `propext`,
-`Classical.choice` and `Quot.sound`. Independent review of these
-additions and the Shannon CLI is pending.
+`Classical.choice` and `Quot.sound`. Independent Lean 4.36 strict and
+stock replay passed for the same 13 fresh modules, 168 matched
+modules and all 104 standard-only queries. Only `modelValue_inj`
+omitted choice. The Shannon CLI passed and separate Eratosthenes
+and 55-digit decimal calculations reproduced the raw, conditional,
+collision and unmodded scores on the same 65532 starts at $N=65536$,
+$L=5$ and three letters. For primes these were
+$(0.024803,−0.155441,−0.004484,−0.279341)$ and for the rational
+control $(−1.548955,−2.310646,−1.649495,−1.548955)$.
 
 ### How rare can the prime-gap witnesses be?
 

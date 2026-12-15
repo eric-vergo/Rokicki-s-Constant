@@ -174,11 +174,11 @@ short notes after verification. Route paper results below to Lean.
   [Local coprimality](GapRankLocal.lean) suffices to realize every even
   two-step transition but does not give prime frequencies.
   [Formulas and controls](gap-intensity.md#fixed-signature-words).
-  Independent Lean 4.36 replay passed through `644a657` across
-  168 modules, 90 standard-only axiom queries and the three launcher
-  CLIs. The standalone `f69c589` two-gap test also passed review.
-  Author strict and stock checks passed for the 13 Shannon and pair
-  modules through `5510a76`. Independent review is pending.
+  Independent Lean 4.36 replay passed through `5510a76` across
+  181 modules, 104 standard-only axiom queries and the four launcher
+  CLIs. Separate arithmetic reproduced all eight Shannon scores at
+  $N=65536$, $L=5$, three letters on the same 65532 starts.
+  The standalone `f69c589` two-gap test also passed review.
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)
