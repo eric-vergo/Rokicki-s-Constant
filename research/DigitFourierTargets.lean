@@ -28,6 +28,14 @@ def digitModeLowerLaw (β : ℝ) : Prop :=
     c ≤ (d:ℝ)^β * ((1-r^2)*(energyMode r d).re) ∧
     0 < (energyMode r 0).re ∧ c ≤ (d:ℝ)^β * ((energyMode r d).re / (energyMode r 0).re)
 
+/-- A single radial threshold covers all positive lags up to the stated
+power of the logarithm. The constant is independent of the power. -/
+def digitUniformModeLaw : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∀ A : ℝ, 0 ≤ A →
+    ∀ᶠ r : ℝ in 𝓝[<] 1, ∀ d : ℕ, 0 < d → (d:ℝ) ≤ (log (1/(1-r)))^A →
+      c ≤ (d:ℝ)^(1+ε) * ((1-r^2)*(energyMode r d).re) ∧
+      0 < (energyMode r 0).re ∧ c ≤ (d:ℝ)^(1+ε) * ((energyMode r d).re / (energyMode r 0).re)
+
 /-- Width may shrink more slowly than the radial deficit or stay macroscopic.
 Only a lower limit is asserted. -/
 def wideArcLaw : Prop :=
