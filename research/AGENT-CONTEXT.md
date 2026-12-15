@@ -60,7 +60,7 @@ short notes after verification. Route paper results below to Lean.
   $ρ-r$ has a [positive lower density of binary changes](external/PrimeTemplateChange.lean).
   The [signed correction bound](external/PrimeTemplateSigned.lean)
   also requires a nonconstant grid. See the [index](verified-program.md#approximations-to-the-original-value)
-  for the 4.33 checks at `43de518`.
+  for the independent 4.33 checks at `43de518`.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.
