@@ -86,6 +86,9 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapBoxTargets GapBoxGrid GapBoxLattice GapBoxCoding GapBoxWidth GapBoxRate \
     GapBoxRoute GapBoxPlace GapBoxRectangle GapBoxCover GapBoxVolume \
     GapBoxReadingTargets GapBoxReading GapBoxFraction GapBoxRational \
+    GapLatticeTargets GapLatticeUnit GapLatticePeel GapLatticeGrid \
+    GapLatticeCoding GapLatticeWidth GapLatticeSchedule GapLatticePad \
+    GapLatticeCharge GapLatticeOutput GapLatticeRectangle \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -122,6 +125,7 @@ import research.GapLiftField
 import research.GapLiftSource
 import research.GapBoxVolume
 import research.GapBoxRational
+import research.GapLatticeRectangle
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -219,6 +223,23 @@ open RokickiConstant.GapModel
 #print axioms RokickiConstant.GapModel.Box.composite
 #print axioms RokickiConstant.GapModel.Box.rationalLaw_proof
 #print axioms RokickiConstant.GapModel.Box.two_three
+#print axioms RokickiConstant.GapModel.Box.Lattice.Bases.cop_g
+#print axioms RokickiConstant.GapModel.Box.Lattice.peelLaw_proof
+#print axioms RokickiConstant.GapModel.Box.Lattice.retry_controls
+#print axioms RokickiConstant.GapModel.Box.Lattice.Scheme.grid
+#print axioms RokickiConstant.GapModel.Box.Lattice.Scheme.rectangle
+#print axioms RokickiConstant.GapModel.Box.Lattice.Bases.period_le
+#print axioms RokickiConstant.GapModel.Box.Lattice.Schedule.capacity
+#print axioms RokickiConstant.GapModel.Box.Lattice.Schedule.fresh
+#print axioms RokickiConstant.GapModel.Box.Lattice.Schedule.strict
+#print axioms RokickiConstant.GapModel.Box.Lattice.Schedule.count
+#print axioms RokickiConstant.GapModel.Box.Lattice.Schedule.limit
+#print axioms RokickiConstant.GapModel.Box.Lattice.Schedule.properties
+#print axioms RokickiConstant.GapModel.Box.Lattice.Schedule.realize
+#print axioms RokickiConstant.GapModel.Box.Lattice.distinctLaw_proof
+#print axioms RokickiConstant.GapModel.Box.Lattice.distinctRationalLaw_proof
+#print axioms RokickiConstant.GapModel.Box.Lattice.diagonal
+#print axioms RokickiConstant.GapModel.Box.Lattice.controls
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof
