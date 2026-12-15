@@ -123,8 +123,10 @@ short notes after verification. Route paper results below to Lean.
   [offset cancellation](PrimeLagBandEvent.lean) and
   [prime-value mass](PrimeLagBandMass.lean). Independent replay is pending.
   The [signed unit average](PrimeLagBandMoment.lean) passed individual
-  stock checks at `7fd8112`. The [prime comparison](PrimeLagBandAnchorTargets.lean)
-  and [common test](PrimeLagFourthTargets.lean) remain open.
+  stock checks at `7fd8112`. The [prime comparison](external/PrimeLagBandRate.lean)
+  for up to four displacements passed direct checks at `a52578b`.
+  The [weighted window and projection](PrimeLagBandWindowTargets.lean)
+  remain open.
   The [higher-moment proof](external/PrimeLagPower.lean)
   and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
   $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)

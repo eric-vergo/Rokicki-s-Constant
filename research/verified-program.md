@@ -688,7 +688,18 @@ give the coefficients $1,4,3,6,1$. Individual author stock checks
 `31578` passed for 18 further modules at `7fd8112` and the separate
 [higher-order contraction target](PrimeLagTensorTargets.lean).
 Combined and independent checks of these additions are pending.
-The [prime comparison](PrimeLagBandAnchorTargets.lean) and projection
+
+At `a52578b`, the [prime comparison](external/PrimeLagBandRate.lean)
+passed direct author checks on Lean 4.33 with standard axioms.
+For $y=⌊n^{1/504}⌋$, $0≤k≤4$ and each fixed $A,j∈ℕ$, all sufficiently
+large $n$ admit [error at most $n/(\log n)^j$](PrimeLagBandRateTargets.lean)
+uniformly for $k$ shifts through $(\log n)^A$ in one common direction.
+The product of unscaled tests summed over the $n$ odd prime anchors
+is compared to $n$ times its [complete unit mean](PrimeLagBandAnchor.lean).
+The [collected coefficients](PrimeLagBandCollect.lean) cost one Euler
+product per shift and the [progression estimate](PrimeLagBandError.lean)
+absorbs each fixed divisor power. Stock and independent checks are pending.
+The [weighted window and projection](PrimeLagBandWindowTargets.lean)
 remain open, so the $d^{4/3}$ conclusion remains conditional. The test
 sums over the integers in $[Y,Z)$, with primes providing the anchors.
 
