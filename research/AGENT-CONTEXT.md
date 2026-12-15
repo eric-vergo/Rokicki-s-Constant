@@ -57,6 +57,8 @@ short notes after verification. Route paper results below to Lean.
   [The box theorem](mixed-powers.md#one-period-for-an-entire-box) at
   `9c10b4e` forces one period for every triangle and fixed-ternary row
   in a proportional square. [Native proof](external/MixedBoxNative.lean)
+  Independent replay at `26f4d09` passed on all ten new modules
+  after fresh elaboration of 223 inputs.
   [Shared denominators across windows](MixedSharedTargets.lean) are
   a separate staged target. Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
