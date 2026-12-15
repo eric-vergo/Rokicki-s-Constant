@@ -24,7 +24,7 @@ def bandHarmonicLaw : Prop :=
 def supportLaw : Prop :=
   ∀ y b : ℕ, 1 ≤ y →
     (∀ s ∈ selections y b, selected s ⊆ allPrimes y ∧ period (selected s) ≤ y^(2*b+2)) ∧
-    Set.InjOn (fun s ↦ period (selected s)) (selections y b : Set _) ∧
+    Set.InjOn (fun s ↦ period (selected (y := y) s)) (↑(selections y b) : Set _) ∧
     ∀ i : ℕ, test y b i = ∑ s ∈ selections y b, ∏ p ∈ selected s, localTerm p i
 
 /-- At a prime exceeding y, all local terms equal 1/(p-1).
