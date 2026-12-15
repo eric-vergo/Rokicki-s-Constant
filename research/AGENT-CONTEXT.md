@@ -143,9 +143,9 @@ short notes after verification. Route paper results below to Lean.
   at least $c_ε n/d^{1+ε}$. The [shell and fixed-lag prefix proofs](external/PrimeLagNearLinear.lean)
   passed direct Lean 4.33 checks at `69b3d72`. The [width](PrimeLagHighWidthTargets.lean)
   is $⌈112896r d^2\log n⌉$ with exponent $2r/(2r-1)$ for each fixed $r≥2$.
-  Author stock replay passed at `00d99e5` with `bash research/check-prime-lag-even.sh`.
-  Independent replay remains pending. The [exact $1/d$ implication](external/PrimeLagOffCenter.lean)
-  passed individual author stock replay at `6a301a7` and still requires
+  Author and independent stock replay passed at `00d99e5` with
+  `bash research/check-prime-lag-even.sh`. The [exact $1/d$ implication](external/PrimeLagOffCenter.lean)
+  passed author and independent stock replay at `6a301a7` and still requires
   [offTailLaw](PrimeLagHighOffCenterTargets.lean). The [scalar obstruction](PrimeLagHighBarrier.lean)
   applies to finite lists of even moments. Limiting frequencies remain open.
   The independently checked $d^{4/3}$ [shell proof](external/PrimeLagFourThirds.lean)

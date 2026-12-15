@@ -876,7 +876,21 @@ The read-only snapshot in `.lake/moments63/lag433/even-00d99e5` passed
 receipt checks in run `1459`. Its source and object manifest SHA-256
 digests are `d5d3acbc834bd986f405aad8d5c6f2f967078f3efd6f2e4edcba0d6899a2234b`
 and `31cfc31f1e64f620003589cb72611c02c7be8828e79a148144cd42ecd8c056fd`.
-Independent replay remains pending.
+
+Independent run `90148` exited 0 at `00d99e5`. All 295 local modules
+compiled afresh under strict settings. The full stock `--fresh` replay passed
+with 188 distinct standard-only reports. All 299 pinned inputs matched,
+including the 246 earlier inputs. The reviewer checked 272 prepared source
+hashes and resolved imports, all 14 temporary substitutions and the same
+two style warnings. The log SHA-256 is
+`3836ae06a518522e0c6b6b65426142ae1cccebd62846e980e4395ef34b1c5abe`.
+The [receipt check](check-prime-lag-even-receipts.sh) passed on both
+read-only snapshots. In `.lake/sol-prime-lag-even.3ZHUjl/even-00d99e5`
+the source receipt was serialized in path order with all entries preserved.
+Only `PrimeGapDensity` and `GapTailScale` have different object hashes,
+with the temporary directory names embedded. The independent object
+manifest SHA-256 is
+`07f247be5ecfe2004414f273f6259c7da1d745b48e13f14a22e4be891954f954`.
 
 **Exact linear lag cost remains conditional.** At `6a301a7` the
 [finite trimming inequality](PrimeLagHighTrim.lean) turns the [signed tail
@@ -914,7 +928,13 @@ standard-only axiom reports without warnings. Both snapshot receipts
 matched before and after. The nine-input receipt and log SHA-256 are
 `65fc248f546d355f1e4f185c7e9a0b33227788175bef020c358d514bc4d9d781`
 and `232490b6d2ffa87d0ae2c80e55f3aabcbb5ef74b6c60650d16363e71f1750842`.
-Independent review remains pending.
+
+Independent run `44205` exited 0 at `6a301a7` on the independent snapshot.
+The reviewer matched all nine inputs, compiled and stock-replayed all
+eight modules afresh with eight standard-only reports and no warnings,
+and checked 17,496 clipping cases and 108 prime controls. The log SHA-256
+is `b47ac75d89bcc76743deb4f73bd5a3085e3c6a61b8f7c3eb60fde89b4d860775`.
+The signed residual estimate remains open.
 
 ### Averaged short prime races and a single numerical test
 
