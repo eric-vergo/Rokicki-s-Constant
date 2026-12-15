@@ -55,19 +55,19 @@ and $`\sum_p 1/p` diverges.
   $`|L(\sigma, \chi)| \to \infty`, contradicting the continuity of the entire function
   $`L(\cdot, \chi)` at $`1/2`.
 
-Neither argument uses the prime number theorem, nor Dirichlet's theorem on primes in arithmetic
-progressions. The second argument is the heart of the proof: it shows that $`\sum_{p \leq x} \chi_4(p)`
+Both cases of this Euler product proof avoid the prime number theorem and Dirichlet's theorem
+on primes in arithmetic progressions. The bounded-sums argument shows that $`\sum_{p \leq x} \chi_4(p)`
 is unbounded, a weak form of the Chebyshev bias phenomenon, with elementary tools.
 
 {ref "chapter-prime-number-theorem"}[The last chapter] gives a second proof, in which the case
 $`c \neq 0` is ruled out by the prime number theorem in arithmetic progressions instead: the
 primes are equidistributed between the classes $`1` and $`3` modulo $`4`, which forces $`c = 0`.
-The case $`c = 0` is the same in both proofs.
+Both proofs use the same Euler product argument to exclude bounded sums ($`c = 0`).
 
 # Reading guide
 
 {ref "chapter-rokicki-constant"}[The next chapter] defines $`\rho` and its digits.
-{ref "chapter-binary-expansion"}[Chapter 3] proves the digit criterion for rationality.
+{ref "chapter-binary-expansion"}[Chapter 3] proves that rationality implies eventual periodicity.
 {ref "chapter-partial-sums"}[Chapter 4] collects the real-variable tools: partial sums of
 eventually periodic sequences, summation by parts, and the Abel series.
 {ref "chapter-euler-product"}[Chapter 5] sets up $`\chi_4` and the Euler product.
@@ -79,7 +79,7 @@ the dependency graph at the end records which results each proof uses.
 
 # The formal statement
 
-The comparator file
+The first Comparator challenge
 {repoFile "Comparator/RhoIrrational/Challenge.lean"}[`Comparator/RhoIrrational/Challenge.lean`]
 states the problem with no reference to the development, and
 {repoFile "Comparator/RhoIrrational/Solution.lean"}[`Comparator/RhoIrrational/Solution.lean`]
@@ -96,18 +96,25 @@ Here `Nat.nth Nat.Prime (k + 1)` is the prime $`p_{k+2}`. Throughout the develop
 odd primes are indexed from $`0`: we write $`q_k = p_{k+2}`, so that $`q_0 = 3`, and the digit
 $`d_k = b_{k+2}` belongs to $`q_k`.
 
+The second challenge
+{repoFile "Comparator/PrimeSeries/Challenge.lean"}[`Comparator/PrimeSeries/Challenge.lean`]
+writes the series directly in the statement of `RokickiConstant.PNT.irrational_prime_series`.
+Its solution
+{repoFile "Comparator/PrimeSeries/Solution.lean"}[`Comparator/PrimeSeries/Solution.lean`]
+uses the proof from {ref "chapter-prime-number-theorem"}[Chapter 8].
+
 # What the site checks
 
 The marks and counts of this site are about the Lean code. While the site is built, Verso Blueprint
 exports each Lean declaration that a node refers to (the declarations it links to and those of its
-Lean code blocks) and the theorem that the Comparator headline judges, together with every constant
-it depends on, in this project, in Mathlib and in Lean's own library. Two kernel checkers that ship
+Lean code blocks) and both theorems judged by Comparator, together with all their dependencies
+in this project, in Mathlib and in Lean's own library. Two kernel checkers that ship
 with the Lean toolchain, `con-leche` and `con-ron`, each check the whole export, and a mark or
 count is green only when both accept. A declaration that rests on an axiom other than `propext`,
 `Classical.choice` and `Quot.sound` (`sorryAx` among them), that is unsafe, or that is not in the
 module where the site places it, is not checked, and its node is not shown as proved. Constants
 that none of these declarations depends on are not checked, and the project is not rebuilt from its
-sources in a sandbox: the replay and the comparison with the challenge read the compiled modules of
+sources in a sandbox: the replay and the comparisons with both challenges read the compiled modules of
 the build. A build whose export is identical to one that both checkers accepted in an earlier build,
 with the same checker programs, may reuse that acceptance (the record of it is kept outside the
 project, in the user's cache directory), and the Project Stats page then says so. No tool checks

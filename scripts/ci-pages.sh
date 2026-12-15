@@ -5,12 +5,11 @@
 
 set -euo pipefail
 
-# The development and the comparator solution (the default targets), the challenge on its own,
-# and the second proof.
+# The development, both solutions and both challenges.
 lake build
 lake build ComparatorChallenge RokickiConstantPNT PrimeSeriesChallenge PrimeSeriesSolution
 
-# The layout of the Comparator challenge (Comparator/<Name>/), checked from the files alone.
+# The layout of the Comparator challenges (Comparator/<Name>/), checked from the files alone.
 lake exe vbp comparator-check
 
 # The site, with the kernel replay of the compiled modules by con-leche and con-ron.
@@ -28,6 +27,7 @@ test -f _out/site/html-multi/index.html
 test -f _out/site/html-multi/-verso-data/blueprint-manifest.json
 test -f _out/site/html-multi/-verso-data/blueprint-html-cache.json
 
-# The headline: the judged theorem is proved and both kernel checkers accepted the replay.
+# Require at least one proved verdict and an accepted replay. These checks do not identify
+# which of the two theorems has the proved verdict.
 grep -Eq 'class="[^"]*bp_stats_verdict_proved' _out/site/html-multi/Project-Stats/index.html
 grep -Eq 'class="[^"]*bp_stats_replay_accepted' _out/site/html-multi/Project-Stats/index.html

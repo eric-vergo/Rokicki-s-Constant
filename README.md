@@ -75,11 +75,13 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `RokickiConstant/EulerProduct.lean` | Euler product of `L(s, χ₄)` as `exp (primePart + primePowerPart)`; analytic properties of the prime-power part |
 | `RokickiConstant/CharacterSums.lean` | the partial sums of `χ₄` over the odd primes are neither bounded nor linear |
 | `RokickiConstantPNT/CharacterSums.lean` | second proof that the partial sums of `χ₄` over the odd primes are not linear, by the prime number theorem in arithmetic progressions |
+| `RokickiConstantPNT/Irrational.lean` | the progression argument for `Real.rokickiConstant`, sharing the Euler product proof for bounded sums |
 | `RokickiConstantPNT/MainTheorem.lean` | `RokickiConstant.PNT.rho_irrational`, the second proof of the main theorem |
 | `vendor/PrimeNumberTheoremAnd/` | vendored part of PrimeNumberTheoremAnd proving `WeakPNT_AP`; generated, do not edit |
 | `scripts/vendor-pnt.py` | regenerates `vendor/PrimeNumberTheoremAnd/` from the pinned upstream commit |
 | `Comparator/RhoIrrational/Challenge.lean` | the comparator as a challenge: `rho` defined directly from the specification and `theorem rho_irrational : Irrational rho := by sorry` |
 | `Comparator/RhoIrrational/Solution.lean` | the Euler product proof, identifying `rho` with `Real.rokickiConstant` |
+| `Comparator/PrimeSeries/` | the direct series challenge and its solution via the prime number theorem in arithmetic progressions |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
 | `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
 | `scripts/test_rho.py` | checks printed prime indices and values, binary digits, terms, partial sums, bounds and the quoted prefixes listed below |
@@ -115,9 +117,10 @@ lake comparator --config Comparator/PrimeSeries/comparator.json
 
 ## Status
 
-Complete: `lake build` (the development and the comparator solution) succeeds with no `sorry` and
-no warnings, and `#print axioms rho_irrational` reports only `propext`, `Classical.choice` and `Quot.sound`. `lake build ComparatorChallenge`
-elaborates the challenge alone and reports its one intentional `sorry`.
+Complete: `lake build` (the development and the RhoIrrational solution) succeeds with no `sorry` and
+no warnings, and `#print axioms rho_irrational` reports only `propext`, `Classical.choice` and `Quot.sound`.
+`lake build ComparatorChallenge PrimeSeriesChallenge` elaborates both challenges and reports one
+intentional `sorry` in each. `lake build PrimeSeriesSolution` checks the second solution.
 
 The second proof is the library `RokickiConstantPNT`, which is not a default target:
 `lake build RokickiConstantPNT` builds it, together with the vendored part of
@@ -187,7 +190,7 @@ with the fork [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-b
 
 ### What the kernel replay covers
 
-While the site is built, Verso Blueprint runs a kernel replay, and the headline and the green marks
+While the site is built, Verso Blueprint runs a kernel replay, and the headlines and the green marks
 and counts appear only where it accepted; the Project Stats page reports it. The fork's README at
 commit `9d8708dc` of its `v4.36.0` branch
 ([README](https://github.com/eric-vergo/verso-blueprint/blob/9d8708dc7222002d79b6d6e8db881a7e95518bec/README.md))
@@ -220,10 +223,10 @@ caches only `.lake`), so the published site's replay ran both checkers.
 The details are in the fork's manual at the pinned commit
 ([Kernel replay](https://github.com/eric-vergo/verso-blueprint/blob/cc82fb88974659b6890997a1975d21f7cd4d280c/doc/MANUAL.md#kernel-replay)).
 
-The headline's comparison with the Comparator challenge is made in the environment of the compiled
+The site compares both solutions with their challenges in the environment of the compiled
 modules that the replay loads. `scripts/ci-pages.sh` does not run `lake comparator`, which rebuilds
-the challenge and the solution in a sandbox; `comparator.json` is in the form it reads, and running
-it is a separate step.
+each challenge and its solution in a sandbox. Run each comparison separately with the commands
+in the [Comparator section](#comparator).
 
 ### What the marks say
 
@@ -235,7 +238,7 @@ To build and serve it locally, from the repository root:
 
 ```bash
 lake exe cache get            # Mathlib's prebuilt files
-lake build                    # the development and the comparator solution
+lake build                    # the development and the RhoIrrational solution
 lake exe vbp build --serve    # the site, served at http://localhost:8000
 ```
 
@@ -259,7 +262,7 @@ With [elan](https://github.com/leanprover/elan) installed:
 
 ```bash
 lake exe cache get              # Mathlib's prebuilt files
-lake build                      # the development and the comparator solution
+lake build                      # the development and the RhoIrrational solution
 lake build RokickiConstantPNT   # the second proof, with the vendored PrimeNumberTheoremAnd files
 lake build ComparatorChallenge PrimeSeriesChallenge  # one intentional `sorry` per challenge
 lake build PrimeSeriesSolution  # the direct series statement via the second proof
