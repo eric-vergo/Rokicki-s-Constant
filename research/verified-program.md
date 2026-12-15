@@ -76,6 +76,29 @@ modules also elaborated on 4.36.
 The [separation model and finite test](block-sums.md) explain why
 a repeated word is unnecessary. Run `python3 -I -B research/check-block-sums.py`.
 
+**Weighted collisions.** [The four-word criterion](external/CarryBlock.lean)
+uses coefficients $(-2,-2,1,3)$ at strictly increasing starts. It applies
+directly to $ρ$ at base two. At base four it applies to $F_4$ and transfers
+to $ρ$ under an additional rational affine hypothesis. Neither recurrence
+nor that hypothesis follows from the [finite test](carry-blocks.md#prime-control).
+Run `lean --run research/check-carry-block.lean`. The
+[separation argument](carry-blocks.md#separation-on-auxiliary-streams)
+is on paper beyond the [finite tile lemma](CarryTile.lean).
+
+At `deb835d` the [residual and order bound](CarryOrderTargets.lean)
+handles even varying affine data. The [4.36 implication](CarryOrder.lean)
+takes proportional grid separation, supplied in the
+[closed 4.33 theorem](external/CarryOrder.lean). The native 4.37.0-rc2
+chain through transcendence uses six additional local modules.
+Author elaboration and incremental stock kernel replay passed on all
+six native additions, the four portable order modules on 4.36 and
+4.33, both versions of the shared SignedBlock proof and the 4.33
+order adapter. All axiom checks reported only the standard three.
+The prime control passed on 4.36 and 4.37.0-rc2.
+Independent kernel review of all three increments is pending. Full commands
+are `bash research/check-mixed-native.sh`, `bash research/check-primitive-mean.sh`,
+and `bash research/check-prime-modulus-race.sh`.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$

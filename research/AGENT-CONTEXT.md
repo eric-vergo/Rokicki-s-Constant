@@ -27,6 +27,10 @@ short notes after verification. Route paper results below to Lean.
   [signed grid obstruction](SignedGridTargets.lean) charges the product
   of the coefficient magnitudes with bounded term count and small
   doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
+  The [weighted test](CarryBlockTargets.lean) at base two applies directly.
+  At base four the conclusion for $ρ$ needs a rational affine relation.
+  [Clearing a slope](CarryOrderTargets.lean) constrains the order of the
+  multiplier. [The prime control](carry-blocks.md#prime-control) is finite.
 * **Cross-base.** For either sign the [reduced odd denominator](external/CrossBaseOrbitBound.lean)
   is 15 or at least 9615 with three distinct prime factors in different
   [period layers](CrossBaseLayerTargets.lean). The [signed orbit test](external/CrossBaseOrbit.lean)
