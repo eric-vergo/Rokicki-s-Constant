@@ -47,11 +47,11 @@ theorem slopeSplit (e : A.state 0 = C.state 0) (hp : 0 < A.score a m)
   | zero => exact e
   | succ i => exact Walk.next (not_not.mp (Nat.find_min h (show i < Nat.find h by omega)))
 
-theorem slopeGrowth (hm : 2 ≤ m) (e : A.state 0 = C.state 0)
+theorem floorSlopeGrowth (hm : 2 ≤ m) (e : A.state 0 = C.state 0)
     (hp : 0 < A.score a m) (hq : C.score a m < 0) :
     count z I j < count z I (j+1) ∧
       (0 < j → count z I (j+1) ≤ count z I j + 1 →
-        ∀ s : ℕ, count z I j ≤ j+s → 4*(j+1+s) ≤ m*(s+1)^2) := by
+        ∀ s : ℕ, count z I j ≤ j+s → j+1+s ≤ m*cornerCount s) := by
   obtain ⟨i,hi,hne⟩ := slopeSplit e hp hq
   let f : Block (j+1) → Block j := fun w l ↦ w l.castSucc
   obtain ⟨hl,hu⟩ := eraseCollision (f := f)
@@ -72,7 +72,15 @@ theorem slopeGrowth (hm : 2 ≤ m) (e : A.state 0 = C.state 0)
   obtain ⟨V,hV,pv⟩ := C.extractLinear i (fun l t ↦ w l t < 0)
     (fun l r x y h ↦ by rw [hw] at h; omega) hq
   rw [← hi] at hV
-  exact slopeExcursion (a := a) hm hj hs hd hU hV pu pv
+  exact floorSlopeExcursion (a := a) hm hj hs hd hU hV pu pv
+
+theorem slopeGrowth (hm : 2 ≤ m) (e : A.state 0 = C.state 0)
+    (hp : 0 < A.score a m) (hq : C.score a m < 0) :
+    count z I j < count z I (j+1) ∧
+      (0 < j → count z I (j+1) ≤ count z I j + 1 →
+        ∀ s : ℕ, count z I j ≤ j+s → 4*(j+1+s) ≤ m*(s+1)^2) := by
+  obtain ⟨hl,hu⟩ := floorSlopeGrowth hm e hp hq
+  exact ⟨hl,fun hj hc s hs ↦ cornerCount_relax (hu hj hc s hs)⟩
 
 end RokickiConstant.MarkedMoments.Lag.Words.Loops
 

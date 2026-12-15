@@ -80,11 +80,11 @@ theorem slopeExtend {m n s t : ℕ} (hm : 2 ≤ m) (hs : 0 < s)
     have := slopeStep hm (hs.trans_le ht) ih
     omega
 
-theorem slopeExcursion {a m s : ℕ} (hm : 2 ≤ m) (hj : 0 < j)
+theorem floorSlopeExcursion {a m s : ℕ} (hm : 2 ≤ m) (hj : 0 < j)
     (h : count z I j ≤ j+s) (d : uniqueAway z I j B)
     (ha : A.firstReturn B) (hc : C.firstReturn B)
     (hp : 0 < A.score a m) (hq : C.score a m < 0) :
-    4*(j+1+s) ≤ m*(s+1)^2 := by
+    j+1+s ≤ m*cornerCount s := by
   obtain ⟨x,y,hx,ux,hy,e⟩ := firstIntersection d ha hc
   have hl : j < A.len+C.len := by
     by_contra! hn
@@ -96,9 +96,15 @@ theorem slopeExcursion {a m s : ℕ} (hm : 2 ≤ m) (hj : 0 < j)
     have h₁ := stay d ha hx e l (by unfold l; omega)
     have h₂ := Walk.value_eq h₁ (show i-l < j by unfold l r at *; omega)
     simpa only [Nat.add_assoc,Nat.add_sub_of_le (show l ≤ i from min_le_left _ _)] using h₂
-  obtain ⟨hr,hb⟩ := Walk.slopeCompare hp hq he
-  exact slopeExtend hm hr (le_trans (Nat.mul_le_mul_left 4
-    (show j+1+r ≤ A.len+C.len by unfold r; omega)) hb) (min_le_left _ _)
+  exact floorSlopeExtend hm (le_trans (show j+1+r ≤ A.len+C.len by unfold r; omega)
+    (Walk.floorSlopeCompare hp hq he)) (min_le_left _ _)
+
+theorem slopeExcursion {a m s : ℕ} (hm : 2 ≤ m) (hj : 0 < j)
+    (h : count z I j ≤ j+s) (d : uniqueAway z I j B)
+    (ha : A.firstReturn B) (hc : C.firstReturn B)
+    (hp : 0 < A.score a m) (hq : C.score a m < 0) :
+    4*(j+1+s) ≤ m*(s+1)^2 :=
+  cornerCount_relax (floorSlopeExcursion hm hj h d ha hc hp hq)
 
 end RokickiConstant.MarkedMoments.Lag.Words.Loops
 

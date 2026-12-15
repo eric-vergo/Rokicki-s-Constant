@@ -18,7 +18,7 @@ ulimit -s 65520
 modules=(PrimeWordLoopWindowTargets PrimeWordLoopWalkTargets
   PrimeWordLoopWindow PrimeWordLoopWalk PrimeWordLoopCut PrimeWordLoopExcursion
   PrimeWordLoopBranch PrimeWordLoopBinary PrimeWordSlopeTargets
-  PrimeWordSlopeWindow PrimeWordSlopeWalk PrimeWordSlopeExcursion PrimeWordSlopeBranch
+  PrimeWordSlopeFloorTargets PrimeWordSlopeFloor PrimeWordSlopeWindow PrimeWordSlopeWalk PrimeWordSlopeExcursion PrimeWordSlopeBranch
   PrimeWordSlope PrimeWordSlopeControls)
 for m in "${modules[@]}"; do
   echo "Checking $m"

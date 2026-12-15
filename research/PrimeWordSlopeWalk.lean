@@ -5,6 +5,7 @@ Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 import Mathlib.Tactic.Ring
 import research.PrimeWordLoopBinary
 import research.PrimeWordSlopeWindow
+import research.PrimeWordSlopeFloor
 
 /-! # Linear observables of a binary walk and its first returns -/
 
@@ -66,9 +67,9 @@ theorem extractLinear (A : Walk z I j) (start : ℕ) (good : ℕ → ℤ → Pro
 
 variable {A C : Walk z I j} {a m : ℕ}
 
-theorem slopeCompare (hp : 0 < A.score a m) (hq : C.score a m < 0)
+theorem floorSlopeCompare (hp : 0 < A.score a m) (hq : C.score a m < 0)
     {x y s : ℕ} (he : ∀ r, r+s+1 < A.len+C.len → A.value (x+r) = C.value (y+r)) :
-    0 < s ∧ 4*(A.len+C.len) ≤ m*(s+1)^2 := by
+    A.len+C.len ≤ m*cornerCount s := by
   have hw := periodDeterminantLaw_proof (fun i ↦ A.value (x+i)) (fun i ↦ C.value (y+i))
     _ _ s 2 A.pos C.pos
     (fun n ↦ by simpa only [Nat.add_assoc] using A.value_cycle (x+n))
@@ -89,19 +90,21 @@ theorem slopeCompare (hp : 0 < A.score a m) (hq : C.score a m < 0)
   have hu : D ≤ (u:ℤ)*(u+1)+(v:ℤ)*(v+1) := by
     change 2*D ≤ ((2:ℕ):ℤ)*((u:ℤ)*(u+1)+(v:ℤ)*(v+1)) at hw
     omega
-  constructor
-  · by_contra! h
-    have hD : D ≤ 0 := by simpa [u,v,show s = 0 by omega] using hu
-    have := mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg m) hD
-    have := A.pos
-    omega
-  · have eq : (u:ℤ)+v = s := by unfold v u; omega
-    have he' : (v:ℤ)-u = 0 ∨ (v:ℤ)-u = 1 := by unfold v u; omega
-    have hD : 2*D ≤ ((s:ℤ)+1)^2 := by
-      rw [← eq]
-      rcases he' with h|h <;> nlinarith only [hu,h]
-    exact_mod_cast (show 4*((A.len:ℤ)+C.len) ≤ (m:ℤ)*((s:ℤ)+1)^2 by
-      nlinarith only [hlo,mul_le_mul_of_nonneg_left hD (Int.natCast_nonneg m)])
+  have harea : (u:ℤ)*(u+1)+(v:ℤ)*(v+1) = 2*(cornerCount s:ℤ) := by
+    exact_mod_cast cornerCount_area s
+  rw [harea] at hu
+  exact_mod_cast (show (A.len:ℤ)+C.len ≤ (m:ℤ)*cornerCount s by
+    nlinarith only [hlo,mul_le_mul_of_nonneg_left hu (Int.natCast_nonneg m)])
+
+theorem slopeCompare (hp : 0 < A.score a m) (hq : C.score a m < 0)
+    {x y s : ℕ} (he : ∀ r, r+s+1 < A.len+C.len → A.value (x+r) = C.value (y+r)) :
+    0 < s ∧ 4*(A.len+C.len) ≤ m*(s+1)^2 := by
+  have h := floorSlopeCompare hp hq he
+  refine ⟨?_,cornerCount_relax h⟩
+  by_contra! hs
+  have := A.pos
+  rw [show s = 0 by omega,show cornerCount 0 = 0 by decide,mul_zero] at h
+  omega
 
 end Walk
 
