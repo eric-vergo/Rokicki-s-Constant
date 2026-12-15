@@ -69,7 +69,7 @@ short notes after verification. Route paper results below to Lean.
   need linearly many signed terms in the middle half of the $L$ positions
   above $r$ for each fixed non-dyadic rational shift. See the
   [precision, examples and next test](shift-convergents.md#shifted-block-numerators).
-  Author checks passed at `4d9bfbd`, independent review pending.
+  Author and independent checks passed at `4d9bfbd`.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

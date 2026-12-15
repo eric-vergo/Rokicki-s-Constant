@@ -376,10 +376,13 @@ integral. The [closed application](external/PrimeNumerator.lean)
 also counts binary ones of $|⌊Dρ⌋-⌊Dx⌋|$. See the
 [targets](PrimeNumeratorTargets.lean) and
 [controls](shift-convergents.md#shifted-block-numerators).
-At `4d9bfbd` author checks on Lean 4.33 passed 15 fresh prerequisites,
-strict elaboration and stock replay of three new modules, with five
-new standard-only axiom reports. Both `00d99e5` receipt guards passed.
-Independent review pending. Run
+At `4d9bfbd` author and independent checks on Lean 4.33 passed 15 fresh
+prerequisites, strict elaboration and stock replay of three new modules,
+with five new standard-only axiom reports and no diagnostics.
+Independent session 42021 exited zero on the same toolchain pins as
+`43de518`. All 18 sources and the launcher matched. Both `00d99e5`
+guards checked 299 sources and 295 objects. Independent checks reproduced
+185 and 2049 and confirmed the note and index at `c91301b`. Run
 `bash research/check-prime-numerator.sh .lake/moments63/lag433/even-00d99e5`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
