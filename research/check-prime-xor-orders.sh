@@ -32,7 +32,7 @@ for m in PrimeTupleSelberg PrimeTupleLocalCounts PrimeTupleKernel PrimeTupleKern
     PrimeXorOrderTargets PrimeXorOrderBridgeTargets PrimeXorOrderMask PrimeXorOrderBoundary \
     PrimeXorOrderApprox PrimeXorOrderReverse PrimeXorOrderMoving PrimeXorOrderForward \
     PrimeXorParityTargets PrimeXorParityBasics PrimeXorParityLimit PrimeXorBlockSource \
-    PrimeXorParity; do
+    PrimeXorParity PrimeXorOrderExamplesTargets PrimeXorOrderExamples; do
   echo "Compiling research.$m"
   "$bin/lean" -j1 -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   case "$m" in
