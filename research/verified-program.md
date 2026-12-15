@@ -1466,7 +1466,13 @@ sum through $2n$ is 574. It gives $2P⋅574+28P^3≤n/2$ at $P=21$,
 so the [finite estimate](PrimeMersenneDiscrepancy.lean) already forces
 each shell count to be at least 100.
 
-Stock and independent checks are pending. Run
+Author session `20618` at `60b616b` exited 0 on Lean 4.33.0 `d8b18978`.
+All 29 inputs matched. The 28 fresh strict elaborations and individual
+stock replays passed with 38 distinct standard-only reports and no warnings.
+All 280 compiled import paths matched. Both snapshot guards passed before
+and after the run. The log SHA-256 is
+`dabaede61cb72c103759155c44f8ce785db65c37f2d598311442eb6dc26b38e5`.
+Independent checks are pending. Run
 `bash research/check-prime-mersenne.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
 **Next Lean target, open.** For $R∣q$, $R>0$, $q∤u$ and
