@@ -89,6 +89,10 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapLatticeTargets GapLatticeUnit GapLatticePeel GapLatticeGrid \
     GapLatticeCoding GapLatticeWidth GapLatticeSchedule GapLatticePad \
     GapLatticeCharge GapLatticeOutput GapLatticeRectangle \
+    GapChannelTargets GapChannelChoice GapChannelDiagonal GapChannelProfile \
+    GapChannelPulse GapChannelResponse GapChannelFrame GapChannelPlacement \
+    GapChannelDensity GapChannelGreedy GapChannelTrace GapChannelPattern \
+    GapChannelControls \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -126,6 +130,7 @@ import research.GapLiftSource
 import research.GapBoxVolume
 import research.GapBoxRational
 import research.GapLatticeRectangle
+import research.GapChannelControls
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -240,6 +245,31 @@ open RokickiConstant.GapModel
 #print axioms RokickiConstant.GapModel.Box.Lattice.distinctRationalLaw_proof
 #print axioms RokickiConstant.GapModel.Box.Lattice.diagonal
 #print axioms RokickiConstant.GapModel.Box.Lattice.controls
+#print axioms RokickiConstant.GapModel.Channel.independent
+#print axioms RokickiConstant.GapModel.Channel.choose_step
+#print axioms RokickiConstant.GapModel.Channel.select
+#print axioms RokickiConstant.GapModel.Channel.pattern_of_triangular
+#print axioms RokickiConstant.GapModel.Channel.zero_earlier
+#print axioms RokickiConstant.GapModel.Channel.positive
+#print axioms RokickiConstant.GapModel.Channel.pulse_le
+#print axioms RokickiConstant.GapModel.Channel.response_sum
+#print axioms RokickiConstant.GapModel.Channel.one_row
+#print axioms RokickiConstant.GapModel.Channel.Frame.grows
+#print axioms RokickiConstant.GapModel.Channel.Frame.room
+#print axioms RokickiConstant.GapModel.Channel.Frame.strict
+#print axioms RokickiConstant.GapModel.Channel.Frame.stable
+#print axioms RokickiConstant.GapModel.Channel.Frame.density
+#print axioms RokickiConstant.GapModel.Channel.Frame.outputs
+#print axioms RokickiConstant.GapModel.Channel.fill
+#print axioms RokickiConstant.GapModel.Channel.Frame.ratio
+#print axioms RokickiConstant.GapModel.Channel.Frame.sum_limit
+#print axioms RokickiConstant.GapModel.Channel.Frame.triangular
+#print axioms RokickiConstant.GapModel.Channel.Frame.interval
+#print axioms RokickiConstant.GapModel.Channel.triangularLaw_proof
+#print axioms RokickiConstant.GapModel.Channel.patternLaw_proof
+#print axioms RokickiConstant.GapModel.Channel.exact_profile
+#print axioms RokickiConstant.GapModel.Channel.all_rational
+#print axioms RokickiConstant.GapModel.Channel.four_control
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof
