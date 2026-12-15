@@ -218,10 +218,11 @@ the native command also builds eight Mathlib modules, and each
 stock-replays the ten `Smooth*` modules. The other Mathlib dependencies
 are cached. Neither closure imports Tau Ceti or BoundedGaps proofs.
 Author elaboration passed on both pins with seven standard-only axiom
-reports. Stock replay passed on 4.37.0-rc2 in two stages, the eight
-core modules and the two example modules. See
-`.lake/scratch/wide437/{smooth437,smoothE3}.log`. Independent
-verification is pending.
+reports. Stock replay passed for all ten modules on 4.36.0 in one
+run and on 4.37.0-rc2 in two stages, the eight core modules and the
+two example modules. See
+`.lake/scratch/wide437/{smooth436-final,smooth437,smoothE3}.log`.
+Independent verification is pending.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
