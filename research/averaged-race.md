@@ -1,0 +1,143 @@
+# Binary normality and the average squared lead of two copies
+
+Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra).
+
+For the actual primes a **one-sided estimate for ordinary squared leads is
+equivalent to binary normality of ρ**. The estimate itself is open. The
+[Lean statement](AveragedRaceTargets.lean) and
+[proof](AveragedRace.lean) include the unmarked estimate needed for the
+converse. This version of the [short prime race](marked-prime-moments.md#the-short-prime-race)
+uses an average over two copies of a finite set of offsets.
+
+## The estimate
+
+Let $p_0=3,p_1=5,\ldots$ and let $σ_m$ be $+1$ on residue one,
+$-1$ on residue three modulo four. For a finite nonempty set
+$J⊂\mathbb N$ put $z_m=\prod_{u∈J}σ_{m+u}$. Choose $D>\max J$ and
+write $f_{ij}(m)=z_{m+Di}z_{m+Dj}$. The two copies are disjoint
+when $i≠j$. Only the anchors $p_m$ are cut off. The marks may use
+primes after $p_{N-1}$.
+
+For positive integers $B,N,M$, put $H=B(⌊\log_2 N⌋+1)$. Form
+$$
+ A_{M,N}=\frac1{M^2 HN}\sum_{0≤i,j<M}\sum_{m<n<N}
+ (H-p_n+p_m)_+ f_{ij}(m)f_{ij}(n).
+$$
+Include all ordered pairs of shifts, even $i=j$. For each $i,j$ sum
+the squared lead of $f_{ij}$ on $(x-H,x]$ over all integer $x$, with
+support restricted to the first $N$ odd primes. The average of these
+energies divided by $HN$ is exactly $1+2A_{M,N}$. Indeed each anchor
+belongs to $H$ translates and each pair to its overlap length.
+
+The equivalent condition is that for **every** such $J$ there are
+**arbitrarily large fixed** $B$, each with some fixed $D>\max J$, for which
+$$
+  \limsup_{M→∞}\limsup_{N→∞} A_{M,N} ≤ 0 .
+$$
+In the Lean version, for every $ε>0$ and every sufficiently large $M$,
+the estimate $A_{M,N}≤ε$ holds for all sufficiently large $N$.
+The cutoff in $N$ may depend on $M$. No uniform rate is required.
+The marking size is unbounded across the tests. For $J=\{0\}$ the
+first two factors at $i=0,j=1,D=1$ multiply to the sign of a single
+prime gap. That one test alone does not cover all the markings.
+
+## From the estimate to normality
+
+Expanding the square gives the [finite identity](DuplicateRaceSquare.lean)
+$$
+ A_{M,N}=\frac1N\sum_{d=1}^{N-1}\sum_{m<N-d}
+ \left(1-\frac{p_{m+d}-p_m}{H}\right)_+
+ \left(\frac1M\sum_{i<M}z_{m+Di}z_{m+d+Di}\right)^2 .
+$$
+All terms are nonnegative. The physical weight stays fixed while
+$i,j$ vary. One cannot simply reindex the anchoring primes when
+the weights depend on their gaps.
+
+Keep $d=1$. Removing its weight and restoring the final start costs
+at most $p_N/(HN)+1/N≤32/B+1/N$ eventually, by telescoping.
+The square of the unweighted mean is bounded by the mean square.
+Each shift $Di$ changes the ordinary mean by at most $2Di/N$.
+Consequently
+$$
+ \left|\frac1N\sum_{m<N} z_m z_{m+1}\right|
+ ≤ \sqrt{A_{M,N}+32/B+1/N}+D(M-1)/N
+$$
+eventually. Take $N$ large with $M$ fixed, then $M$ large, then let $B$
+grow along the admissible multiples. This forces the left side to
+zero. The [Lean transfer](DuplicateRaceTransfer.lean) uses the same
+mean-square argument.
+
+The product $z_m z_{m+1}$ is the product over $J$ of signs of
+adjacent differences of the prime bits. For any binary sequence,
+vanishing means of every nonempty finite sign product characterize
+normality. Expand each word indicator into products by multiplying
+the factors $(1±σ)/2$. Conversely a uniform word gives mean zero
+on each nonempty product by flipping one marked bit.
+[Sign-product proof](DampedRaceWalsh.lean)
+The [gap-normality equivalence](GapWordNormality.lean#L406-L411)
+then gives normality of the original digits, and hence of ρ.
+
+## From normality to the estimate
+
+Fix **any** $B≥1$ and $D>\max J$. At fixed $d≥1$ the product
+$z_m z_{m+d}$ corresponds to the symmetric difference
+$I=J\mathbin{\triangle}(J+d)$, since a repeated sign squares to one.
+The maximal element of $J+d$ shows $I$ is nonempty. Similarly any
+two distinct translates of $I$ have nonempty symmetric difference,
+even when they overlap. Under normality the unweighted squared mean
+in the finite identity therefore has [limiting average](AveragedRace.lean)
+$1/M$ over starts at each fixed lag. Dropping the physical weight now
+gives an **upper** bound. Lags through $T$ cost at most $2T/M$
+eventually at fixed $T,M$.
+
+The remaining lags cost at most $C_B/T$ uniformly in $T≥1$ for
+all sufficiently large $N$. For each pair with $d>T$ and gap at most
+$H$, the $d-1≥T$ interior primes furnish distinct triples.
+With $X=p_N$, count ordered offsets $0<h<k≤H$ from the first prime.
+The [uniform prime-triple sieve](PrimeTripleUniform.lean) costs
+$CX/(\log X)^3$ times a product of three divisor sums.
+Their [sum over these offsets](PrimeTripleLoss.lean) is at most
+$A H^2$. Thus the number of pairs in question is at most
+$CAXH^2/(T(\log X)^3)$. The elementary prime bound above and
+$X≥N$ give $O(B^2N/T)$, as required after dividing by $N$.
+[Lag-tail injection and bound](AveragedRaceTail.lean)
+
+Choosing $T$ first by tolerance and then $M$ gives the result.
+No assumption of independence between the prime signs and the physical
+gaps enters either direction.
+
+## What an analytic proof would need
+
+A stronger sufficient input requires, separately for each fixed
+$i≠j$, a limiting upper bound of one on the corresponding normalized
+energy. The diagonal $i=j$ uses the constant sign one, whose
+normalized energy is bounded for fixed $B$ by the
+[uniform prime-pair sieve](DuplicateRacePhysical.lean). Its contribution
+is $O_B(1/M)$. This individual input is not asserted to follow from
+normality. For the averaged version that diagonal is already included.
+
+The [half lower bound](prime-race-lower-bound.md) concerns the
+unshifted one-prime sign and has the opposite direction. The
+[marked selection criterion](marked-prime-moments.md#the-signed-input)
+tests arbitrary fixed numbers of selected primes without requiring
+consecutiveness between selections. Here the probes themselves use
+prescribed index offsets. Consequently the variance estimate above
+does not follow from the size of an unmarked tuple count. For example,
+keep all physical primes and set the signs to $+1$ throughout.
+Every unmarked count is unchanged and $A_{M,N}$ is at least
+$1-32/B-1/N$ eventually from lag one alone.
+This example tests the logic of using only unmarked bounds.
+
+## Exact checks
+
+Use `python3 -I -B research/check-duplicate-race.py` for 240 tests
+by integer translates, direct pairs, squared averages and independent
+triple enumeration. For $N=4,H=10,M=3,D=1,J=\{0\}$, the anchor
+primes are $3,5,7,11$. Marks extend through $17$. All nine energies
+sum to $492$ with diagonal contribution $9·4·10=360$, giving
+$A_{3,4}=11/60$. At $J=\{0,2\}$ and $D=3$ the corresponding total
+is $556$ and the average is $49/180$. These finite widths can be
+chosen independently of the asymptotic schedule.
+
+Run `bash research/check-duplicate-race.sh` on the prepared Lean
+4.36.0 pin to compile the dependencies and replay the race modules.
