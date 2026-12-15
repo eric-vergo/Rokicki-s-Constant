@@ -229,8 +229,8 @@ short notes after verification. Route paper results below to Lean.
   at `7e5697b` gives $k+⌈\sqrt{2k-1}⌉$ frequent words for $2^k≤n/T^2$,
   $T=\exp(c\sqrt{\log n})$, and at least $T$ omitted starts for lists
   with $t^2+1<2k$ through every fixed polylogarithmic length.
-  All 39 fresh 4.33 builds and author stock replays passed, with 64
-  standard-only axiom reports. Independent replay is pending. The weaker
+  Author and independent fresh builds and stock replays passed for all
+  39 modules on 4.33, with 64 standard-only axiom reports. The weaker
   $k+\sqrt{k/3}$ assembly at `0244ef0` passed independent fresh and
   stock replay of 39 modules. The [matching construction](PrimeWordExtremal.lean#L70)
   at `41a8b9e` attains the exact minimum for arbitrary binary streams

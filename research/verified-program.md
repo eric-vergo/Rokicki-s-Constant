@@ -1382,7 +1382,11 @@ passed fresh author elaboration and stock replay on Lean 4.33.0
 and no diagnostics. Both 280-path checks, all three snapshot guard
 checks and all 41 input hashes matched. The strengthened inequality
 passed 30,416 finite controls for periods up to eight. Independent
-replay of the prime assembly is pending.
+fresh builds and stock replay on the same pin confirmed all 39 modules,
+64 reports, both path checks, all three guards and the 41-file hashes.
+The 20 inputs from `d0fab84` were unchanged. Independent checks covered
+the same 30,416 periodic cases, 125,736 corner and clipping cases and
+1,000 ceiling cases.
 
 Run `b=.lake/moments63/lag433; bash research/check-prime-word-gain.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
 The [weaker bound](external/PrimeWordGain.lean#L10-L16) uses $k≤2t^2+t$
