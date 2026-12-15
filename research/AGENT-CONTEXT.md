@@ -223,8 +223,11 @@ short notes after verification. Route paper results below to Lean.
   [finite cycle](PrimeWordFlow.lean) is checked.
   **Square-root gain.** [First visits](verified-program.md#opposite-returns)
   at `0fab3fa` force two opposite signed returns for small lists covering
-  the shell. Direct 4.33 check passed. Assembly with the finite binary
-  argument and full verification pending.
+  the shell. The [finite proof](PrimeWordLoopBinary.lean) at `29caa3d`
+  forces $k≤2t^2+t$ with at most $k+t$ words in the two walks. Both
+  components passed direct 4.33 checks. The [assembly](external/PrimeWordGain.lean)
+  at `0244ef0` targets at least $k+\sqrt{k/3}$ frequent words through
+  every fixed fraction below $\log_2 n$. Full verification pending.
   **Next sharpness test, open.** Shift the periodic double sum in the
   [window proof](PrimeWordLoopWindow.lean) by $-a$ with $a=⌊s/2⌋$,
   $b=s-a$. Only two opposite corner triangles should contribute,

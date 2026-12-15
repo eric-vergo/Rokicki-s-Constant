@@ -1307,9 +1307,31 @@ of uncovered starts plus the number of runs times $|S|(2⌊E⌋+1)$,
 where $S$ is the list and $E$ bounds absolute signed prefix heights.
 The [boundary count](PrimeWordBoundary.lean) limits the number of runs.
 
-The [conditional transfer](PrimeWordGain.lean) takes the two-loop
-inequality $k≤2t^2+t$ for lists of size at most $k+t$. Its application to
-the binary walk proof and combined stock verification are pending.
+The [finite theorem for any binary stream](PrimeWordLoopWalkTargets.lean#L22-L30)
+at `29caa3d` says that such two returns with at most $k+t$ different
+words force $k≤2t^2+t$. It assumes $k≥1$ and uses $t≥0$ integral.
+The [proof](PrimeWordLoopBinary.lean) projects both walks to shorter
+prefixes. A level with just one extra word has a unique branching
+prefix. The [first returns](PrimeWordLoopExcursion.lean) there have
+opposite signs and agree for a long segment. The [periodic double
+sum](PrimeWordLoopWindow.lean) bounds the total of their periods by
+twice the square of the excess at that level.
+
+The [combined statements](PrimeWordVisitTargets.lean#L33-L52) at
+`0244ef0` apply whenever $2t^2+t<k$. Every list of $k+t$ words misses
+at least $T$ complete starts in the polylogarithmic range above.
+For $2^k≤n/T^2$ at least $k+t+1$ words occur $T$ or more times each.
+In particular one $c>0$ works for every fixed $0<γ<1$, eventually
+for all $1≤k≤γ\log_2 n$, with at least $k+\sqrt{k/3}$ such words.
+This last inequality follows by taking the excess $d$ of the count
+over $k$, giving $k≤2d^2+d≤3d^2$. The gain is sublinear and does
+not establish normality, positive frequency or transcendence.
+For example the strict threshold allows $t=3$ from $k=22$, compared
+with the six-triple result giving $k+3$ words.
+
+Run `b=.lake/moments63/lag433; bash research/check-prime-word-gain.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
+The [final adapter](external/PrimeWordGain.lean#L10-L16) imports both
+proofs. Combined elaboration and stock verification are in progress.
 
 ### Directed unequal pairs
 
