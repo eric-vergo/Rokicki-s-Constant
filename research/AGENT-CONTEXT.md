@@ -201,9 +201,12 @@ short notes after verification. Route paper results below to Lean.
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
   $[n,2n)$ or $[0,n)$. Each count is at least $\exp(c\sqrt{\log n})$
   eventually, with one $c>0$ independent of $A$. All 26 modules passed
-  author stock replay. Independent verification is pending. The
-  [affine target](PrimeSwitchAffineTargets.lean) and the stronger
-  [common-mean test](verified-program.md#directed-unequal-pairs) are open.
+  author stock replay. Independent verification is pending. On the same
+  ranges, the [rational affine proof](external/PrimeSwitchAffine.lean) at
+  `75a8f5f` covers every fixed nonzero rational slope and rational shift
+  with an absolute exponent constant. Direct checks passed. Stock and
+  independent checks are pending. The stronger
+  [common-mean test](verified-program.md#directed-unequal-pairs) is open.
   For every $ε>0$ one $c_ε>0$ works for all fixed
   real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each

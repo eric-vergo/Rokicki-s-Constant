@@ -1200,15 +1200,38 @@ SHA-256 is `50e18b7b5f19f522a5d51b7e03407a2f97bd9b57695e182ace830cccd9c49940`.
 Exact controls checked 363,792 arbitrary binary cases, 4,060 prime cases,
 40,194 dyadic shifts and 3,703,542 subintervals. Independent replay is pending.
 
-**[Rational affine images](PrimeSwitchAffineTargets.lean), open.**
-For $y=(p/q)ρ+r/m$ with $p≠0$ and $q,m>0$, aim for the same directed
-bounds in the shell at all positive lags $h≤(\log n)^A$.
-Write $p=±2^s B$, $m=2^t D$ with $B,D$ odd.
-Take $K=BDφ(BD)$ and $P=Kh$. The geometric quotient
-$(2^P-1)/(2^h-1)$ should be divisible by $BD$, giving
+**[Rational affine images](PrimeSwitchAffineTargets.lean).** At `75a8f5f`
+the [shell and prefix endpoints](external/PrimeSwitchAffine.lean) passed
+direct Lean 4.33 checks. In each setting a single $κ>0$ works for
+all fixed $p,r∈ℤ$, $q,m∈ℕ$ with $p≠0$ and $q,m>0$, and every fixed
+real $A≥0$. For $y=(p/q)ρ+r/m$, eventually each of 01 and 10 occurs
+at least $\exp(κ\sqrt{\log n})$ times at every rank gap $1≤h≤(\log n)^A$,
+both endpoints in $[n,2n)$ or [both in the prefix](PrimeSwitchAffinePrefixTargets.lean)
+$[0,n)$. Fractional bits use integer floors, also for negative $y$.
+
+Write $p=±2^s B$, $m=2^t D$ with $B,D$ odd. Take $K=BDφ(BD)$,
+$P=Kh$. The [geometric quotient](PrimeSwitchAffineOrbit.lean)
+$(2^P-1)/(2^h-1)$ is divisible by $BD$, giving
 $M(2^h-1)y=2^s(2^P-1)ρ+u/2^t$ with integral $M,u$ and $0<|M|≤q2^P$.
-Test whether agreement for $2P+q+1$ consecutive positions forces one
-original pair at gap $P$ to agree.
+The [uniform relation theorem](PrimeSwitchAffineScale.lean) allows the
+data to vary subject to that relation, $M≠0$, $P,h≥1$, $t≤n$,
+$2^{P+1}|M|<2^L$ and $s+h+L≤(\log n)^A$.
+[Floor separation](PrimeSwitchAffineFloor.lean) and
+[integer doubling](PrimeSwitchAffineBuffer.lean) show that $L$ consecutive
+agreements at gap $h$ beginning at $i≥t$ force one agreement of the
+original bits at $i+s$ and $i+s+P$. Either directed shell count $C_a$
+for $y$ therefore [bounds the original 01 count](PrimeSwitchAffineCharge.lean)
+at gap $P$ by $s+L+h+L(2C_a+h)$. For fixed coefficients take
+[$L=2P+q+1$](PrimeSwitchAffineTransfer.lean).
+
+Exact checks covered 3,768 floor comparisons, 1,008 divisibility cases
+and 5,040 rational comparisons. Both endpoints of a 960-bit enclosure
+of $ρ$ gave identical floors for 184,320 transformed bits. Of 25,920
+directed tests, 2,856 forced a positive count by the finite bound.
+At $y=-3ρ/2+4/5$ the gap-one counts for 01 and 10 are both 59 in
+$[256,512)$ and both 126 in $[0,512)$. Stock and independent checks
+are pending. Run
+`bash research/check-prime-switch-affine.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
 **Stronger test for common means, open.** If the admissible rational
 templates all have the same digit mean over period $P$, use the absolute
