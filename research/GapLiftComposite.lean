@@ -27,6 +27,14 @@ theorem prime_edit_bound {x : ℕ → ℕ} {B : ℕ} (hb : 0 < B)
   exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hg) ht).trans
     ((hn B hb).trans_eq (by ring))
 
+theorem LiftPlan.prime_change {M N : ℕ} (P : LiftPlan M N) {d : ℕ → ℕ}
+    (hd : ∀ i, d i ≤ 1) (i : ℕ) (h : P.output d i ≠ primes i)
+    (hp : (P.output d i).Prime) :
+    primes (i+1) ≤ P.output d i ∧ P.output d i ≤ primes i + (P.B + M) := by
+  have hl := ((P.properties hd).2.2.1 i).1
+  have hle := next_prime_le (lt_of_le_of_ne hl (Ne.symm h)) hp
+  exact ⟨hle,(liftAlternative_proof P d hd i).resolve_left hle.not_gt⟩
+
 theorem compositeLiftLaw_proof : compositeLiftLaw := by
   intro M N hm
   obtain ⟨P,he⟩ := critical_plan (4*M) (N+1) (by positivity)
@@ -46,10 +54,7 @@ theorem compositeLiftLaw_proof : compositeLiftLaw := by
     exact P.rate_of_budget hc' (by rw [he]; exact critical_budget)
       (by rw [he]; exact critical_lower hd) w
   have hi := frequent_between hx (fun i ↦ (hv i).1) hs hnd (hr (log 2+1) (by linarith))
-  have hk (i) (h : x i ≠ primes i) (h' : (x i).Prime) :
-      primes (i+1) ≤ x i ∧ x i ≤ primes i + (P.B + 4*M) := by
-    have hle := next_prime_le (lt_of_le_of_ne (hv i).1 (Ne.symm h)) h'
-    exact ⟨hle,(liftAlternative_proof P w hw i).resolve_left hle.not_gt⟩
+  have hk := P.prime_change hw
   obtain ⟨C,hC,hc⟩ := prime_edit_bound (by positivity) hk
   exact ⟨q,x,P.B+4*M,C,hx,(hp 0 (by omega)).trans Nat.nth_prime_zero_eq_two,
     fun i hi ↦ hp i (by omega),hv,hg,hs,ha.trans_lt hq.1,hnd,

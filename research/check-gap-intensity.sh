@@ -75,6 +75,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapLiftInterval GapLiftCount GapLiftScale GapLiftSieve GapDenseLift GapLiftOffsets \
     GapLiftConverseTargets GapLiftAlphabet GapLiftShell GapLiftCover GapLiftConverse \
     GapLiftCriticalTargets GapLiftCritical GapLiftSharpTargets GapModelDigits GapLiftSharp \
+    GapCoordinateTargets GapCoordinate GapCoordinateRecovery GapJointTargets GapNondyadic \
+    GapLiftCompositeTargets GapLiftBetween GapLiftComposite GapLiftTypicalTargets GapLiftTypical \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -103,6 +105,7 @@ import research.GapPairExtended
 import research.GapLiftOffsets
 import research.GapLiftConverse
 import research.GapLiftSharp
+import research.GapLiftTypical
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -127,6 +130,16 @@ open RokickiConstant.GapModel
 #print axioms criticalLiftLaw_proof
 #print axioms typicalLowerLaw_proof
 #print axioms criticalRationalLaw_proof
+#print axioms critical_plan
+#print axioms frequent_between
+#print axioms liftAlternative_proof
+#print axioms prime_edit_bound
+#print axioms LiftPlan.prime_change
+#print axioms compositeLiftLaw_proof
+#print axioms edit_split
+#print axioms primeEdits_negligible
+#print axioms LiftPlan.primeEdits_negligible
+#print axioms typicalCompositeLaw_proof
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof
