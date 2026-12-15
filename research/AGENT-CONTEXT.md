@@ -44,7 +44,9 @@ short notes after verification. Route paper results below to Lean.
   uniformly in the real input. The [sharp model and joint 8/9 test](shift-convergents.md#how-sparse-must-hits-be)
   distinguish a general obstruction from evidence for $ρ$. The
   [weight bridge](SmoothBridge.lean) costs exactly $|a|/D$ for the
-  mixed test. Infinite occurrence remains open.
+  mixed test. Independent review of `45ccde4` passed on 4.36 and
+  4.37.0-rc2 including stock replay of all ten modules on each.
+  Infinite occurrence remains open.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

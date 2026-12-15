@@ -222,7 +222,12 @@ reports. Stock replay passed for all ten modules on 4.36.0 in one
 run and on 4.37.0-rc2 in two stages, the eight core modules and the
 two example modules. See
 `.lake/scratch/wide437/{smooth436-final,smooth437,smoothE3}.log`.
-Independent verification is pending.
+Independent verification of `45ccde4` in session 53244 exited 0.
+Fresh elaboration covered 37 modules on 4.36 and the same 37 plus
+eight Mathlib modules on 4.37. Both stock-replayed all ten modules
+with identical seven standard-only reports, no warnings and no errors.
+All 50 hashes matched. The reviewer checked both import closures,
+the sharp model and $8/9$. Logs under `.lake/scratch/smooth-review.1FILHL`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
