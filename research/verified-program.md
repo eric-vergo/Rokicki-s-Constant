@@ -353,8 +353,8 @@ $S⊆ℕ$ and signs $σ_v=±1$, at least $c_ε n/P^{2+ε}$ exponents
 lie in $(n,2n+P+1]$. Independently, $ρ-r$ has at least
 $c'_ε n/P^{2+ε}$ adjacent binary changes starting in $[n,2n+P)$.
 For every fixed non-dyadic rational $r$, including $1/3$, $ρ-r$ has a
-positive lower density of changes. This gives no unshifted bound or
-limiting frequency. [Signed bound](external/PrimeTemplateSigned.lean) ·
+positive lower density of changes. See [directed unequal pairs](#directed-unequal-pairs)
+for the weaker unshifted bound. No limiting frequency follows. [Signed bound](external/PrimeTemplateSigned.lean) ·
 [Change theorem](external/PrimeTemplateChange.lean) ·
 [Proof and hand control](shift-convergents.md#distance-from-short-rational-templates).
 At `43de518` author and independent checks passed on all 19 Lean 4.33
@@ -1130,6 +1130,49 @@ shells at $K=1/5+1/(40\max(d,e))$ except $\{d,e\}=\{1,2\}$. Retain the
 [progression error](PrimeLagCycleShell.lean) at a higher logarithmic
 power to absorb the integer margin $(2d-e)(2e-d)$ when both factors
 are positive. For $e=2d$ or $d=2e$ use the gcd factor.
+
+### Directed unequal pairs
+
+At `b233efc` the [shell and prefix proofs](external/PrimeSwitch.lean)
+passed direct Lean 4.33 checks. In each setting there is one $c>0$ such
+that for each fixed real $A≥0$, eventually in $n$, for every integer
+$1≤d≤(\log n)^A$, each of 01 and 10 occurs at least $\exp(c\sqrt{\log n})$
+times at rank gap $d$. [Both endpoints](PrimeSwitchTargets.lean) lie in
+$[n,2n)$ or $[0,n)$. For $n=4$ the shell 0011 gives counts $(1,0)$ at
+gap one and $(2,0)$ at gap two. The bound is eventual.
+[Binary changes](external/PrimeSwitchDigits.lean) satisfy the same type of
+bound within the first $n$ digits of $ρ$ and in $[n,2n)$ after subtracting
+any $u/2^t$, with $u∈ℤ$ and $0≤t≤n$.
+
+Let $P(i)$ be the sum of the first $i$ prime signs, $E=\max_{i≤3n}|P(i)|$
+and $U_i=(P(i+d)-P(i))/d$. The [moving average](PrimeSwitchAverage.lean)
+gives a [discrepancy budget](PrimeTemplateTargets.lean) with mean zero
+and costs $|U_i|$. The [sign of the average](PrimeSwitchVariation.lean)
+can change only at unequal pairs. For either directed count $M$ in
+the shell, [telescoping](PrimeSwitchDirected.lean) gives
+$\sum_{n≤i<2n}|U_i|≤2E(1+2M+3d)$ when $1≤d≤n$.
+The [budget lower bound](PrimeTemplateBudget.lean) at $ε=1$ gives
+$\gg n/d^2$. The [strict prime cutoff](external/StammerDiscrepancy.lean#L150)
+uses [Siegel–Walfisz, lines 178–182](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos696/SiegelWalfisz.lean#L178-L182)
+at modulus four and residues one and three to bound
+$E≪n\exp(-c'\sqrt{\log n})$. The [scale comparison](PrimeSwitchScale.lean)
+absorbs the logarithmic loss.
+
+At $d=1$ a stronger $X^{14/15-ε}$ lower bound through prime height
+$X$ follows [on paper](transcendence.md#how-many-mixed-words-can-be-proved-to-occur)
+from [Koukoulopoulos, Theorem 1.3, p. 3](https://arxiv.org/pdf/1405.6592#page=3).
+The formal proof here uses no almost-all short-interval theorem.
+Positive lower density for 01 and 10 and their limiting frequencies remain open.
+Stock replay and independent checks are pending. Run
+`bash research/check-prime-switch.sh .lake/moments63/lag433/even-00d99e5`.
+
+**Next Lean target, open.** Transfer the switch bound to $y$ with
+$My=(2^P-1)ρ+u/2^t$ for nonzero integers $M$ and $P≥1$.
+This would include each fixed rational affine transform with nonzero slope
+after allowing a dyadic factor in the multiplier. Test the finite step
+$X=2^{i+1}ρ$, $Y=2^P X-2j$ with $j∈ℤ$. If $|Y-X|<2^{-P}$,
+an integer $k$ separating their floors would force $(2^P-1)k=2j$,
+hence $Y-k=2^P(X-k)$, excluding separation.
 
 ### Averaged short prime races and a single numerical test
 

@@ -61,6 +61,10 @@ short notes after verification. Route paper results below to Lean.
   The [signed correction bound](external/PrimeTemplateSigned.lean)
   also requires a nonconstant grid. See the [index](verified-program.md#approximations-to-the-original-value)
   for the independent 4.33 checks at `43de518`.
+  For $ρ$ itself and $ρ-u/2^t$ with arbitrary integer $u$ and $t≤n$,
+  [binary changes](external/PrimeSwitchDigits.lean) number at least
+  $\exp(c\sqrt{\log n})$ inside $[n,2n)$ for some $c>0$ and all large $n$.
+  Positive lower density for the unshifted value remains open.
   For $D=2^r(2^L-1)$, [shifted block numerators](external/PrimeNumerator.lean)
   need linearly many signed terms in the middle half of the $L$ positions
   above $r$ for each fixed non-dyadic rational shift. See the
@@ -184,7 +188,14 @@ short notes after verification. Route paper results below to Lean.
   can hold without a third. The [sixteenth-period test](check-cross-base-sixteenth.lean)
   is diagnostic only. The [branch results](CrossBaseEscapeCheck.lean)
   leave occurrence in the prime stream open. Neither sign is known irrational.
-* **Actual prime pairs.** For every $ε>0$ one $c_ε>0$ works for all fixed
+* **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
+  [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
+  $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
+  $[n,2n)$ or $[0,n)$. Each count is at least $\exp(c\sqrt{\log n})$
+  eventually, with one $c>0$ independent of $A$. Stock replay and
+  independent verification are pending. The [next test](verified-program.md#directed-unequal-pairs)
+  concerns rational affine transforms of $ρ$.
+  For every $ε>0$ one $c_ε>0$ works for all fixed
   real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each
   at least $c_ε n/d^{1+ε}$. The [shell and fixed-lag prefix proofs](external/PrimeLagNearLinear.lean)
