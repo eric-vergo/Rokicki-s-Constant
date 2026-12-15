@@ -82,7 +82,10 @@ short notes after verification. Route paper results below to Lean.
   For any fixed positive packet length, $o(\log N)$ distinct
   [packet numerators](GapPacketThin.lean) capture only $o(N)$ starts.
   The same holds for [tail intervals](GapMovingTail.lean) of width
-  $o(\log N)$. [Multiple intervals](GapCoverTargets.lean) are staged.
+  $o(\log N)$. For $δ→0$ with $δ\log N≥1$, any $δ^{-s}$ intervals
+  of radius $δ\log N$ capture only $o(N)$ starts for fixed $s<1$
+  by the [cover theorem](GapCoverDimension.lean). [Entropy limits](GapEntropyTargets.lean)
+  are staged.
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)

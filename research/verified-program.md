@@ -833,7 +833,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 76 modules, 24 axiom checks and
+`bash research/check-gap-intensity.sh` for 83 modules, 26 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -876,9 +876,17 @@ The [moving-center bound](GapMovingTail.lean) at `ec4ee6c` excludes
 positive shell density in any interval of width $o(\log N)$ for $G_i$.
 A [close pair](GapPacketPairs.lean) restricts an integer packet.
 Author Lean 4.36 elaboration passed all 24 standard axiom checks.
-Independent replay is pending. [Multiple intervals](GapCoverTargets.lean)
-are staged at `a704797`. Absolute continuity and fractional dispersion
-do not follow from the moving-center bound.
+Independent replay is pending.
+
+The [cover bound](GapMovingCover.lean) at `b4d2b89` is uniform
+in $m$ centers and common radius $r≥0$. For every fixed $k≥1$ and
+$ε>0$ some $c>0$ makes $m^{k+1}(r+1)^k≤c(\log N)^k$ sufficient for
+at most $εN$ visits for all large $N$. The [dimension bound](GapCoverDimension.lean)
+allows $m≤δ^{-s}$ at $r=δ\log N≥1$ for every $s<1$ and sufficiently
+small $δ$. Neither absolute continuity nor fractional dispersion follows.
+All 26 standard axiom checks passed author 4.36 elaboration.
+Independent replay is pending. [Entropy limits](GapEntropyTargets.lean)
+are staged at `5722690`.
 
 ### How rare can the prime-gap witnesses be?
 
