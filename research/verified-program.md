@@ -1483,14 +1483,17 @@ and four CLIs.
 
 The leading loss comes from using only one progression modulo
 $(2r^2+r^4)!$ for the harmonic mass and then raising to power $r$.
-The [open target](GapPairLongTargets.lean) is $H_k≥k(ℓ−C\log ℓ)$
-up to $k≤ℓ^2$. Try removing each prime up to $B$ in turn with
-[reciprocal mass](PrimeTupleHarmonic.lean) loss at most $1/p$,
-leaving at least $1/B$ of the original mass. For span $H≈kℓ\log N$
-take $B$ a sufficiently large multiple of $k^2\log H$ so larger
-prime divisors of all differences together cost at most half of
-the remaining mass. This would reach the required lengths at first
-order but leave a diverging loss per pair.
+At `defb7a0` the [short-tuple theorem](PrimeShortTuple.lean)
+instead bounds the same count by $(320rB)^r X/(\log X)^r$ under
+the preceding size condition and $B≥2r^2$, provided the product
+of the distinct positive differences has at most $B/2$ distinct
+prime divisors. [Removing primes through B](PrimeFactorialMass.lean)
+keeps at least $1/B$ of logarithmic mass. All remaining factors of
+the differences cost [at most half](PrimeDifferenceMass.lean).
+The [finite denominator](PrimeShortDenominator.lean) uses squarefree
+ordered factorizations. Author strict Lean 4.36 elaboration passed.
+Stock and independent review pending. The [next target](GapPairLongTargets.lean)
+is $H_k≥k(ℓ−C\log ℓ)$ through $k≤ℓ^2$ on the full shell.
 
 For full retention the sufficient lower target is
 $H_k≥(k+1)(ℓ+1−\log 2+\log(N/(N−2k))−ε)$ for each $ε>0$

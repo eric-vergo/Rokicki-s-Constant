@@ -191,6 +191,8 @@ short notes after verification. Route paper results below to Lean.
   $ℓ=\log\log N$. Author strict and stock checks passed, including
   119 standard-only queries. Independent Lean 4.36 replay passed
   for 56 fresh modules and 141 matched, with four CLI trees matched.
+  At `defb7a0` the [short-tuple bound](PrimeShortTuple.lean) has
+  polynomial cost per shift in the dimension and difference budget.
   The [next length range](GapPairLongTargets.lean) includes $k≈ℓ$.
   Both this extension and the additive lower threshold remain open.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
