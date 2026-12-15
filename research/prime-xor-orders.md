@@ -24,9 +24,9 @@ $$
 Its summand at $(i,j)$ has order $|(I+i)\triangle(I+j)|$.
 Let $S_N(S)$ retain precisely the summands whose orders belong to $S$.
 
-**Classification.** For every binary stream, normality is equivalent to
-$S_N(S)→0$ if and only if $S$ contains a positive multiple of every
-positive integer. One can replace convergence to zero by
+**Classification.** For a fixed $S$, the equivalence between
+normality and $S_N(S)→0$ holds for every binary stream if and only
+if $S$ contains a positive multiple of every positive integer. One can replace convergence to zero by
 $\limsup_N S_N(S)≤0$. This is a paper result. The
 [staged Lean statement](PrimeXorOrderTargets.lean) gives the version
 with convergence to zero.

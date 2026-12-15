@@ -12,8 +12,9 @@ Write $S_N(w)$ for the resulting score.
 **Universal classification.** The equivalence between normality and
 $S_N(w)→0$ holds for every binary stream exactly when
 $\int_0^∞w(t)\,dt<∞$. For $w(t)=(1+t)^{-s}$ this means $s>1$.
-In fact the reciprocal kernel and all larger kernels fail for
-**every** stream, by a deterministic lower bound below.
+For the reciprocal kernel and all larger kernels the score stays
+bounded away from zero for **every** stream by a deterministic
+lower bound below.
 
 ## What integrability gives
 

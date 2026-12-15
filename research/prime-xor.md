@@ -2,11 +2,12 @@
 
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra).
 
-**The criterion below is proved on paper.** The [Lean target](PrimeXorTargets.lean)
-defines the statistic and states the equivalence. The
-[averaged race theorem](averaged-race.md) supplies the sign and
-prime-count methods in Lean. Showing that the numerical limit is
-zero for the actual primes remains open.
+The [Lean statement](PrimeXorTargets.lean) defines the statistic.
+The [Lean proof](PrimeXor.lean) shows the equivalence with binary
+normality. Showing the limit is zero for the actual primes remains
+open. For isolated Lean 4.36 reproduction use
+`bash research/check-prime-xor.sh` for the statement and
+`bash research/check-prime-xor-proof.sh` for the proof.
 
 ## A finite score
 
@@ -66,6 +67,16 @@ mean zero in the limit. [Sign-product inversion](DampedRaceWalsh.lean)
 and [normality of the gap digits](GapWordNormality.lean#L406-L411)
 prove normality of $ρ$.
 
+The formal [lag-one bound](PrimeXor.lean) instead removes a
+triangular overlap on the mean square. Once $p_N≤32NL$, for every
+$1≤r≤L$, $B≥1$ and nonempty $J⊆[0,r)$ it gives
+$$
+ N^{-1}\sum_{m<N} U_J(m,m+1)^2 ≤ 4^r2^B S_N + 32/B + 1/N .
+$$
+The average here includes $m=N-1$ using digits beyond the anchors.
+The mean of these $U_J$ differs from the mean of $a_m$ by at most
+$2L/N$. Cauchy–Schwarz and then $B→∞$ give the same conclusion.
+
 ## Unconditional truncation bounds
 
 For clarity, write $d=n-m$ for index lag and let $B≥1$ be an integer.
@@ -81,8 +92,9 @@ independently of $B,T$. In detail, each such pair supplies at least
 $T$ distinct triples by choosing an interior prime. With $X=p_N$,
 the bound for all the triples is $CAX(BL)^2/(\log X)^3$.
 Use $X≤32NL$, $\log X≥\log N$ and $L≤2\log N/\log 2$ for $N≥2$.
-The unweighted statement is this deduction from the injection and
-sieve. The final Lean tail theorem uses triangular overlap.
+The [Lean rank estimate](PrimeXorRank.lean) counts all the interior
+choices directly inside each physical band. It sums their weighted
+counts to bound $N^{-1}\sum_{m<n<N}(d-1)W_{mn}$ by a fixed constant.
 
 Summing over physical bands $B=b_{mn}$ and using
 $\sum_{B≥1}B^2 2^{-B}=6$ gives
@@ -139,6 +151,14 @@ only finitely many terms with $r≤R,d≤T$ remain in the sign
 expansion. The bound $C_1 2^{-R}+6C_0/T$ on all other terms
 can be made arbitrarily small, proving the criterion.
 
+The [Lean moving-average estimate](PrimeXorMoving.lean) uses
+overlapping groups of size $K$. Commuting the two averages costs
+at most $2L/N$ at the endpoints. Replacing a mean by its
+$K$-shift smoothing changes it by at most $2K/L$ and its square by
+at most $4K/L$. The [formal truncation](PrimeXorForward.lean) thus
+needs no convergence rate for fixed sign products, and no
+independence of gap sizes and residues.
+
 ## What to check numerically
 
 For a pair of shifts let $ℓ_{ij}≤L$ be the common prefix length of
@@ -193,7 +213,9 @@ An arithmetic estimate to try next is a power saving in $L$ for
 $S_N$ itself. The independent fair prediction has size $O(1/L)$
 by the unmarked mass bound. The equivalence requires only $o(1)$.
 A power saving would be stronger, and disagreement with that rate
-would not refute normality. A separate quantitative variant would
-replace the exponentially decaying physical weights by
-$(1+(p_n-p_m)/L)^{-3}$. At lag one, Hölder's inequality would
-then give a fourth-root bias bound from the same mean gap budget.
+would not refute normality. Two companion results on paper classify
+[which sign orders suffice](prime-xor-orders.md) and
+[which physical weights suffice](prime-xor-weights.md) to detect
+normality of all binary streams at the odd-prime positions.
+The first separates all two-sign terms from the other correlations.
+The second gives a sharp obstruction for reciprocal distance weights.
