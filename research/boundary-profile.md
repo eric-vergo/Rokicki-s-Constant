@@ -214,8 +214,9 @@ order of limits. [Cauchy–Schwarz](DigitMomentVariance.lean) now permits
 removing $x_n^{l-j}$, since $|x^h-1|≤2^h|x-1|$ on $[0,2]$. The mean
 of $A_n$ is independent of $M$, giving the usual limit as $N$ grows.
 [Expanding the products](DigitRawBridge.lean) recovers all signed biases.
-For $ρ$ the prime number theorem already supplies order one. Thus a single
-raw order $l≥2$ implies every positive order up to $l$, including the
+For $ρ$ the prime number theorem already supplies order one. Thus limits
+for **all sets of $l$ distinct offsets containing zero** at just one
+fixed $l≥2$ imply every positive order up to $l$, including the
 [pair criterion for weak angular convergence](DigitRawWeak.lean).
 The required higher-order limits remain open.
 
