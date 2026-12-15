@@ -1379,8 +1379,8 @@ are both 121 using a 960-bit enclosure of $ρ$.
 Author session `32132` at `66be741` exited 0 on Lean 4.33.0 `d8b18978`.
 All 18 inputs matched. The 17 fresh strict elaborations and individual
 stock replays passed with 26 distinct standard-only reports and no warnings.
-The checker verified 280 compiled import paths and both snapshot guards
-before and after the run. The log SHA-256 is
+The checker verified 280 compiled import paths. Both snapshot guards
+passed before and after the run. The log SHA-256 is
 `3adb5eb8774d8a49ac878da987e62d5d46f34056c42655f30b1efb0ae090e7da`.
 Independent checks are pending. Run
 `bash research/check-prime-switch-uniform.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
