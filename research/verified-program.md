@@ -356,8 +356,13 @@ integrable, and the retained sign orders must contain a positive
 multiple of every positive integer. These two conditions suffice
 together. [Order selection](PrimeXorOrderTargets.lean) at `864050e`
 passed Lean elaboration and kernel replay as a statement only.
-The [sparse sign criterion](SparseWalshTargets.lean) isolates the
-sufficiency step for further Lean work.
+The [sparse sign tests](SparseWalsh.lean) at `6707e43` passed direct
+Lean checks with the three standard axioms. For any set containing a positive
+multiple of every positive integer, vanishing sign means at its orders
+characterize normality. Testing even mask sizes whose doubles belong
+to the set also suffices. Run `bash research/check-sparse-walsh.sh`.
+The [remaining bridge](PrimeXorOrderBridgeTargets.lean) concerns
+the passage from the filtered score to whole squares.
 
 On the prepared Lean 4.36 checkout run
 `bash research/check-duplicate-race.sh` for the iterated limits,

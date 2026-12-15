@@ -80,6 +80,9 @@ The supports are disjoint and their union has size $ke$, even
 with twice that size in $S$. This contradicts the preceding paragraph.
 Every nonempty sign product has mean tending to zero, which gives
 normality by [sign inversion](DampedRaceWalsh.lean).
+The [sparse sign implication](SparseWalsh.lean) is formalized with
+an [exact count of repeated tuples](SparseWalshMoment.lean).
+Run `bash research/check-sparse-walsh.sh`.
 
 ### Why missing a family of multiples fails
 
