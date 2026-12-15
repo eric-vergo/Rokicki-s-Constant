@@ -11,7 +11,8 @@ out="$(mktemp -d "$root/.lake/pisot.XXXXXX")"
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/research/external"
 modules=(PisotTargets PisotFinite PisotRuns Pisot PisotDigitTargets PisotDigits
-         PisotGolden PisotFieldTargets PisotField PisotRelationTargets PisotRelation)
+         PisotGolden PisotFieldTargets PisotField PisotRelationTargets PisotRelation
+         PisotPowerTargets PisotPower)
 case "${1:-}" in
   4.36)
     bin="$(lean --print-prefix)/bin"
@@ -30,7 +31,7 @@ case "${1:-}" in
       if [[ -d "$d" ]]; then lp="$lp:$d"; fi
     done
     export LEAN_PATH="$lp:$up/.lake/build/lib/lean"
-    modules+=(external/Shiu external/Pisot external/PisotField)
+    modules+=(external/Shiu external/Pisot external/PisotField external/PisotPower)
     ;;
   *) echo 'Usage: bash research/check-pisot.sh 4.36|4.33' >&2; exit 2 ;;
 esac
