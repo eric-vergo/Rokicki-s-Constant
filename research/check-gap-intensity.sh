@@ -100,6 +100,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapModOrder GapModBlock GapModTail GapModLocal \
     GapModDyadicTargets GapModPrefix GapModGrid GapModDivisor GapModDyadic \
     GapGridTargets GapGridFlat GapGridSigned GapGridOrbit GapGridRational GapGridSharp \
+    GapGridUnionTargets GapGridMinorant GapGridUnion GapGridQuietTargets \
+    GapGridWindow GapGridSparse GapGridQuiet \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -143,6 +145,7 @@ import research.GapModConverse
 import research.GapModLocal
 import research.GapModDyadic
 import research.GapGridSharp
+import research.GapGridQuiet
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms MovingMod.allStarts
@@ -193,6 +196,26 @@ open RokickiConstant.GapModel
 #print axioms MovingMod.one_mismatch
 #print axioms MovingMod.sharpGridLaw_proof
 #print axioms MovingMod.rational_difference_iff
+#print axioms MovingMod.log_step
+#print axioms MovingMod.level_step
+#print axioms MovingMod.minorant_aligned
+#print axioms MovingMod.minorant_le
+#print axioms MovingMod.flexible_uniform
+#print axioms MovingMod.aligned_flexible
+#print axioms MovingMod.aligned_level
+#print axioms MovingMod.family_null
+#print axioms MovingMod.common_grid
+#print axioms MovingMod.prime_mem_family
+#print axioms MovingMod.familyLaw_proof
+#print axioms MovingMod.mem_family_of_modulus
+#print axioms MovingMod.tail_pos
+#print axioms MovingMod.prefix_value
+#print axioms MovingMod.finiteQuietLaw_proof
+#print axioms MovingMod.quiet_of_thin
+#print axioms MovingMod.thin_of_rate
+#print axioms MovingMod.quiet_irrational
+#print axioms MovingMod.quietLaw_proof
+#print axioms MovingMod.rate_criterion
 #print axioms liftBaseLaw_proof
 #print axioms LiftPlan.local_sum
 #print axioms LiftPlan.interval
