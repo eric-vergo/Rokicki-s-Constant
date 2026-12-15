@@ -27,6 +27,12 @@ def escapeLaw : Prop :=
       ∀ S : Finset (Fin k → Fin 2), S.card ≤ k →
         exp (c * sqrt (log n)) ≤ (misses n k S : ℝ)
 
+/-- The support in one shell, without selecting a multiplicity threshold. -/
+def supportLaw : Prop :=
+  ∀ A : ℝ, 0 ≤ A → ∀ᶠ n : ℕ in atTop,
+    ∀ k : ℕ, 0 < k → (k:ℝ) ≤ (log n)^A →
+      k+1 ≤ ((starts n k).image (primeBlock k)).card
+
 /-- The gap below the binary counting limit need only have square-root logarithmic size. -/
 def nearLimitLaw : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
