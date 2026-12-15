@@ -1398,7 +1398,9 @@ The isolated public declaration passed strict and stock Lean 4.36
 checks with only standard axioms. The downstream refresh covers
 44 affected modules of `bash research/check-gap-intensity.sh` on
 4.36 plus the 4.33 `bash research/check-prime-lag.sh --power`
-chain. Both refreshes and independent checks are pending.
+chain. Both author refreshes passed. The 4.36 job checked all
+44 affected modules, 112 queries including the wrapper and four
+launcher CLIs. Independent refreshes are pending.
 
 The [variable-dimensional sieve](PrimeTupleVariable.lean) at `8b7634a`
 bounds the count of prime translates below $X$ with $r$ distinct
@@ -1417,8 +1419,12 @@ $H_k≥kℓ−(100000+42B)k^6$ simultaneously for $1≤k≤ℓ$.
 The [entropy ratio](GapPairGrowing.lean) $H_k/(kℓ)$ tends to one
 uniformly for $1≤k≤ℓ^{1/6}$, and along every eventually positive
 sequence with $k^5=o(ℓ)$. All [statements](GapPairGrowingTargets.lean)
-passed strict author Lean 4.36 elaboration. The launcher has 197
-modules and 119 queries. Stock and independent refreshes are pending.
+passed strict author Lean 4.36 elaboration and stock replay.
+The 10-module addendum to the wrapper refresh exited 0. Of 119
+queries, 118 use exactly `propext`, `Classical.choice`, `Quot.sound`
+and `modelValue_inj` omits choice. Independent refresh is pending.
+Run `bash research/check-gap-intensity.sh` for all 197 modules
+and four CLIs.
 
 The leading loss comes from using only one progression modulo
 $(2r^2+r^4)!$ for the harmonic mass and then raising to power $r$.
