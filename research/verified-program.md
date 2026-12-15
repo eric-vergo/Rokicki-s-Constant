@@ -1781,7 +1781,12 @@ remains a separate target.
 Author strict elaboration and stock replay passed on Lean 4.36 for
 nine new modules. All 182 axiom queries used only standard axioms.
 Run `bash research/check-gap-intensity.sh` for 263 modules and four CLIs.
-Independent review is pending.
+At `a30c42e` independent Lean 4.36 verification passed with nine fresh
+strict elaborations and stock replays. The remaining 253 modules from
+`e6178cf` and `GapHighBits` from `7343525` matched verified sources and
+import closures. All 182 reports used only standard axioms, with
+`modelValue_inj` omitting choice. Seven source and helper hashes
+matched the four passing CLI trees.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.

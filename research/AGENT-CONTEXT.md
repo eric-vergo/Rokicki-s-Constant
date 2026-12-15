@@ -246,7 +246,9 @@ short notes after verification. Route paper results below to Lean.
   initial bit coordinates. [Every all-index rational residue weight](GapLiftReadTargets.lean)
   changes the reading by a rational at any integer base $b≥2$ (`a30c42e`).
   Author strict and stock checks passed on nine new modules, all 182
-  queries standard-only. Independent review pending. For coprime-filtered
+  queries standard-only. Independent replay passed on nine fresh and
+  254 matched modules with all 182 reports standard-only and four CLI
+  trees matched by hash. For coprime-filtered
   readings align the common tail after the two respective counts of
   retained prefix entries, allowing a signed power of the base.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
