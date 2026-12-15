@@ -1307,6 +1307,13 @@ limit supplies no additive lower constant. Taking $ℓ=o(k)$
 would make the extra cost per pair vanish. The elementary constraint
 $H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
 
+Next Lean target, still unchecked. For some $η>0$, on all late shells
+every retained sample of $m>0$ starts meeting the pair test at
+$ε>0$ should satisfy
+$k(\log 3−η+ε)≥ℓ+1−\log 2+\log(N/m)−ε$.
+Try the [geometric bound](GapPhaseCode.lean) at scale
+$3N\log N/(2m)$ with the same rank permutation.
+
 Run `python3 -I -B research/check-gap-word-shannon.py`. At
 $N=65536$, $L=5$, three letters and $65532$ starts, the raw Shannon
 excess per letter is $0.024803$ and the collision entropy excess is
@@ -1316,6 +1323,13 @@ penalty, distinguish the finite tests only. The two unmodded values
 per word give excess $−0.279341$ on actual primes. At $N=262144$,
 $L=6$ and four letters the three unmodded pairs give $−0.088813$
 against $−1.857796$ in the control.
+
+At `5510a76` the launcher `bash research/check-gap-intensity.sh`
+covers 181 modules and 104 queries. Author Lean 4.36 strict and
+stock checks passed for all 13 additions to the 168 matched
+modules at `644a657`. The 14 new queries used exactly `propext`,
+`Classical.choice` and `Quot.sound`. Independent review of these
+additions and the Shannon CLI is pending.
 
 ### How rare can the prime-gap witnesses be?
 

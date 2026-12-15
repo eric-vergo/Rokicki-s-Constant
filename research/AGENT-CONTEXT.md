@@ -175,6 +175,8 @@ short notes after verification. Route paper results below to Lean.
   Independent Lean 4.36 replay passed through `644a657` across
   168 modules, 90 standard-only axiom queries and the three launcher
   CLIs. The standalone `f69c589` two-gap test also passed review.
+  Author strict and stock checks passed for the 13 Shannon and pair
+  modules through `5510a76`. Independent review is pending.
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)
