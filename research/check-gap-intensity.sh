@@ -39,6 +39,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapWordInformation GapBlockEntropy \
     GapPhaseCollisionTargets GapCollisionTent GapCollisionClass GapCollisionFinite \
     GapCollisionGain \
+    GapMovingPhaseTargets GapAdaptivePhaseTargets GapCollisionRefinement \
+    GapCollisionPeriod GapMovingPhase \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -50,7 +52,7 @@ import research.GapLogEquivalence
 import research.GapMovingTail
 import research.GapEntropyPhase
 import research.GapBlockEntropy
-import research.GapCollisionGain
+import research.GapMovingPhase
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -89,5 +91,9 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms phaseCollisionFinite_proof
 #print axioms phaseCollisionGap_proof
 #print axioms phaseCollisionCriterion_proof
+#print axioms collisionPeriodLaw_proof
+#print axioms collisionRefinement_proof
+#print axioms movingCollisionCriterion_proof
+#print axioms adaptivePhaseLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"

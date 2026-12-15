@@ -8,6 +8,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import islice
+from math import factorial
 from pathlib import Path
 from runpy import run_path
 
@@ -36,7 +37,10 @@ def log_bounds(a, b=1):
 
 
 def rational_control(end):
-    """Even integer tails G_i in expanding triangular histograms, for i ≥ 1."""
+    """On each dyadic shell G_i is even, at least four and O(log i).
+    The resulting x_i = O(i log i) makes the tail recurrence telescope.
+    A cycle has M, M-1, ..., 1 copies of 4, 6, ..., 2(M+1).
+    """
     g = [0]
     while len(g) < end:
         n = len(g)
@@ -92,7 +96,7 @@ def entropy(y, n, k, t):
 
 
 def fixed(lo, hi):
-    """Certify all six displayed decimals by truncation, including signed values."""
+    """Certify six decimals by rounding toward negative infinity."""
     assert lo <= hi
     q = int(lo*10**6//D)
     assert q == hi*10**6//D
@@ -105,14 +109,19 @@ def main():
     model = rational_control(end)
     assert entropy([0, 1]*8, 8, 1, 1)[2] == Fraction(1, 2)
     assert entropy([0, 1]*8, 8, 1, 2)[2] == 1
-    print("stream N k t H_nats H/loglogN H-loglogN logN*collision")
+    print("stream N k t T_N H_nats H/loglogN H-loglogN logN*collision")
     for n in (8, 32, 256, 4096, 65536, 262144):
         x, z = log_bounds(n)
+        moving = factorial((n.bit_length()-1).bit_length()-1)
         a, b = log_bounds(x, D)[0], log_bounds(z, D)[1]
         for name, y in (("prime", prime), ("rational", model)):
-            for k, t in ((1, 1), (1, 3), (1, 7), (2, 1)):
+            collisions = {}
+            for k, t in sorted({(1, 1), (1, 3), (1, 7), (1, moving), (2, 1)}):
                 l, h, col = entropy(y, n, k, t)
-                print(name, n, k, t, fixed(l, h),
+                if k == 1:
+                    assert all(c <= col for s, c in collisions.items() if t % s == 0)
+                    collisions[t] = col
+                print(name, n, k, t, moving, fixed(l, h),
                       fixed(Fraction(D*l, b), Fraction(D*h, a)),
                       fixed(l-b, h-a), fixed(col*x, col*z))
                 if name == "rational" and k == 1:
