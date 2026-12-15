@@ -41,10 +41,10 @@ sum over shifts at the next step.
 There is no positive-mass assumption in (1). For a given $b,k$,
 $W=o(N)$ on a subsequence would itself violate the rationality
 lower bound below at sufficiently large fixed $k$. On such shells
-the indicator version of (1) is automatic. A small $W$ alone need
-not give the inequality for the unbounded counts. On shells of
-positive mass the assertion requires a strict saving relative to
-$1-2^{-k}$ in the weighted average count.
+(1) is automatic even for the unbounded counts of actual primes, by
+the [second moment](#small-mass-and-unbounded-counts). Where $W/N$
+stays bounded below, the assertion asks for a strict saving relative
+to $1-2^{-k}$ in the weighted average count.
 
 ## Correlation in prime positions
 
@@ -144,6 +144,48 @@ with some $η_k>0$. For example the proof permits
 $η_k=γd^k/32$ once $d<γ/200$.
 [Finite estimate](GapWeightMass.lean) · [Limit and contradiction](GapIntensityLimit.lean)
 Choose $ε<δη_k/2$ in (1) to contradict the forced count.
+
+## Small mass and unbounded counts
+
+For all large $N$, uniformly in $0≤L≤N$, $k,b$ and $a≤\log N$, the
+[Lean second moment](PrimeTripleMoment.lean) gives an absolute $C$ with
+$$
+ \sum_{N≤i<2N}\#\{p\text{ prime}:p_{i+L}<p≤p_{i+L}+a\}^2 ≤ CN,\qquad
+ F^2≤CNW.
+$$
+The second inequality uses Cauchy and $0≤w_i≤1$. Thus
+$F/N≤\sqrt{CW/N}$. In particular $W=o(N)$ along a subsequence
+implies $F=o(N)$ there. This resolves the small-mass case of (1)
+for these primes. For $W≥ηN$ the upper bound on $F/W$ is only
+$\sqrt{C/η}$, which does not supply the needed coefficient.
+
+Here are the ingredients. Put $V_3(h)=∑_{d∣h}d^{-3/4}$.
+For all large $X$ and all $0<h<j$, the [uniform sieve](PrimeTripleUniform.lean)
+bounds the number of triples $p,p+h,p+j$ with $p<X$ by
+$$
+ \ll \frac{X}{\log^3 X} V_3(h)V_3(j)V_3(j-h).
+$$
+First remove the primes through 81, then remove primes dividing
+each difference separately. The [squarefree splitting](PrimeTripleSupport.lean)
+at each step costs at most $V_3$ since $3^{ω(m)}≤m^{1/4}$ on
+the remaining squarefree factors. For $Z=∑_{d≥1}d^{-5/4}$, Cauchy gives
+$V_3(h)^2≤Z∑_{d∣h}d^{-1/4}$. Summing over $h≤H$ costs at most
+$Z^2H$. Applying $uv≤u^2+v^2$ to $u=V_3(h)V_3(j)$ and $v=V_3(j-h)$
+bounds the [sum over $0<h<j≤H$](PrimeTripleLoss.lean) by $O(H^2)$.
+For a window with $m$ later primes use $m^2≤1+4\binom m2$.
+The [unordered pairs](PrimeTripleCount.lean) are counted by those
+triples with $X=p_{3N}≤6N\log N$ eventually, $H≤\log N$. This
+gives the bound on every shell, without assuming rationality.
+
+On paper the same bound shows (1) and (2) are equivalent with the
+stated quantifiers. Put $X=p_{3N}+H$. The log of each counted prime
+is $\log N+O(\log\log N)$, uniformly, and $F=O(N)$. There are at
+most $\sqrt X\log_2 X$ proper prime powers up to $X$, each counted
+at most $H$ times with weight at most $\log X$. Their contribution
+is $o(N\log N)$. After subtracting $HW$ and dividing by $\log N$,
+the left side of (2) becomes $F-cW+o(N)$. Use $ε/2$ in (1) for the
+reverse direction. The precise [Lean comparison](GapMangoldt.lean)
+only needs (2) implies (1).
 
 ## Measuring the spread of long gaps
 
@@ -254,10 +296,11 @@ $34,24,34,24,22,34,38,34$. Only the anchors 53 and 61 have positive
 weight, each $1/8$. Both windows of length six contain exactly one
 prime at the **included** endpoint, 59 and 67 respectively.
 
-Run `bash research/check-gap-intensity.sh` for 50 Lean 4.36 modules,
-including direct callers of the generalized sieve, and twelve axiom
+Run `bash research/check-gap-intensity.sh` for 56 Lean 4.36 modules,
+including direct callers of the generalized sieve, and sixteen axiom
 checks. The statements are in [GapIntensityTargets](GapIntensityTargets.lean),
 [PrimePairBandTargets](PrimePairBandTargets.lean),
 [GapMangoldtTargets](GapMangoldtTargets.lean) and
-[GapSpreadTargets](GapSpreadTargets.lean). The controls, orbit
+[GapSpreadTargets](GapSpreadTargets.lean), with second moments in
+[PrimeTripleTargets](PrimeTripleTargets.lean). The controls, orbit
 limitation and exponential-weight identity are on paper.

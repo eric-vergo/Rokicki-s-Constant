@@ -659,7 +659,8 @@ endpoints and excludes through 41 by kernel reduction.
 Author elaboration at `ad94dda` passed on Lean 4.36 with only the
 three standard axioms for all ten endpoints. Run
 `bash research/check-gap-prediction.sh` for 21 modules and the CLI.
-Independent replay is pending. The [finite shell checks](gap-prediction.md#checks)
+Independent elaboration and the finite CLI checks passed. Stock
+replay is pending. The [finite shell checks](gap-prediction.md#checks)
 at `b0ba5d9` exclude through 173 at $N=262144,L=12$ with one future
 gap, using a separate upper bound on the shell budget. The required
 [conditional spread](gap-prediction.md#where-prime-information-is-missing)
@@ -680,8 +681,16 @@ The upper estimate remains open. [Quantifiers, controls and hand check](gap-inte
 
 Author elaboration passed at `8bbd187` on Lean 4.36, including the
 three direct callers of the generalized sieve. All twelve listed
-endpoints had only the three standard axioms. Run
-`bash research/check-gap-intensity.sh` for 50 modules and
+endpoints had only the three standard axioms. Independent elaboration
+and both CLI checks for this and the preceding section passed.
+
+At `63f15ad` the [uniform triple estimate](PrimeTripleUniform.lean) and
+[second moment](PrimeTripleMoment.lean) give $F^2≤CNW$ for every
+depth $L≤N$ and all large $N$. This proves the desired count upper
+bound on subsequences with $W=o(N)$. Whether such subsequences
+exist for every required multiplier and power is open. Author Lean
+4.36 elaboration passed with the same three axioms. Run
+`bash research/check-gap-intensity.sh` for 56 modules, sixteen axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. Independent replay is pending.
 
