@@ -103,7 +103,10 @@ short notes after verification. Route paper results below to Lean.
   The [phase collision criterion](GapCollisionGain.lean) leaves
   $\liminf_N(\log N)C_t(N)≤8/9$ open for every fixed $t≥1$.
   [One moving period](GapMovingPhase.lean) suffices.
-  [Finite corrected packets](GapPacketCollisionTargets.lean) are staged.
+  The [finite packet criterion](GapPacketCollisionTargets.lean)
+  needs one open liminf estimate for a statistic of finitely many
+  consecutive gaps on each shell. [Lean proof](GapPacketCollision.lean)
+  and [finite checks](check-gap-entropy.py).
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)

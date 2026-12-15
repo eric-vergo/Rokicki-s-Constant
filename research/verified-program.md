@@ -837,7 +837,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 110 modules, 41 axiom checks and
+`bash research/check-gap-intensity.sh` for 115 modules, 46 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -928,8 +928,8 @@ such that rationality implies, for some fixed $t≥1$ and all large $N$,
 $(\log N)C_t(N)≥8/9+η$. Thus $\liminf_N(\log N)C_t(N)≤8/9$
 for every fixed $t≥1$ suffices. This upper estimate is open. A
 [shifted tent](GapCollisionTent.lean) uses the quadratic small-tail bound
-to include equality. All 37 standard axiom checks passed author
-4.36 elaboration. Independent replay is pending.
+to include equality. The five added modules and 37 standard axiom
+checks passed independent 4.36 stock replay.
 
 At `a507da8`, the [single moving test](GapMovingPhase.lean)
 takes $t=T_N=(⌊\log_2⌊\log_2 N⌋⌋)!$. Every fixed $t$ divides $T_N$
@@ -938,14 +938,27 @@ only increases collisions. Thus $\liminf_N(\log N)C_{T_N}(N)≤8/9$
 suffices. The [equivalent diagonal test](GapAdaptivePhaseTargets.lean)
 for the fixed family allows choosing shells where $k!$ may lag behind $T_N$.
 The converse for the explicit schedule is not claimed.
-All 41 standard axiom queries passed author elaboration.
-[Finite corrected packets](GapPacketCollisionTargets.lean) are staged at `e165282`.
+The five additional modules and 41 standard axiom queries passed
+independent 4.36 stock replay.
+
+The [finite packet criterion](GapPacketCollisionTargets.lean#L13-L38)
+at `b5c001b` uses $m=1+⌊\log_2⌊\log_2 N⌋⌋$, $B=2^m$, $L=4m$,
+$t=T_N=(m-1)!$ and $\widehat Y_i=⌊(A_{i,L}+B^3)/B^4⌋$ for
+$A_{i,L}=∑_{j<L}2^{L-1-j}g_{i+j}$. Draw a uniform index in $[N,2N)$
+and a second with replacement uniformly in its phase. Write $\widehat C_N$
+for the probability of equal packet labels. The [Lean theorem](GapPacketCollision.lean#L51-L67)
+needs **for every $ε>0$, arbitrarily late shells with
+$(\log N)\widehat C_N≤8/9+ε$**. This is open. Under rationality
+the [scaled discrepancy](GapPacketCollision.lean#L17-L49) is eventually
+at most $4/\log N$. No unconditional comparison is claimed.
+All 46 axiom checks passed author elaboration. Independent replay is pending.
 
 Run `python3 -I -B research/check-gap-entropy.py` for [finite checks](check-gap-entropy.py)
-at `a507da8`. At $N=262144$ and $t=T_N=24$, the prime data give
-$(\log N)C_t=0.583813…$ versus $0.910120…$ for the rational control
-with sum $9/2$. The decoder, integer enclosures and entropy samples
-are numerical checks only. No finite comparison settles the liminf.
+at `b5c001b`. At $N=262144$, $L=20$, $t=24$, the prime data give
+$(\log N)\widehat C_N=0.583745…$ versus $0.910120…$ for the rational control
+with sum $9/2$. True integer tails give $0.583813…$ and $0.910120…$.
+The decoder, integer enclosures and entropy samples are numerical checks
+only. No finite comparison settles the liminf.
 
 ### How rare can the prime-gap witnesses be?
 
