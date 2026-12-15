@@ -1258,8 +1258,11 @@ only. The proof gives no numerical starting shell.
 
 Run `b=.lake/moments63/lag433; bash research/check-prime-word-shell.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
 The two guarded inputs supply 295 and 26 compiled dependencies.
-At `d0fab84` direct author elaboration passed. Stock replay in progress,
-independent verification pending.
+At `d0fab84` author 4.33.0 (`d8b18978`) fresh elaboration and stock
+replay passed for all 19 modules including all 11 from the basic proof,
+with 280 compiled imports checked, 31 standard-three reports and no
+diagnostics. All 20 source and launcher files matched the pin after replay.
+Independent verification pending.
 
 At `b6989d0` author 4.33.0 (`d8b18978`) fresh elaboration and stock replay passed
 for all 11 modules including `PrimeBlocks`, with 280 import paths checked,

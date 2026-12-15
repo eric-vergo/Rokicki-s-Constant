@@ -211,17 +211,20 @@ short notes after verification. Route paper results below to Lean.
   simultaneously in every late shell $[n,2n)$. Each list of size $k+2$
   misses many starts up through any fixed power of $\log n$. The basic
   $k+1$ result at `b6989d0` passed 11 independent 4.33 stock replays.
-  Direct 4.33 six-triple proof checked, stock and independent review pending.
+  At `d0fab84` all 19 modules passed fresh 4.33 checks and author stock
+  replay. Independent review pending.
   **Open model test.** Concatenate $W_m=(110)^m(11000)^m$ for $m=1,2,\ldots$.
   Verify the seven-word length-four bound and all three inputs, including
   the common-mean budget using phase means $-1/3$ and $1/5$. Only the
   [finite cycle](PrimeWordFlow.lean) is checked.
-  **Distinct open target.** Try $k+c\sqrt{k}$ frequent words. Force a
-  strongly connected component with both signs of cycle sum in the
-  frequent word graph by the discrepancy budget. If all cycles have
-  nonnegative sum, erasing cycles bounds any path's drop by the vertex
-  count. Charge increases in the running maximum, and pad the few joins
-  in each good run. Reverse signs in the other case. Project to an order
+  **Distinct open target.** Try $k+c\sqrt{k}$ frequent words. Force two
+  opposite-sign closed walks at a common word. Mark bad starts and the first
+  visit to each pair (word, signed prefix height) in each good run. Cost per
+  run is at most the list size times $2E+1$ for prefix bound $E$. Without
+  opposite walks, heights at a word are monotone during a run, so at most one
+  distinct height per word can be inherited at the left end of any interval.
+  Unit steps visit every intermediate height. Test this charge against the
+  discrepancy budget. Project to an order
   $j≥k/2$ with just one branching vertex if growth is small. For excess
   $t$ over $j$, check whether two opposite-sign cycles of lengths $p≤q$
   agree on $p+q-O(t)$ symbols. Compare the $p$ length-$q$ window sums
