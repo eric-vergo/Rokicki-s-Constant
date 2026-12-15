@@ -1742,9 +1742,10 @@ For a reading that omits nonunits, unequal numbers omitted in the two
 prefixes could also cause a power-of-$b$ factor. The filtered comparison
 remains a separate target.
 
-Author strict elaboration passed in Lean 4.36. Run
-`bash research/check-gap-intensity.sh` for 263 modules, 182 axiom
-queries and four CLIs. Stock and independent checks are pending.
+Author strict elaboration and stock replay passed on Lean 4.36 for
+nine new modules. All 182 axiom queries used only standard axioms.
+Run `bash research/check-gap-intensity.sh` for 263 modules and four CLIs.
+Independent review is pending.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.

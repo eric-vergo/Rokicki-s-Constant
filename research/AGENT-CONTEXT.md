@@ -240,8 +240,10 @@ short notes after verification. Route paper results below to Lean.
   total $q>S$ with $q−S$ not dyadic, identical $ρ$ and any prescribed
   initial bit coordinates. [Every all-index rational residue weight](GapLiftReadTargets.lean)
   changes the reading by a rational at any integer base $b≥2$ (`a30c42e`).
-  Author strict checks passed. Stock and independent checks pending.
-  Coprime-filtered readings may require an index shift.
+  Author strict and stock checks passed on nine new modules, all 182
+  queries standard-only. Independent review pending. For coprime-filtered
+  readings align the common tail after the two respective counts of
+  retained prefix entries, allowing a signed power of the base.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
