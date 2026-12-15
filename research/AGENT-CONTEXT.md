@@ -161,9 +161,14 @@ short notes after verification. Route paper results below to Lean.
   counts at least $c_ε n(|S|/D)^{1+ε}$ in the same logarithmic range.
   In $[D,2D]$ only $O_ε(KD^ε)$ lags can have either count $≤Kn/d$.
   For an absolute small $K>0$ they are [odd multiples of one integer](PrimeLagPackBadTargets.lean).
-  Author and independent stock replay passed at `d90300f`. Next test the
-  [signed average](PrimeLagIntervalTailTargets.lean) over $D≤m≤CD$ for one
-  good physical width per lag. The estimate and transfer remain open.
+  Author and independent stock replay passed at `d90300f`. For
+  $g=\gcd(d,e)$ and $d/g+e/g$ odd, the [two-lag shell and prefix bounds](external/PrimeLagCycle.lean)
+  give both counts at one lag at least $(1/2-η)gn/(d+e)$ for each $η>0$
+  in the same range. Direct Lean 4.33 checks passed at `36a608d`.
+  The [conditional transfer](external/PrimeLagIntervalAdapter.lean) at
+  `7641cba` gives $c/d$ at every lag from one good width per lag.
+  The [signed average](PrimeLagIntervalTailTargets.lean) over $D≤m≤CD$
+  would supply such a width. This estimate is open.
   The independently checked $d^{4/3}$ [shell proof](external/PrimeLagFourThirds.lean)
   and [fixed-lag prefix bound](external/PrimeLagFourthPrefix.lean) passed
   author and independent Lean 4.33 stock replay at `d7bded9`. The [projection](PrimeLagBandProjection.lean)

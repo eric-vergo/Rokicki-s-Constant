@@ -987,14 +987,34 @@ The log and controls SHA-256 digests are
 `8655e8231c7fe5bfcf2737cc1d268385bb627f4f5ad0eee54e00642905ef2ec0`
 and `6d87d4bfbfdc156c60e30a35c14bcf4bfeb9ba7bbadce7435eca846150264601`.
 
-**Open averaged test.** The [staged target](PrimeLagIntervalTailTargets.lean)
-at `c723c40` asks for a fixed integer $C≥1$ and arbitrarily large fixed $K$.
-For each fixed logarithmic range, eventually uniformly in $D≥1$ in that
-range, set $H_m=⌈225792m^2\log n⌉$ and require
+**One qualifying width suffices.** For a fixed integer $C≥1$ and
+arbitrarily large fixed $K$, the [signed mean hypothesis](PrimeLagIntervalTailTargets.lean)
+asks, for every fixed $A∈ℕ$, eventually uniformly for $1≤D≤(\log n)^A$,
+with $H_m=⌈225792m^2\log n⌉$, that
 $\sum_{m=D}^{CD}\operatorname{offTail}(n,H_m,Km)≤\sum_{m=D}^{CD}H_m n/258048$.
-The signed terms can cancel. One qualifying $m$ would suffice for lag $D$,
-since the boundary term decreases and $Km≤KCD$. The averaged estimate
-and the Lean transfer remain unproved. The new statement awaits elaboration.
+The coefficient is real in both [printed tests](external/PrimeLagIntervalAdapter.lean).
+The signed terms can cancel. [Selecting one term](PrimeLagIntervalPick.lean)
+keeps its threshold $Km$ while replacing the rank lag $m$ by $D$ in
+the boundary estimate. At `7641cba`, [the actual fourth moment](external/PrimeLagInterval.lean)
+at exponent $A+1$ controls the anchor error. Direct Lean 4.33 checks
+passed for the implication to [uniform shell and fixed-lag prefix bounds](PrimeLagLinearTargets.lean).
+The signed estimate and the unconditional all-lag $c/d$ rate remain open.
+
+**Two-lag theorem.** At `36a608d` write $g=\gcd(d,e)$ and assume $d,e>0$
+and $d/g+e/g$ odd. For every binary block of length $n$, let $M(d)$ count
+all equal pairs at rank gap $d$, wholly within the block. A [closed odd walk](PrimeLagCycle.lean)
+gives $eM(d)+dM(e)≥g\max(0,n+g-d-e)$.
+[Alternating digits](PrimeLagCycleShell.lean) attain equality at $(d,e)=(1,2)$.
+This example establishes sharpness for arbitrary binary blocks only.
+
+For every $η>0$ and fixed real $A≥0$, eventually uniformly in such lags
+$d,e≤(\log n)^A$, the [actual prime counts](external/PrimeLagCycle.lean)
+satisfy $eC_a(d)+dC_b(e)≥(1/2-η)gn$ for all $a,b∈\{0,1\}$.
+Here $C_a(d)$ counts $aa$ in $[n,2n)$ or in $[0,n)$, with both endpoints
+inside. The [prefix proof](PrimeLagCyclePrefix.lean) sums disjoint shells.
+In each setting one $j∈\{d,e\}$ satisfies $C_a(j)≥(1/2-η)gn/(d+e)$ for both
+digits. Direct Lean 4.33 checks passed. Sharpness for the primes and
+limiting frequencies are open.
 
 ### Averaged short prime races and a single numerical test
 
