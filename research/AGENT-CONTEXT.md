@@ -150,6 +150,14 @@ short notes after verification. Route paper results below to Lean.
   passed author and independent stock replay at `6a301a7` and still requires
   [offTailLaw](PrimeLagHighOffCenterTargets.lean). The [scalar obstruction](PrimeLagHighBarrier.lean)
   applies to finite lists of even moments. Limiting frequencies remain open.
+  [Shell and prefix quantiles](external/PrimeLagPack.lean) passed direct
+  checks at `d90300f`. Every nonempty $S⊆[1,D]$ has one lag with both
+  counts at least $c_ε n(|S|/D)^{1+ε}$ in the same logarithmic range.
+  In $[D,2D]$ only $O_ε(KD^ε)$ lags can have either count $≤Kn/d$.
+  For an absolute small $K>0$ they are [odd multiples of one integer](PrimeLagPackBadTargets.lean).
+  Author stock and independent review are pending. Next test the
+  [signed average](PrimeLagIntervalTailTargets.lean) over $D≤m≤CD$ for one
+  good physical width per lag. The estimate and transfer remain open.
   The independently checked $d^{4/3}$ [shell proof](external/PrimeLagFourThirds.lean)
   and [fixed-lag prefix bound](external/PrimeLagFourthPrefix.lean) passed
   author and independent Lean 4.33 stock replay at `d7bded9`. The [projection](PrimeLagBandProjection.lean)

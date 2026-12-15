@@ -936,6 +936,49 @@ and checked 17,496 clipping cases and 108 prime controls. The log SHA-256
 is `b47ac75d89bcc76743deb4f73bd5a3085e3c6a61b8f7c3eb60fde89b4d860775`.
 The signed residual estimate remains open.
 
+**Quantiles and dyadic exceptions.** At `d90300f` the
+[unconditional prime results](external/PrimeLagPack.lean) passed direct Lean 4.33
+checks (`44735`, standard axioms). For every $ε>0$ there is $c_ε>0$
+such that for each fixed real $A≥0$, eventually in $n$, whenever
+$D≤(\log n)^A$ and $∅≠S⊆[1,D]$, one $d∈S$ has **both** 00 and 11 counts
+at least $c_ε n (|S|/D)^{1+ε}$ within $[n,2n)$. The [prefix version](PrimeLagPackQuantile.lean)
+uses $0≤i<N-d$ and the full range $D≤(\log N)^A$, with a reduced constant.
+Thus for any prescribed fraction of the lags, some lag in it has a positive
+proportion of both pairs. The lag can depend on the shell and set.
+
+The stronger [common-divisor bound](PrimeLagPackTargets.lean) is
+$c_ε n|S|/(D\max(1,g)^ε)$. If every member is an odd multiple of one
+positive integer, $g=\gcd(S)$, otherwise $g=0$. A shortest
+[odd signed sum](PrimeLagPackGrid.lean) equal to $g$ has length $ℓ$ with
+$ℓ|S|\max(1,g)≤16D$. [Zero extension](PrimeLagPackTransport.lean)
+charges the two boundary pieces at each step without wrapping.
+[Prime progression error](PrimeLagPackScale.lean) and the
+[near-linear lower bound](PrimeLagPackPrime.lean) at $g$ yield the simultaneous result.
+At $g=0$ all $n$ indices match themselves.
+
+In $[D,2D]$ with $1≤D$ and $2D≤(\log n)^A$, let $S$ consist of the lags
+where either count is at most $Kn/d$. For all $K≥0$, if $S$ is nonempty,
+[the number of exceptions](PrimeLagPackBadTargets.lean) is at most
+$C_ε K\max(1,g)^ε$ and hence $O_ε(KD^ε)$. For an absolute small $K>0$
+all such lags are odd multiples of the same positive integer. This permits
+an exceptional singleton and leaves the all-lag $1/d$ bound open.
+
+Exact finite checks in `22664` covered every nonempty subset of $[1,14]$
+(16,383 sets, 16,237 with $g=0$), 86,870 binary and 32,489 prime-shell
+transport cases and 16,472 prefix endpoints. For $S=\{13,14\}$ the shortest
+odd zero sum has length 27. For $S=\{7,11\}$ the displacement is 1 at length 5.
+Run `bash research/check-prime-lag-pack.sh .lake/moments63/lag433/even-00d99e5`
+on the retained snapshot. Author stock and independent review are pending.
+
+**Open averaged test.** The [staged target](PrimeLagIntervalTailTargets.lean)
+at `c723c40` asks for a fixed integer $C≥1$ and arbitrarily large fixed $K$.
+For each fixed logarithmic range, eventually uniformly in $D≥1$ in that
+range, set $H_m=⌈225792m^2\log n⌉$ and require
+$\sum_{m=D}^{CD}\operatorname{offTail}(n,H_m,Km)≤\sum_{m=D}^{CD}H_m n/258048$.
+The signed terms can cancel. One qualifying $m$ would suffice for lag $D$,
+since the boundary term decreases and $Km≤KCD$. The averaged estimate
+and the Lean transfer remain unproved. The new statement awaits elaboration.
+
 ### Averaged short prime races and a single numerical test
 
 [Binary normality is equivalent](AveragedRace.lean) to a one-sided
