@@ -77,6 +77,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapLiftCriticalTargets GapLiftCritical GapLiftSharpTargets GapModelDigits GapLiftSharp \
     GapCoordinateTargets GapCoordinate GapCoordinateRecovery GapJointTargets GapNondyadic \
     GapLiftCompositeTargets GapLiftBetween GapLiftComposite GapLiftTypicalTargets GapLiftTypical \
+    GapLiftWheelTargets GapLiftCharge GapLiftChargeRate GapLiftSeam GapLiftJoin GapLiftStitch \
+    GapHighBits GapLiftWheel GapLiftReadTargets GapLiftRead \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -106,6 +108,8 @@ import research.GapLiftOffsets
 import research.GapLiftConverse
 import research.GapLiftSharp
 import research.GapLiftTypical
+import research.GapLiftWheel
+import research.GapLiftRead
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -140,6 +144,23 @@ open RokickiConstant.GapModel
 #print axioms primeEdits_negligible
 #print axioms LiftPlan.primeEdits_negligible
 #print axioms typicalCompositeLaw_proof
+#print axioms charge_count
+#print axioms tiny_short
+#print axioms chargedRateLaw_proof
+#print axioms negligible_of_tiny
+#print axioms LiftPlan.seam
+#print axioms LiftStage.available
+#print axioms wheel_exists
+#print axioms LiftWheel.strict
+#print axioms LiftWheel.tiny
+#print axioms LiftWheel.block_structure
+#print axioms LiftWheel.at_cut
+#print axioms LiftWheel.interval
+#print axioms LiftWheel.good
+#print axioms wheelIntervalLaw_proof
+#print axioms wheelRationalLaw_proof
+#print axioms allReadingLaw_proof
+#print axioms residueTransferLaw_proof
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof
