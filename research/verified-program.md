@@ -1238,15 +1238,23 @@ agreements at gap $h$ beginning at $i≥t$ force one agreement of the
 original bits at $i+s$ and $i+s+P$. Either directed shell count $C_a$
 for $y$ therefore [bounds the original 01 count](PrimeSwitchAffineCharge.lean)
 at gap $P$ by $s+L+h+L(2C_a+h)$. For fixed coefficients take
-[$L=2P+q+1$](PrimeSwitchAffineTransfer.lean).
+[$L=2P+q+1$](PrimeSwitchAffineTransfer.lean) and apply the relation
+theorem with exponent $A+1$.
 
 Exact checks covered 3,768 floor comparisons, 1,008 divisibility cases
 and 5,040 rational comparisons. Both endpoints of a 960-bit enclosure
 of $ρ$ gave identical floors for 184,320 transformed bits. Of 25,920
 directed tests, 2,856 forced a positive count by the finite bound.
 At $y=-3ρ/2+4/5$ the gap-one counts for 01 and 10 are both 59 in
-$[256,512)$ and both 126 in $[0,512)$. Stock and independent checks
-are pending. Run
+$[256,512)$ and both 126 in $[0,512)$.
+
+Author session `54244` exited 0 on Lean 4.33.0 `d8b18978`. All 11 input
+hashes and bytes matched `75a8f5f`. The ten fresh modules passed individual
+stock replay with 11 distinct standard-only reports and no warnings. The
+checker compared 280 compiled import paths and checked the `00d99e5` and
+`b233efc` snapshots before and after. The log SHA-256 is
+`6a37fc58f47043c27a6c6debb300cfa16ad397918327d8dfbafa154e7a5ccc03`.
+Independent checks are pending. Run
 `bash research/check-prime-switch-affine.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
 **Stronger test for common means, open.** If the admissible rational
