@@ -412,3 +412,60 @@ at stride one and $0.298686…$ at stride two. The latter includes
 $0.114220…$ from self-pairs, versus a total of $156.835513…$
 on the rational control. At $h=3$ the self-pairs alone contribute
 $1.773389…$ at stride two. These are downward-truncated finite checks.
+
+### The empirical two-gap test
+
+Write $x=\log N$, $D=2^L$ and $s_i=$ the preceding $L$-gap
+signature. The [raw test](GapRawStrideTargets.lean) uses words
+$(s_i,s_{i+2},…,s_{i+2h})$ on a common retained set of starts
+$I⊆[N,2N−2h)$. For every $ε>0$ and every $0<c<e/2$ it suffices
+to find arbitrarily large fixed $h$, each with arbitrarily late $N$,
+some $2L≤N$ and $|I|≥(1−ε)N$ such that
+$(cx)^{h+1}∑_w n_w²≤N²$. This [absorbs](GapRawStride.lean) any
+fixed period arising under rationality.
+
+For position $j=0,…,h$ split $I$ by the first $j$ letters. At
+$j=0$ subdivide by $s_{i-2}$, weighting subdivisions by visits.
+In each resulting group let $p$ be the empirical distribution of
+$n=2g_{i+2j-2}+g_{i+2j-1}$. With $r=1−2/x$, the
+[reference probability](GapWheelBudget.lean) for independent
+positive even geometric gaps of mean $x$ is
+$q(6+4u+2b)=(1−r)r^b(r^u−r^{2u+1})$, $b=0,1$.
+Average $∑_n p(n)^2/q(n)$ across prefixes with weights proportional
+to squared prefix counts. The [open input](GapInnovationTargets.lean)
+asks for at most $5/4$ at **each** step on one common $I$, with the
+same order in $ε,h,N$, $2≤L≤N/2$ and $r^{D/4}≤1/16$.
+For $x≥200$, [folding](GapFoldResidue.lean) $q$ modulo $D$
+costs at most $0.58/x$ per residue. Since the next label is
+$4s_{i+2j-2}+n$ modulo $D$, the [collision factor](GapInnovation.lean)
+is at most $0.725/x$ per step, below $2/(ex)$.
+
+**Finite wheel benchmark.** Let $W$ be any fixed product of distinct
+odd primes. At a wheel prime $ℓ$ suppose the next two residues are
+fresh independent uniform nonzero classes $B,C$. Given current
+residue $A$, $n≡B+C−2A$. Of the $(ℓ−1)^2$ pairs, $ℓ−1$ give
+$−2A$ and $ℓ−2$ give each other class. This independence is a
+model assumption. Across wheel primes the product law has
+[normalized squared mass](GapWheelTilt.lean)
+$∏_{ℓ∣W}(1+1/(ℓ−1)^3)≤6/5$. The bound survives
+[any posterior mixture](GapWheelPosterior.lean) of the exceptional
+classes after observing a history.
+
+Truncate $q$ to $u=kW+j$ with $0≤k<K$, $0≤j<W$ and normalize.
+Keep $k,b$ and replace $u$ by $(k+2)W+a$, choosing $a$ by this
+mixture. Indeed $6+4a+2b$ is invertible as a function of $a$
+modulo every wheel prime. The new $n'$ exceeds $n$ by between
+$4W$ and $12W$. The [lift](GapWheelPosteriorTargets.lean) changes
+the first gap by less than $2W$, realizes both requested future
+residues, and keeps both gaps positive and even. For $x≥300W$
+and all sufficiently large finite $K$, the resulting
+[probability law](GapWheelBudget.lean) has cost at most $5/4$.
+This checks local compatibility for one conditional transition.
+It gives no empirical bound for primes or for overlapping starts.
+
+Run `python3 -I -B research/check-gap-innovation.py`. At
+$N=262144$, $L=7$, $h=2$, keeping starts with all three innovations
+at most $12x$ leaves $256800$ of $262140$ starts. The three costs
+rounded down to six decimals are $1.296892$, $1.297386$, $2.171364$.
+The rational control gives $74.302558$, $37.650516$, $36.658877$.
+Neither passes the budget. Here $x<200$.
