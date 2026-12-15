@@ -217,6 +217,16 @@ short notes after verification. Route paper results below to Lean.
   [Finite energy and variance](PrimeClassFiniteCheck.lean) independently
   passed at `2f4ea61`. The standalone [Chebyshev assembly](check-prime-class-words.sh)
   at `755d885` awaits combined replay.
+  **Next, open.** [Weighted costs](PrimeClassWeightTargets.lean) at
+  `916e19e` ask for uniformity over all $|w|≤1$ with one class
+  $|w(u)|≥1/d$. [Rational slopes](PrimeClassSlopeTargets.lean) use
+  $0<a<m$ and $m\#\{u:w(u)=1\}=a\varphi(q)$. For $h_i$ the floor of
+  $\sum_{j<i}(a-mz_j)/m$, adjacent heights differ by at most one.
+  In the [return argument](PrimeBinaryHeight.lean) $h_x=h_i<h_j=h_y$
+  suffices for strictly opposite raw sums on $[x,j)$ and $[y,i)$.
+  Allow one extra unit for the discrepancy of the rounded height.
+  See [the multicolor direction](verified-program.md#prime-class-inputs)
+  for an alternative using the weighted target with $d=1$.
 * **Balanced binary readings.** [Transfer and indexing](verified-program.md#binary-readings-of-reduced-classes)
   at `641f5dd`, `50f7cf8` and `9881acc` passed direct 4.33 checks
   through [floor decoding](PrimeClassDecoding.lean). The [word law](PrimeBinaryWordTargets.lean)

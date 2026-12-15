@@ -1260,10 +1260,29 @@ replaces the prime-number-theorem scale by a
 
 **Open.** For $q≤(\log n)^D$, make the height cutoff uniform, enlarge the
 progression range for $q\ell$ and absorb $q$ into the exponential error.
-For unequal parts of sizes $a,b>0$ with $m=a+b$, try centered steps
-$b,-a$ divided by $m$, real rank weights and $\ell>8m^2H$. Check overshoots
-by following the integer height divided by $m$ and rounded down. The
-[rational-slope return](PrimeWordSlopeTargets.lean) has a separate target.
+The [weight](PrimeClassWeightTargets.lean) and
+[slope](PrimeClassSlopeTargets.lean) statements at `916e19e` are staged,
+unchecked. With $|w|≤1$ and $|w(u)|≥1/d$ at one unit, try using
+$n/(2q)$ hits there and testing at width $\lfloor H/(2qd^2)\rfloor$.
+For one-density $a/m$ with $0<a<m$, use $(a-mz)/m$ and round its prefix
+sums down to apply the [opposite-return test](PrimeWordSlopeTargets.lean).
+The strict threshold is $m(t+1)^2<4(k+t)$.
+
+**Multicolor direction, open.** For a surjective reading with $r≥2$
+symbols seek $(r-1)k+1$ frequent words. At a prefix length $j<k$ with
+$E-V<r-1$, use the $V$ length-$j$ prefixes of the list as vertices and
+the $E$ length-$(j+1)$ prefixes as edges. Target the suffix if present
+and otherwise put a loop at the source. Every vertex has an outgoing
+edge. Each weak component therefore contains a cycle. Try solving
+$w(\mathrm{first})=d_C+g(\mathrm{target})-g(\mathrm{source})$ with a
+centered letter weight, one drift per component and one potential fixed
+to zero per component. The dimension count gives a nonzero weight.
+Normalize $\max |w|=1$, which bounds $|d_C|≤1$ by a cycle and the
+potential range by $2V$. Consecutive good starts use genuine edges.
+On each run charge $|d_C|$ per start, costing at most twice the uniform
+lead bound plus $O(V)$ by telescoping. Charge missing starts and run
+boundaries separately. This avoids needing any lower bound on nonzero
+drifts. The lead estimate must be uniform in the weights.
 
 ### Binary readings of reduced classes
 
