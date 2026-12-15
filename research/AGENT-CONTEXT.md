@@ -307,9 +307,16 @@ short notes after verification. Route paper results below to Lean.
   and stock passed on 11 new modules, 296 matched prior modules and
   closures, 245 standard-only queries, seven CLI hashes, two exact
   retries and 6,930 signed inputs.
-  Next target is one replacement with rational sums on a prescribed
-  set of bases and algebraic independence elsewhere, retaining the
-  congruences with density-zero edits. No uniform rate claimed.
+  [Countably many bases](GapChannelTargets.lean#L32) at `b8b811f`: one
+  replacement per $M,N,A,T$ has [rational and algebraic loci exactly
+  $A$](GapChannelControls.lean#L14) among $b≥2$. Off $A$ the sums are
+  jointly algebraically independent over the source field with extra
+  countable generators $T$. Prefix, $ρ$, fixed congruences, tiny
+  displacements and density-zero edits persist. Infinitely many terms
+  are composite. No uniform logarithmic rate and no conclusion on the
+  actual sums. Author strict and stock passed, 13 modules and 270
+  standard-only reports. Independent pending. Next test growing
+  moduli, prefix counting and local prime clustering.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
