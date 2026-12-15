@@ -9,7 +9,7 @@ import research.GapPacketCollisionTargets
 open Finset
 namespace RokickiConstant.GapCarry
 
-private theorem pair_count (I : Finset ℕ) (Y : ℕ → ℕ) :
+theorem collision_pair_count (I : Finset ℕ) (Y : ℕ → ℕ) :
     classCollision I Y =
       (∑ i ∈ I, ((I.filter fun j ↦ Y j = Y i).card:ℝ))/I.card := by
   unfold classCollision
@@ -46,7 +46,7 @@ private theorem class_edit (I : Finset ℕ) (X Y : ℕ → ℕ) :
   have hs := sum_le_sum h
   rw [sum_add_distrib,sum_add_distrib,← sum_filter,sum_const,sum_const,nsmul_eq_mul,
     nsmul_eq_mul] at hs
-  rw [pair_count,pair_count]
+  rw [collision_pair_count,collision_pair_count]
   have hp : 0 < (I.card:ℝ) := by exact_mod_cast card_pos.mpr hi
   rw [div_le_iff₀ hp,add_mul,div_mul_cancel₀ _ hp.ne']
   unfold c D at hs

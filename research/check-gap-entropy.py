@@ -114,6 +114,30 @@ def rounded_packets(stream, n):
     return result, depth
 
 
+def past_scores(stream, n, length, period):
+    """Phase-conditioned collisions and minimum total rank with zero-based codes."""
+    assert 0 < 2*length <= n
+    bins = [Counter() for _ in range(period)]
+    modulus = 1 << length
+    s = helpers["packet"](stream, n-length, length) % modulus
+    for i in range(n, 2*n):
+        if i in (n, n+1, n+n//2, 2*n-1):
+            assert s == helpers["packet"](stream, i-length, length) % modulus
+        bins[i % period][s] += 1
+        if i+1 < 2*n:
+            s = (2*s + stream[i+1]-stream[i]) % modulus
+    collision, rank = Fraction(), 0
+    for counts in bins:
+        a = sorted(counts.values(), reverse=True)
+        if not a:
+            continue
+        collision += Fraction(sum(j*j for j in a), sum(a)*n)
+        cost = sum(r*j for r, j in enumerate(a))
+        assert 2*cost+sum(a) == sum(min(x, y) for x in a for y in a)
+        rank += cost
+    return collision, rank
+
+
 def fixed(lo, hi):
     """Certify six decimals by rounding toward negative infinity."""
     assert lo <= hi
@@ -130,6 +154,7 @@ def main():
     assert entropy([0, 1]*8, 8, 1, 2)[2] == 1
     print("stream N k t T_N H_nats H/loglogN H-loglogN logN*collision")
     print("packets stream N T_N depth changed logN*packetCollision")
+    print("past stream N T_N depth logN*pastCollision meanRank/logN")
     for n in (8, 32, 256, 4096, 65536, 262144):
         x, z = log_bounds(n)
         moving = factorial((n.bit_length()-1).bit_length()-1)
@@ -148,6 +173,15 @@ def main():
                     total = sum(y[n:2*n])
                     # Exact unshifted finite inequality with positive scale x/D.
                     assert 16*x*n*D-8*total*D**2-16*n*D**2 <= 9*x*x*n*col
+            m = (n.bit_length()-1).bit_length()
+            for length in range(m, min(n//2, m+3)+1):
+                c, r = past_scores(stream, n, length, moving)
+                assert 16*x*n*D - 16*r*D**2 - 16*n*D**2 <= 9*x*x*n*c
+                if name == "rational":
+                    assert c >= collisions[moving]
+                    assert 2*r <= sum(y[n:2*n])
+                print("past", name, n, moving, length, fixed(c*x, c*z),
+                      fixed(Fraction(r*D**2, n*z), Fraction(r*D**2, n*x)))
             rounded, depth = rounded_packets(stream, n)
             changed = sum(rounded[i] != y[i] for i in range(n, 2*n))
             col = entropy(rounded, n, 1, moving)[2]
