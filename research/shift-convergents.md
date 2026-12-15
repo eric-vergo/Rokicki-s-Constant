@@ -225,9 +225,38 @@ $2^{-1}-2^{-3}-2^{-7}=47/128$ has error at most
 $1519/12582912<2^{-11}$. Only exponent 7 lies in $(4,11]$.
 These check the finite charges, without using an asymptotic threshold.
 
-A next test concerns $D=2^r(2^L-1)$ for even $L≥4$. For
-$0≤a≤D$ and $|ρ-a/D|≤D^{-2}$, put $B=a-D/3$. Replacing $B/D$ by
-$B/2^{r+L}$ costs at most $2^{-L}$. This suggests applying the signed
-bound at $n=(L-4)/2$ to obtain a linear lower bound in $L$ for the
-number of nonzero signed binary terms in $B$. This integer consequence
-has not been formalized.
+## Shifted block numerators
+
+Fix a non-dyadic rational $x=u/b$, $b=2^tq$ with $q>0$ odd and
+$q∤|u|$. For all large $L$, every $r≥0$ and $D=2^r(2^L-1)$, take any
+integers $a,k$ with $|ρ-a/D|,|x-k/D|≤1/D$. In every finite expression
+$a-k=\sum_{j∈S}σ_j2^j$ with distinct nonnegative exponents and signs
+$±1$, at least $c_xL$ terms have
+$r+⌊L/4⌋≤j<r+⌊3L/4⌋$, for some $c_x>0$. The
+[prime application](external/PrimeNumerator.lean) includes the ordinary
+ones of $|⌊Dρ⌋-⌊Dx⌋|$. For $b∣D$ take $k=u(D/b)$, in particular for
+any $a/D$ with error at most $D^{-2}$. Reduction is unnecessary.
+
+The [proof](PrimeNumerator.lean) bounds the error of
+$x+(a-k)/2^{r+L}$ by $(2+|ρ-x|)2^{-L}$. Fold the terms above position
+$r+L$ into an integer added to $x$, preserving $q∤|u|$. Reverse the
+remaining exponents by $v=r+L-j$ and apply the signed bound at
+$n=⌊L/3⌋$. This leaves the complexity of $a$ itself and the existence
+of infinitely many quadratic-quality approximations of this form open.
+
+**Finite checks.** The [24-bit enclosure](CrossBaseBias.lean) gives
+$|ρ-353/504|≤3539/1056964608<1/504^2$. Here $r=3,L=6$, and
+$353-504/3=185$ has ones at positions 4 and 5 in $[4,7)$.
+The eventual qualifier matters. For $r=0,L=12$ the same enclosure gives
+$⌊4095ρ⌋-4095/5=2868-819=2049$, with no ones in $[3,9)$.
+
+**Next test.** Allow $|D-2^J|≤2^{J-L}$ with $J≥L$ and include
+dyadic $x$ and zero at the weaker scale $\exp(c\sqrt{\log L})$.
+A change at digit $i$ puts the scaled value at distance at least $1/4$
+from an integer. Test this against empty signed supports in $(i,i+3]$
+using the [dyadic target](PrimeSwitchDyadicTargets.lean) or
+[constant runs](StammerDiscrepancyTargets.lean) with period one.
+Unrestricted $D$ fails at this precision for $x=0$. Take $a=2^J$
+and $D=⌊a/ρ⌋$, giving $|Dρ-a|<ρ<1$ with only one term.
+The [arbitrary-denominator order test](WideOrderTargets.lean)
+requires error at most $D^{-1-ε}$.

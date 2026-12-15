@@ -367,6 +367,21 @@ sealed `00d99e5` snapshot, with 299 source and 295 object receipts
 checked before and after. Run
 `bash research/check-prime-template-extensions.sh .lake/moments63/lag433/even-00d99e5`.
 
+**Shifted block numerators.** For fixed non-dyadic rational $x$, all
+large $L$, all $r≥0$ and $D=2^r(2^L-1)$, take any integers $a,k$
+with $|ρ-a/D|,|x-k/D|≤1/D$. Every expansion of $a-k$ in distinct
+signed powers of two needs $≥c_x L$ exponents in
+$[r+⌊L/4⌋,r+⌊3L/4⌋)$ for some $c_x>0$. This includes $k=Dx$ when
+integral. The [closed application](external/PrimeNumerator.lean)
+also counts binary ones of $|⌊Dρ⌋-⌊Dx⌋|$. See the
+[targets](PrimeNumeratorTargets.lean) and
+[controls](shift-convergents.md#shifted-block-numerators).
+At `4d9bfbd` author checks on Lean 4.33 passed 15 fresh prerequisites,
+strict elaboration and stock replay of three new modules, with five
+new standard-only axiom reports. Both `00d99e5` receipt guards passed.
+Independent review pending. Run
+`bash research/check-prime-numerator.sh .lake/moments63/lag433/even-00d99e5`.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$

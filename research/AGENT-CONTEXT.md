@@ -61,6 +61,11 @@ short notes after verification. Route paper results below to Lean.
   The [signed correction bound](external/PrimeTemplateSigned.lean)
   also requires a nonconstant grid. See the [index](verified-program.md#approximations-to-the-original-value)
   for the independent 4.33 checks at `43de518`.
+  For $D=2^r(2^L-1)$, [shifted block numerators](external/PrimeNumerator.lean)
+  need linearly many signed terms in the middle half of the $L$ positions
+  above $r$ for each fixed non-dyadic rational shift. See the
+  [precision, examples and next test](shift-convergents.md#shifted-block-numerators).
+  Author checks passed at `4d9bfbd`, independent review pending.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.
