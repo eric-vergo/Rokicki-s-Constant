@@ -6,6 +6,8 @@ This file lists what the branch `research/general-character` establishes and how
 lists the conditional inputs and the open questions. It makes no claim of novelty. Many items
 are formal versions of classical facts.
 
+For a new or resumed assignment, use the [research agent starting points](AGENT-CONTEXT.md).
+
 The [arithmetic tensor geometry and companion RH research directions](PROGRAM.md#arithmetic-tensor-geometry-and-the-companion-rh-results) record proposed transfers, prototype tests and their independent verification gates. Their verification levels will be recorded here as each target is checked.
 
 ### Approximations to the original value
@@ -323,14 +325,15 @@ checked 240 finite cases.
 The [single-limit theorem](PrimeXor.lean) combines the tests into
 [one weighted collision score](prime-xor.md) of binary differences
 using all pairs of the first $N$ odd primes and $L=⌊\log_2 N⌋+1$ shifts.
-The [exact statement](PrimeXorTargets.lean) is equivalent to binary
-normality with no auxiliary hypothesis. The
+The [definition of the score and the exact equivalence](PrimeXorTargets.lean)
+use the original odd-prime digits with no auxiliary hypothesis. The
 [finite sign expansion](PrimeXorExpansion.lean),
 [weighted rank estimate](PrimeXorRank.lean),
 [growing shift averages](PrimeXorMoving.lean) and
 [two truncations](PrimeXorForward.lean) give one direction.
-The converse uses lag one. Direct Lean 4.36 checks at `5e0a7a4`
-reported only the three standard axioms. Showing the limit is zero
+The converse uses lag one. Author and independent Lean 4.36 checks at `5e0a7a4`
+passed 72 fresh elaborations and stock replay of the eight prime XOR
+modules. All 64 axiom reports used only the standard three. Showing the limit is zero
 for the actual primes remains open.
 
 At $N=16384$ the score is between 0.06219837 and 0.06219886.
@@ -338,9 +341,23 @@ The expectation for independent fair bits at the same prime positions
 is between 0.05683912 and 0.05683961. The
 [numerical check](check-prime-xor.py) includes exact small samples
 and periodic controls. These intervals do not imply convergence.
-On paper [deleting all bounded sign orders](prime-xor-orders.md)
-preserves the criterion for every fixed cutoff. The exact two-sign
-terms alone are unconditionally $O(1/L)$.
+The exact two-sign terms alone are $O(1/L)$ by a
+[paper proof and finite check](prime-xor-orders.md#exact-two-sign-terms).
+The [reciprocal kernel](ReciprocalXorTargets.lean) gives a score of at
+least $1/4224$ at length one alone for $N≥2^{15}$ under the prime
+guard. The [row proof](ReciprocalXor.lean) at `df71902` passed
+author and independent stock replay on Lean 4.36 with the three
+standard axioms. Run `bash research/check-reciprocal-xor.sh`.
+
+The [joint classification](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
+for every binary stream at the odd-prime positions is a reviewed
+paper result. A finite positive nonincreasing physical weight must be
+integrable, and the retained sign orders must contain a positive
+multiple of every positive integer. These two conditions suffice
+together. [Order selection](PrimeXorOrderTargets.lean) at `864050e`
+passed Lean elaboration and kernel replay as a statement only.
+The [sparse sign criterion](SparseWalshTargets.lean) isolates the
+sufficiency step for further Lean work.
 
 On the prepared Lean 4.36 checkout run
 `bash research/check-duplicate-race.sh` for the iterated limits,

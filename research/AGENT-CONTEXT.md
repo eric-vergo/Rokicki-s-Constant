@@ -1,0 +1,63 @@
+# Research agent starting points
+
+Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra).
+
+On assignment or resumption, check the current branch and working tree.
+Read [scope and staffing](PROGRAM.md), then the relevant entry in the
+[evidence index](verified-program.md) and its actual declaration.
+Use the index for verification pins, remaining hypotheses and replay
+commands. Compare newer commits and local files with the checked pin.
+Flag a conflict before relying on a claim.
+
+**Work in Lean first.** Stage the smallest precise statement about the
+intended objects, check imports and definitions, and attempt the proof
+immediately. Test boundary cases. Record a specific missing lemma or
+counterexample if blocked. Keep numerical checks reproducible and add
+short notes after verification. Route paper results below to Lean.
+
+## Where to start
+
+* **Original value.** $ρ=F(1/2)$ is irrational. Transcendence remains open.
+  The [native Tau Ceti application](external/MixedSubspace.lean) on Lean
+  4.37.0-rc2 proves Ridout at two and Roth finiteness. The
+  [4.36 implication](RidoutAtTwo.lean) takes Ridout as input. Check
+  reduced denominator greater than one and a nonzero selected entry.
+  [Infinite occurrence](verified-program.md#approximations-to-the-original-value)
+  for one fixed positive exponent remains open. The
+  [signed grid obstruction](SignedGridTargets.lean) charges the product
+  of the coefficient magnitudes with bounded term count and small
+  doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
+* **Cross-base.** At [the odd quarter-period theorem](external/CrossBaseQuarterPeriod.lean),
+  $Q∣4^{4L}-1$ with odd $L$, $Q>0$, and $3ρ±F(1/4)=A/(2^tQ)$ imply
+  $Q∣15A$. The [branch results](CrossBaseEscapeCheck.lean) leave
+  occurrence in the prime stream open. Check the [index](verified-program.md#results-for-the-research-program)
+  for the strongest verified denominator range. Neither sign is known irrational.
+* **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
+  exactly under binary normality by the [Lean proof](PrimeXor.lean).
+  The limit for the actual prime signs remains open. The
+  [reciprocal floor](ReciprocalXor.lean) rules out that kernel.
+  [Joint classification](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
+  is a paper result. [Filtered orders](PrimeXorOrderTargets.lean)
+  are staged. [Verification and finite controls](verified-program.md#averaged-short-prime-races-and-a-single-numerical-test)
+* **Erdős #251.** [Forecasts](verified-program.md#one-future-gap-and-matching-packets)
+  and the [weighted count criterion](PrimePairBand.lean) leave irrationality
+  open. The [triple moment](PrimeTripleMoment.lean) supplies $F^2≤CNW$.
+  The [input](verified-program.md#one-weighted-count-of-future-primes)
+  still needs the weighted upper bound or suitable small-mass subsequences.
+* **Deletions.** The [actual-reading criterion](DeletionActualTargets.lean)
+  has an explicit Mahler exception. A relation beyond forced affine
+  identities remains missing. The [quadratic certificate](deletion-order.md#quadratic-kernel-certificate)
+  is finite. [Checked scope](verified-program.md#distribution-of-the-individual-prime-limits)
+* **Other routes.** Use the [milestone map](verified-program.md#coverage-of-the-six-program-milestones)
+  and [open questions](verified-program.md#7-open-questions). Check
+  explicit inputs before using a conditional transfer or a finite experiment.
+
+## At a result or correction
+
+The lead updates the evidence index with the exact scope, proof or
+blocker, test command, pin and review state. Refresh this map and any
+affected role instructions when their guidance changes. The reviewer
+checks the real artifacts independently and reports the verified pin
+and boundaries. Send the coordinator and affected active workers the
+changed claim, path, pin and outstanding input. They recheck that
+source before continuing dependent work.
