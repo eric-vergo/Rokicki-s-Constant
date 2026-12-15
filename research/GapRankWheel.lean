@@ -87,7 +87,7 @@ private theorem wheel_count {L h P H a : ℕ} (hp : 0 < P) {I : Finset ℕ}
   · intro i hu j hv he
     exact wheel_decode (hi i hu) (hi j hv) (congrArg Prod.fst he) (congrArg Prod.snd he)
 
-private theorem span_sum (N h : ℕ) (hh : h ≤ N) :
+theorem primeOffset_sum (N h : ℕ) (hh : h ≤ N) :
     ∑ i ∈ Ico N (2*N), primeOffset i h ≤ h * allPrime (3*N) := by
   have he : (∑ i ∈ Ico N (2*N), allPrime i) +
       (∑ i ∈ Ico N (2*N), primeOffset i h) = ∑ i ∈ Ico (N+h) (2*N+h), allPrime i := by
@@ -117,7 +117,7 @@ theorem wheelWordLaw_proof : wheelWordLaw := by
       rw [← smul_eq_mul,← sum_const]
       have hd : D \ I ⊆ Ico N (2*N) :=
         sdiff_subset.trans (Ico_subset_Ico le_rfl (by omega))
-      refine (sum_le_sum ?_).trans ((sum_le_sum_of_subset hd).trans (span_sum N h hh))
+      refine (sum_le_sum ?_).trans ((sum_le_sum_of_subset hd).trans (primeOffset_sum N h hh))
       intro i hu
       obtain ⟨hx,hy⟩ := mem_sdiff.mp hu
       exact Nat.lt_of_not_ge fun h ↦ hy (mem_filter.mpr ⟨hx,h⟩)
