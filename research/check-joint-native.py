@@ -25,8 +25,10 @@ SOURCES = {"BoundedGaps": GAPS, "Mathlib": MATH, "Batteries": BATT,
            "PrimeNumberTheoremAnd": ROOT / "vendor"}
 LOCAL = {"RokickiConstant", "RokickiConstantPNT", "research"}
 IMPORT = re.compile(r"^(?:(?:public|meta|private|all) )*import (?:all )?([.\w]+)", re.M)
-END = ("research.external.WideOrder" if sys.argv[1:] == ["--wide"]
-       else "research.external.MixedJointNative")
+END = {
+    "--shifts": "research.external.ShiftConvergent",
+    "--wide": "research.external.WideOrder",
+}.get(sys.argv[1] if len(sys.argv) > 1 else "", "research.external.MixedJointNative")
 PATCHES = {
     "GranvilleRamarePrefix": ("| h X ih =>", "| ind X ih =>", 1),
     "SquarefreeReciprocalCoefficient": ("Finset.prod_le_prod ", "Finset.prod_le_prod₀ ", 1),
@@ -148,7 +150,7 @@ def check(work):
 
 if __name__ == "__main__":
     if Path.cwd() != BASE or Path(os.environ["HOME"]) != BASE / "home":
-        raise SystemExit("Run bash research/check-mixed-native.sh --joint or --wide")
+        raise SystemExit("Run bash research/check-mixed-native.sh --joint, --wide or --shifts")
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=GAPS, text=True)
     if rev.strip() != "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1":
         raise ValueError("Unexpected BoundedGaps pin")
