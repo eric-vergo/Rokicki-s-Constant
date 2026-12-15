@@ -831,7 +831,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 67 modules, twenty axiom checks and
+`bash research/check-gap-intensity.sh` for 70 modules, 22 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -853,6 +853,15 @@ uses the quadratic small-tail estimate. All twenty axiom checks
 passed author elaboration on 4.36. Independent replay is pending.
 [Sharpness for substitutes](gap-mean.md#the-logarithmic-factor-can-be-attained-by-a-sparse-model)
 is on paper. The prime switch frequency remains open.
+
+The [moving tuple sieve](PrimeMovingTuple.lean) at `14d61c7` has no
+diameter restriction. For fixed cardinality $r>0$, multiply $O_r(X/\log^r X)$
+by $V_3(d)=∑_{e∣d}e^{-3/4}$ for each distinct positive difference $d$.
+[Large divisor factors](PrimeDifferenceCutoff.lean) occur at most
+$O(NH/(R\log N))$ times among prime anchors below $p_{3N}$ followed by
+a prime at some distance $d≤H$ with $V_3(d)>R>0$. Author Lean 4.36
+elaboration passed with 22 standard axiom reports. Independent replay
+of this extension and the generalized support lemma is pending.
 
 ### How rare can the prime-gap witnesses be?
 
