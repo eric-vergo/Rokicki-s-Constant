@@ -152,6 +152,10 @@ short notes after verification. Route paper results below to Lean.
   for each fixed length $k$ and stride. [Stride one fails](GapRankFixed.lean)
   for the untrimmed tagged test at the short depth. See the [evidence](verified-program.md#one-weighted-count-of-future-primes)
   for the order of limits and the review boundary.
+  The [Shannon test](GapWordShannonTargets.lean) follows from the
+  raw moment input. [Unmodded pair words](GapUnfoldedTargets.lean)
+  dispense with a reference distribution, label depth and phases,
+  charging one extra letter. The additive lower threshold is open.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

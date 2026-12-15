@@ -1231,6 +1231,36 @@ and reproduced all rows including the 256800 retained prime starts.
 The reviewer also checked the `77577e9` folded-peak note on paper.
 The empirical input remains open.
 
+The [Shannon criterion](GapWordShannonTargets.lean) at `d26651d`
+follows from the raw collision input. Under rationality there are
+$B$ and $η>0$ such that on all late shells every retained nonempty
+sample of $m$ starts has word entropy in nats [bounded](GapWordShannon.lean)
+by $B+k(1−η+\log(N\log N/(2m)))$ for $k$ signatures at any
+stride with $2L≤N$. One shared period costs $B$ once. It suffices
+to approach $1+\log(N\log N/(2m))$ from below per letter for
+arbitrarily large lengths on arbitrarily late shells. The retained
+fraction can be chosen with the data.
+
+[Conditioning](GapPredictive.lean) on the label two indices before
+the word gives exactly the same entropy for the word and for its
+sequence of two-gap innovations modulo $2^L$. The [unmodded
+test](GapUnfoldedTargets.lean) at `0229019` uses only consecutive
+$2g_i+g_{i+1}$ with $i$ advancing by two. The gap pairs are disjoint
+and consecutive prime triples share one endpoint. For $k$ pairs
+the test charges $k+1$ letters and uses starts in $[N,2N−2k)$.
+[The proof](GapUnfolded.lean) takes $L=⌊N/2⌋$ internally to recover
+each pair value exactly. The entropy lower bounds required for
+irrationality are open.
+
+Run `python3 -I -B research/check-gap-word-shannon.py`. At
+$N=65536$, $L=5$, three letters and $65532$ starts, the raw Shannon
+excess per letter is $0.024803$ and the collision entropy excess is
+$−0.004484$. The same rational control gives $−1.548955$ and
+$−1.649495$. Exact interval floors, with the identical retention
+penalty, distinguish the finite tests only. The two unmodded values
+per word give excess $−0.279341$ on actual primes. Author strict Lean
+4.36 elaboration passed, stock and independent checks pending.
+
 ### How rare can the prime-gap witnesses be?
 
 Use zero-based primes p₀ = 2. Let Tₙ be the weighted average of pₙ, pₙ₊₁, … with weights 1/2, 1/4, … . Then 2ⁿS differs from Tₙ by an integer, and Gₙ = Tₙ − pₙ. Thus all three numbers have the same fractional part. If S = a/b, those parts lie on the grid of multiples of 1/b. Conversely, if two fractional parts repeat at distinct indices u and v, then (2ᵘ−2ᵛ)S is an integer, so S is rational. Lean also proves that arbitrarily close approaches to an integer from either fixed side force an infinite set of fractional parts. The special case of approaches to six from above gives the criterion used in the scan. At n = 0 one can check the normalization directly, since T₀ = S and G₀ = S−2. [Lean proof](../RokickiConstant/General/ErdosTailOrbit.lean)
