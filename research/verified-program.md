@@ -385,6 +385,28 @@ guards checked 299 sources and 295 objects. Independent checks reproduced
 185 and 2049 and confirmed the note and index at `c91301b`. Run
 `bash research/check-prime-numerator.sh .lake/moments63/lag433/even-00d99e5`.
 
+**Near powers of two.** Suppose $0<D$, $J≥L$, $|D-2^J|≤2^{J-L}$.
+Take $n=⌊L/3⌋$, $|ρ-a/D|≤1/D$. For large $L$, the ordinary bits of
+$a$ at exponents $J-1-i$ for $n≤i<2n$ are the prime digits at $i$.
+Their proportion of ones is $1/2+O(\exp(-c\sqrt{\log n}))$. Any
+signed expansion in distinct powers needs $≥\exp(d\sqrt{\log n})/2$
+terms there. The [prime application](external/PrimeNearPower.lean)
+includes $⌊Dρ⌋$ and [rounded dyadic shifts](PrimeNearPowerTargets.lean).
+At quadratic accuracy $|ρ-a/D|≤D^{-2}$, for every fixed $ε>0$,
+eventually in $J$ with $J-L≤\min(1/2,ε/8)J$ the
+[product theorem](PrimeNearPowerProduct.lean) forces $D≠2^J$, $a≠0$
+and $2^{v_2(|a|D)}<D^ε$. This includes arbitrary sequences with
+$J→∞$ and $(J-L)/J→0$. No reduction is needed. See the
+[precise tests](PrimeNearPowerValuationTargets.lean) and
+[finite controls](shift-convergents.md#denominators-near-powers-of-two).
+At `63bc57c` author session 3522 passed Lean 4.33 strict elaboration
+and stock replay on eight modules, 11 standard-only axiom reports,
+280 resolved imports and both pre/post guards for `00d99e5` and the
+26 retained `b233efc` modules. Independent review pending. Run
+`b=.lake/moments63/lag433; bash research/check-prime-near-power.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
+Use `--fresh` in place of the last path to rebuild the 26 modules and
+compare the same digests.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$

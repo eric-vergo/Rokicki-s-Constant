@@ -68,8 +68,16 @@ short notes after verification. Route paper results below to Lean.
   For $D=2^r(2^L-1)$, [shifted block numerators](external/PrimeNumerator.lean)
   need linearly many signed terms in the middle half of the $L$ positions
   above $r$ for each fixed non-dyadic rational shift. See the
-  [precision, examples and next test](shift-convergents.md#shifted-block-numerators).
+  [precision and examples](shift-convergents.md#shifted-block-numerators).
   Author and independent checks passed at `4d9bfbd`.
+  Under $|D-2^J|≤2^{J-L}$, [ordinary numerator bits](external/PrimeNearPower.lean)
+  recover the prime digits on a proportional interval, with uniform
+  discrepancy and signed-term bounds at rounding precision. The
+  [product test](PrimeNearPowerProduct.lean) excludes
+  $2^{v_2(|a|D)}≥D^ε$ at quadratic accuracy eventually whenever
+  $J-L≤\min(1/2,ε/8)J$, even without reduction. See the
+  [index](verified-program.md#approximations-to-the-original-value)
+  for the `63bc57c` checks and qualifications.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.
