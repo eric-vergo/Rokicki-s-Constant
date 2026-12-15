@@ -31,8 +31,10 @@ short notes after verification. Route paper results below to Lean.
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.
   [Both closed applications](external/MixedJointNative.lean) also pass
-  on 4.37.0-rc2 at `6859af0` in a single kernel. Author stock replay passed,
-  independent review pending. Arbitrarily late isolated returns remain open.
+  on 4.37.0-rc2 at `6859af0` in a single kernel. Independent review
+  covered 218 fresh modules and stock replay of the joint adapter,
+  reusing cached Tau Ceti and Mathlib dependencies. Arbitrarily late
+  isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

@@ -78,11 +78,17 @@ replay passed with only the standard three axioms in the two reports.
 source files of the trial overlay byte for byte. Run
 `bash research/check-mixed-native.sh --joint` with the prepared native
 cache and [95 checked BoundedGaps sources](primitive-mean-sources.sha256).
-It elaborates 218 modules here, including 23 Mathlib, one Batteries,
-six vendored PNT and five proof-only compatibility edits within
-BoundedGaps. It replays the final adapter with stock Lean. The 895
-Tau Ceti modules and cached Mathlib imports are inherited. The full
-independent launcher run is pending. Isolated late hits remain open.
+Independent session 7489 exited 0. It freshly elaborated 218 modules,
+including 23 Mathlib, one Batteries and six vendored PNT modules, and
+stock-replayed `research.external.MixedJointNative`. All 71 axiom
+reports used only the standard three, with 83 warnings and no errors.
+The [manifest](primitive-mean-sources.sha256) matched all 95 BoundedGaps
+inputs. The reviewer verified licenses, retained notices and the five
+proof-only compatibility edits. No Shiu or Erdős sources were imported.
+The 895 Tau Ceti modules and remaining cached Mathlib dependencies
+were inherited, without fresh replay by this command.
+Log at `.lake/scratch/joint-native-review.f4Qgow/replay.log`.
+Arbitrarily late isolated hits remain open.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
