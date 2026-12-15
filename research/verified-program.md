@@ -596,15 +596,23 @@ This already gives positive lower density for each fixed $d$.
 The quadratic bound concerns only the two endpoints and allows
 $d≤(\log n)^A$ with polynomial dependence on $d$.
 
-**Next target, unproved.** At `abb0c62` the [fourth-moment test](PrimeLagFourthTargets.lean)
-asks for $\sum M_xT_x^4≪d^4 Hn$ and a projection $≥κHn$
-for the same test, with $(Z+H)d^2≤κHn/2$. Two applications of
-Cauchy–Schwarz would give loss $d^{4/3}$. The
-[prime-band candidate](PrimeLagBandTargets.lean) retains at most $b+j$
-prime factors in the band $y^{2^{-j-1}}<p≤y^{2^{-j}}$, with
-$y=⌊n^{1/(12(2b+2))}⌋$. Check the finite expansion for repeated shifts,
-signed cancellation over distinct offsets, and all prime progression errors.
-These staged statements await elaboration.
+**Fourth moment, conditional.** The [test](PrimeLagFourthTargets.lean)
+asks for $\sum M_xT_x^4≪d^4 Hn$ and a projection $≥κHn$ for the same
+test, with $(Z+H)d^2≤κHn/2$. [Two weighted Cauchy–Schwarz inequalities](PrimeLagFourth.lean)
+and the [conditional prime proof](external/PrimeLagFourth.lean) give
+loss $d^{4/3}$ under this hypothesis. The [prime-band candidate](PrimeLagBandTargets.lean)
+retains at most $b+j$ factors in $y^{2^{-j-1}}<p≤y^{2^{-j}}$, with
+$y=⌊n^{1/(12(2b+2))}⌋$.
+
+For any one finite prime band of bounded reciprocal sum, the
+[exact expansion](PrimeLagBandExpansion.lean) permits every cap $L$
+and every repeated shift pattern. It combines [unit residues](PrimeLagBandSlots.lean),
+[single-prime coefficients](PrimeLagBandLocal.lean) with cost $O(1/p)$
+per exceptional prime, and [generic truncation error](PrimeLagCapSlots.lean)
+$O(2^{-L})$. Author direct Lean 4.33 checks passed through `f55c803`
+with standard axioms. Stock and independent checks are pending.
+Still needed are [signed cancellation over offsets](PrimeLagBandSignTargets.lean),
+products across bands, the projection and all prime progression errors.
 
 ### Averaged short prime races and a single numerical test
 

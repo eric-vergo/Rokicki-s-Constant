@@ -106,7 +106,10 @@ short notes after verification. Route paper results below to Lean.
   and [fixed-lag prefix bound](external/PrimeLagQuadraticPrefix.lean)
   passed author and independent Lean 4.33 stock replay at `219e185`,
   including the [prime-weighted second moment](PrimeLagSquareTargets.lean).
-  The [fourth moment](PrimeLagFourthTargets.lean) is an unproved target. The [higher-moment proof](external/PrimeLagPower.lean)
+  The [fourth-moment transfer](external/PrimeLagFourth.lean) to loss
+  $d^{4/3}$ and the [finite band expansion](PrimeLagBandExpansion.lean)
+  passed direct checks. The [common test](PrimeLagFourthTargets.lean)
+  remains open. The [higher-moment proof](external/PrimeLagPower.lean)
   and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
   $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)
   through `065942c` and together with the public tuple wrapper
