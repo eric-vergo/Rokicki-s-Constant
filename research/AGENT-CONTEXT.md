@@ -195,8 +195,10 @@ short notes after verification. Route paper results below to Lean.
   for 56 fresh modules and 141 matched, with four CLI trees matched.
   At `defb7a0` the [short-tuple bound](PrimeShortTuple.lean) has
   polynomial cost per shift in the dimension and difference budget.
-  The [next length range](GapPairLongTargets.lean) includes $k≈ℓ$.
-  Both this extension and the additive lower threshold remain open.
+  At `0e47f60` the [pair entropy ratio](GapPairExtended.lean) tends to
+  one for every eventually positive $\log k=o(ℓ)$. The [finite bound](GapPairFinite.lean)
+  gives $H_k≥k(ℓ−38\log ℓ)$ through $k≤ℓ^2$. Author strict Lean
+  elaboration passed. The additive threshold for #251 remains open.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

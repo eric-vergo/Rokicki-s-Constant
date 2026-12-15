@@ -1496,8 +1496,6 @@ verified unchanged modules and all 119 standard-only reports.
 All four CLI trees including helpers matched the passing `5510a76`
 files. The review confirmed the retained length requirements and
 the growing-length ratio.
-Run `bash research/check-gap-intensity.sh` for all 197 modules
-and four CLIs.
 
 The leading loss comes from using only one progression modulo
 $(2r^2+r^4)!$ for the harmonic mass and then raising to power $r$.
@@ -1509,9 +1507,31 @@ prime divisors. [Removing primes through B](PrimeFactorialMass.lean)
 keeps at least $1/B$ of logarithmic mass. All remaining factors of
 the differences cost [at most half](PrimeDifferenceMass.lean).
 The [finite denominator](PrimeShortDenominator.lean) uses squarefree
-ordered factorizations. Author strict Lean 4.36 elaboration passed.
-Stock and independent review pending. The [next target](GapPairLongTargets.lean)
-is $H_k≥k(ℓ−C\log ℓ)$ through $k≤ℓ^2$ on the full shell.
+ordered factorizations. Author Lean 4.36 strict and stock checks
+passed for all six modules with four standard-only reports.
+
+At `0e47f60` the [finite bound](GapPairFinite.lean) applies for
+$N>1$, $ℓ=\log\log N≥200$ and $p_{3N}≤6N\log N$. For any
+$L≥ℓ$, $1≤k≤L^2$ and any retained set of at least $N/2$ starts
+in $[N,2N)$, the pair entropy is at least $k(ℓ−38\log L)$.
+The last observed prime may lie beyond the shell. When this lower
+bound is positive the [difference budget](GapShortBudget.lean)
+$B=⌊L^6⌋$ suffices for spans up to $L^4\log N$. At most $24/L^2$
+of retained starts exceed this span. Each word on the remaining
+starts has [count at most](GapShortAtoms.lean)
+$N L^{36k}/(\log N)^k$.
+
+On the exact $N−2k$ starts, [the same bound](GapPairExtended.lean)
+holds on all late shells simultaneously in $L,k$. Only a nonpositive
+right side is possible if $2k≥N$, in which case the defined entropy
+is zero. Taking $L=ℓ$ proves the [requested range](GapPairLongTargets.lean)
+through $k≤ℓ^2$. For every fixed $0<α<1/19$, all late shells have
+$4k≤N$ and $H_k≥k(1−19α)ℓ$ uniformly for $1≤k≤(\log N)^α$.
+Thus [the ratio](GapPairExtendedTargets.lean) tends to one along
+every eventually positive sequence with $\log k=o(ℓ)$.
+Author strict Lean 4.36 elaboration passed. Stock and independent checks
+pending. Run `bash research/check-gap-intensity.sh` for all 209 modules,
+133 queries and four CLIs.
 
 For full retention the sufficient lower target is
 $H_k≥(k+1)(ℓ+1−\log 2+\log(N/(N−2k))−ε)$ for each $ε>0$
@@ -1519,7 +1539,10 @@ and arbitrarily large $k$ on arbitrarily late shells. The difference
 between the upper and target additive constants per letter is
 $\log 3−η$ before charging the extra letter. The fixed-length
 limit alone supplies no additive lower constant. Taking $ℓ=o(k)$
-would make the extra cost per pair vanish. The elementary constraint
+would make the extra cost per pair vanish. For $k∼cℓ$ with $c>0$,
+the target per pair is $ℓ+1−\log 2+1/c−ε+o(1)$. The proved
+$ℓ−38\log ℓ$ reaches these lengths but lacks additive precision.
+The elementary constraint
 $H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
 
 At `ec5f220` the [retained bound](GapPairRetained.lean) takes
