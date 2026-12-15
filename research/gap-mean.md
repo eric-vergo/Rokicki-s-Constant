@@ -106,6 +106,159 @@ many switches for every $b$, so allowing those longer packets makes
 the criterion equivalent to irrationality without addressing the
 short-depth problem.
 
+## What the fixed logarithmic scale tests
+
+This comparison for the actual primes is on paper. Fix $b≥1$. Put
+$$
+ B=\frac D{b\log N},\qquad Q=\frac{\sum R_b(n,L)}{bN\log N},\qquad
+ T=\frac{T_{2N+L}-T_{N+L}}{N\log N}.
+$$
+For every sufficiently large $N$, simultaneously for $0≤L≤N$ and
+every integer $j≥1$, one has
+$$
+ \frac{BW}{4N}-T ≤ Q ≤
+ T+B\left(\frac{j(W+1)}N+2^{-j}(1+24CA B)\right).                 \tag{1}
+$$
+Here $W$ counts switches of $bS$ on the shell, and $C,A$ are the
+[uniform prime-pair constants](gap-intensity.md#why-the-weights-cannot-disappear-under-rationality).
+The lower bound follows from the centered comparison above.
+
+For the upper bound write $η=2^{-j}$. At most $jW+j$ starts have a
+switch among the next $j$ comparisons, including the current one.
+Indeed each switch inside the shell affects at most $j$ starts, and
+all switches beyond the right endpoint can affect only the last $j$
+starts. Elsewhere $x_n≤η$ or $x_n≥1-η$. For $x_n≥1-η$ the number
+$u_n+1-x_n$ is positive and at most $u_n+η$. For $x_n≤η$ and $u_n>η$
+the number $u_n-x_n$ is positive and at most $u_n$. In either case
+the positive representative $R_b/D$ is at most $u_n+η$.
+
+At the remaining small tails $u_n≤η$, the first forward gap satisfies
+$g_{n+L}≤2η B\log N$. Count all prime pairs with first prime below
+$X=p_{3N}≤6N\log N$ and shift from 1 through $H=⌊2η B\log N⌋$.
+This covers every such start since $n+L<3N$. The pair bound and
+$\log X≥\log N$ give at most
+$$
+ \frac{CX}{\log^2 X}A(H+\sqrt H)≤24CAηBN
+$$
+starts, also when $H=0$. Charging at most one to each exceptional
+start and summing the other bounds proves (1). The strict test
+$u_n>η$ matters. For example $u_n=x_n=1/16$ gives representative one.
+
+Consequently the following conditions are equivalent for a fixed $b$.
+
+* The switch count has $\limsup W/N>0$.
+* For some fixed $a>0$ and $δ>0$, at arbitrarily large $N$ the choice
+  $L=⌈\log_2(a b\log N)⌉$ gives $Q>1+δ$.
+
+Indeed $a≤B<2a$ and $T→1$. If $W/N≥ζ>0$ on a subsequence take
+$a>8/ζ$ in the lower bound. Conversely if $W=o(N)$ take the upper
+limit with $j$ fixed, then send $j$ to infinity. This direction
+works for any bounded $B$. The threshold for $a$ bounds the scale
+factor, which can depend on $b$. No distribution of these switches
+is known here. Uniformity of $R_b/D$ on $[0,1]$ along such shells for
+any $a>2$ already suffices by the raw mean, without a future count.
+
+There is a quantitative transition. If $L=o(N)$, $B≥1$ and
+$Q>1+δ$ on a subsequence, choose
+$j=\max(1,⌈\log_2(4B(1+24CA B)/δ)⌉)$. For all late successes
+$(W+1)/N≥δ/(2Bj)$. For growing $B$ this necessary switch frequency
+differs from the sufficient scale $1/B$ by at most a logarithmic
+factor, apart from the one boundary term. In particular at
+$D\asymp\log^r N$, fixed $r>1$, the necessary frequency is
+$\gg_{b,r,δ}1/(\log^{r-1} N\log\log N)$.
+
+## The logarithmic factor can be attained by a sparse model
+
+Here is a sharpness test on paper for the preceding comparison. It
+concerns integer substitutes for the primes. Fix $r>1$, $b=1$ and
+$L=⌈r\log_2\log N⌉$ for large $N$. Thus $B=2^L/\log N$ grows like
+$\log^{r-1}N$ up to a factor two. A single
+[sparse model](GapSparseModelTargets.lean#L35-L44) with modulus 4 can
+have, on every sufficiently late dyadic shell $N=2^m$,
+$$
+ W/N\sim128/(B\log_2 B),\qquad Q≥16-o(1).
+$$
+Here $W$ uses the model sum $y$ and $Q$ uses its actual gaps. The
+switch count is also $O(N/(B\log B))$ on all intervening shells
+since each meets at most two dyadic shells at comparable scales.
+
+For example $r=2$ gives $\log N≤B<2\log N$. In general
+$B\log B=o(N)$ at each fixed $r>1$. Fix any initial prime prefix
+and any diverging natural displacement allowance. The sparse theorem
+first supplies a common ceiling $H$ below that allowance, edit
+constant, cutoff and nondegenerate closed interval. Every $y$ in
+that interval has a realization with these same bounds. Choose a
+dyadic prefix whose entire binary cylinder lies in the interval. Fill the
+rest with zeros except for the following ones at bit positions $e+1$,
+numbering fractional bits from one. Work separately on each late
+dyadic shell. Set
+$$
+ J=⌊(\log_2 B)/2⌋,\qquad d=⌊B\log_2 B/64⌋.
+$$
+Eventually $1≤J<d=o(N)$. A candidate location $N+J≤e<2N-1$ has
+one precursor $n=e-j$ for each $1≤j≤J$. Call that precursor good
+when the **prime** tail $G_{n+L}≤\sqrt B\log N/8$. Since the sum
+of these tails over all starts in the shell is asymptotic to
+$N\log N$, only $o(N)$ starts are bad. For each $j$ there are thus
+$(1-o(1))N$ good locations, uniformly in $j$. Among the $d$
+residue classes of $e$ choose one maximizing the number of good
+pairs $(e,j)$. Put a one at every candidate in that class.
+There are $(1+o(1))N/d$ ones, each isolated even across the seams.
+The first $J$ sites and the last site have been reserved as zeros.
+Each one contributes two switches inside its shell. The chosen class
+gives at least $(1-o(1))NJ/d$ **distinct** good starts since $J<d$.
+
+Now realize this $y$ by the [bounded-gap version](GapSparseModel.lean)
+of the sparse theorem. For $t=n+L$ its tail $G^*_{t}$ differs from
+$G_t$ by $O(\sqrt{\log N})$ uniformly, since displacements are at most
+$\sqrt{\log(t+2)}$ eventually and
+$\sqrt{\log(t+j+2)}≤\sqrt{\log(t+2)}+\sqrt j$. Consequently every
+good start above satisfies
+$$
+ \frac{G^*_{n+L}}{2^L}≤\frac1{4\sqrt B}
+ <2^{-J-1}≤\{2^ny\}<1/2.
+$$
+The selected one gives the lower phase bound, and the first digit
+is zero. The positive representative is therefore greater than
+$1/2$ after division by $2^L$. Thus $Q≥(1-o(1))BJ/(2d)$, as claimed.
+The model has the original mod-four reading, preserves every fixed
+bounded gap eventually in both directions and agrees with the
+primes modulo every fixed modulus eventually. Its own sum is
+irrational since it has infinitely many isolated ones with unbounded
+spacing. For $r=2$ the same order of necessary switch count follows
+even without a sieve. Take $j=⌈\log_2(2B\log N)⌉=O(\log B)$ in
+the upper-bound argument. The exceptional condition $u_n≤2^{-j}$
+would give $G^*_{n+L}≤1/2$, impossible for positive integer gaps.
+Also $T→1$ persists by the uniform tail comparison. Thus the
+logarithmic loss is genuine under these approximation properties.
+This gives no such sharpness claim for the actual primes.
+
+For a sharper prime-specific target put
+$Z=\#\{N≤n<2N:u_n≤x_n<1/2\}$. The exact comparison is
+$$
+ \frac{BZ}{2N}≤Q≤T+B\frac{Z+W+1}N .
+$$
+Each counted start has $R_b/D>1/2$. At other starts with $x_n<1/2$
+one has $R_b/D≤u_n$. On each run of first bits equal to one, the
+errors $1-x_n$ double until the end of the run, so their sum on
+that run is at most one. There are at most $W+1$ runs. Thus to
+remove the loss it would suffice to show $Z=O(W+1)+o(N/B)$ for
+the primes. This concerns overlaps of small future tails with
+specific phases on long zero runs. It remains open.
+
+In fact a start contributes to $Z$ exactly when
+$R_b>D/2+bG_{n+L}$. In one direction $R_b/D=1+u_n-x_n$.
+Conversely the strict inequality gives $u_n≤1+u_n-R_b/D<1/2$,
+so $1+u_n-R_b/D$ is the phase by reduction modulo one. Thus the
+[finite future enclosures](gap-prediction.md#two-matching-packets) can certify individual
+hits and misses without knowing $S$. If $A<2^kG_{n+L}≤U$ and
+$V=2^k(R_b-D/2)$, then $bU<V$ proves a hit and $bA≥V$ a miss.
+An interval touching the threshold at its upper endpoint can
+remain undecided. For $N=8,b=1,L=6$ the eight residues are
+$24,42,14,26,46,24,46,22$. Only indices $9,12,14$ exceed 32.
+Using $k=17$, their upper endpoints $642358,532590,745386$ lie
+below $1310720,1835008,1835008$ respectively. Hence $Z=3$ exactly.
+
 ## Sparse edits and their cost
 
 Compare two nonnegative integer gap streams g and h on the same shell
