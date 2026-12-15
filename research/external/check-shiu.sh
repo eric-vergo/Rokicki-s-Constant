@@ -12,51 +12,23 @@
 #
 # Pass --with-christol to check the finite-field and characteristic-zero theorems.
 # The optional Christol source helper retrieves the 16 pinned files if absent from its cache.
-# Usage: bash research/external/check-shiu.sh [--with-christol]
+# Use --fresh for private, disposable project and Christol outputs, or
+# --check-order to check the local import list without a Lean installation.
+# Usage: bash research/external/check-shiu.sh [--fresh] [--with-christol]
 set -u
 
-case "${1-}" in
-  ""|--with-christol) ;;
-  *) echo "Usage: bash research/external/check-shiu.sh [--with-christol]" >&2; exit 2 ;;
+fresh=no
+if [ "${1-}" = --fresh ]; then
+  fresh=yes
+  shift
+fi
+case "$#:${1-}" in
+  0:|1:--with-christol|1:--check-order) ;;
+  *) echo "Usage: $0 [--fresh] [--with-christol] | --check-order" >&2; exit 2 ;;
 esac
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT" || exit 1
-PROOF_VERIFY_ROOT="$ROOT/.lake/shiu-check"
-ELAN_HOME="$PROOF_VERIFY_ROOT/elan"
-export PROOF_VERIFY_ROOT ELAN_HOME
-LEAN="$ELAN_HOME/toolchains/leanprover--lean4---v4.33.0/bin/lean"
-UP="$PROOF_VERIFY_ROOT/source/src/latest"
-OUT="$PROOF_VERIFY_ROOT/adapter/build"
-if [ "$(git -C "$PROOF_VERIFY_ROOT/source" rev-parse HEAD 2>/dev/null)" != "8822f7ddef30fadbd92e1c6ab4ed897af356af5e" ]; then
-  echo "The pinned external source is required. Run bash research/external/prepare-shiu.sh." >&2
-  exit 2
-fi
-mkdir -p "$OUT"
-
-# The options of this project's `lakefile.toml`.
-OPTS="-DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3
-  -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=true -Dweak.linter.style.longLine=true
-  -Ddoc.verso=true -Dweak.doc.verso.suggestions=false"
-
-"$LEAN" --version
-
-RESULT="$UP/.lake/build/lib/lean/Util/MaynardTao/BFT/Result.olean"
-if [ ! -f "$RESULT" ] || [ ! -f "$UP/.lake/build/lib/lean/PrimeNumberTheoremAnd/Wiener.olean" ]; then
-  echo "Build the pinned external proof with bash research/external/prepare-shiu.sh." >&2
-  exit 2
-fi
-
-# The upstream build outputs, including packages that live in a subdirectory of their
-# repository (such as `BoundedGaps`).
-LEAN_PATH="$OUT"
-for d in "$UP"/.lake/packages/*/.lake/build/lib/lean "$UP"/.lake/packages/*/*/.lake/build/lib/lean
-do
-  [ -d "$d" ] && LEAN_PATH="$LEAN_PATH:$d"
-done
-LEAN_PATH="$LEAN_PATH:$UP/.lake/build/lib/lean"
-export LEAN_PATH
-
 # The project modules imported by the adapter, in dependency order, compiled from the sources of
 # this checkout. The digit-density proof also imports the pinned Wiener module.
 MODULES="
@@ -84,6 +56,7 @@ RokickiConstant/General/EulerProduct.lean
 RokickiConstant/General/CharacterSums.lean
 RokickiConstant/General/Expansion.lean
 RokickiConstant/General/Irrational.lean
+RokickiConstant/General/GeneratingSeries.lean
 RokickiConstant/General/Decoding.lean
 RokickiConstant/General/BitCoordinates.lean
 RokickiConstant/General/CoordinateIndependence.lean
@@ -196,7 +169,6 @@ research/CrossBaseColumnTransfer.lean
 research/CrossBaseColumnPath.lean
 research/CrossBaseColumnStart.lean
 research/CrossBaseColumnGrid.lean
-RokickiConstant/General/GeneratingSeries.lean
 research/CrossBaseLayerTargets.lean
 research/CrossBaseLayers.lean
 research/CrossBaseLayerBound.lean
@@ -331,6 +303,99 @@ research/FixedGridLossTargets.lean
 research/FixedGridLoss.lean
 "
 
+# Each adapter name is paired with its expected number of axiom reports.
+ADAPTERS="
+Shiu:9 DyadicPrimeRuns:2 FixedGridLoss:3
+RunDiscrepancy:7 PrimeDigitInputs:1 Nonautomatic:6
+PrimeCoefficientDilates:1 PrimeCoefficientFrobenius:4 MahlerKernel:3
+MahlerAllBases:1 MahlerRationalWeights:1 MahlerAlgebraicWeights:2
+BlockComplexity:3 ClassSeries:6 CharacterSeries:9
+CharacterCoordinateRank:4 CharacterTraceRank:3 CharacterOrbitRank:3
+CharacterSubgroupRank:2 CommonModulusRelations:6 CommonModulusGenerators:2
+CoordinateIndependence:10 ErdosPrimeSeries:4 PrimePowerSections:1
+ReplacementSections:3 ReplacementSectionFamily:6 ReplacementSectionThresholds:2
+PrescribedSections:1 CrossBaseRelations:5 CrossBaseRunGrowth:2
+CrossBaseTwoScale:2 CrossBaseRepunit:1 CrossBaseIrrationality:12
+CrossBaseBias:1 CrossBaseBiasExcess:2 CrossBaseBiasRunEnd:1
+CrossBaseCoprimeGrid:7 CrossBaseHalfPeriod:2 CrossBaseQuarterPeriod:2
+CrossBaseEighthPeriod:2 CrossBaseOpposite:2 CrossBaseQuartet:2
+CrossBaseColumn:2 CrossBaseLayers:2 CrossBaseOrbit:2
+CrossBaseOrbitBound:1 CrossBaseSync:1 CrossBaseRunContext:1
+CrossBaseRace:1 CrossBaseLocal:3 CrossBaseFour:3
+"
+CHRISTOL_ADAPTERS="Christol:3 CharacteristicZero:6 PrimeCoefficientTranscendence:3"
+
+# Check local one-module import lines even on warm caches. These projects
+# have no upstream objects in the Lean 4.33 search path.
+check_import_order() {
+  local spec
+  set -- $MODULES
+  for spec in $ADAPTERS $CHRISTOL_ADAPTERS; do
+    set -- "$@" "research/external/${spec%:*}.lean"
+  done
+  awk '
+    FNR == 1 {
+      if (seen[FILENAME]++) {
+        print "Duplicate input: " FILENAME
+        exit 1
+      }
+    }
+    $1 == "import" || $2 == "import" {
+      dep = ($1 == "import" ? $2 : $3)
+      if (dep !~ /^(RokickiConstant|RokickiConstantPNT|research)[.]/) next
+      gsub(/[.]/, "/", dep)
+      dep = dep ".lean"
+      if (!seen[dep] || dep == FILENAME) {
+        print FILENAME ":" FNR " requires an earlier input: " dep
+        exit 1
+      }
+    }
+  ' "$@" || return 1
+  echo "Checked local import order of $# files."
+}
+check_import_order || exit 1
+if [ "${1-}" = --check-order ]; then exit 0; fi
+
+PROOF_VERIFY_ROOT="$ROOT/.lake/shiu-check"
+ELAN_HOME="$PROOF_VERIFY_ROOT/elan"
+export PROOF_VERIFY_ROOT ELAN_HOME
+LEAN="$ELAN_HOME/toolchains/leanprover--lean4---v4.33.0/bin/lean"
+UP="$PROOF_VERIFY_ROOT/source/src/latest"
+if [ "$(git -C "$PROOF_VERIFY_ROOT/source" rev-parse HEAD 2>/dev/null)" != "8822f7ddef30fadbd92e1c6ab4ed897af356af5e" ]; then
+  echo "The pinned external source is required. Run bash research/external/prepare-shiu.sh." >&2
+  exit 2
+fi
+work="$PROOF_VERIFY_ROOT"
+if [ "$fresh" = yes ]; then
+  work="$(mktemp -d "$ROOT/.lake/shiu-fresh.XXXXXXXX")" || exit 1
+  trap 'rm -rf -- "$work"' EXIT
+fi
+OUT="$work/adapter/build"
+mkdir -p "$OUT" || exit 1
+
+# The options of this project's `lakefile.toml`.
+OPTS="-DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3
+  -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=true -Dweak.linter.style.longLine=true
+  -Ddoc.verso=true -Dweak.doc.verso.suggestions=false"
+
+"$LEAN" --version
+
+RESULT="$UP/.lake/build/lib/lean/Util/MaynardTao/BFT/Result.olean"
+if [ ! -f "$RESULT" ] || [ ! -f "$UP/.lake/build/lib/lean/PrimeNumberTheoremAnd/Wiener.olean" ]; then
+  echo "Build the pinned external proof with bash research/external/prepare-shiu.sh." >&2
+  exit 2
+fi
+
+# The upstream build outputs, including packages that live in a subdirectory of their
+# repository (such as `BoundedGaps`).
+LEAN_PATH="$OUT"
+for d in "$UP"/.lake/packages/*/.lake/build/lib/lean "$UP"/.lake/packages/*/*/.lake/build/lib/lean
+do
+  [ -d "$d" ] && LEAN_PATH="$LEAN_PATH:$d"
+done
+LEAN_PATH="$LEAN_PATH:$UP/.lake/build/lib/lean"
+export LEAN_PATH
+
 # A module is recompiled when its source is newer than its `.olean`, and every module after a
 # recompiled one is recompiled too.
 stale=0
@@ -358,7 +423,7 @@ audit_adapter() {
   name="$1"
   expected="$2"
   base="research/external/$name"
-  log="$PROOF_VERIFY_ROOT/adapter/$name.out"
+  log="$work/adapter/$name.out"
   mkdir -p "$OUT/research/external"
   echo "== $base.lean"
   # shellcheck disable=SC2086
@@ -376,31 +441,22 @@ audit_adapter() {
   echo "OK: $reports axiom reports, all [propext, Classical.choice, Quot.sound]."
 }
 
-audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGridLoss 3 && audit_adapter RunDiscrepancy 7 && audit_adapter PrimeDigitInputs 1 &&
-  audit_adapter Nonautomatic 6 && audit_adapter PrimeCoefficientDilates 1 && audit_adapter PrimeCoefficientFrobenius 4 &&
-  audit_adapter MahlerKernel 3 && audit_adapter MahlerAllBases 1 && audit_adapter MahlerRationalWeights 1 && audit_adapter MahlerAlgebraicWeights 2 && audit_adapter BlockComplexity 3 &&
-  audit_adapter ClassSeries 6 && audit_adapter CharacterSeries 9 && audit_adapter CharacterCoordinateRank 4 &&
-  audit_adapter CharacterTraceRank 3 && audit_adapter CharacterOrbitRank 3 && audit_adapter CharacterSubgroupRank 2 &&
-  audit_adapter CommonModulusRelations 6 && audit_adapter CommonModulusGenerators 2 &&
-  audit_adapter CoordinateIndependence 10 && audit_adapter ErdosPrimeSeries 4 && audit_adapter PrimePowerSections 1 &&
-  audit_adapter ReplacementSections 3 && audit_adapter ReplacementSectionFamily 6 &&
-  audit_adapter ReplacementSectionThresholds 2 && audit_adapter PrescribedSections 1 &&
-  audit_adapter CrossBaseRelations 5 && audit_adapter CrossBaseRunGrowth 2 &&
-  audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseRepunit 1 && audit_adapter CrossBaseIrrationality 12 && audit_adapter CrossBaseBias 1 && audit_adapter CrossBaseBiasExcess 2 && audit_adapter CrossBaseBiasRunEnd 1 &&
-  audit_adapter CrossBaseCoprimeGrid 7 && audit_adapter CrossBaseHalfPeriod 2 &&
-  audit_adapter CrossBaseQuarterPeriod 2 && audit_adapter CrossBaseEighthPeriod 2 &&
-  audit_adapter CrossBaseOpposite 2 && audit_adapter CrossBaseQuartet 2 &&
-  audit_adapter CrossBaseColumn 2 && audit_adapter CrossBaseLayers 2 &&
-  audit_adapter CrossBaseOrbit 2 && audit_adapter CrossBaseOrbitBound 1 &&
-  audit_adapter CrossBaseSync 1 && audit_adapter CrossBaseRunContext 1 &&
-  audit_adapter CrossBaseRace 1 && audit_adapter CrossBaseLocal 3 &&
-  audit_adapter CrossBaseFour 3 || exit 1
+audit_batch() {
+  for spec in "$@"; do
+    audit_adapter "${spec%:*}" "${spec#*:}" || return 1
+  done
+}
 
+audit_batch $ADAPTERS || exit 1
 if [ "${1-}" = "--with-christol" ]; then
-  LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"
-  export LEAN_PATH
-  python3 -B research/external/build-christol.py || exit 1
-  audit_adapter Christol 3 || exit 1
-  audit_adapter CharacteristicZero 6 || exit 1
-  audit_adapter PrimeCoefficientTranscendence 3 || exit 1
+  if [ "$fresh" = yes ]; then
+    mkdir -p "$work/christol" || exit 1
+    ln -s "$ELAN_HOME" "$work/elan" || exit 1
+    if [ -d "$PROOF_VERIFY_ROOT/christol/source" ]; then
+      cp -R "$PROOF_VERIFY_ROOT/christol/source" "$work/christol/" || exit 1
+    fi
+  fi
+  export LEAN_PATH="$work/christol/build:$LEAN_PATH"
+  PROOF_VERIFY_ROOT="$work" python3 -B research/external/build-christol.py || exit 1
+  audit_batch $CHRISTOL_ADAPTERS || exit 1
 fi
