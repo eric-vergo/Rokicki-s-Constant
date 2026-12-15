@@ -341,8 +341,34 @@ The [logarithmic criterion](RaceLog.lean#L29-L72) derives those limits
 at a suitable smaller cutoff from [elementary scales and ordinary discrepancies](RaceLogTargets.lean#L13-L35).
 It requires no asymptotic estimates on the divisor coefficients.
 The [mathematical instantiation](prime-race-lower-bound.md#choosing-a-smaller-cutoff)
-uses PNT and Bombieri–Vinogradov outside Lean. Run
-`bash research/check-marked-moments.sh` for the formal modules.
+uses PNT and Bombieri–Vinogradov for the half bound. Run
+`bash research/check-marked-moments.sh` for the conditional 4.36 modules.
+
+**Actual prime signs on Lean 4.33.** With the odd primes indexed from
+$p_0=3$, both equal-digit pairs 00 and 11 occur at least $cn/d^4$ times
+each among $n≤i<i+d<2n$. The [statement](PrimeLagTargets.lean)
+has a single $c>0$ and permits every $1≤d≤(\log n)^A$ for each fixed
+natural $A$ and all sufficiently large $n$ depending on $A$.
+[The closed proof](external/PrimeLag.lean) also gives
+$E≥Hn/4$ for [every integer width](PrimeLagShellTargets.lean)
+$1≤H≤(\log n)^A$. The [progression adapter](external/PrimeLagBV.lean)
+uses ordinary Bombieri–Vinogradov at both $p_n-1$ and $p_{2n}-1$.
+For the [lag transfer](PrimeLagEnergy.lean) use
+$H=⌈256d^2\log n⌉$, the [finite counting bound](PrimeLagWindow.lean)
+and the [uniform triple estimate](PrimeTripleMoment.lean). The same
+discrepancy sum includes modulus four and [separates the signs](PrimeLagBalance.lean).
+Positive lower density of mixed pairs and limiting frequencies remain open.
+
+Direct elaboration through `876bda2` passed with the three standard
+axioms. Author stock replay and independent review are pending.
+Run `bash research/check-prime-lag.sh` with the prepared 4.33 adapter.
+The [primitive-mean manifest](primitive-mean-sources.sha256) and
+[additional source hashes](prime-lag-sources.sha256) pin 272 FormalPantheon sources for the imported
+[Apache-2.0 theorem](https://github.com/frenzymath/FormalPantheon/blob/ffbb65c21afc8a36ace67720f1b0df1c63d26bd1/BoundedGaps/BoundedGaps/BombieriVinogradov/Proof/MainTheorem.lean).
+The prepared build has compatibility edits in 32 of these files.
+The statement and proof export match `ffbb65c`. The checker uses
+compiled dependencies and builds the local proofs with temporary
+4.33 compatibility substitutions, leaving tracked sources untouched.
 
 ### Averaged short prime races and a single numerical test
 
