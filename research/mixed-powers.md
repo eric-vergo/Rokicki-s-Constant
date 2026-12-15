@@ -318,6 +318,19 @@ the right side and the factor $3^{d(j_1+j_2+j_3)}$ on the left.
 of $2$ congruent modulo $P$. Their difference is the signed doubled
 area. This restricts simultaneous hits while leaving isolated ones open.
 
+**Next target, statement only.** [Disjoint ternary windows](MixedSharedTargets.lean)
+share the same binary base $n$ and precision $2^{-8k}$. Assume one
+pair has binary offsets $0,a$ with $a>0$. Its odd anchored multiplier
+should force an odd common denominator $q$. For any other pair
+$(i,j),(i',j')$ with its own ternary base, eliminate that base before
+comparing the rational approximations to $2^nρ$. The target is
+$q∣2^i3^{j'}-2^{i'}3^j$ across all such pairs. When $j≠j'$, first
+normalize their ternary minimum to zero to force $3$ coprime to $q$.
+If all pairs are horizontal there is no such unit requirement.
+The proposed order divides the determinant of any two within-window
+displacements, even across windows. The phases of unrelated individual
+points need not agree. Existence of the anchored pair is a hypothesis.
+
 ## A moving-grid obstruction
 
 The [signed integer case](external/SignedGrid.lean) uses the

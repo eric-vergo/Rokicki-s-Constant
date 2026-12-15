@@ -106,7 +106,12 @@ proof on the existing verified overlays with only the standard three
 axioms. Run `bash research/check-mixed-native.sh --cluster` at `3dcbf26`
 for 223 fresh sources and targeted stock replay of the ten new modules,
 with the same inherited Tau Ceti and Mathlib cache as `--joint`.
-Independent verification is pending.
+Author targeted stock replay passed on all ten new modules on
+4.37.0-rc2 and on `external.MixedCluster`, `MixedArea` and `MixedBox`
+on 4.33. Logs at `.lake/scratch/wide437/cReplay.log` and
+`.lake/scratch/rho63/clusterK433.log`. Independent verification is
+pending. [A shared denominator across ternary windows](MixedSharedTargets.lean)
+is staged separately as a statement only on 4.33.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
