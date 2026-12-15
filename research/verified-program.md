@@ -1692,9 +1692,10 @@ for arbitrary increasing replacements with sublinear edits might
 follow by encoding the changed prime positions and their increasing
 values as two sparse subsets. That extension remains open.
 
-Author strict elaboration passed in Lean 4.36. Run
-`bash research/check-gap-intensity.sh` for all 253 modules and 165
-axiom queries. Stock and independent checks are pending.
+Author strict elaboration and stock replay passed in Lean 4.36 for
+seven affected modules. All 165 queries used only standard axioms.
+Run `bash research/check-gap-intensity.sh` for all 253 modules and four
+CLIs. Independent verification is pending.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.

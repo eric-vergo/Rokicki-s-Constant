@@ -230,9 +230,10 @@ short notes after verification. Route paper results below to Lean.
   has infinitely many composite entries and $O(n/\log n)$ changed
   prime-valued entries on each late shell. The [typical composite
   count](GapLiftTypical.lean) attains normalized limsup $\log 2$.
-  Author strict elaboration passed. Stock and independent checks pending.
-  Next seek one critical-rate replacement preserving every fixed
-  modulus eventually.
+  Author strict and stock checks passed with 165 standard-only queries.
+  Independent verification is pending. Next seek a [single critical-rate
+  replacement](GapLiftWheelTargets.lean) preserving every fixed modulus
+  eventually.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
