@@ -222,20 +222,16 @@ short notes after verification. Route paper results below to Lean.
   the common-mean budget using phase means $-1/3$ and $1/5$. Only the
   [finite cycle](PrimeWordFlow.lean) is checked.
   **Square-root gain.** [First visits](verified-program.md#opposite-returns)
-  at `0fab3fa` force two opposite signed returns for small lists covering
-  the shell. The [finite proof](PrimeWordLoopBinary.lean) at `29caa3d`
-  forces $k≤2t^2+t$ with at most $k+t$ words in the two walks. Both
-  components and the [assembly](external/PrimeWordGain.lean) at `0244ef0`
-  passed 39 fresh 4.33 checks and author stock replays, giving at least
-  $k+\sqrt{k/3}$ frequent words through every fixed fraction below
-  $\log_2 n$. Independent replay passed on all 39 modules.
-  **Next sharpness test, open.** Shift the periodic double sum in the
-  [window proof](PrimeWordLoopWindow.lean) by $-a$ with $a=⌊s/2⌋$,
-  $b=s-a$. Only two opposite corner triangles should contribute,
-  giving $P+Q≤a(a+1)+b(b+1)$. At the last one-step growth level $j$
-  with $p(j)=j+s$, check $k-j-1≤t-s$. Test the possible matching
-  obstruction $u=1^m0^{m+1}$, $v=u^{m-1}1^m$, $k=|v|$. The signed
-  sums are opposite units and $v$ starts the periodic $u$ stream.
+  force opposite signed returns for small lists covering the shell.
+  The [finite proof](PrimeWordLoopBinary.lean) at `913fab8` forces
+  $2k≤t^2+1$ with at most $k+t$ words in those walks. The [assembly](external/PrimeWordGain.lean#L18-L28)
+  at `7e5697b` gives $k+⌈\sqrt{2k-1}⌉$ frequent words for $2^k≤n/T^2$,
+  $T=\exp(c\sqrt{\log n})$, and at least $T$ omitted starts for lists
+  with $t^2+1<2k$ through every fixed polylogarithmic length.
+  Direct 4.33 elaboration passed, full replay pending. The weaker
+  $k+\sqrt{k/3}$ assembly at `0244ef0` passed independent fresh and
+  stock replay of 39 modules. Matching finite examples would concern
+  the two-return argument alone, without proving sharpness for $ρ$.
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in

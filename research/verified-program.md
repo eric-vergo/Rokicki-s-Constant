@@ -1314,31 +1314,41 @@ prefix heights through $3n$. Here $∂B$ contains the members of $B$
 with a neighbor outside $B$, using natural subtraction at zero.
 The [boundary count](PrimeWordBoundary.lean) limits the number of runs.
 
-The [finite theorem for any binary stream](PrimeWordLoopWalkTargets.lean#L22-L30)
-at `29caa3d` says that such two returns with at most $k+t$ different
-words force $k≤2t^2+t$. It assumes $k≥1$ and uses $t≥0$ integral.
-The [proof](PrimeWordLoopBinary.lean) projects both walks to shorter
-prefixes. A level with just one extra word has a unique branching
-prefix. The [first returns](PrimeWordLoopExcursion.lean) there have
-opposite signs and agree for a long segment. The [periodic double
-sum](PrimeWordLoopWindow.lean) bounds the total of their periods by
-twice the square of the excess at that level.
+The [finite theorem for any binary stream](PrimeWordLoopWalkTargets.lean#L63-L70)
+at `913fab8` says that two such returns using at most $k+t$ different
+words force $2k≤t^2+1$, with integers $k≥1$, $t≥0$. Let $p(j)$ count
+distinct $j$-prefixes at the same starts in the two walks. The
+[proof](PrimeWordLoopBinary.lean) shows $p(j)>j$ and
+$2j≤(p(j)-j)^2+1$ by induction. Prefix counts increase strictly.
+An increase by at least two adds at least three to the square. With
+an increase by one, a unique branching prefix has [first returns](PrimeWordLoopExcursion.lean)
+of opposite signs. For $j>0$, writing $s=p(j)-j$ and $P,Q$ for
+their lengths, put $r=\min(s,P+Q-j-1)$. The periodic streams admit
+shifts agreeing on $P+Q-r-1$ digits. In the [double sum](PrimeWordLoopWindow.lean)
+over their periods, shift the indices by $-a$ modulo a common period,
+$a=⌊r/2⌋$, $b=r-a$. Only two opposite corner triangles can contribute.
+Their total is at most $a(a+1)+b(b+1)$ and at least $P+Q$. Thus
+$2(j+r+1)≤2(P+Q)≤(r+1)^2$, giving $2j<s^2$ as required.
 
-The [combined statements](PrimeWordVisitTargets.lean#L33-L52) at
-`0244ef0` apply whenever $2t^2+t<k$. Every list of $k+t$ words misses
-at least $T$ complete starts in the polylogarithmic range above.
-For $2^k≤n/T^2$ at least $k+t+1$ words occur $T$ or more times each.
-In particular one $c>0$ works for every fixed $0<γ<1$, eventually
-for all $1≤k≤γ\log_2 n$, with at least $k+\sqrt{k/3}$ such words.
-This last inequality follows by taking the excess $d$ of the count
-over $k$, giving $k≤2d^2+d≤3d^2$. The gain is sublinear and does
-not establish normality, positive frequency or transcendence.
-For example the strict threshold allows $t=3$ from $k=22$, compared
-with the six-triple result giving $k+3$ words.
+The [actual prime statements](PrimeWordVisitTargets.lean#L54-L80)
+at `7e5697b` give the following eventual bounds, with $T=\exp(c\sqrt{\log n})$.
+
+* For some $c>0$ and every fixed real $A≥0$, at all $1≤k≤(\log n)^A$
+  every list of at most $k+t$ words misses at least $T$ complete starts
+  if $t^2+1<2k$.
+* For some $c>0$, simultaneously at all $k≥1$ with $2^k≤n/T^2$, at least
+  $k+⌈\sqrt{2k-1}⌉$ different words occur at least $T$ times **each**,
+  counting overlapping copies wholly in $[n,2n)$. This also gives one
+  $c>0$ for every fixed $0<γ<1$ through $k≤γ\log_2 n$.
+
+For example $t=3$ is excluded from $k=6$ onward, giving ten frequent
+words at length six. The count does not establish positive limiting
+frequency, normality or transcendence. The [assembly](external/PrimeWordGain.lean#L18-L28)
+passed direct author elaboration on Lean 4.33.0. Full replay is pending.
 
 Run `b=.lake/moments63/lag433; bash research/check-prime-word-gain.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
-The [final adapter](external/PrimeWordGain.lean#L10-L16) imports both
-proofs. At `0244ef0` all 39 modules, including the 19 from the six-triple
+The [weaker bound](external/PrimeWordGain.lean#L10-L16) uses $k≤2t^2+t$
+and gives at least $k+\sqrt{k/3}$ frequent words. At `0244ef0` all 39 modules, including the 19 from the six-triple
 proof, passed fresh elaboration and author stock replay on 4.33.0
 (`d8b18978`). All 53 reports had only standard axioms, without diagnostics.
 The 280 external import paths matched in both checks, the two snapshot
