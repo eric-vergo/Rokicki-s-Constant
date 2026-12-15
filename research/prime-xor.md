@@ -98,6 +98,15 @@ $b_{mn}>P$ costs at most
 $\sum_{B>P}2^{-B}(1+C_0B^2)$.
 These bounds do not use normality or the prime residues.
 
+There is also an unconditional floor from sampling with replacement.
+Take $r=⌈\log_2(2L)⌉≤L$. Since $C_r≥1/L$ from the equal shifts
+alone, $2^{-r}(C_r-2^{-r})≥1/(8L^2)$. By the
+[prime number theorem at index N](GapPrimeScale.lean#L15-L18),
+$p_N/(NL)→\log 2<1$. Eventually at least $N/2-1$ adjacent
+gaps among the anchors are $≤2L$, each with weight at least $1/4$.
+It follows that $\liminf L^2 S_N≥1/64$ for **any** marks at the
+prime positions. In particular an $o(1/L^2)$ target would be false.
+
 ## From normality to small scores
 
 Fix $d≥1$ and $J≠\emptyset$. Write $u_m=z_m z_{m+d}$,

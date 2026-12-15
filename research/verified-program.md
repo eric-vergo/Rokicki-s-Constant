@@ -297,6 +297,31 @@ The [mathematical instantiation](prime-race-lower-bound.md#choosing-a-smaller-cu
 uses PNT and Bombieri–Vinogradov outside Lean. Run
 `bash research/check-marked-moments.sh` for the formal modules.
 
+### Averaged short prime races and a single numerical test
+
+[Binary normality is equivalent](AveragedRace.lean) to a one-sided
+bound on the mean squared lead of two translated copies of each finite
+nonempty product of prime signs. The [precise test](AveragedRaceTargets.lean)
+uses arbitrarily large fixed logarithmic width multiples. Send the
+sample size to infinity before the number of shifts. All ordered
+shift pairs count, including equal shifts. The
+[prime-triple bound on large index lags](AveragedRaceTail.lean)
+supplies the unmarked tail unconditionally. With geometric damping
+in index lag, [two fixed lower bounds or one cancellation limit](DampedRace.lean)
+also characterize normality. The estimates on the marked signs remain
+open. [Proof and finite checks](averaged-race.md) ·
+[Lean 4.36 reproduction](check-duplicate-race.sh).
+
+On paper the tests combine into [one limit of a weighted collision
+score](prime-xor.md) of binary differences, using all pairs of the
+first $N$ odd primes and $L=⌊\log_2 N⌋+1$ shifts. The
+[Lean target](PrimeXorTargets.lean) states this separate equivalence.
+At $N=16384$ the score is between 0.06219837 and 0.06219886.
+The expectation for independent fair bits at the same prime positions
+is between 0.05683912 and 0.05683961. The
+[numerical check](check-prime-xor.py) includes exact small samples
+and periodic controls. These intervals do not imply convergence.
+
 **Check levels**
 
 * **A**: one of the 13 declarations in `research/AuditInherited.lean`. At commit `ed87f4e`,
