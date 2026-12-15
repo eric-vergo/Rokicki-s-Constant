@@ -571,9 +571,20 @@ elaborated freshly, with 100 standard-only axiom reports including
 `variable_tuple_bound`. The 272 prepared source hashes and compiled
 import paths matched. Two style warnings were confined to temporary
 adapter copies. The combined compiled closure passed `--fresh`, using
-the prepared upstream build. Independent replay is pending.
-The author log SHA-256 is
+the prepared upstream build. The author log SHA-256 is
 `733e347d4d6e398004306d61688a984215944963d273083a60b9e697aa0ab623`.
+
+Independent run `50770` exited 0 at `219e185` on Lean 4.33.0 `d8b18978`.
+All 150 inputs matched before and after, including the 105 earlier
+sources at `499d9b5`. The reviewer checked all 14 compatibility copies,
+272 prepared hashes and compiled import paths, 147 fresh modules and
+100 standard-only axiom reports. Both closures passed stock `--fresh`
+at `research.external.PrimeLagAll` against compiled dependencies, with
+two known style warnings in temporary copies. Review covered both prefix
+theorems, both digits, lag one, prime samples, both CRT orientations,
+diagonal deletion, the finite transfer and the cited comparisons.
+The independent log SHA-256 is
+`86e928f6e947d72d1c2038bb5fef6f6d4243e5bcc1670f066e7e7c03524726ad`.
 
 **Comparison with results on runs.** [Maynard, Theorem 3.3, p. 3](https://arxiv.org/pdf/1405.2593#page=3)
 and [Radomskii, Theorem 1.1, p. 1](https://arxiv.org/pdf/2012.12672#page=1)

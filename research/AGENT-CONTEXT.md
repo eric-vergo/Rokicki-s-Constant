@@ -104,14 +104,13 @@ short notes after verification. Route paper results below to Lean.
   at least $cn/d^2$ for one absolute $c>0$, each fixed real $A≥0$
   and all sufficiently large $n$. The [quadratic proof](external/PrimeLagQuadratic.lean)
   and [fixed-lag prefix bound](external/PrimeLagQuadraticPrefix.lean)
-  passed author Lean 4.33 stock replay at `219e185`, including the
-  [prime-weighted second moment](PrimeLagSquareTargets.lean). Independent
-  replay is pending. The [fourth moment](PrimeLagFourthTargets.lean) is
-  an unproved target. The [higher-moment proof](external/PrimeLagPower.lean)
+  passed author and independent Lean 4.33 stock replay at `219e185`,
+  including the [prime-weighted second moment](PrimeLagSquareTargets.lean).
+  The [fourth moment](PrimeLagFourthTargets.lean) is an unproved target. The [higher-moment proof](external/PrimeLagPower.lean)
   and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
   $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)
-  through `065942c`, with author replay of the public tuple wrapper at
-  `499d9b5`. The [prime application](external/PrimeLag.lean) gives the
+  through `065942c` and together with the public tuple wrapper
+  from `499d9b5` at `219e185`. The [prime application](external/PrimeLag.lean) gives the
   quarter lower bound for every polylogarithmic physical window width.
   Limiting frequencies and positive lower densities for 01 and 10 remain open.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
