@@ -359,18 +359,73 @@ binary displacement is determined modulo $P$, giving the count.
 Individual points in different windows need not have a common phase.
 Isolated returns remain open.
 
-**Next target, statement only.** [One remote pair](MixedFarTargets.lean)
-of distinct hits with both heights at least $J≥H$ and offsets still
-bounded by $k$ should force $L=⌊δJ/16⌋<2^{28k}$. If any two
-displacements in the strip have determinant $Δ≠0$, the proposed
-stronger bound is $L<|Δ|^7≤(2k^2)^7$. Use the remote pair's
-nonzero multiplier even for a vertical pair, where the powers of 3
-differ. Keep its finer residual $2^{-5L}$ when reducing, and use only
-$2^{-5k}$ for comparison with other edges. If its reduced denominator
-is $2^t q≤2^{4k}$ with $q$ odd, then $n+t≤(C'+4)L$ whenever
-$n≤C'k$. Thus the prime-grid exclusion should apply at scale $L$,
-ruling out $q=1$ by the period 1 test, including a pure power of 2
-before the shift. The residual need not be divided again after shifting.
+## How far away can another pair occur?
+
+Keep $δ>0$, $C∈ℕ$, sufficiently large $H$, $n≤CH$ and $k=⌊δH/16⌋$.
+Suppose **one pair of distinct hits** in this strip, still in one
+$k$-wide ternary window, has both heights at least $J≥H$.
+Write $L=⌊δJ/16⌋$. The [native theorem](external/MixedFarNative.lean)
+gives [one period](MixedFarPeriodTargets.lean) with $P^7>L$ for all
+edges at height at least $H$. It may depend on $J$.
+
+* [A horizontal edge](MixedFarStripTargets.lean) of positive binary length
+  $r$ anywhere in the strip forces $P∣r$, hence $L<r^7≤k^7$.
+  The remote edge can have any orientation.
+* [Any nonzero determinant](MixedFarTargets.lean) $Δ$ of two displacements
+  forces $P∣Δ$, hence $L<|Δ|^7≤(2k^2)^7$. Neither edge need be remote.
+* Without either witness, the same proof gives $L<2^{28k}$. For this
+  last case alone [ordinary pair spacing](MixedJointTargets.lean)
+  is sharper. The height at the remote pair's coordinatewise minimum
+  is at least $J-k$. If $J≥k+8·6^{7k}/δ$, its precision parameter is
+  at least $6^{7k}$, so both normalized offsets satisfy
+  [the exclusion test](MixedSpacingTargets.lean).
+
+For a control take $δ=C=1$, $n=H=16k$ and $J=16k^7$. At ternary
+base 0 take offsets $(0,0),(k,0)$, and at base $J$ take
+$(0,0),(k,k)$. The two individual spacing tests allow these offsets
+for large $k$, since $k^7>2k$ and $3^k>2k^7$. The determinant is
+$k^2$, so $L=k^7$ passes the determinant bound but fails the horizontal
+bound at equality. At $k=100$ even the congruences allow $q=125$
+and $P=100$. Check $2^{100}≡3^{100}≡1$ and $2^{50},2^{20}≢1$
+modulo 125. These are offset and residue checks only. They give
+neither an occurrence nor an explicit starting height.
+
+[Reconstruction](MixedFarRatio.lean) keeps the remote residual
+$2^{-5L}$ when reducing. For a vertical pair the powers of 3 differ,
+so the multiplier is still nonzero. At the weaker precision $2^{-5k}$
+the reduced denominator divides the one shared by the strip.
+Write the former as $2^t q≤2^{4k}$ with $q$ odd. At fixed precision
+$n≤C'k$, the [grid proof](MixedFar.lean) shifts to $n+t≤(C'+4)L$
+without losing precision. The period 1 test excludes $q=1$,
+including a pure power of 2 before shifting. The [transfer](MixedFarReturn.lean)
+uses the size bound separately at heights $H$ and $J$.
+
+### Counting by determinant layers
+
+The following deductions await Lean verification. Let $N$ count
+distinct displacement vectors in $[-k,k]^2$. A single cluster can
+use one anchor and take differences from every hit including itself,
+giving one distinct vector per hit. Across windows, repetitions of
+a vector and isolated hits do not increase this count.
+
+If the vectors span two directions, choose a shortest nonzero
+difference $d$ in the maximum norm, $R=‖d‖_∞≤2k$. For each vector
+$v$, $P∣\det(d,v)$ by subtraction. At least one determinant is nonzero,
+so $P≤2kR$. There are at most $1+4kR/P$ determinant values.
+In one layer the differences are parallel to $d$, thus spaced at
+least $R$ in its larger coordinate. Each layer has at most $1+2k/R$
+points. Consequently $NP≤24k^2$ and $LN^7<(24k^2)^7$.
+
+For $N≤1$ no spacing is needed. Otherwise in the collinear case,
+write $d=(x,y)$ for the same shortest difference. Subtract the
+exponents in the two unit congruences. If all displacements are
+horizontal, use $P∣x$, so $R≥P$. Otherwise 3 is a unit and
+$q$ divides $2^{x_+}3^{y_-}-2^{x_-}3^{y_+}$, where the two parts
+of an integer are its nonnegative positive and negative magnitudes.
+The terms are unequal by unique factorization and each lies between
+1 and $6^R$. Hence $P≤q<6^R$ and $N≤1+2k/R$. To formalize the
+last argument, retain the modulus from reconstruction alongside
+the period. The eventual range $L≥1$ ensures $P>1$.
 
 ## A moving-grid obstruction
 

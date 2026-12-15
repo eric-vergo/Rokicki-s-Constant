@@ -63,8 +63,11 @@ short notes after verification. Route paper results below to Lean.
   allow arbitrary ternary bases, differing binary starts and either sign.
   [The native proof](external/MixedSharedNative.lean) counts distinct vectors,
   with independent replay at `63cc628` on all 19 modules after 232 fresh
-  elaborations. The [remote-pair bound](MixedFarTargets.lean)
-  is staged only. Arbitrarily late isolated returns remain open.
+  elaborations. The [remote-pair theorem](external/MixedFarNative.lean)
+  at `e9391c3` bounds the height of a distinct pair using any horizontal
+  edge or nonzero determinant in the strip. Independent replay pending.
+  [Counting by determinant layers](mixed-powers.md#counting-by-determinant-layers)
+  is a proposed refinement. Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

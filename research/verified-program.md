@@ -127,8 +127,7 @@ stock replay passed on `external.MixedSharedNative` and `MixedShared`
 in session 51938. On 4.33 session 62323 passed 11 stock replays
 through `external.MixedShared`, including the two helpers exposed
 in the cluster proofs. Logs in `.lake/scratch/mixed-shared/r{433,437}.log`.
-[The remote-pair bound](MixedFarTargets.lean) is a separate statement
-only, elaborated on 4.33 and outside this replay. See the
+See the
 [scope and example](mixed-powers.md#displacements-across-disjoint-ternary-windows).
 Run `bash research/check-mixed-native.sh --shared` for 232 fresh inputs
 and 19 stock replays including all ten `--cluster` modules, reusing
@@ -137,6 +136,20 @@ the pinned Tau Ceti and Mathlib cache. Independent session 66641 at
 standard-only reports, 83 warnings and no errors. All 119 live hashes
 matched and the reviewer checked the determinant −1 example. See
 `.lake/scratch/shared-review.qDi3TQ`.
+
+**Remote pairs.** At `e9391c3`, [one sufficiently precise distinct pair](MixedFarPeriodTargets.lean)
+forces a common period dividing every horizontal length and displacement
+determinant in the strip. [Fixed precision](external/MixedFar.lean) closes
+on Lean 4.33. The [transfer](MixedFarReturn.lean) uses `jointSizeLaw`.
+[The native theorem](external/MixedFarNative.lean) supplies it on
+4.37.0-rc2. See [the height bounds and control](mixed-powers.md#how-far-away-can-another-pair-occur).
+Author overlay elaborations passed with standard axioms. Sessions 73311
+and 5169 exited 0 for stock replay of `MixedFarRatio`, `MixedFar`,
+`MixedFarReturn`, `external.MixedFar` on 4.33 and
+`external.MixedFarNative` on 4.37.0-rc2. See
+`.lake/scratch/mixed-shared/far-r{433,437}.log`. Independent replay
+pending via `bash research/check-mixed-native.sh --far`, with 229 fresh
+inputs, eight stock replays and the inherited Tau Ceti and Mathlib cache.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
