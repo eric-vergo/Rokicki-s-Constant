@@ -1294,17 +1294,24 @@ All four endpoints carry the same word. All starts in the two **closed**
 intervals belong to the list and all their words fit in $[n,2n)$.
 The two **half-open** sums of $+1$ for digit 0 and $-1$ for digit 1
 have opposite strict signs. The intervals may touch or overlap.
-For the $n=16$ control above, the word `0110` starts at 16, 19 and 24.
-The signs sum to $-1$ on $[16,19)$ and $+1$ on $[19,24)$.
+For $n=16$, $k=4$, the chosen returns of `0110` use starts 16, 19
+and 24. The signs sum to $-1$ on $[16,19)$ and $+1$ on $[19,24)$.
+The seven distinct words at starts 16 through 24 suffice for these
+two walks. The whole shell has eight distinct words at starts 16 through
+28. It adds `1001` at 26 and has another copy of `0110` at 28.
 
-Mark uncovered starts and [first visits](PrimeWordVisit.lean) to each
-pair of word and signed prefix height in a good run. If there are
-no opposite returns, each word can [inherit](PrimeWordInherit.lean)
-only one distinct unmarked height from before a queried interval.
-Integer steps visit every intervening height. This gives an
-[interval budget](PrimeWordVisitCost.lean) costing at most the number
-of uncovered starts plus the number of runs times $|S|(2⌊E⌋+1)$,
-where $S$ is the list and $E$ bounds absolute signed prefix heights.
+Let $S$ be the list, $r=2n+1-k$ with natural subtraction, and
+$B$ the [omitted complete starts plus the sentinel](PrimeWordBudget.lean#L15-L16)
+$r$. Thus $|B|=\mathrm{misses}+1$. Mark every shell index that is
+not a good start, including the clipped tail $[n,2n)∩[r,2n)$, and
+[first visits](PrimeWordVisit.lean) to each pair of word and signed
+prefix height in a good run. If there are no opposite returns, each
+word can [inherit](PrimeWordInherit.lean) only one distinct unmarked
+height from before a queried interval. Unit steps visit every
+intervening height. The [mark bound](PrimeWordVisitCost.lean#L15-L55)
+is $|B|+k+(|∂B|+1)|S|(2⌊E⌋+1)$, where $E$ bounds absolute signed
+prefix heights through $3n$. Here $∂B$ contains the members of $B$
+with a neighbor outside $B$, using natural subtraction at zero.
 The [boundary count](PrimeWordBoundary.lean) limits the number of runs.
 
 The [finite theorem for any binary stream](PrimeWordLoopWalkTargets.lean#L22-L30)
