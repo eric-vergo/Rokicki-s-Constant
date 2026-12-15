@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.PrimeLagMassTargets
+import Mathlib.Data.Nat.Dist
 
 /-! # Diagonal and off-diagonal bounds after averaging a prime anchor -/
 
