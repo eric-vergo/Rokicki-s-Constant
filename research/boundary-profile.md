@@ -38,3 +38,43 @@ For a finite check, the odd primes $3,5,7,11$ give $z+z^3+z^4$. At $r=1/2$ the p
 To reproduce the table, take N = ceil(log(δ·10⁻¹⁰)/log r) odd-prime digits and evaluate the resulting polynomial by Horner's rule. The absolute tail of F is at most r^(N+1)/δ. For the angular numerator use composite Simpson quadrature with 64 equal panels on t in [0,1], multiply by 2δ to account for the angle scale and conjugation, and divide by 2πF(r²). Halving the panel count changes the displayed fractions by less than 3·10⁻¹⁰. This is a numerical comparison of two meshes. The limiting fractions follow from the integral argument above.
 
 An independent calculation generated the coefficients with a segmented sieve. It summed the squared values over equally spaced points on the *whole* circle using an FFT of length greater than the polynomial degree. Discrete orthogonality makes that mean exact for the truncated polynomial up to floating-point error. On the small arc it used 24-point Gauss–Legendre quadrature and summed complex exponentials directly. Both calculations gave 0.260028955, 0.254925450, 0.251532129 and 0.250444429 at the four radii.
+
+## Angular modes and prime pairs
+
+For any half-width $w(r)$ with $w(r)/(1-r)→∞$, the [lower limit](DigitWideArc.lean)
+of the arc share is at least $1/2$. For each fixed $T$, the wider arc
+eventually contains the arc of half-width $T(1-r)$. Its energy is at least
+as large by nonnegativity. This includes shrinking widths such as $√{1-r}$.
+Equality remains open. For geometric arcs take $w(r)≤π$ eventually, as the
+formal integral counts repeated turns for larger widths.
+
+Write $b_i$ for the digit of the odd prime of index $i$ starting at $i=0$
+for 3. With $0≤r<1$ and integer $d≥0$, the [exact coefficient](DigitFourier.lean)
+is real and nonnegative:
+
+$$
+E_d(r)=\frac{1}{2π}\int_{-π}^π e^{-idθ}|F(re^{iθ})|^2\,dθ
+      = r^{d+2}\sum_{i≥0} b_i b_{i+d}r^{2i}.
+$$
+
+Thus $E_0$ is the angular mean square, and $E_d/E_0$ is the coefficient
+after normalizing to total mass one for $r>0$. In the four-digit polynomial
+above the positive coefficients at $r=1/2$ are $E_1=1/128$, $E_2=1/16$,
+$E_3=1/32$, then zero. For example only the powers 3 and 4 contribute at lag one.
+
+For every $ε>0$ there is a $c_ε>0$ such that for **every fixed** $A≥0$,
+as soon as $r<1$ is sufficiently close to 1 depending on $ε,A$, both
+$(1-r^2)E_d$ and $E_d/E_0$ are at least $c_ε/d^{1+ε}$
+simultaneously for $1≤d≤(\log(1/(1-r)))^A$.
+The [prime input](external/PrimeLagNearLinear.lean) counts equal pairs
+of ones in the shell $n≤i<2n-d$, with $n=⌈1/(1-r)⌉$.
+Their exponents $i+(i+d)+2$ are at most $4n$. For $r≥1/2$,
+$\log r≥1-1/r≥-2(1-r)$, so $r^{4n}≥\exp(-16)$.
+The [transfer](DigitModeLower.lean) uses $n(1-r^2)≥1$ and
+$0<E_0≤1/(1-r^2)$. [Lean application](external/DigitModeLower.lean).
+
+These lower bounds leave the limiting coefficients open. Frequencies
+$1/4$ for pairs of ones at all fixed positive lags would give
+$E_d/E_0→1/2$ there. The candidate angular probability law puts half its
+mass at angle zero and spreads the other half uniformly around the circle.
+Pair frequencies alone do not give word frequencies of every length.

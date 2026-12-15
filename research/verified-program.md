@@ -1196,6 +1196,24 @@ confirmed the prime input, the case $T=0$ and the four-prime control
 1011 with $11/16$ and $69/256$. See
 `.lake/scratch/digit-profile-review.6N369b`.
 
+[Fourier coefficients and wide arcs](boundary-profile.md#angular-modes-and-prime-pairs),
+[statements](DigitFourierTargets.lean), [prime application](external/DigitModeLower.lean).
+At `8c924f9`, `bash research/check-digit-fourier.sh` on Lean 4.36.0
+passed twelve fresh author elaborations and twelve targeted stock
+replays, fourteen standard-only axiom reports, session 21498.
+This includes exact coefficients and the wide-arc lower limit, with
+the simultaneous bound conditional on shell pair counts on this pin.
+On Lean 4.33.0, author elaboration 83523 over the prepared
+[prime theorem](external/PrimeLagNearLinear.lean) closes that input
+for the actual series. Snapshot replay and independent review pending.
+
+[Bounded Tauberian recovery](DigitTauber.lean) at `794a9bd` passed
+author elaboration on 4.36.0 with standard axioms. It uses
+[polynomial tests](DigitTauberPolynomial.lean) and a
+[continuous cutoff](DigitTauberCutoff.lean) with prefix error at most
+$δN$ for $δ>0$, $N>0$, $|a_i|≤1$.
+The [mode equivalence](DigitPairLimitTargets.lean) is staged.
+
 ## 6. External formalizations
 
 * The external Lean 4.33 proof of the Banks–Freiberg–Turnage-Butterbaugh bounded-span theorem implies Shiu’s prime runs. The local adapter checks the closed weighted classification, linear relations, character encodings, quartic independence and the extrema of the original errors. The classification adapter checks nine axiom reports. The discrepancy adapter checks seven more. The nonautomaticity adapter checks six declarations for the digits and the generating series. Three further declarations cover the growth of block complexity. Six declarations check the independence of the class series over rational functions, with both prime-enumeration conventions and the original binary coefficients. Nine more check character independence at actual inverse bases, constant-weight classification over imaginary quadratic fields and formal character-series independence. The [joint input theorem](external/PrimeDigitInputs.lean) checks density one half and arbitrarily long zero runs for the same zero-indexed sequence. It compiles this branch’s density proof against the pinned upstream Wiener module. All of these checks report only the standard three axioms. Redistribution rights for the external implementation are unclear. Verification compiles the pinned upstream code in a separate local checkout. [Upstream theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean) · [Combined theorems](external/Shiu.lean) · [Local commands](../RESEARCH.md)

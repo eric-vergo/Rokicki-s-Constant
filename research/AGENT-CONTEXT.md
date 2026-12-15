@@ -83,8 +83,13 @@ short notes after verification. Route paper results below to Lean.
   $1-r$. The arc of this half-width captures one quarter of the full
   angular energy in the limit. [Lean 4.36.0 verification](verified-program.md#angular-profile)
   at `4863537` uses the actual prime digit density. Independent replay
-  passed for all seven modules at `efa39b2`. The full angular weak limit
-  remains open.
+  passed for all seven modules at `efa39b2`.
+  [Angular modes](boundary-profile.md#angular-modes-and-prime-pairs)
+  give a simultaneous [prime lower bound](external/DigitModeLower.lean)
+  on Lean 4.33.0 (author elaboration at `8c924f9`).
+  The [wide-arc lower limit](DigitWideArc.lean) is at least one half.
+  [Bounded Tauberian recovery](DigitTauber.lean) passed author elaboration.
+  The full angular weak limit and all-lag pair frequencies remain open.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).
   Every embedding other than the selected real one must contract the base.
