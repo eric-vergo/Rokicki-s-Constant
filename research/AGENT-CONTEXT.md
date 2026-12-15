@@ -222,8 +222,13 @@ short notes after verification. Route paper results below to Lean.
   ranges, the [rational affine proof](external/PrimeSwitchAffine.lean) at
   `75a8f5f` covers every fixed nonzero rational slope and rational shift
   with an absolute exponent constant. All ten modules passed author and
-  independent stock replay. The stronger
-  [common-mean test](verified-program.md#directed-unequal-pairs) is open.
+  independent stock replay. [Common digit means](external/PrimeSwitchUniform.lean)
+  at `66be741` give positive lower density for each direction in both
+  shells and prefixes at gap one for $7ρ-1/7$ and $3ρ-1/3$, and at
+  every fixed positive $h∣H$ for $ρ-1/(2^H-1)^2$ with fixed $H≥2$.
+  Constants may depend on $H,h$. Direct Lean checks passed. Stock and
+  independent checks are pending. See the [uniform bounds](verified-program.md#directed-unequal-pairs).
+  Positive density of switches at $ρ$ remains open.
   For every $ε>0$ one $c_ε>0$ works for all fixed
   real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each

@@ -1338,16 +1338,50 @@ is `446d2398470f2914660b674da170e8612a2d87d7428027d508e580f64dd26267`.
 Run
 `bash research/check-prime-switch-affine.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
-**Stronger test for common means, open.** If the admissible rational
-templates all have the same digit mean over period $P$, use the absolute
-difference from that mean of the moving sign average in the budget.
-Target $c_ε n/P^{2+ε}$ pairs of each direction. For $y=3ρ-1/3$ at
-lag one the templates at denominator nine have complementary halves.
-For $H≥2$, $λ=2^H-1$, $y=p(ρ-1/λ^2)$ and $p(2^h-1)∣λ$, test
-$P=Hλ$. The possible numerators at denominator $λ^2$ are in one doubling
-orbit since $2^{Hj}≡1+jλ\pmod{λ^2}$. At $H=3$, $p=7$, $h=1$ the
-seven templates for $7ρ-1/7$ each have 10 ones in 21 places. This is
-a finite check. No positive change density at $ρ$ follows.
+**Positive lower density for common digit means.** At `66be741` the
+[unconditional endpoints](external/PrimeSwitchUniform.lean) passed direct
+Lean 4.33 checks. In each of the following cases, for fixed parameters
+there exists $c>0$ such that eventually 01 and 10 each occur at least
+$cn$ times at the indicated gap, both in $[n,2n)$ and in $[0,n)$.
+The [constant](PrimeSwitchUniformConcrete.lean) may depend on the fixed
+parameters. No positive density at $ρ$ itself or limiting frequency follows.
+
+* At gap one take $7ρ-1/7$ or $3ρ-1/3$.
+* For every fixed integer $H≥2$ and every positive integer $h∣H$, take
+  $ρ-1/(2^H-1)^2$ at gap $h$.
+
+For the [uniform shell bound](PrimeSwitchUniformTargets.lean) take
+positive integers $P,M,D,h,B$ with $h≤P$, $B≤2^P$, $MD∣2^P-1$,
+and $u∈ℤ$ with $D∤u$. Suppose $B(2^h-1)y=M(ρ-u/(MD))$.
+Require that all $(2^iu+jD)/(MD)$ for $i≥0$, $j∈ℤ$ have the same
+number $W$ of ones in the first $P$ fractional bits.
+For every $ε>0$ one $c_ε>0$ works for every fixed real $A≥0$.
+Eventually in $n$, uniformly for $P≤(\log n)^A$, each directed count
+at gap $h$ for $y$ is at least $c_ε n/P^{2+ε}$.
+[Three periods of agreement](PrimeSwitchUniformBlock.lean) force a
+$P$-bit template block. For either count $C$ the
+[discrepancy budget](PrimeSwitchUniformBudget.lean) about sign mean
+$1-2W/P$ costs at most $12P(C+P+1)$. If $2W≠P$, the
+[prime progression estimate](PrimeSwitchUniformBias.lean) alone gives
+the stronger $cn/P^2$ with absolute $c>0$.
+
+In particular, for $λ=2^H-1$ take $P=Hλ$, $y=p(ρ-1/λ^2)$ and positive
+integers $p,h$ with $p(2^h-1)∣λ$. The numerators lie in a
+[single doubling orbit](PrimeSwitchUniformOrbit.lean) since
+$2^{Hj}≡1+jλ\pmod{λ^2}$ for $j≥0$. At $H=3$, $p=7$, $h=1$, the
+[checked weight](PrimeSwitchUniformBiasTargets.lean) is 10 in 21 places,
+so the sign mean is $1/21$. At denominator nine the
+[complementary halves](PrimeSwitchUniformNegation.lean) give mean zero.
+Exact finite checks covered 21,720 forced blocks and 4,596 directed charges.
+For $7ρ-1/7$ the counts in $[256,512)$ are both 57, and those in $[0,511)$
+are both 121 using a 960-bit enclosure of $ρ$.
+
+Stock and independent checks are pending. Run
+`bash research/check-prime-switch-uniform.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
+
+**Next Lean target, open.** For $1/λ^2$ test $P-2W=H-2$, verified by
+exact division for $2≤H≤15$. A uniform lower bound proportional to
+$(H-2)n/P^2$ for $H≥3$ would retain this sign excess.
 
 ### Averaged short prime races and a single numerical test
 
