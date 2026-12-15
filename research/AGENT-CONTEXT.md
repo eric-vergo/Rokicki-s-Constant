@@ -270,6 +270,10 @@ short notes after verification. Route paper results below to Lean.
   builds and stock replay passed all 14 modules, with the first four
   minima independently enumerated as 2, 4, 6, 7. See the
   [graph reduction and related results](opposite-returns.md).
+  **Unequal densities.** The [rational return test](PrimeWordSlopeTargets.lean)
+  with integer weight $a-mz_i$, $0<a<m$, gives $4(k+t)≤m(t+1)^2$.
+  At `92f537e` the author checked 15 modules by strict 4.33 builds and
+  stock replay. Independent replay is pending. See the [finite scope](verified-program.md#rational-return-slopes).
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in

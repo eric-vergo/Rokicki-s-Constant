@@ -1484,6 +1484,30 @@ witnesses at every eligible $k$ for $1≤t≤24$ and enumerated the
 induced graphs at $k=1,2,3,4$, obtaining minima $2,4,6,7$.
 See the [graph equivalence and primary-source comparison](opposite-returns.md).
 
+#### Rational return slopes
+
+For any binary stream and integers $0<a<m$, [weight](PrimeWordSlopeTargets.lean#L13)
+each digit $z_i$ by $a-mz_i$. Retain the common endpoint word and closed
+list coverage above. A positive return sum puts its frequency of ones
+strictly below $a/m$, a negative sum strictly above. [Two such returns](PrimeWordSlope.lean)
+with at most $k+t$ distinct words force $4(k+t)≤m(t+1)^2$.
+No reduction to lowest terms is required. This finite implication takes
+the returns as hypotheses.
+
+For a walk of length $P$ with original signed sum $F$, the [new score](PrimeWordSlopeWalk.lean)
+is $mF+(2a-m)P$, twice the centered sum. In the [period determinant](PrimeWordSlopeWindow.lean)
+the length terms cancel. The [controls](PrimeWordSlopeControls.lean)
+recover the half-slope theorem and check `00010100` at starts $0,1,6$.
+At slope $1/3$ the two sums are $+1,-1$ and the three length-two words
+give equality. Complementing the stream reverses both signs at $2/3$.
+
+At `92f537e`, `bash research/check-prime-word-slope.sh` passed 15 strict
+builds and serial stock replays on prepared Lean 4.33.0 (`d8b18978`),
+Mathlib `db584cd6`. The eight balanced modules match `7e5697b`.
+Independent replay is pending.
+
+#### Application to prime words
+
 The [actual prime statements](PrimeWordVisitTargets.lean#L54-L80)
 at `7e5697b` give the following eventual bounds, with $T=\exp(c\sqrt{\log n})$.
 
