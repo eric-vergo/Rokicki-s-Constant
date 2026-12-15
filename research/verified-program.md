@@ -405,10 +405,11 @@ For each fixed weight and filter the test works on every binary stream
 exactly when the weight is integrable and $S$ contains a positive multiple
 of each positive integer. This leaves [actual prime cancellation](prime-xor.md)
 open. All 15 additions passed direct Lean 4.36 checks with only standard
-axioms. The ten through `68f8bd5` passed author stock replay. The last five
-author replays and all independent checks of this extension are pending.
-Run `bash research/check-prime-xor-joint.sh` for all 110 modules and
-21 stock replays. [Proof outline](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
+axioms. Author stock replay passed the ten through `68f8bd5` and the
+five through `c84a94b`. Together with the 95-module kernel run this covers
+110 modules, 21 stock replays and 101 standard-only axiom queries.
+Independent replay is in progress.
+Run `bash research/check-prime-xor-joint.sh` on Lean 4.36. [Proof outline](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
 
 With the original exponential weight, the
 [precise order filter](PrimeXorOrderTargets.lean) uses the number
