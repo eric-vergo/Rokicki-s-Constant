@@ -831,11 +831,18 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 56 modules, sixteen axiom checks and
+`bash research/check-gap-intensity.sh` for 58 modules, eighteen axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
 reported only the three standard axioms.
+
+The [factorial moment](PrimeTripleMoment.lean) at `e3a7bec` bounds
+$∑ M_i(a)(M_i(a)-1)$ by $CN(a/\log N)^2$ for all $a≥0$, $L≤N$
+and all large $N$. The [small-tail estimate](GapSmallTail.lean)
+bounds the number of $G_{i+L}≤y$ by $8CN(y/\log N)^2$ uniformly in
+$y≥0$. Author Lean 4.36 elaboration passed with all eighteen standard
+axiom checks. Independent replay of these extensions is pending.
 
 ### How rare can the prime-gap witnesses be?
 
