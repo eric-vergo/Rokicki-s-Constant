@@ -1332,12 +1332,17 @@ limit supplies no additive lower constant. Taking $ℓ=o(k)$
 would make the extra cost per pair vanish. The elementary constraint
 $H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
 
-Next Lean target, still unchecked. For some $η>0$, on all late shells
-every retained sample of $m>0$ starts meeting the pair test at
-$ε>0$ should satisfy
-$k(\log 3−η+ε)≥ℓ+1−\log 2+\log(N/m)−ε$.
-Try the [geometric bound](GapPhaseCode.lean) at scale
-$3N\log N/(2m)$ with the same rank permutation.
+At `ec5f220` the [retained bound](GapPairRetained.lean) takes
+geometric scale $3N\log N/(2m)$ for a sample of $m>0$ starts.
+For some $η>0$, on all late shells any such sample meeting
+the [pair test](GapUnfoldedTargets.lean) at $ε>0$ must satisfy
+both [length constraints](GapPairRetainedTargets.lean).
+Writing $B=ℓ+1−\log 2+\log(N/m)−ε$, these are
+$B≤k(\log 3−η+ε)$ and $(k+1)B≤\log m$.
+Thus even with trimming, fixed small tolerance requires order at least
+$\log\log N$. Author strict and stock checks passed for both new
+modules and the refactored `GapPairRate` on Lean 4.36 with the standard
+three axioms. Independent replay pending.
 
 Run `python3 -I -B research/check-gap-word-shannon.py`. At
 $N=65536$, $L=5$, three letters and $65532$ starts, the raw Shannon

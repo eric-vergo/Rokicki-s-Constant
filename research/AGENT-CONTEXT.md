@@ -167,7 +167,10 @@ short notes after verification. Route paper results below to Lean.
   charging $k+1$ letters for $k$ disjoint gap pairs.
   At `5510a76` the [actual entropy](GapPairRate.lean) is asymptotic
   to $k\log\log N$ for fixed $k>0$. A uniform strict saving over the
-  geometric upper bound holds for total information. The additive
+  geometric upper bound holds for total information.
+  The [retained bound](GapPairRetained.lean) at `ec5f220` requires
+  $k=Ω(\log\log N)$ even with trimming, author stock passed.
+  The additive
   lower threshold for growing $k$ remains open.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
