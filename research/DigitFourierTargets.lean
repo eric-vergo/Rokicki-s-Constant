@@ -13,7 +13,7 @@ noncomputable def lagDigit (d i : ℕ) : ℝ := (rokickiDigit i : ℝ) * rokicki
 
 /-- Fourier coefficient at frequency d, with angular probability measure. -/
 noncomputable def energyMode (r : ℝ) (d : ℕ) : ℂ :=
-  (∫ θ in -π..π, Complex.exp (-(θ*d : ℝ)*Complex.I) * ((‖radialF r θ‖^2 : ℝ) : ℂ)) /
+  (∫ θ in -π..π, Complex.exp (Complex.ofReal (-(θ*(d : ℝ))) *Complex.I) * ((‖radialF r θ‖^2 : ℝ) : ℂ)) /
     (2*π:ℂ)
 
 /-- The extra power two reflects that the first digit occurs at exponent one. -/
