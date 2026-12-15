@@ -1181,8 +1181,25 @@ set at all steps. At $x≥200$ and $(1−2/x)^{2^{L−2}}≤1/16$, $L≥2$,
 [folded reference mass](GapFoldResidue.lean) is at most $0.58/x$
 per residue. [Weighted Cauchy](GapInnovationStep.lean) yields a
 collision factor at most $0.725/x$ per step. The empirical bound is
-**open**. Author Lean 4.36 strict elaboration passed, later stock and
-independent checks are pending. Run `bash research/check-gap-intensity.sh`.
+**open**. Author Lean 4.36 strict elaboration and stock replay passed
+through `5867afb`, including the raw–tagged comparison and all six
+two-gap modules. All seven endpoint queries in this delta used only
+the standard three axioms.
+
+At `644a657`, [posterior_model](GapWheelBudget.lean) gives a **finite
+benchmark** for every fixed odd squarefree wheel $W$, $x≥300W$ and
+all sufficiently large finite truncations. The [wheel weights](GapWheelTilt.lean)
+model two fresh independent uniform nonzero residues at each prime.
+Their normalized squared mass is at most $6/5$ even after mixing
+over arbitrary posteriors of the exceptional classes. A [positive
+lift](GapWheelPosterior.lean) realizes both residues. The resulting
+innovation law has cost at most $5/4$. This verifies a single
+conditional distribution, with no assumption that real prime
+residues follow the model. See [the distinction and exact samples](gap-intensity.md#the-empirical-two-gap-test)
+and run `python3 -I -B research/check-gap-innovation.py` at `f69c589`.
+The launcher `bash research/check-gap-intensity.sh` includes 168 modules
+and 90 queries. Author strict elaboration passed. Author stock replay
+of the seven benchmark modules and independent checks are pending.
 
 ### How rare can the prime-gap witnesses be?
 

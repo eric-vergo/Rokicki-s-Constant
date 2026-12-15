@@ -152,7 +152,9 @@ short notes after verification. Route paper results below to Lean.
   for the order of limits and the review boundary.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
-  $5/4$ estimate remains open.
+  $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
+  attains this budget using fresh future units. [Actual finite tests](gap-intensity.md#the-empirical-two-gap-test)
+  at the listed shells exceed it.
   [Local coprimality](GapRankLocal.lean) suffices to realize every even
   two-step transition but does not give prime frequencies.
   [Formulas and controls](gap-intensity.md#fixed-signature-words).
