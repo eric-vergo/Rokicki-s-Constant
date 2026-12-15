@@ -714,10 +714,15 @@ absorbs each fixed divisor power. At `ffcfe59` the [one-sided fourth moment](ext
 passed direct checks. At either side of the prime anchor the unscaled
 signed sum, excluding the anchor, has fourth moment summed over the shell
 at most $C n (\log n)^2 (H+\log n)^2$ for every physical $H≤(\log n)^A$.
-Stock and independent checks of these later results are pending.
-The [weighted window and projection](PrimeLagBandWindowTargets.lean)
-remain open, so the $d^{4/3}$ conclusion remains conditional. The test
+At `9275183` the [weighted fourth moment](external/PrimeLagBandWindow.lean)
+includes the anchor and both sides. It is at most
+$CHn(H+\log n)^2/(\log n)^2$ for every such physical width. The test
 sums over the integers in $[Y,Z)$, with primes providing the anchors.
+At `f6af67a`, [`Band.fourth_of_projection`](external/PrimeLagBandWidth.lean)
+leaves only [`Band.projectionLaw`](PrimeLagBandWindowTargets.lean)
+for the conditional $d^{4/3}$ conclusion. Both direct author checks
+(`66353`, `96150`) passed on Lean 4.33 with standard axioms. Stock
+and independent checks of these later results are pending.
 
 ### Averaged short prime races and a single numerical test
 

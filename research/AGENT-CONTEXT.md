@@ -125,9 +125,10 @@ short notes after verification. Route paper results below to Lean.
   The [signed unit average](PrimeLagBandMoment.lean) passed individual
   stock checks at `7fd8112`. The [prime comparison](external/PrimeLagBandRate.lean)
   for up to four displacements and [one-sided fourth moment](external/PrimeLagBandSide.lean)
-  passed direct checks through `ffcfe59`.
-  The [weighted window and projection](PrimeLagBandWindowTargets.lean)
-  remain open.
+  passed direct checks through `ffcfe59`. The [weighted window](external/PrimeLagBandWindow.lean)
+  and the [reduction](external/PrimeLagBandWidth.lean) passed direct checks
+  at `9275183` and `f6af67a`. The remaining hypothesis is the lower bound
+  [`Band.projectionLaw`](PrimeLagBandWindowTargets.lean).
   The [higher-moment proof](external/PrimeLagPower.lean)
   and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
   $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)
