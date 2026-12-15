@@ -73,6 +73,7 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapBoundedChain GapLiftBase GapPackTargets GapLevelTargets GapScheduleTargets GapIndex \
     GapGroupTargets GapGroup GapLift GapOutputTargets GapCodeSum GapLiftPlan GapInterval \
     GapLiftInterval GapLiftCount GapLiftScale GapLiftSieve GapDenseLift GapLiftOffsets \
+    GapLiftConverseTargets GapLiftAlphabet GapLiftShell GapLiftCover GapLiftConverse \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -99,6 +100,7 @@ import research.GapPairRate
 import research.GapPairGrowing
 import research.GapPairExtended
 import research.GapLiftOffsets
+import research.GapLiftConverse
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -110,6 +112,12 @@ open RokickiConstant.GapModel
 #print axioms fastLiftLaw_proof
 #print axioms offset_exceptions
 #print axioms sparseOffsetsLaw_proof
+#print axioms LiftCount.word_bound
+#print axioms LiftCount.shell_words
+#print axioms LiftCount.tail_bound
+#print axioms LiftCount.prefixes
+#print axioms LiftCount.volume_zero
+#print axioms liftConverseLaw_proof
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof
