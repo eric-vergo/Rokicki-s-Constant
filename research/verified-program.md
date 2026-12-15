@@ -1056,7 +1056,7 @@ zero-based rank reaches $(1/2-ε)\log N$ on arbitrarily late shells.
 Both allow choosing $L$ on each shell. Both are open. Under rationality,
 [rotating the smallest ranks](GapSignatureRank.lean) using the quadratic
 small-tail bound gives strict saving below $1/2$. Author 4.36 elaboration
-and the entropy CLI passed. Independent replay is pending.
+and the entropy CLI passed. See the independent audit below.
 
 The [single short statistic](GapRankTargets.lean#L13-L30) at `185bd42`
 uses $L=m+1$ and $U_N=T_{⌊\log_2 N⌋}$. Let $R_N$ be the minimum average
@@ -1066,7 +1066,7 @@ $R_N≥(\log N)^s$ unconditionally. The [even alphabet](GapRankCeiling.lean#L27)
 at `a3536a6` gives $R_N≤2^L/4-1/2≤\log N/\log 2$ for all large $N$.
 The [sufficient condition](GapRankScale.lean#L49) for irrationality,
 $\limsup R_N/\log N≥1/2$, is open. Author Lean 4.36 elaboration passed
-all 56 standard axiom checks at `a3536a6`. Independent replay is pending.
+all 56 standard axiom checks at `a3536a6`.
 Run `python3 -I -B research/check-gap-entropy.py` for the
 [short rank sample and controls](gap-intensity.md#past-signature-rank).
 
@@ -1076,7 +1076,6 @@ $\log R_N/\log\log N→1$ unconditionally and the implication from
 $\limsup R_N/\log N≥1/2$. The author stock replay at `185bd42`
 covered twenty modules with 54 axiom checks, followed by four modules
 and 59 checks at `ae5a8b8`. All reported only the standard three axioms.
-Independent replay is pending.
 
 At `e879e65`, the [packing bound](GapRankWord.lean) holds for every
 stride. Write $k=h+1$ for the number of letters. The [second moment
@@ -1089,7 +1088,14 @@ multiple of $N^2$. The [local two-step construction](GapRankLocal.lean#L27)
 preserves coprimality alone. [Exact definitions, boundary and finite checks](gap-intensity.md#fixed-signature-words)
 include `python3 -I -B research/check-gap-rank-words.py`.
 Author Lean 4.36 elaboration and all 69 standard axiom checks passed.
-Independent replay is pending.
+The independent Lean 4.36 audit at `e879e65` passed all 142 modules.
+Fresh strict elaboration and stock kernel replay covered 29 modules
+including `GapCollisionEdit` and the dependent `GapPacketCollision`.
+The other 113 matched the independently closed `b5c001b` baseline
+in both sources and imports. All 69 endpoint queries reported only
+`propext`, `Classical.choice` and `Quot.sound`. All three CLIs passed.
+The review of `efde561` checked ties, the order of the two limits
+and the coprimality scope. The local construction permits composites.
 
 ### How rare can the prime-gap witnesses be?
 

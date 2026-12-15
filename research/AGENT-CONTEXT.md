@@ -139,7 +139,9 @@ short notes after verification. Route paper results below to Lean.
   late shells. [Stride one fails](GapRankFixed.lean) in that same order.
   [Local coprimality](GapRankLocal.lean) suffices to realize every even
   two-step transition but does not give prime frequencies.
-  [Formulas and controls](gap-intensity.md#fixed-signature-words)
+  [Formulas and controls](gap-intensity.md#fixed-signature-words).
+  Independent Lean 4.36 replay passed through `e879e65` including
+  the rank and stride tests, all 69 queries and three CLIs.
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)
