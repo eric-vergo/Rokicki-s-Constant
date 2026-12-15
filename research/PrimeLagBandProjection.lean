@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.PrimeLagBandNormalize
+import research.PrimeLagBandParameterTargets
 import research.PrimeLagProjection
 
 /-! # The signed projection retains a positive fraction of the main term -/
@@ -22,8 +23,8 @@ private theorem imaginary (n H : ℕ) :
   rw [(prime_test_pair n H x).1,(prime_test_pair n H x).2]
   nlinarith only [sq_nonneg (testWindow (oddPrime (2*n)) H turnRe (scaled n) x)]
 
-theorem projection_of_anchor (hr : anchorRate 1) : projectionLaw := by
-  refine ⟨1/10000,by norm_num,fun A ↦ ?_⟩
+theorem retains_of_anchor (hr : anchorRate 1) : retains (1/10000) := by
+  intro A
   filter_upwards [diagonal_lower,tapered_bound (mixedRate hr) A,tapered_bound squareRate A]
     with n hd hm hs H hH hh
   refine le_trans ?_ (imaginary n H)
@@ -32,6 +33,9 @@ theorem projection_of_anchor (hr : anchorRate 1) : projectionLaw := by
   exact mul_le_mul_of_nonneg_left (by
     linarith only [hd,(abs_le.mp (hm H hH hh)).1,(abs_le.mp (hs H hH hh)).2,
       Nat.cast_nonneg (α := ℝ) n]) (Nat.cast_nonneg _)
+
+theorem projection_of_anchor (hr : anchorRate 1) : projectionLaw :=
+  ⟨1/10000,by norm_num,retains_of_anchor hr⟩
 
 end RokickiConstant.MarkedMoments.Lag.Band
 #print axioms RokickiConstant.MarkedMoments.Lag.Band.projection_of_anchor

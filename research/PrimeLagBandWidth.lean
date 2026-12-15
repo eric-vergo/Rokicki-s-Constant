@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.PrimeLagBandWindow
+import research.PrimeLagBandParameterTargets
 
 /-! # From uniform physical widths to the required prime-index margin -/
 
@@ -29,24 +30,16 @@ private theorem physical_width {A B d n : ℕ} (hb : 0 < B) (hl : (B:ℝ)+1 ≤ 
     _ ≤ log n * ((log n)^A)^2 * log n := by gcongr
     _ = _ := by ring
 
-theorem input_of_window (hp : projectionLaw) (hw : windowFourthLaw) : bandInput := by
-  obtain ⟨κ,hκ,hp⟩ := hp
+theorem works_of_window {κ : ℝ} {B : ℕ} (hκ : 0 < κ) (hb : 0 < B) (hb' : 14 ≤ B*κ)
+    (hp : retains κ) (hw : windowFourthLaw) : works B κ := by
   obtain ⟨C,hC,hw⟩ := hw
-  obtain ⟨B,hB⟩ := exists_nat_gt (14/κ)
-  have hb : 0 < B := by exact_mod_cast (show (0:ℝ) < B from (by positivity : 0 < 14/κ).trans hB)
-  have hb' : (14:ℝ) ≤ B*κ := ((div_lt_iff₀ hκ).mp hB).le
-  refine ⟨20,B,by decide,hb,κ,C*((B:ℝ)+2)^2,hκ,by positivity,fun A ↦ ?_⟩
+  refine ⟨C*((B:ℝ)+2)^2,by positivity,fun A ↦ ?_⟩
   filter_upwards [hp (A*2+2),hw (A*2+2),log_top.eventually_ge_atTop ((B:ℝ)+1),
     log_power_le (A*2+2),prime_at_triple,eventually_gt_atTop 0]
-    with n he hm hl hu hn hn' d hd hD y H T
+    with n he hm hl hu hn hn' d hd hD H T
   have h₁ : 1 ≤ log n := by linarith [Nat.cast_nonneg (α := ℝ) B]
   have hL := zero_lt_one.trans_le h₁
-  have hy : y = depth n := by
-    unfold y depth
-    norm_num
-  have hT : T = windowTest n H (depth n) 20 := by unfold T; rw [hy]
   obtain ⟨hh,hH,hs⟩ := physical_width hb hl hd hD
-  rw [hT]
   refine ⟨hh,?_,he H hh hH,?_⟩
   · have h : StrictMono allPrime := Nat.nth_strictMono Nat.infinite_setOfPred_prime
     have hz : oddPrime (2*n) ≤ allPrime (3*n) := h.monotone (by omega : 2*n+1 ≤ 3*n)
@@ -60,6 +53,24 @@ theorem input_of_window (hp : projectionLaw) (hw : windowFourthLaw) : bandInput 
   exact (hm H hH).trans ((mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (by positivity) hs 2)
     (by positivity : 0 ≤ C*H*n)).trans_eq (by ring))
+
+theorem input_of_works {κ : ℝ} {B : ℕ} (hκ : 0 < κ) (hb : 0 < B) (h : works B κ) :
+    bandInput := by
+  obtain ⟨C,hC,h⟩ := h
+  refine ⟨20,B,by decide,hb,κ,C,hκ,hC,fun A ↦ ?_⟩
+  filter_upwards [h A] with n he d hd hD y H T
+  have hy : y = depth n := by
+    unfold y depth
+    norm_num
+  have hT : T = windowTest n H (depth n) 20 := by unfold T; rw [hy]
+  rw [hT]
+  exact he d hd hD
+
+theorem input_of_window (hp : projectionLaw) (hw : windowFourthLaw) : bandInput := by
+  obtain ⟨κ,hκ,hp⟩ := hp
+  obtain ⟨B,hB⟩ := exists_nat_gt (14/κ)
+  have hb : 0 < B := by exact_mod_cast (show (0:ℝ) < B from (by positivity : 0 < 14/κ).trans hB)
+  exact input_of_works hκ hb (works_of_window hκ hb ((div_lt_iff₀ hκ).mp hB).le hp hw)
 
 end RokickiConstant.MarkedMoments.Lag.Band
 #print axioms RokickiConstant.MarkedMoments.Lag.Band.input_of_window

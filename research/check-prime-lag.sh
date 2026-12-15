@@ -2,8 +2,9 @@
 # Released under Apache 2.0 license as described in LICENSE.
 # Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 set -euo pipefail
-if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --power && ${1:-} != --square && ${1:-} != --fourth ) ]]; then
-  echo "Usage: bash research/check-prime-lag.sh [--power|--square|--fourth]" >&2
+if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --power && ${1:-} != --square && ${1:-} != --fourth &&
+    ${1:-} != --window ) ]]; then
+  echo "Usage: bash research/check-prime-lag.sh [--power|--square|--fourth|--window]" >&2
   exit 2
 fi
 cd "$(dirname "$0")/.."
@@ -107,7 +108,7 @@ for m in GapWordNormality external/PrimeLagCompat \
   check_module "research/$m"
 done
 target=research.external.PrimeLagReal
-if [[ ${1:-} == --power || ${1:-} == --square || ${1:-} == --fourth ]]; then
+if [[ ${1:-} == --power || ${1:-} == --square || ${1:-} == --fourth || ${1:-} == --window ]]; then
   sed 's/one_le_prod₀/one_le_prod/g' research/PrimeMovingTuple.lean > "$src/PrimeMovingTuple.lean"
   for m in GapThinTargets PrimeMovingTuple PrimeDifferenceCutoff PrimeLagPowerTargets \
       PrimeLagLoss PrimeLagTuples PrimeLagForward PrimeLagWindowPower PrimeLagPowerBridgeTargets \
@@ -117,7 +118,7 @@ if [[ ${1:-} == --power || ${1:-} == --square || ${1:-} == --fourth ]]; then
   done
   target=research.external.PrimeLagPowerPrefix
 fi
-if [[ ${1:-} == --square || ${1:-} == --fourth ]]; then
+if [[ ${1:-} == --square || ${1:-} == --fourth || ${1:-} == --window ]]; then
   for m in PrimeLagSquareTargets PrimeLagWeighted PrimeLagSquare PrimeLagProjection \
       PrimeLagShift PrimeLagSixth external/PrimeLagSquare PrimeLagUnitTargets PrimeLagShared \
       PrimeLagFactors PrimeLagUnitBlocks PrimeLagUnit PrimeLagMassTargets PrimeLagMainTargets \
@@ -131,7 +132,7 @@ if [[ ${1:-} == --square || ${1:-} == --fourth ]]; then
   done
   target=research.external.PrimeLagAll
 fi
-if [[ ${1:-} == --fourth ]]; then
+if [[ ${1:-} == --fourth || ${1:-} == --window ]]; then
   for m in PrimeLagFourthTargets PrimeLagFourth PrimeLagBandTargets PrimeLagCapSlotsTargets \
       PrimeLagCapSlots external/PrimeLagFourth PrimeLagBandLocalTargets PrimeLagBandCount \
       PrimeLagBandGeneric PrimeLagBandCoeff PrimeLagBandLocal PrimeLagBandSlotsTargets \
@@ -143,5 +144,29 @@ if [[ ${1:-} == --fourth ]]; then
     check_module "research/$m"
   done
   target=research.external.PrimeLagFourthCheck
+fi
+if [[ ${1:-} == --window ]]; then
+  for m in PrimeLagBandGlobalTargets PrimeLagFourthPrefixTargets PrimeLagTensorTargets \
+      PrimeLagBandAnchorTargets PrimeLagBandEnvelope PrimeLagBandRestrict \
+      PrimeLagBandSumTargets PrimeLagBandAnchor PrimeLagBandClassTargets \
+      PrimeLagBandRateTargets PrimeLagBandWeight PrimeLagBandVisibleTargets PrimeLagBandClass \
+      PrimeLagBandCoeffTargets PrimeLagBandOrient PrimeLagBandCost PrimeLagBandGlobal \
+      PrimeLagBandMomentTargets PrimeLagBandPulse PrimeLagBandTuple PrimeLagBandSum \
+      PrimeLagBandLoss PrimeLagBandSplit PrimeLagBandTensor PrimeLagBandWindowTargets \
+      PrimeLagBandAtom PrimeLagBandVisible PrimeLagBandMultiplicity \
+      PrimeLagBandCovarianceTargets PrimeLagBandCollect PrimeLagBandFew PrimeLagBandMany \
+      PrimeLagBandCovariance PrimeLagBandSamples PrimeLagBandMoment PrimeLagBandTaper \
+      PrimeLagBandCompare PrimeLagBandCap PrimeLagBandError PrimeLagBandDepth PrimeLagBandRate \
+      PrimeLagBandRaw external/PrimeLagBandRate PrimeLagBandShort PrimeLagBandSide \
+      PrimeLagBandWindowSplit external/PrimeLagBandSide PrimeLagBandCenter \
+      PrimeLagBandParameterTargets PrimeLagBandShiftTargets PrimeLagBandWindow \
+      PrimeLagBandLattice PrimeLagBandMixed \
+      PrimeLagBandWidth external/PrimeLagBandWindow PrimeLagBandSquared \
+      external/PrimeLagBandWidth PrimeLagBandNormalize PrimeLagBandProjection \
+      external/PrimeLagFourThirds external/PrimeLagFourthPrefix \
+      external/PrimeLagBandControls external/PrimeLagBandCheck; do
+    check_module "research/$m"
+  done
+  target=research.external.PrimeLagBandCheck
 fi
 "$prefix/bin/leanchecker" --fresh -v "$target"
