@@ -389,8 +389,9 @@ short notes after verification. Route paper results below to Lean.
   required. The [increasing examples](GapGridExact.lean#L50) attain
   this limit for edits and composites at each non-dyadic rational
   correction in a positive interval. This prescribes $u-S$, leaving
-  #251 open. At `c4bd889` author Lean 4.36 strict and stock passed
-  all five additional modules, independent replay pending.
+  #251 open. At `c4bd889` author and independent Lean 4.36 strict
+  builds and stock replay passed all five additions. The independent
+  check confirmed the periodic control and all 345 axiom reports.
   Next test the dependence on a growing aligned prefix divisor.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical

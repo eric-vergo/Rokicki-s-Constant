@@ -2800,7 +2800,13 @@ for $0<θ<1$, $c>0$.
 At `c4bd889`, `bash research/check-gap-intensity.sh` covers 363
 modules on Lean 4.36, 345 axiom reports and four CLIs. Author
 strict builds and serial stock replay passed all five additions in
-two groups. All 345 reports used only standard axioms. Independent review is pending.
+two groups. Independent replay on Lean 4.36.0 (`611c117b`) passed
+launcher syntax, all five strict builds and serial stock replays in
+order. The 358 earlier modules and import closures matched the checked
+baseline, as did seven CLI source and helper hashes. Of 345 reports,
+342 used the three standard axioms, two omitted choice and
+`retry_controls` used only `propext`. The periodic check independently
+confirmed correction 1, 683 edits and the displayed shell bound.
 
 ### How rare can the prime-gap witnesses be?
 
