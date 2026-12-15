@@ -153,9 +153,15 @@ $q>1$ and $P\gg_ε(\log D)^{1/6}/(\log\log D)^{47/6}$ for every
 positive doubling period of $q$, even without reduction.
 [The residual version](ResidualOrderTargets.lean) of the necessary
 order bound assumes reduction. [Exact budgets and finite check](prime-modulus-race.md#arbitrary-denominators-and-two-sided-weights)
-The [native adapter](external/WideOrder.lean) is staged at `154ba3d`.
+The [native adapter](external/WideOrder.lean) at `154ba3d` closes both
+order theorems and the algebraic lower bound on Lean 4.37.0-rc2.
+Transcendence still requires [unbounded occurrence](WideOrderTargets.lean).
+Author elaboration in two stages checked all 219 source modules and
+stock-replayed the adapter. All 73 axiom reports used only the standard
+three. Logs are in `.lake/scratch/wide437/{build,finish}.log`.
 Run `bash research/check-mixed-native.sh --wide` on the same prepared
-sources as `--joint`. Native verification and independent review are pending.
+sources as `--joint`. The 895 Tau Ceti modules and cached Mathlib
+dependencies are inherited. Independent review is pending.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
