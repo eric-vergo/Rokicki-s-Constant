@@ -138,10 +138,11 @@ theorem fixed_phase {r : ℚ} {P t : ℕ} (hP : 0 < P)
   dsimp [c] at *
   linear_combination hz
 
-private def State (d : ℕ → ℕ) (D L : ℕ) : Set ℝ := {x | x ∈ Set.Ico 0 1 ∧
+/-- Binary grid points approached from both sides at a fixed phase. -/
+def State (d : ℕ → ℕ) (D L : ℕ) : Set ℝ := {x | x ∈ Set.Ico 0 1 ∧
   (∃ a : ℤ, (2 ^ L - 1) * x = a) ∧ Bilateral (phaseTails d D D) x}
 
-private theorem finite_states {d : ℕ → ℕ} {D L : ℕ} (hL : 0 < L) : (State d D L).Finite := by
+theorem finite_states {d : ℕ → ℕ} {D L : ℕ} (hL : 0 < L) : (State d D L).Finite := by
   have hp : (1 : ℝ) < 2 ^ L := one_lt_pow₀ (by norm_num) hL.ne'
   refine ((Set.finite_Icc (0 : ℤ) (2 ^ L)).image (fun a : ℤ ↦ (a : ℝ) / (2 ^ L - 1))).subset ?_
   rintro x ⟨⟨hx₀, hx₁⟩, ⟨a, ha⟩, -⟩
@@ -149,11 +150,13 @@ private theorem finite_states {d : ℕ → ℕ} {D L : ℕ} (hL : 0 < L) : (Stat
   · exact_mod_cast (show (0 : ℝ) ≤ a by rw [← ha]; positivity)
   · exact_mod_cast (show (a : ℝ) ≤ 2 ^ L by nlinarith [mul_pos (sub_pos.mpr hp) (sub_pos.mpr hx₁)])
 
-private def Edge (b L q : ℕ) (s : ℤ) (c v x : ℝ) : Prop :=
+/-- A periodic word reading as `v` in binary satisfies the phase relation at target `x`. -/
+def Edge (b L q : ℕ) (s : ℤ) (c v x : ℝ) : Prop :=
   ∃ w : ℕ → ℕ, (∀ j, w j ≤ 1) ∧ Function.Periodic w L ∧ binaryTail w 0 = v ∧
     IntCongr (q * x) (c + s * expansionTail b w 0)
 
-private theorem predecessor_in_grid {d : ℕ → ℕ} {k D L q : ℕ} {s : ℤ} {r : ℚ} {c x : ℝ}
+/-- Each state has a strictly interior predecessor on the same binary grid. -/
+theorem predecessor_in_grid {d : ℕ → ℕ} {k D L q : ℕ} {s : ℤ} {r : ℚ} {c x : ℝ}
     (hd : ∀ j, d j ≤ 1) (hi : ∀ j, binaryTail d j ∈ Set.Ioo 0 1) (hk : 2 ≤ k) (hq : 0 < q)
     (hL : 0 < L) (hLD : L ∣ D) (hs : s = 1 ∨ s = -1)
     (hr : (q : ℝ) * binaryTail d 0 = r + s * expansionTail (2 ^ k) d 0)

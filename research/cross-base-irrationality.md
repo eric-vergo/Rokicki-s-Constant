@@ -94,6 +94,50 @@ For k ≥ 2 put b = 2ᵏ. If L is positive and gcd(q,2ᴸ−1) = 1, both qρ + F
 
 For q=3 and b=4 the condition holds whenever Q divides 4ᴸ−1 for some odd L. For odd Q>1 this says that the multiplicative order of four modulo Q is odd. For instance 9 divides 4³−1, so neither 3ρ + F(1/4) nor 3ρ − F(1/4) equals A/(9·2ᵗ), for every integer A and t ≥ 0. Irrationality of these two combinations with an arbitrary rational offset remains open. The dyadic coefficient theorem concerns ρ ± 3F(1/4); moving the three to the binary term changes the slope to ±1/3.
 
+### Base-four periods dividing twice an odd number
+
+Let $L$ be odd, $Q>0$ divide $4^{2L}-1$, $t≥0$ and $A$ be any integer.
+If either $3ρ+F(1/4)$ or $3ρ-F(1/4)$ is $A/(2^t Q)$, then **$Q$ divides $15A$**.
+Thus a reduced odd denominator of 45 is impossible, since $45$ divides $4^6-1$.
+The same holds for 65 and 91. The factor 15 cannot be discarded by this argument.
+The only remaining reduced odd denominators are 15 and those whose base-four
+multiplicative order is divisible by four. [General theorem](CrossBaseHalfPeriod.lean) ·
+[Original primes and the 45 example](external/CrossBaseHalfPeriod.lean)
+
+Choose an index modulus $D$ divisible by $4L$ so that the rational offset has a
+fixed phase $c$ after removing any positive multiple of $D$ binary digits.
+As in the coprime-grid argument, the finite set $S$ of two-sided binary limits
+on the grid of denominator $2^{2L}-1$ includes zero. Every state has a strictly
+interior predecessor on this same grid. Write $U$ for all such predecessors.
+An edge from $u$ to $x$ satisfies $3x≡c+sY(u)$ modulo one, with $s=±1$ and
+$Y(u)$ the base-four reading of the binary digits of $u$.
+
+For $u,v$ in $U$, subtract the two edge equations. Since $2^{2L}=4^L$,
+$(4^L-1)(Y(u)-Y(v))$ is integral. At every shift the signed sparse difference
+belongs to $[-1/3,1/3]$. The shifts by zero and $L$ therefore agree as real
+numbers. Applying the digit recursion repeatedly shows that the **signed digit
+differences** have period $L$, since an integer of absolute value at most $2/3$
+is zero. Reading these same differences in binary puts $u-v$ on the grid of
+denominator $2^L-1$. This works for negative differences and permits either
+word to have a larger period. [Signed period lemma](CrossBaseSignedPeriod.lean)
+
+Since $L$ is odd, multiplication by three is injective modulo one on $U$.
+Choosing one predecessor in $U$ for each element of $U$ therefore gives a
+permutation of $U$. In particular a predecessor $v$ of zero must also point
+to some $x$ in $U$. Then $3x$ is integral, so $x$ is $1/3$ or $2/3$ and has
+alternating digits. The digits of $x$ at $j$ and $j+L$ are opposite. A common
+signed difference from those two digits must be zero. Applying this to the
+pair $x,v$ gives $v=x$. Its sparse reading is $1/15$ or $4/15$, forcing $15c$
+integral. Combining this with $(2^D-1)2^t r$ integral for $r=A/(2^tQ)$ gives
+$15·2^t r$ integral. The previous numerator test at denominator 15 applies
+to the resulting integer.
+
+For period $2^a L$ with $a≥2$, comparing differences at successive predecessor
+steps still halves the period down to $L$. The first step can now have two
+distinct targets differing by a third. A later collision need not involve
+the endpoint zero. In particular the preceding argument no longer forces
+an alternating word at that collision.
+
 ### Denominators five and fifteen
 
 For Q=5, four has order two modulo five. The coprime-grid argument does not apply, but the sparse-coefficient orbit obstruction excludes every A/(5·2ᵗ), with arbitrary t ≥ 0, for both 3ρ + F(1/4) and 3ρ − F(1/4). On clearing denominators, the sparse coefficient has odd part five. [Denominator-five corollary](external/CrossBaseCoprimeGrid.lean)
@@ -166,6 +210,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseOneSidedLift CrossBaseWideCoding CrossBaseWidePredecessor \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
+    CrossBaseHalfPeriodTargets CrossBaseSignedPeriod CrossBaseHalfPeriod \
     CrossBaseFifteenths CrossBaseFifteenthsWord CrossBasePrimeWord CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
     CrossBaseSubsumPeriod CrossBaseSubsumExample CrossBaseRunBoundaryTargets \
     CrossBaseSparseValuation CrossBaseRunBoundary CrossBasePowerReadings CrossBaseRationalCluster \
