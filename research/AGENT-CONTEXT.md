@@ -53,8 +53,11 @@ short notes after verification. Route paper results below to Lean.
   [Both closed applications](external/MixedJointNative.lean) also pass
   on 4.37.0-rc2 at `6859af0` in a single kernel. Independent review
   covered 218 fresh modules and stock replay of the joint adapter,
-  reusing cached Tau Ceti and Mathlib dependencies. Arbitrarily late
-  isolated returns remain open.
+  reusing cached Tau Ceti and Mathlib dependencies.
+  [The box theorem](mixed-powers.md#one-period-for-an-entire-box) at
+  `9c10b4e` forces one period for every triangle and fixed-ternary row
+  in a proportional square. [Native proof](external/MixedBoxNative.lean)
+  Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

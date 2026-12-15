@@ -90,6 +90,24 @@ were inherited, without fresh replay by this command.
 Log at `.lake/scratch/joint-native-review.f4Qgow/replay.log`.
 Arbitrarily late isolated hits remain open.
 
+**Simultaneous mixed returns.** For each $δ>0$, all sufficiently large
+$H=\max(n,m)$ and $k=⌊δH/16⌋$, take offsets $(i,j)$ in $[0,k]^2$
+with residual at multiplier $2^{n+i}-3^{m+j}$ at most the absolute
+multiplier to power $-δ$. The [box theorem](external/MixedBoxNative.lean)
+at `9c10b4e` gives one $P$ with $P^7>k$ dividing all binary differences
+at fixed ternary offset and [all doubled triangle areas](MixedArea.lean).
+The count is at most $4k^{13/7}$. [Statements](MixedClusterTargets.lean)
+and [unimodular example](mixed-powers.md#one-period-for-an-entire-box).
+At fixed precision $2^{-8k}$ with $n≤Ck$ and arbitrary $m$,
+[the prime adapter](external/MixedCluster.lean) closes the theorem on
+Lean 4.33. The [transfer](MixedBox.lean) also uses the multiplier
+size theorem. Native 4.37.0-rc2 author elaboration checked the combined
+proof on the existing verified overlays with only the standard three
+axioms. Run `bash research/check-mixed-native.sh --cluster` at `3dcbf26`
+for 223 fresh sources and targeted stock replay of the ten new modules,
+with the same inherited Tau Ceti and Mathlib cache as `--joint`.
+Independent verification is pending.
+
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
 Roth finiteness. For $ρ$ the mixed, binary–ternary, two-part and fixed-shift

@@ -261,6 +261,63 @@ below $1/16$ (multiply through by $2^{30}$ and compare with $67108864$).
 This shows why the precision-$2^{-4k}$ claim is eventual even at
 $a=1,d=e=0$. It gives no asymptotic counterexample.
 
+## One period for an entire box
+
+Fix $δ>0$, let $H=\max(n,m)$ and set $k=⌊δH/16⌋$. Take any set
+$F⊆\{0,\ldots,k\}^2$ of offsets $(i,j)$ for which the distance of
+$(2^{n+i}-3^{m+j})ρ$ from an integer is at most
+$|2^{n+i}-3^{m+j}|^{-δ}$. Either sign and either coordinate axis are
+allowed. For **all sufficiently large $H$**, the multiplier has
+absolute value at least $2^{H/2}$ throughout the square, so zero is excluded.
+
+The [native theorem](external/MixedBoxNative.lean) gives **one** positive
+integer $P$ with $P^7>k$ for the whole set. At each fixed ternary offset
+$j$ every binary offset $i$ has the same residue modulo $P$.
+Also $P$ divides the doubled area of every triangle in $F$.
+Collinear or repeated points have area zero.
+
+* [Count](MixedArea.lean). Each of $k+1$ rows has at most
+  $1+⌊k/P⌋$ entries. Since $⌊k/P⌋^7≤k^6$, the bound is
+  $|F|^7≤4^7 k^{13}$ for $k≥1$. The exponent $13/7$ already follows
+  from spacing within rows. The common divisor across different rows
+  constrains configurations that pairwise spacing allows.
+* [Control](MixedAreaTargets.lean). The offsets $(0,2r+3),(r+1,r+1),(2r+1,0)$
+  have doubled area one. At $r=10$ the two determinant sums are
+  $21·23=483$ and $11·23+21·11=484$. No such triple can occur in
+  the eventual range when $2r+3≤k$. Taking $k=2r+3$ with $r$ growing
+  makes every pair differ by at least $r$ on both axes.
+  This does not give an explicit starting height.
+
+For the proof, the [transfer](MixedBox.lean) gives precision $2^{-8k}$
+with $n≤⌈32/δ⌉k$. The [prime-side result](external/MixedCluster.lean)
+applies at this precision for any fixed bound $n≤Ck$, with no upper
+bound on $m$. Subtract the two [coordinate minima](MixedCluster.lean)
+separately from the offsets, adding them to the base indices.
+The new binary base is at most $(C+1)k$. Empty or vertical sets are
+immediate. Otherwise, in normalized coordinates choose an anchor $(0,d)$
+and some hit with $i>0$. Eliminating the ternary term against the anchor
+gives integers $A=|2^i3^d-3^j|≤2^{3k}$ and $z$ with
+$|A·2^nρ-z|≤2^{-5k}$, here using $n$ for the new binary base.
+
+All nonzero $A$ give [the same rational](MixedClusterRatio.lean)
+$z/A$, since every integer cross difference has magnitude at most
+$2·2^{3k}·2^{-5k}<1$ for $k≥1$. Its reduced denominator $q$
+divides all $A$, and the reduced approximation has no greater error.
+[Grid separation](MixedClusterDivisor.lean) after shifting by $k$
+forces every positive doubling period modulo $q$ to have seventh power
+above $k$. In particular $q>1$. It is odd since some $i>0$.
+A hit on the ternary minimum and the congruences
+$2^i3^d≡3^j\pmod q$ imply that $3$ is a unit if any ternary offset
+is positive. On a horizontal line this condition is unnecessary.
+
+Take $P$ to be the order of $2$ modulo $q$.
+For three hits, raise the three congruences to the next ternary
+offset in cyclic order and multiply. Reversing the cycle preserves
+the right side and the factor $3^{d(j_1+j_2+j_3)}$ on the left.
+[Cancellation](MixedPattern.lean) makes the two remaining exponents
+of $2$ congruent modulo $P$. Their difference is the signed doubled
+area. This restricts simultaneous hits while leaving isolated ones open.
+
 ## A moving-grid obstruction
 
 The [signed integer case](external/SignedGrid.lean) uses the
