@@ -696,15 +696,39 @@ The odd-period hypothesis in the digit-density theorem has a sharp converse on p
 
 ### A noninteger base with a contracting conjugate
 
-A candidate extension of the base classification replaces the integer base by a real Pisot number β. This means β is an algebraic integer greater than one and every other conjugate has magnitude less than one. The target is that a finite weight function with values in K = ℚ(β) gives a prime-residue sum in K exactly when it is constant. This includes base φ = (1+√5)/2, where the claim for the original digits is F(1/φ) ∉ ℚ(√5). An independent review checked the norm bound and the strict tail argument. Lean verification remains open.
+Fix a number field $K$ with a chosen real embedding. Suppose $β$ is
+integral, its real image exceeds one, and $|σβ|<1$ at **every** other
+embedding into $ℂ$. [These hypotheses](PisotTargets.lean) force
+[$K=ℚ(β)$](PisotField.lean). They exclude enlarging the field, for
+example taking $β=2$ in $ℚ(√5)$.
 
-For the argument, subtract the smallest weight from every weight. This shifts the sum by an element of K. Suppose the resulting sum x belongs to K. Choose a positive integer D such that Dx and all the scaled weights Dw are algebraic integers. The normalized tail after N digits is
+For every modulus $q≥1$, enumerate primes coprime to $q$ in order
+from index zero. The [weighted reading](external/Pisot.lean#L15-L29)
+with powers $β^{-n-1}$ belongs to the embedded field iff its weights on
+the units are constant. Weights can be zero or negative. For the
+individual class readings $X_u$ the [only relations](PisotRelationTargets.lean)
+$a+∑_u w_u X_u=0$ have $w_u=t$ for every $u$ and $a=-t/(β-1)$.
+For the actual binary digits starting at prime 3 the reading lies outside
+the field. In particular [the golden-ratio reading](external/PisotField.lean)
+satisfies $F(1/φ)∉ℚ(√5)$, $φ=(1+√5)/2$. This does not prove
+transcendence or change the status of $ρ=F(1/2)$.
 
-    T_N = βᴺ Dx − ∑ₙ₌₁ᴺ Dwₙ βᴺ⁻ⁿ.
+The [finite-alphabet argument](Pisot.lean) uses prescribed digits without
+a greedy expansion assumption. Clear a common denominator in the
+remainder recursion $T_{n+1}=βT_n-w_n$. Geometric bounds at the chosen
+embedding and contraction at all others give [finite range](PisotFinite.lean)
+by Mathlib's finiteness theorem for bounded algebraic integers.
+A long run of a minimum weight would give too many strictly increasing
+remainders unless the least remainder is a fixed point. All later
+weights then attain that minimum, forcing [constancy](PisotRuns.lean).
 
-Each T_N is an algebraic integer in K. For any nonidentity embedding σ of K, the magnitude of σ(T_N) is at most |σ(Dx)| + max_w |σ(Dw)|/(1−|σ(β)|). This follows from the displayed finite sum. If T_N is nonzero, its field norm is a nonzero integer. Taking the product of the bounds over the other embeddings therefore gives a positive uniform lower bound on |T_N|. On the real side, a recurrent positive weight makes every T_N strictly positive. A run of L minimum weights beginning immediately after N gives T_N ≤ D·max_w(w)·β⁻ᴸ/(β−1). Arbitrarily long runs contradict the lower bound. For constant weight w the sum is w/(β−1).
-
-For φ the other embedding sends φ to (1−√5)/2. The norm of an integer combination a+bφ is a²+ab−b², so the lower-bound argument can first be checked using two real embeddings and integer arithmetic. Prescribed prime digits in a noninteger base need not be greedy. The finite-tail argument above uses their actual order. Related literature on the greedy expansion is discussed by Akiyama. [Pisot numbers and the greedy algorithm](https://math.tsukuba.ac.jp/~akiyama/papers/BETAorg2.pdf)
+Author elaboration through `d88d44a` passed on Lean 4.36.0 for
+the 11 portable modules and Lean 4.33.0 for those modules plus
+the Shiu adapter and both prime applications. All axiom checks
+reported only the standard three. Author stock replay is in progress.
+Independent review is pending. Run `bash research/check-pisot.sh 4.36`
+and `bash research/check-pisot.sh 4.33` with the prepared
+[Shiu dependencies](external/check-shiu.sh).
 
 For a numerical check at this base, the first 100 odd primes end at 547. Their partial sum is 759006063933586502299 − 469091545178232170258φ. The geometric bound on the remainder is φ⁻⁹⁹. Comparing both endpoints in ℤ[φ] by squaring gives 1.06777061596673416848 < F(1/φ) < 1.06777061596673416849.
 
