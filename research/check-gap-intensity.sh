@@ -103,6 +103,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapGridUnionTargets GapGridMinorant GapGridUnion GapGridQuietTargets \
     GapGridWindow GapGridSparse GapGridQuiet \
     GapGridRateTargets GapGridCost GapGridRate GapGridExactTargets GapGridExact \
+    GapGridAlignedTargets GapGridCharge GapGridWidths GapGridAligned GapGridFailure \
+    GapGridConsequenceTargets GapGridShare GapGridPower \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -149,6 +151,7 @@ import research.GapGridSharp
 import research.GapGridQuiet
 import research.GapGridRate
 import research.GapGridExact
+import research.GapGridPower
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms MovingMod.allStarts
@@ -226,6 +229,18 @@ open RokickiConstant.GapModel
 #print axioms MovingMod.belowRateLaw_proof
 #print axioms MovingMod.wheel_exact
 #print axioms MovingMod.exactIntervalLaw_proof
+#print axioms MovingMod.recent_prefix
+#print axioms MovingMod.window_bound
+#print axioms MovingMod.windowChargeLaw_proof
+#print axioms MovingMod.charge_rate
+#print axioms MovingMod.tradeoffLaw_proof
+#print axioms MovingMod.prefixRateLaw_proof
+#print axioms MovingMod.failureRatioLaw_proof
+#print axioms MovingMod.positiveShareLaw_proof
+#print axioms MovingMod.wheelFailureLaw_proof
+#print axioms MovingMod.no_failures
+#print axioms MovingMod.power_interval
+#print axioms MovingMod.powerExactLaw_proof
 #print axioms liftBaseLaw_proof
 #print axioms LiftPlan.local_sum
 #print axioms LiftPlan.interval
