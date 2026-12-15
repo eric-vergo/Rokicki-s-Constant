@@ -245,9 +245,13 @@ Infinitely many well-separated single hits remain possible.
   indices in range of the prime grid bound. The final error is at most
   $2k·2^{-3k}<2^{-k}$.
 * The [transfer](MixedJointTransfer.lean) uses $C=⌈16/δ⌉$. Each hit
-  satisfies the required precision, since $4k≤δH/2$. The implications
-  are checked on different pins. No single kernel loads both analytic
-  dependencies here.
+  satisfies the required precision, since $4k≤δH/2$. The [joint application](external/MixedJointNative.lean)
+  checks both inputs together on Lean 4.37.0-rc2. Run
+  `bash research/check-mixed-native.sh --joint` with the native
+  cache and [pinned primitive mean sources](prime-modulus-race.md).
+  The [launcher](check-joint-native.py) adapts five proofs in temporary
+  copies of the Apache-2.0 BoundedGaps sources. It leaves the imported
+  statements unchanged.
 
 As a finite control take $(22,14)$ and $(23,14)$, giving multipliers
 $-588665,3605639$. The first 30 prime bits give

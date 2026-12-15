@@ -30,7 +30,9 @@ short notes after verification. Route paper results below to Lean.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.
-  Arbitrarily late isolated returns remain open.
+  [Both closed applications](external/MixedJointNative.lean) also pass
+  on 4.37.0-rc2 at `6859af0` in a single kernel. Author stock replay passed,
+  independent review pending. Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

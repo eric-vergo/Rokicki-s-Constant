@@ -59,7 +59,7 @@ is uniform down to binary depth zero. [Statements](MixedJointTargets.lean)
 and [hand check](mixed-powers.md#spacing-of-binaryternary-returns).
 The [4.37.0-rc2 size theorem](external/MixedShiftSize.lean) discharges
 the growth premise of the 4.33 implication for the actual multiplier
-tolerance. The two proofs have separate pins. Author elaboration passed
+tolerance. For this split verification, author elaboration passed
 there and on the portable 4.36 modules, with only the standard axioms.
 Author and independent fresh elaboration and stock replay covered
 four native modules, nine on 4.33 and nine on 4.36. Independent checks
@@ -70,6 +70,19 @@ Independent trial division reproduced the finite control.
 The full commands are `bash research/check-mixed-native.sh`,
 `bash research/check-primitive-mean.sh` and
 `bash research/check-prime-modulus-race.sh`, respectively.
+
+**Single-kernel spacing.** At `6859af0`, [both spacing theorems](external/MixedJointNative.lean)
+are closed on Lean 4.37.0-rc2. Author elaboration and targeted stock
+replay passed with only the standard three axioms in the two reports.
+[The launcher](check-joint-native.py) reproduced all 217 imported
+source files of the trial overlay byte for byte. Run
+`bash research/check-mixed-native.sh --joint` with the prepared native
+cache and [95 checked BoundedGaps sources](primitive-mean-sources.sha256).
+It elaborates 218 modules here, including 23 Mathlib, one Batteries,
+six vendored PNT and five proof-only compatibility edits within
+BoundedGaps. It replays the final adapter with stock Lean. The 895
+Tau Ceti modules and cached Mathlib imports are inherited. The full
+independent launcher run is pending. Isolated late hits remain open.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
