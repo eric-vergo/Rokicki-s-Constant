@@ -21,7 +21,7 @@ mkdir -p "$out/research/external"
 for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
   case "$f" in
     */CrossBaseCoprimeGrid.olean|*/CrossBaseHalfPeriod*.olean|*/CrossBaseSignedPeriod.olean) continue ;;
-    */CrossBaseEighth*.olean) continue ;;
+    */CrossBaseEighth*.olean|*/CrossBaseDescent*.olean|*/CrossBaseOpposite*.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
   ln -s "$f" "$out/${f#"$tree/"}"
@@ -41,7 +41,8 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
     CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \
     CrossBaseEighthRotation CrossBaseEighthCollision CrossBaseEighthPeriod \
-    external/CrossBaseEighthPeriod; do
+    external/CrossBaseEighthPeriod CrossBaseDescentTargets CrossBaseDescent \
+    CrossBaseOppositeTargets CrossBaseOpposite CrossBaseOppositeGrid external/CrossBaseOpposite; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
     tee "$out/reports"
   expected=1
@@ -58,6 +59,7 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
         exit 1
       fi
       continue ;;
+    CrossBaseDescent) expected=3 ;;
     external/*) expected=2 ;;
   esac
   actual=$(tr -d '\n' < "$out/reports" |
@@ -71,3 +73,4 @@ done
 "$prefix/bin/leanchecker" -v research.external.CrossBaseQuarterPeriod
 "$prefix/bin/leanchecker" -v research.CrossBaseEighthCertificate
 "$prefix/bin/leanchecker" -v research.external.CrossBaseEighthPeriod
+"$prefix/bin/leanchecker" -v research.external.CrossBaseOpposite

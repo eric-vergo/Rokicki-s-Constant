@@ -393,6 +393,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseThirdTargets CrossBaseThirdMachine CrossBaseThirdWrap CrossBaseThirdDivision \
     CrossBaseThirdCollision CrossBaseOddDifference CrossBaseQuarterPeriod \
     CrossBaseDescentTargets CrossBaseDescent CrossBaseDescentExampleTargets CrossBaseDescentExample \
+    CrossBaseOppositeTargets CrossBaseOpposite CrossBaseOppositeGrid \
     CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
     CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
     CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \

@@ -29,7 +29,9 @@ short notes after verification. Route paper results below to Lean.
   doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
 * **Cross-base.** The [eighth-period prime adapter](external/CrossBaseEighthPeriod.lean)
   gives $Q∣15A$ if $Q∣4^{8L}-1$, $L$ odd, $Q>0$, and
-  $3ρ±F(1/4)=A/(2^tQ)$. See the [index](verified-program.md#results-for-the-research-program)
+  $3ρ±F(1/4)=A/(2^tQ)$. The [negating rotation adapter](external/CrossBaseOpposite.lean)
+  gives the same conclusion for $Q∣3(4^N+1)$ at any $N>0$.
+  See the [index](verified-program.md#results-for-the-research-program)
   for replay and independent review. [All-period descent](CrossBaseDescent.lean)
   gives a common fixed reading. [Two equations](CrossBaseDescentExample.lean)
   can hold without a third. The [sixteenth-period test](check-cross-base-sixteenth.lean)
