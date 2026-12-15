@@ -127,7 +127,9 @@ short notes after verification. Route paper results below to Lean.
   and [weighted fourth moment](external/PrimeLagBandWindow.lean) use the same
   [physical width](PrimeLagBandParameterTargets.lean) $⌈140001 d^2\log n⌉$.
   Run `bash research/check-prime-lag.sh --window` for the combined replay.
-  The [higher-order tensor bounds](PrimeLagTensorTargets.lean)
+  The [graph bound](PrimeLagTensorGraph.lean) and
+  [signed sums at distinct shifts](PrimeLagTensorEvent.lean) passed individual
+  stock checks at `7c72161`. The [near-linear bounds](PrimeLagEvenTargets.lean)
   remain targets.
   Independent stock replay at `29cec70` covers the [conditional transfer](external/PrimeLagFourth.lean)
   and finite band tests. The [quadratic proof](external/PrimeLagQuadratic.lean)

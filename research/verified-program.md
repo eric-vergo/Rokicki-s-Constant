@@ -809,8 +809,20 @@ and cases including lag one, odd widths, prime 2 and repeated slots.
 The independent log SHA-256 is
 `c01acd48dfb6f195890e654997b309af578a2be3b23e48f0e93ee4f9e6428e64`.
 
-**Open higher-order test.** Prove [`graphMomentLaw`](PrimeLagTensorTargets.lean)
-with counting measure, then seek $\sum_x M_x T_x^{2r}≪_r Hnd^{2r}$
+**Higher-order signed sums.** At `7c72161` the
+[edge contraction](PrimeLagTensorContract.lean) with counting measure and
+[odd and even vertex bounds](PrimeLagTensorVertex.lean) give
+[`graphMomentLaw_proof`](PrimeLagTensorGraph.lean). For $m$ distinct positive
+shifts with total multiplicity $2r$ and $H≥1$ the
+[signed event bound](PrimeLagTensorEvent.lean) is $2^{m(m-1)/2}(6H)^r$.
+[Inclusion-exclusion](PrimeLagTensorSeparate.lean) imposes equality by adding
+a prime greater than $H$ to the selected congruence modulus. The bound
+allows shared factors and isolated vertices. Individual stock Lean 4.33
+checks of 11 modules passed in `67042`. Combined and independent review
+of these additions is pending.
+
+**Open higher-order test.** For the [near-linear targets](PrimeLagEvenTargets.lean)
+seek $\sum_x M_x T_x^{2r}≪_r Hnd^{2r}$
 for fixed $r≥2$, $y=⌊n^{1/(252r)}⌋$ and $H=⌈B_r d^2\log n⌉$ with
 a positive projection constant depending on $r$. Hölder would give loss
 $d^{2r/(2r-1)}$, hence $d^{1+ε}$ for each fixed $ε>0$.
@@ -820,10 +832,9 @@ the divisor losses on $x_i$ and $|x_i-x_j|$ by the largest factor
 to power $m(m+1)/2$, then use [fixed moments](PrimeLagLoss.lean).
 For $m>r$ target $O_r(H^r(\log y)^{2r-m}(1+\log H)^{K_r})$.
 One spare $\log y$ absorbs the height loss for polylogarithmic $H$.
-In inclusion-exclusion, equality can be imposed by a parallel edge of
-prime modulus greater than $H$. Tests of the tensor bound on 3,552
-graphs with six or eight slots passed. The general contraction, local
-expansion, moment bound and prime application remain open.
+Tests of the tensor bound on 3,552 graphs with six or eight slots
+passed. The [general local expansion](PrimeLagHighTargets.lean),
+moment bound and [transfer](PrimeLagEvenTransferTargets.lean) remain open.
 
 ### Averaged short prime races and a single numerical test
 
