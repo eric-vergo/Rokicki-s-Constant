@@ -201,6 +201,14 @@ short notes after verification. Route paper results below to Lean.
   can hold without a third. The [sixteenth-period test](check-cross-base-sixteenth.lean)
   is diagnostic only. The [branch results](CrossBaseEscapeCheck.lean)
   leave occurrence in the prime stream open. Neither sign is known irrational.
+* **Frequent prime words.** [Shell counts](verified-program.md#frequent-prime-words)
+  at `b6989d0` give $k+1$ different complete words each with at least
+  $T=\exp(c\sqrt{\log n})$ overlapping starts whenever $2^k≤n/T^2$,
+  simultaneously in every late shell $[n,2n)$. Each list of size $k$
+  misses many starts up through any fixed power of $\log n$. Direct
+  4.33 checks and author stock replay passed, independent review pending. Test
+  whether the two equal-pair lags force six frequent triple prefixes
+  and hence $k+3$ words for $k≥3$ by controlling rare boundaries.
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
