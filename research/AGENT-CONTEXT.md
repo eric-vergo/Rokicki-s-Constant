@@ -103,7 +103,8 @@ short notes after verification. Route paper results below to Lean.
   at `87bb2f6`, any unbounded set works, even powers of two. Limits at all sets of $m$ distinct
   offsets containing zero for a single $m≥2$, with the proved digit
   density, imply all lower orders and the weak angular law for $ρ$.
-  Both 4.36.0 author stock checks passed. Independent replay is pending.
+  Independent 4.36.0 replay at `87bb2f6` passed for all 27 signed
+  and 13 new raw modules, with the same 69 inherited objects.
   The actual higher-order limits are open.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).

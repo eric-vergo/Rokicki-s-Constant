@@ -1459,7 +1459,11 @@ work for general real weights bounded by one, with centered products bounded
 by one for the converse. No continuous-test conclusion is used for $k>2$.
 Author Lean 4.36.0 (`611c117b`) session 78811 exited 0 at `87bb2f6`,
 27 fresh and stock, 17 standard-only reports, no diagnostics.
-Independent replay pending.
+Independent 4.36.0 verification at `87bb2f6` reproduced all counts and
+the finite controls. Both scripts passed in session 85084, exit 0 without
+diagnostics. The guards before and after agreed, including the 69
+inherited objects with sources checked against `fcee0d5`. Logs in
+`.lake/scratch/angular-signed-raw-review.apTXYA/{before,signed,raw,after}.log`.
 `bash research/check-digit-signed.sh .lake/moments63` uses the same
 69 inherited modules as the pair control. Omit the argument to build them too.
 
@@ -1480,7 +1484,8 @@ Author Lean 4.36.0 (`611c117b`) session 64758 exited 0 at `87bb2f6`,
 49 fresh, 13 targeted stock, 36 standard-only reports, no diagnostics.
 `bash research/check-digit-raw.sh .lake/moments63` reuses the same 69 modules,
 builds 36 earlier dependencies and 13 raw modules, and stock replays those 13.
-Omit the argument to compile all 118. Independent replay pending.
+Omit the argument to compile all 118. The [independent run](#signed-angular-orders)
+confirmed the 49 fresh builds, 13 stock replays and 36 standard-only reports.
 
 ## 6. External formalizations
 
