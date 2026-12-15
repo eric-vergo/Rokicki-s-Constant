@@ -821,20 +821,26 @@ allows shared factors and isolated vertices. Individual stock Lean 4.33
 checks of 11 modules passed in `67042`. Combined and independent review
 of these additions is pending.
 
-**Open higher-order test.** For the [near-linear targets](PrimeLagEvenTargets.lean)
-seek $\sum_x M_x T_x^{2r}≪_r Hnd^{2r}$
-for fixed $r≥2$, $y=⌊n^{1/(252r)}⌋$ and $H=⌈B_r d^2\log n⌉$ with
-a positive projection constant depending on $r$. Hölder would give loss
-$d^{2r/(2r-1)}$, hence $d^{1+ε}$ for each fixed $ε>0$.
-For $m≤r$ distinct offsets the proposed estimate is
-$O_r(H^m(\log y)^{2r-m})$ with no height loss. Bound the product of
-the divisor losses on $x_i$ and $|x_i-x_j|$ by the largest factor
-to power $m(m+1)/2$, then use [fixed moments](PrimeLagLoss.lean).
-For $m>r$ target $O_r(H^r(\log y)^{2r-m}(1+\log H)^{K_r})$.
-One spare $\log y$ absorbs the height loss for polylogarithmic $H$.
-Tests of the tensor bound on 3,552 graphs with six or eight slots
-passed. The [general local expansion](PrimeLagHighTargets.lean),
-moment bound and [transfer](PrimeLagEvenTransferTargets.lean) remain open.
+**Complete unit moments.** At `07c02c0` the [signed even moment](PrimeLagHighMoment.lean)
+over a uniform invertible residue modulo the product of primes through $y$
+is at most
+$C_r[(1+\log y)^r(H+1+\log y)^r+H^r(1+\log y)^{r-1}(\log H)^{K_r}]$
+for $H,y≥2$. The [general band expansion](PrimeLagHighExpansion.lean)
+and [multiplicity estimate](PrimeLagHighMultiplicity.lean) cover all $2r$
+slots. For $m≤r$ distinct offsets the [average divisor loss](PrimeLagHighAverage.lean)
+gives $O_r(H^m(\log y)^{2r-m})$. The witness uses $m^2$ factors, with
+the offsets on the diagonal and ordered distances elsewhere.
+For $m>r$ the bound is $O_r(H^r(\log y)^{2r-m}(\log H)^{K_r})$.
+The [even transfer](PrimeLagEvenTransfer.lean), [two digit counts](external/PrimeLagEvenTransfer.lean)
+and [prefix implication](PrimeLagNearLinear.lean) reduce the desired
+loss $d^{1+ε}$ to [`evenInput`](PrimeLagEvenTargets.lean) for every
+fixed $r≥2$. Direct author checks through `07c02c0` passed on Lean 4.33
+with standard axioms. Combined and independent replay remain pending.
+
+**Open prime estimates.** Prove the [weighted bound and projection](PrimeLagHighPrimeTargets.lean)
+for the same clipped test at $y=⌊n^{1/(252r)}⌋$ and
+$H=⌈B_r d^2\log n⌉$. The complete unit moment leaves one spare
+$\log y$ for absorbing the height loss when $H$ is polylogarithmic.
 
 ### Averaged short prime races and a single numerical test
 

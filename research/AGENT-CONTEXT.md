@@ -135,8 +135,10 @@ short notes after verification. Route paper results below to Lean.
   Run `bash research/check-prime-lag.sh --window` for the combined replay.
   The [graph bound](PrimeLagTensorGraph.lean) and
   [signed sums at distinct shifts](PrimeLagTensorEvent.lean) passed individual
-  stock checks at `7c72161`. The [near-linear bounds](PrimeLagEvenTargets.lean)
-  remain targets.
+  stock checks at `7c72161`. The [complete unit moment](PrimeLagHighMoment.lean)
+  and [even transfer](PrimeLagEvenTransfer.lean) passed direct checks through
+  `07c02c0`. The [near-linear bounds](PrimeLagEvenTargets.lean) still require
+  [prime window estimates](PrimeLagHighPrimeTargets.lean).
   Independent stock replay at `29cec70` covers the [conditional transfer](external/PrimeLagFourth.lean)
   and finite band tests. The [quadratic proof](external/PrimeLagQuadratic.lean)
   and [prefix bound](external/PrimeLagQuadraticPrefix.lean) passed author
