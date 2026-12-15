@@ -77,6 +77,8 @@ short notes after verification. Route paper results below to Lean.
   [small-tail bound](GapSmallTail.lean) at every nonnegative threshold.
   [Moving tuples](PrimeMovingTuple.lean) allow arbitrary shifts for
   each fixed dimension with [exceptional pair control](PrimeDifferenceCutoff.lean).
+  For any fixed positive packet length, $o(\log N)$ distinct
+  [packet numerators](GapPacketThin.lean) capture only $o(N)$ starts.
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)

@@ -832,7 +832,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 70 modules, 22 axiom checks and
+`bash research/check-gap-intensity.sh` for 74 modules, 23 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -863,6 +863,13 @@ $O(NH/(R\log N))$ times among prime anchors below $p_{3N}$ followed by
 a prime at some distance $d≤H$ with $V_3(d)>R>0$. Author Lean 4.36
 elaboration passed with 22 standard axiom reports. Independent replay
 of this extension and the generalized support lemma is pending.
+
+For each fixed $h>0$ the [packet theorem](GapPacketThin.lean)
+at `712034e` bounds the mass of **any** $o(\log N)$ integer values of
+$∑_{j<h}2^{h-1-j}g_{i+j}$ by $o(N)$ on $N≤i<2N$.
+The [quantifiers](GapThinTargets.lean) allow choosing the set after
+seeing the primes. Author Lean 4.36 elaboration passed all 23 standard
+axiom checks. Independent replay is pending.
 
 ### How rare can the prime-gap witnesses be?
 
