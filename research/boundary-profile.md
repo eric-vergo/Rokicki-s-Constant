@@ -73,8 +73,75 @@ $\log r≥1-1/r≥-2(1-r)$, so $r^{4n}≥\exp(-16)$.
 The [transfer](DigitModeLower.lean) uses $n(1-r^2)≥1$ and
 $0<E_0≤1/(1-r^2)$. [Lean application](external/DigitModeLower.lean).
 
-These lower bounds leave the limiting coefficients open. Frequencies
-$1/4$ for pairs of ones at all fixed positive lags would give
-$E_d/E_0→1/2$ there. The candidate angular probability law puts half its
-mass at angle zero and spreads the other half uniformly around the circle.
-Pair frequencies alone do not give word frequencies of every length.
+## Pair limits and the angular probability law
+
+For each $d≥0$ and $0≤L≤1$, the [radial equivalence](DigitPairLimit.lean#L47)
+is
+
+$$
+(1-r^2) E_d(r)→L \quad\Longleftrightarrow\quad
+\frac{1}{N}\sum_{i=0}^{N-1} b_i b_{i+d}→L.
+$$
+
+The left limit uses $r→1^-$ and the right uses $N→∞$ with $d$ guard
+digits. The $d=0$ case has $L=1/2$ from prime digit density.
+For the [converse](DigitTauber.lean), center the coefficients by $L$.
+Polynomial tests of $s^i$ preserve vanishing Abel averages by using the
+limits along $s,s^2,s^3,…$. Uniform approximation extends this to
+continuous tests on $[0,1]$. With $s=\exp(-1/N)$ the [cutoff](DigitTauberCutoff.lean)
+keeps weights exactly one through $(1-δ)N$, tapers continuously and
+vanishes at and after $N$. The error in the sum is at most $δN$,
+and $N(1-s)≥1/2$ for $N≥1$. Let $δ$ tend to zero after $N$.
+
+The [weak-limit theorem](DigitWeak.lean#L72) proves the following
+**equivalence**. For every continuous complex test $f$ on the circle,
+
+$$
+\frac{\int_{-π}^π f(θ)|F(re^{iθ})|^2\,dθ}{\int_{-π}^π |F(re^{iθ})|^2\,dθ}
+\longrightarrow \frac{f(0)}2+\frac{1}{4π}\int_{-π}^π f(θ)\,dθ
+$$
+
+if and only if the pair averages above tend to $1/4$ at every fixed
+positive lag. The [character computation](DigitWeakCharacter.lean)
+divides $E_d$ by $E_0$. Its limit for a nonconstant character must be
+$1/2$. [Density of trigonometric polynomials](DigitWeakDensity.lean)
+suffices because both normalized averages have norm at most one.
+The transfer uses the actual prime density on Lean 4.36 and requires
+no prime-pair estimate. Whether the equivalent conditions hold remains
+open.
+
+Pair tests do not determine normality. As a hand check in a different
+sequence, encode successive uniform four-letter symbols by
+$000,011,101,110$. If every fixed block of symbols has its uniform
+frequency, every pair of distinct bit positions has uniform joint
+frequencies, both within a triple and across triples. The frequency
+of $111$ is $(0+1/8+1/8)/3=1/12$, below $1/8$. One such symbol
+sequence concatenates, at stage $m≥1$, $m$ copies of the listing of all
+length-$m$ words. For fixed block length $k≤m$, the internal offsets of
+each complete listing are uniform. Boundary offsets have proportion
+at most $(k-1)/m$, and a partial listing contributes at most $m4^m$
+symbols against at least $(m-1)^2 4^{m-1}$ preceding symbols for $m>1$.
+Both errors vanish. This control is a mathematical example outside
+the Lean theorem.
+
+## Higher products to test
+
+A next target for full normality uses $k≥2$ factors. For
+$0=u_0<u_1<⋯<u_{k-1}$ take the coefficient at $(u_1,…,u_{k-1})$ of
+
+$$
+(1-r^k)\prod_{j=1}^{k-1} F(re^{iθ_j})\,
+\overline{F(re^{i\sum_jθ_j})}
+$$
+
+with probability measure on each circle. Expanding the conjugate
+factor first suggests exactly
+$(1-r^k)r^{k+\sum u_j}\sum_{n≥0} (r^k)^n\prod_j b_{n+u_j}$.
+Test whether convergence to $2^{-k}$ for all such tuples is equivalent
+in Lean to normality by the bounded Tauberian theorem and inclusion–exclusion
+for prescribed zeros. The single-position marginal is already known.
+For arbitrary signed tuples, translating all offsets including zero by
+their minimum should still give coefficients of magnitude at most one.
+This would permit absolutely summable Fourier tests. For $k>2$, convergence
+against all continuous tests would require a separate bound on total variation.
+These higher-order statements are unverified.

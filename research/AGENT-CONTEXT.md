@@ -88,8 +88,11 @@ short notes after verification. Route paper results below to Lean.
   give a simultaneous [prime lower bound](external/DigitModeLower.lean)
   on Lean 4.33.0 (author elaboration at `8c924f9`).
   The [wide-arc lower limit](DigitWideArc.lean) is at least one half.
-  [Bounded Tauberian recovery](DigitTauber.lean) passed author elaboration.
-  The full angular weak limit and all-lag pair frequencies remain open.
+  [Bounded Tauberian recovery](DigitTauber.lean) gives the exact
+  [all-lag pair criterion](DigitWeak.lean#L72) for the normalized angular
+  law, half atom at zero and half uniform. Author 4.36.0 stock replay passed
+  at `8fc3784`. Both sides remain open. The [higher products](boundary-profile.md#higher-products-to-test)
+  target full normality separately.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).
   Every embedding other than the selected real one must contract the base.

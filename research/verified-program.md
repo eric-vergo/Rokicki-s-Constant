@@ -1212,7 +1212,19 @@ author elaboration on 4.36.0 with standard axioms. It uses
 [polynomial tests](DigitTauberPolynomial.lean) and a
 [continuous cutoff](DigitTauberCutoff.lean) with prefix error at most
 $δN$ for $δ>0$, $N>0$, $|a_i|≤1$.
-The [mode equivalence](DigitPairLimitTargets.lean) is staged.
+The [mode equivalence](DigitPairLimit.lean#L47) holds for every lag
+$d≥0$ and proposed limit in $[0,1]$. The [weak law criterion](DigitWeak.lean#L72)
+at `8fc3784` uses the actual digit density. The angular energy normalized
+to probability converges to half a point mass at angle zero and half
+uniform measure iff the pair products tend in mean to $1/4$ at every
+positive lag. [Exact tests and limitations](boundary-profile.md#pair-limits-and-the-angular-probability-law).
+Neither side is established. Pair tests do not give full normality.
+On 4.36.0 author elaboration and targeted stock replay passed for all
+eleven further modules (stock sessions 5611, 33862 and 26854), four
+standard-only axiom checks, no warnings or errors. The combined
+`bash research/check-digit-weak.sh` checks all 23 modules including
+the 4.36.0 Fourier addendum, with existing project, PNT and Mathlib inputs.
+Independent replay is pending.
 
 ## 6. External formalizations
 
