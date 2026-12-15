@@ -137,41 +137,55 @@ the Lean theorem.
 
 ## Higher products to test
 
-A next target for full normality uses $k≥2$ factors. For
-$0=u_0<u_1<⋯<u_{k-1}$ take the coefficient at $(u_1,…,u_{k-1})$ of
+For any real coefficients $|a_n|≤1$, write $H(z)=\sum_{n≥0}a_n z^{n+1}$.
+Take a set $J$ of $k≥2$ distinct nonnegative offsets including zero, and
+enumerate the other offsets as $u_1,…,u_{k-1}$. The [Lean definition](DigitTurnTargets.lean)
+uses the list of the finite set with zero erased. Integrate
 
 $$
-(1-r^k)\prod_{j=1}^{k-1} F(re^{iθ_j})\,
-\overline{F(re^{i\sum_jθ_j})}
+(1-r^k)\prod_{j=1}^{k-1}\left(e^{-iu_jθ_j} H(re^{iθ_j})\right)\,
+\overline{H(re^{i\sum_jθ_j})}
 $$
 
-with probability measure on each circle. Expanding the conjugate
-factor first suggests exactly
-$(1-r^k)r^{k+\sum u_j}\sum_{n≥0} (r^k)^n\prod_j b_{n+u_j}$.
-Test whether convergence to $2^{-k}$ for all such tuples is equivalent
-in Lean to normality by the bounded Tauberian theorem and inclusion–exclusion
-for prescribed zeros. The single-position marginal is already known.
-For arbitrary signed tuples, subtracting the minimum from
-all offsets including zero should still give coefficients of magnitude at most one.
-This would permit absolutely summable Fourier tests. For $k>2$, convergence
-against all continuous tests would require a separate bound on total variation.
-These higher-order statements are unverified.
+over the $k-1$ angles, each with $dθ/(2π)$ on $[-π,π]$. The
+[checked coefficient](DigitTurn.lean) equals
 
-A sharper target uses $G(z)=z/(1-z)-2F(z)$, whose coefficients
-are the digit signs. In the same product with $G$ in place of $F$,
-test vanishing of the coefficients at distinct offsets only for
-orders $k≥2$ in a set $S$ containing a positive multiple of every
-positive integer, for example the factorials. The
-[checked sparse sign criterion](SparseWalsh.lean#L106) would then give
-normality directly once the analytic transfer and shift of the minimum
-offset are checked. Restricting to $k≥2$ preserves the hypothesis by
-testing divisibility by $2d$ for each $d≥1$. If all positive multiples
-of some $s≥2$ are absent from $S$, the [cyclic parity code](PrimeXorParityLimit.lean#L53-L72)
-gives a nonnormal counterexample to such sign tests among general streams.
+$$
+(1-r^k)r^{k+\sum_{u∈J}u}\sum_{n≥0}(r^k)^n\prod_{u∈J}a_{n+u}.
+$$
 
-The classification target quantifies over **all binary streams**.
-For arbitrary $x$ use its own signed series. For the prime stream the
-proposed test needs only the displayed $G$, and the multiple condition
-on $S$ is sufficient for the reduction. A counterexample involving
-another stream gives no necessity claim for a specific choice of
-orders applied just to $ρ$.
+The [successive integrations](DigitTurnExpansion.lean) select exponent
+$n+u_j+1$ from each ordinary factor against exponent $n+1$ of the
+conjugate. The result is independent of the enumeration.
+For $|\prod_{u∈J}a_{n+u}-L|≤1$ at every start, the [limit is $L$ iff
+the ordinary product mean tends to $L$](DigitTurnLimit.lean), using
+$s=r^k$ and the bounded Tauberian theorem. In particular it is a
+coefficientwise limit. No bound on total variation or convergence for
+all continuous tests is assumed for these higher products.
+
+For the actual digits use $G(z)=z/(1-z)-2F(z)$, with coefficients
+$1-2b_n$. For any fixed set of orders $S$ containing a positive
+multiple of each positive integer, including for instance the factorials,
+[normality of $ρ$](DigitPrimeSigned.lean) is equivalent to the coefficients
+above for $G$ tending to zero at every such $J$ with $k∈S$.
+The single-position order is unnecessary since testing divisibility
+by $2d$ still supplies a multiple of each $d≥1$ with order at least two.
+The [universal classification](DigitSigned.lean) follows from
+[translation of the least offset](DigitTurnShift.lean) and the
+[sparse sign criterion](SparseWalsh.lean#L106). For a characterization
+valid on **every binary stream**, the multiple condition is also necessary
+by the [parity counterexample](PrimeXorParityLimit.lean#L53-L72).
+This gives no necessity claim on $S$ for an individual stream.
+The required limits at the prime digits are open.
+
+For the uncentered series $F$, the [staged test](DigitRawTargets.lean)
+asks for limits $2^{-k}$ at an arbitrary unbounded set of orders.
+The [scalar inequality](DigitMomentScalar.lean) for $x≥0$ and $1≤m<l$,
+
+$$
+(x-1)^2≤m(x^l-1)-l(x^m-1),
+$$
+
+suggests recovering all lower moments from any two orders by taking $x$
+to be twice the local proportion of ones. Use $m=1$ when density is known.
+The averaging over extra distinct offsets and full classification remain to check.

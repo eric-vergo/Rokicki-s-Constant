@@ -97,8 +97,11 @@ short notes after verification. Route paper results below to Lean.
   at `84f5537` has every pair frequency uniform without normality.
   At `84ad310` independent replay passed all 23 angular and six parity
   modules on 4.36.0 and ten modules over the sealed 4.33.0 snapshot.
-  The [higher signed products](boundary-profile.md#higher-products-to-test)
-  target full normality separately.
+  The [signed orders](verified-program.md#signed-angular-orders)
+  at `ba99696` characterize normality for sets meeting every family
+  of positive multiples (author 4.36.0 elaboration). The limits at
+  the actual digits are open. See [uncentered orders](DigitRawTargets.lean)
+  for the unbounded-set target.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).
   Every embedding other than the selected real one must contract the base.

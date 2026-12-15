@@ -1380,6 +1380,29 @@ with six standard-only reports. All three independent angular runs exited
 The separate [hand example](boundary-profile.md#a-nonnormal-stream-with-all-pair-frequencies-uniform)
 with triple 111 frequency $1/12$ is outside this theorem.
 
+### Signed angular orders
+
+[Exact setup and proof](boundary-profile.md#higher-products-to-test).
+At `ba99696`, [signed angular products](DigitSignedTargets.lean) of
+$G(z)=z/(1-z)-2F(z)$ [characterize normality of the original $ρ$](DigitPrimeSigned.lean)
+for each set $S$ containing positive multiples of every positive integer.
+At every fixed set of $k∈S$ distinct nonnegative offsets containing zero,
+$k≥2$, the normalized coefficient must tend to zero. This remains open.
+The [universal classification](DigitSigned.lean) proves necessity of the
+condition on $S$ only for tests required to work on every binary stream.
+The [coefficient](DigitTurn.lean) and [Tauberian converse](DigitTurnLimit.lean)
+work for general real weights bounded by one, with centered products bounded
+by one for the converse. No continuous-test conclusion is used for $k>2$.
+Author 4.36.0 elaboration passed, including sessions 93495 and 97489,
+with standard-only reports. Full launcher and independent replay pending.
+`bash research/check-digit-signed.sh .lake/moments63` uses the same
+69 inherited modules as the pair control. Omit the argument to build them too.
+
+For raw $F$, the [unbounded-order target](DigitRawTargets.lean) and
+[descent from two moments](DigitMomentTargets.lean) are staged.
+Author 4.36.0 accepted the [scalar variance inequality](DigitMomentScalar.lean)
+at `f1a7d39`.
+
 ## 6. External formalizations
 
 * The external Lean 4.33 proof of the Banks–Freiberg–Turnage-Butterbaugh bounded-span theorem implies Shiu’s prime runs. The local adapter checks the closed weighted classification, linear relations, character encodings, quartic independence and the extrema of the original errors. The classification adapter checks nine axiom reports. The discrepancy adapter checks seven more. The nonautomaticity adapter checks six declarations for the digits and the generating series. Three further declarations cover the growth of block complexity. Six declarations check the independence of the class series over rational functions, with both prime-enumeration conventions and the original binary coefficients. Nine more check character independence at actual inverse bases, constant-weight classification over imaginary quadratic fields and formal character-series independence. The [joint input theorem](external/PrimeDigitInputs.lean) checks density one half and arbitrarily long zero runs for the same zero-indexed sequence. It compiles this branch’s density proof against the pinned upstream Wiener module. All of these checks report only the standard three axioms. Redistribution rights for the external implementation are unclear. Verification compiles the pinned upstream code in a separate local checkout. [Upstream theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean) · [Combined theorems](external/Shiu.lean) · [Local commands](../RESEARCH.md)
