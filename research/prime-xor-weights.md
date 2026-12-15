@@ -165,7 +165,9 @@ fails for every nonintegrable weight.
 
 ## Choosing the weight and the retained sign orders together
 
-Here is a joint paper theorem. Fix a weight $w$ as above and a set
+The [Lean theorem](PrimeXorJoint.lean) proves the
+[joint criterion](PrimeXorDivergenceTargets.lean). Fix
+a weight $w$ as above and a set
 $S⊆\mathbf N$, possibly containing zero. In $S_N(w)$ retain exactly
 the [orders in S](prime-xor-orders.md). The resulting limit detects
 normality of **every** stream if and only if both conditions hold.
@@ -173,9 +175,20 @@ normality of **every** stream if and only if both conditions hold.
 1. The integral of $w$ is finite.
 2. The set $S$ contains a positive multiple of every positive integer.
 
-When the integral is finite the proof for retained orders applies
-unchanged. It needs the uniform rank and length tails and a positive
-weight lower bound on bounded distances, both established above.
+For integrable weights the [transfer](PrimeXorKernel.lean) applies.
+If $S$ retains $4q>0$, the sparse construction above handles the
+nonintegrable case. Otherwise Lean compares a [fair stream](PrimeXorFair.lean)
+and its cyclic parity code of length four. The [score difference](PrimeXorLocalRows.lean)
+cancels order zero, leaving only ranks below $2L$. Grouping by the
+right index gives rows bounded by $4w(0)L$, with zero cross-moment at
+separation above $8L$. The [grid argument](PrimeXorGrid.lean) tests
+$L^2$ prefixes with spacing $1+⌊2^L/L^2⌋$. Their total expected
+squared sum after normalization by $2^L$ is $O_w(L^5/2^L)$.
+Interpolation costs $O_w(1/L)$. The scores therefore differ by
+$o(1)$ almost surely although only the first stream is normal.
+Run `bash research/check-prime-xor-joint.sh`.
+
+### Alternative proof on paper
 
 For the other direction put $G(x)=w(0)+\int_0^xw(t)\,dt$ and
 assume $G(x)→∞$. The normalized physical mass is $O(G(N))$.

@@ -80,10 +80,11 @@ short notes after verification. Route paper results below to Lean.
   [Kernel transfer](PrimeXorKernel.lean) preserves score vanishing
   for each stream and each $S$ under every [positive nonincreasing
   integrable weight](PrimeXorKernelTargets.lean) finite at zero.
-  For [nonintegrable weights](PrimeXorDivergence.lean) a normal stream
-  fails the test if $S$ contains a positive multiple of four.
-  [Other order filters](PrimeXorNoFourTargets.lean) remain open in Lean
-  in the nonintegrable case.
+  The [joint classification](PrimeXorJoint.lean) for every fixed
+  [positive nonincreasing weight finite at zero](PrimeXorDivergenceTargets.lean)
+  requires both integrability and the multiples condition, and these
+  suffice together. [Sparse blocks](PrimeXorDivergence.lean) and a
+  [parity comparison](PrimeXorNoFourTargets.lean) handle failure.
   [Verification and finite controls](verified-program.md#averaged-short-prime-races-and-a-single-numerical-test)
 * **Erdős #251.** [Forecasts](verified-program.md#one-future-gap-and-matching-packets)
   and the [weighted count criterion](PrimePairBand.lean) leave irrationality

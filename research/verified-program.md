@@ -395,12 +395,20 @@ same positivity and monotonicity, `divergenceLaw_proof` at `8c23d61`
 constructs a normal stream with score at least one infinitely often
 whenever $S$ contains some $4q>0$. Sparse [constant blocks](PrimeXorSparseBlocks.lean)
 preserve normality and [force the score](PrimeXorDivergence.lean).
-Direct Lean 4.36 checks passed with the standard axioms. The
-[grid lemma](PrimeXorGrid.lean) at `68f8bd5` also passed directly.
-Stock and independent replay are pending for this extension.
-The [remaining case](PrimeXorNoFourTargets.lean) of the
-[joint classification](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
-is on paper for $S$ with no positive multiple of four.
+If $S$ contains no positive multiple of four, the [parity comparison](PrimeXorNoFourTargets.lean)
+supplies a normal stream and a nonnormal stream whose scores differ
+by $o(1)$, including when $0∈S$. The [row decomposition](PrimeXorLocalRows.lean)
+at `d5b7856` cancels all shared diagonal terms. The [grid lemma](PrimeXorGrid.lean)
+at `68f8bd5` uses zero cross-moments at index separation greater than $8L$.
+The [joint theorem](PrimeXorJoint.lean) at `c84a94b` proves `jointLaw_proof`.
+For each fixed weight and filter the test works on every binary stream
+exactly when the weight is integrable and $S$ contains a positive multiple
+of each positive integer. This leaves [actual prime cancellation](prime-xor.md)
+open. All 15 additions passed direct Lean 4.36 checks with only standard
+axioms. The ten through `68f8bd5` passed author stock replay. The last five
+author replays and all independent checks of this extension are pending.
+Run `bash research/check-prime-xor-joint.sh` for all 110 modules and
+21 stock replays. [Proof outline](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
 
 With the original exponential weight, the
 [precise order filter](PrimeXorOrderTargets.lean) uses the number
