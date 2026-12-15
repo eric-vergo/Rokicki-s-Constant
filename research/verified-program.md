@@ -1146,6 +1146,22 @@ The word-count proof has a published analogue in Dykstra, Ormes and Pavlov, §4.
   index `n = 2946` in the scale used by `oscillation.md` and `landau.md`.
 * Repeat probability of consecutive digits `≈ 0.437` at `10^6` digits (the LOS bias).
 
+### Angular profile
+
+For the [series defining $ρ$](../RokickiConstant/General/GeneratingSeries.lean#L15-L25),
+the [profile and arc laws](DigitProfileTargets.lean) at `4863537`
+are now [unconditional](DigitBoundary.lean). As $r→1^-$,
+$(1-r)F(r\exp(it(1-r)))$ tends uniformly on each bounded interval to
+$1/(2(1-it))$. [Full-circle integration](DigitParseval.lean) gives
+$2πF(r^2)$, asymptotic to $π/(2(1-r))$. For fixed $T≥0$ the
+[arc of half-width $T(1-r)$](DigitArc.lean) contains a limiting
+fraction $\arctan(T)/π$, hence one quarter for $T=1$.
+[Proof, normalization and finite controls](boundary-profile.md).
+Author Lean 4.36.0 elaboration and targeted stock replay passed for
+all seven local modules with ten standard-only axiom checks.
+Independent verification pending via `bash research/check-digit-profile.sh`,
+using the existing project, PNT and Mathlib build.
+
 ## 6. External formalizations
 
 * The external Lean 4.33 proof of the Banks–Freiberg–Turnage-Butterbaugh bounded-span theorem implies Shiu’s prime runs. The local adapter checks the closed weighted classification, linear relations, character encodings, quartic independence and the extrema of the original errors. The classification adapter checks nine axiom reports. The discrepancy adapter checks seven more. The nonautomaticity adapter checks six declarations for the digits and the generating series. Three further declarations cover the growth of block complexity. Six declarations check the independence of the class series over rational functions, with both prime-enumeration conventions and the original binary coefficients. Nine more check character independence at actual inverse bases, constant-weight classification over imaginary quadratic fields and formal character-series independence. The [joint input theorem](external/PrimeDigitInputs.lean) checks density one half and arbitrarily long zero runs for the same zero-indexed sequence. It compiles this branch’s density proof against the pinned upstream Wiener module. All of these checks report only the standard three axioms. Redistribution rights for the external implementation are unclear. Verification compiles the pinned upstream code in a separate local checkout. [Upstream theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean) · [Combined theorems](external/Shiu.lean) · [Local commands](../RESEARCH.md)
@@ -1181,7 +1197,7 @@ For each fixed 0 < δ < 5/12, the counting form of Maynard’s Theorem 3.4 gives
 | Which quantitative discrepancy bound follows from runs of growing length? | Combine the exact two-endpoint inequality with Maynard’s Theorem 3.3 for m growing with x. Specify the dependence on the character, the projection and the drift. |
 | How quickly does p(L) − 2L grow? | The divergence proof counts 01ʳ at realized lengths r of maximal one-runs. A quantitative count of distinct such lengths up to L would bound the excess explicitly. Whether p(L)/L diverges remains open. |
 | How frequently do the normalized errors approach the ends of the interval? | For fixed L, Maynard’s Theorem 3.3 gives positive lower proportion for each of the constant residual words of length L. Transfer this quantitative input to the two extreme dyadic bins of width 2⁻ᴸ. The size of each bin’s limiting frequency remains an open question. [Primary theorem](https://arxiv.org/pdf/1405.2593) |
-| What does the radial spike in the plot measure? | The profile on angles t(1−r) is 1/(2(1−it)) after multiplying F by 1−r. The arc with |t| ≤ 1 captures one quarter of the squared magnitude in the limit. The uniform profile and fraction are Lean targets. [Proof and numbers](boundary-profile.md) |
+| How is the energy distributed beyond the shrinking arc? | The [angular profile](#angular-profile) controls fixed multiples of the radial deficit. The full angular law depends on the remaining lag correlations. |
 
 The disk plot also suggests an angular test. With Haar probability measure on the circle, Parseval gives the exact mean square of the centered series F(z) − z/(2(1−z)) at radius r as r²/(4(1−r²)). Each squared coefficient equals 1/4. For the uncentered series the mean square is F(r²). A stronger target is the weak limit of (1−r²)|F(reⁱᵗ)|² times Haar measure. Under binary normality, the zero-lag digit product has mean 1/2 and each positive-lag product has mean 1/4. Their Abel means suggest the limiting measure (δ₀ + Haar)/4, where δ₀ is the point mass at angle zero. The two-point statistics alone would give this prediction; higher word frequencies would still require separate tests.
 
