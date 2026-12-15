@@ -215,8 +215,11 @@ short notes after verification. Route paper results below to Lean.
   $o(\log\log n)$ offsets in $[0,n]$ outside $o(n)$ starts. The
   [lower rate](GapLiftSharpTargets.lean) holds for almost every target
   under two-sided logarithmic displacements. Individual rational targets
-  have only the upper result. Author strict elaboration passed on 4.36.
-  Final stock checks and independent review are pending.
+  have only the upper result. Author strict and stock checks passed on
+  4.36 for 18 additions, all 155 queries standard-only. Independent
+  review is pending. Next prove infinitely many composite entries by
+  [avoiding dyadic differences](GapNondyadic.lean) and bound changed
+  prime-valued entries via [small gaps](GapLiftSieve.lean).
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

@@ -1630,10 +1630,21 @@ strict cutoff $4+2·2^2=12$, so take the first bit alone. Gap 14
 succeeds. Bits 111 add $2,0,6$ to the first three baseline entries,
 the same weighted sum as $2,2,2$. This checks the fallback and the
 [compression](GapLiftPlan.lean) on a finite segment.
-Author strict elaboration passed on Lean 4.36. The expanded
-`bash research/check-gap-intensity.sh` has 243 modules and 155 queries.
-Stock passed through the converse at `0d02052`. Final stock checks and
-independent review are pending.
+At `337026f` author strict elaboration and stock replay passed
+on Lean 4.36 for all 18 additions. All 155 axiom queries reported
+only standard axioms. The remaining 209 modules from `12a7334` and
+16 from `7343525` matched exactly. Run
+`bash research/check-gap-intensity.sh` for 243 modules and four CLIs.
+Independent review is pending.
+
+**Next Lean target.** Choose $q$ with $q−S$ [non-dyadic](GapNondyadic.lean)
+to force infinitely many edits. Each finite run of edits ends at a
+composite because the last changed entry lies strictly between two
+consecutive primes. For [the constructed width](GapLiftCritical.lean)
+a changed prime value needs a following gap at most the displacement
+cap. Apply [the short-gap bound](GapLiftSieve.lean) to show the number
+of changed prime-valued entries is $o(n/\log\log n)$ on each shell.
+These corollaries remain to be formalized.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
