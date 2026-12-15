@@ -17,7 +17,7 @@ compute = helpers['compute']
 
 
 def coefficients(length, rank):
-    """Integer multipliers on x[m+t] x[m+t+k] after scaling by L²·4^L."""
+    """Integer multipliers on σ[m+t] σ[m+t+k] after scaling by L²·4^L."""
     terms = Counter()
     for h in range(1, length):
         period = 2*lcm(rank, h)

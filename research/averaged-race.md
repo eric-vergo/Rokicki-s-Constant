@@ -216,7 +216,7 @@ The following countermodel is a deduction on paper. For every fixed
 positive integer $r$ there is a strictly increasing sequence of odd
 integers $q_m$ with $p_m≤q_m≤p_m+2$ whose signs **are their actual
 residues modulo four**. They pass even the individual upper tests
-for every $|J|≤r$, at every fixed $B≥1$ and every $D>\max J$.
+for every $1≤|J|≤r$, at every fixed $B≥1$ and every $D>\max J$.
 Their binary stream is not normal. These are artificial integers,
 with no assertion of primality.
 
