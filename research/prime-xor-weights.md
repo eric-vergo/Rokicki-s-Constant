@@ -3,8 +3,8 @@
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra).
 
 The [Lean proof](PrimeXorKernel.lean) covers the integrable case
-for every fixed order filter. Necessity of integrability in general
-is a paper result. Use the [prime XOR score](prime-xor.md)
+for every fixed order filter. The [nonintegrable obstruction](PrimeXorDivergence.lean)
+covers every filter retaining a positive multiple of four. Use the [prime XOR score](prime-xor.md)
 with the same $N,L=⌊\log_2N⌋+1$, words, shifts and lengths. Keep the
 prime anchors fixed, let the binary stream be arbitrary, and replace
 $W_{mn}$ by $w(t_{mn})$, where $t_{mn}=(p_n-p_m)/L$.
@@ -112,7 +112,14 @@ $S_N((1+t)^{-s})≥(N/L-1)/(8(1+32N)^s)$.
 
 ## A normal counterexample tailored to any nonintegrable weight
 
-Fix $w$ with divergent integral. At stage $j≥1$ repeat the concatenation
+In Lean the [sparse construction](PrimeXorSparseBlocks.lean) changes
+a normal stream to zero on the last $4K$ positions of samples $N=jK$,
+choosing one sufficiently large $K$ for each $j=8·2^k$. The changes
+have density zero. For fixed $j$ the [rank bound](PrimeXorZeroBand.lean)
+at $q≤d≤K$ and [overlap error](PrimeXorDivergenceMass.lean) force
+the score above one eventually when $4q∈S$.
+
+Here is another construction. Fix $w$ with divergent integral. At stage $j≥1$ repeat the concatenation
 of all binary words of length $j$ in lexicographic order. Its period
 is at most $P_j=j2^j$ and $P_j$ itself is a period. For each $j$,
 $\sum_{k≥1} w(256kP_j)$ diverges by monotonicity.

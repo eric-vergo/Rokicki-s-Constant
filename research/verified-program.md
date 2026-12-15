@@ -390,8 +390,17 @@ elaborations, six kernel checks and all 83 standard-only axiom queries.
 The two updated dependencies are `PrimeTripleSupport` and `PrimeTripleLoss`.
 Independent replay of the six kernel modules is pending.
 Run `bash research/check-prime-xor-kernel.sh`.
-The [nonintegrable direction](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
-for general $S$ is a reviewed paper result.
+For a [nonintegrable weight](PrimeXorDivergenceTargets.lean) with the
+same positivity and monotonicity, `divergenceLaw_proof` at `8c23d61`
+constructs a normal stream with score at least one infinitely often
+whenever $S$ contains some $4q>0$. Sparse [constant blocks](PrimeXorSparseBlocks.lean)
+preserve normality and [force the score](PrimeXorDivergence.lean).
+Direct Lean 4.36 checks passed with the standard axioms. The
+[grid lemma](PrimeXorGrid.lean) at `68f8bd5` also passed directly.
+Stock and independent replay are pending for this extension.
+The [remaining case](PrimeXorNoFourTargets.lean) of the
+[joint classification](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
+is on paper for $S$ with no positive multiple of four.
 
 With the original exponential weight, the
 [precise order filter](PrimeXorOrderTargets.lean) uses the number
