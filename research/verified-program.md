@@ -1343,7 +1343,11 @@ proof, passed fresh elaboration and author stock replay on 4.33.0
 (`d8b18978`). All 53 reports had only standard axioms, without diagnostics.
 The 280 external import paths matched in both checks, the two snapshot
 guards passed before and after replay and all 41 input files matched the
-pin. Independent combined review pending.
+pin. Independent fresh elaboration and stock replay confirmed all 39
+modules, 53 reports, both 280-path comparisons, and all guard checks.
+The same 41 files matched before and after independent replay. Checks
+on 30,416 opposing periodic word pairs with common prefix lengths
+(periods up to eight) and the clipped shell example passed independently.
 
 ### Directed unequal pairs
 

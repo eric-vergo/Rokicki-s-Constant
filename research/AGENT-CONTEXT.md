@@ -228,7 +228,7 @@ short notes after verification. Route paper results below to Lean.
   components and the [assembly](external/PrimeWordGain.lean) at `0244ef0`
   passed 39 fresh 4.33 checks and author stock replays, giving at least
   $k+\sqrt{k/3}$ frequent words through every fixed fraction below
-  $\log_2 n$. Independent combined review pending.
+  $\log_2 n$. Independent replay passed on all 39 modules.
   **Next sharpness test, open.** Shift the periodic double sum in the
   [window proof](PrimeWordLoopWindow.lean) by $-a$ with $a=⌊s/2⌋$,
   $b=s-a$. Only two opposite corner triangles should contribute,
