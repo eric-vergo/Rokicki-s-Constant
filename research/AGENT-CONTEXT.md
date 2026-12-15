@@ -27,6 +27,9 @@ short notes after verification. Route paper results below to Lean.
   [signed grid obstruction](SignedGridTargets.lean) charges the product
   of the coefficient magnitudes with bounded term count and small
   doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
+  The [binary–ternary spacing test](MixedJointTargets.lean) excludes
+  close pairs across both exponent axes. [Separate verification pins](verified-program.md#approximations-to-the-original-value)
+  leave arbitrarily late isolated returns open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

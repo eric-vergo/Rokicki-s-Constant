@@ -211,6 +211,52 @@ Passing to positive rational $δ$ shows the target fails for almost
 every real number. A finite positive hit gives no evidence by itself
 for infinitely many hits.
 
+## Spacing of binary–ternary returns
+
+For one fixed $δ>0$ call $(i,j)$ a hit if
+$\|(2^i-3^j)ρ\|_{ℝ/ℤ}≤|2^i-3^j|^{-δ}$ with nonzero multiplier.
+Order any pair by binary exponent, writing the points as
+$(n,m+d),(n+a,m+e)$ with $\min(d,e)=0$.
+Put $H=\max(n,m)$, $k=⌊δH/8⌋$. For all sufficiently large $H$,
+two hits must coincide whenever either
+$$
+\max(2^a3^d,3^e)^7≤k \qquad\text{or}\qquad d=e=0,\quad a^7≤k.
+$$
+The [precise statement](MixedJointTargets.lean) uses [closeOffsets](MixedSpacingTargets.lean).
+The redundant bounds $3^d,3^e≤k$ follow in either case for $k≥1$.
+Both axes are allowed. The multipliers may have opposite signs.
+Infinitely many well-separated single hits remain possible.
+
+* [Lean 4.37.0-rc2](external/MixedShiftSize.lean) gives
+  $|2^i-3^j|≥2^{H/2}$ for $\max(i,j)≥H$ eventually. Indeed, the
+  [two-coordinate argument](MixedShiftSize.lean) puts any exceptional
+  pair of powers, sorted smaller first, on one of finitely many rational
+  lines. Coprimality makes the larger entry the reduced denominator of
+  that line's ratio. Equal entries require both to be one, hence
+  $i=j=0$. Absolute difference one also cannot persist at large height.
+* [Lean 4.33](external/MixedSpacing.lean) excludes two distinct hits at
+  precision $2^{-4k}$ for every fixed $C$, eventually in $k$, uniformly
+  over $0≤n≤Ck$ and arbitrary $m$. Multiply the second residual by $3^d$
+  and subtract $3^e$ times the first. The remaining coefficient of $ρ$
+  is $2^n(2^a3^d-3^e)$. Its parenthesis vanishes only for coincidence.
+  Otherwise its absolute value is small, or in the fixed-row case
+  $2^a-1$ divides a Mersenne number of small exponent $a$.
+  [Multiplying by $2^k$](MixedJoint.lean) puts even bounded binary
+  indices in range of the prime grid bound. The final error is at most
+  $2k·2^{-3k}<2^{-k}$.
+* The [transfer](MixedJointTransfer.lean) uses $C=⌈16/δ⌉$. Each hit
+  satisfies the required precision, since $4k≤δH/2$. The implications
+  are checked on different pins. No single kernel loads both analytic
+  dependencies here.
+
+As a finite control take $(22,14)$ and $(23,14)$, giving multipliers
+$-588665,3605639$. The first 30 prime bits give
+$752048921≤2^{30}ρ≤752048922$. Subtracting the integers
+$-412301,2525390$ respectively, both residuals have absolute value
+below $1/16$ (multiply through by $2^{30}$ and compare with $67108864$).
+This shows why the precision-$2^{-4k}$ claim is eventual even at
+$a=1,d=e=0$. It gives no asymptotic counterexample.
+
 ## A moving-grid obstruction
 
 The [signed integer case](external/SignedGrid.lean) uses the
