@@ -716,7 +716,7 @@ for absolute $C,k$ and $y,H≥2$. [Five multiplicities](PrimeLagBandMultiplicity
 give the coefficients $1,4,3,6,1$. Individual author stock checks
 `31578` passed for 18 further modules at `7fd8112` and the separate
 [higher-order contraction target](PrimeLagTensorTargets.lean).
-Combined and independent checks of these additions are pending.
+The combined author check below includes these modules.
 
 At `a52578b`, the [prime comparison](external/PrimeLagBandRate.lean)
 passed direct author checks on Lean 4.33 with standard axioms.
@@ -738,8 +738,7 @@ sums over the integers in $[Y,Z)$, with primes providing the anchors.
 At `f6af67a`, [`Band.fourth_of_projection`](external/PrimeLagBandWidth.lean)
 leaves only [`Band.projectionLaw`](PrimeLagBandWindowTargets.lean)
 for the conditional $d^{4/3}$ conclusion. Both direct author checks
-(`66353`, `96150`) passed on Lean 4.33 with standard axioms. Stock
-and independent checks of these later results are pending.
+(`66353`, `96150`) passed on Lean 4.33 with standard axioms.
 
 **Four-thirds lag loss on Lean 4.33.** At `d7bded9`,
 [`primeLagFourthLaw_proof`](external/PrimeLagFourThirds.lean) gives one
@@ -759,11 +758,39 @@ The [projection](PrimeLagBandProjection.lean) is at least $Hn/10000$.
 The [parameters](PrimeLagBandParameterTargets.lean) are $H=⌈140001d^2\log n⌉$,
 $y=⌊n^{1/504}⌋$ and $b=20$. The [printed signatures and controls](external/PrimeLagBandControls.lean)
 include $8^{4/3}=16$. Direct author check `83011` passed with standard
-axioms. Combined stock and independent checks are pending.
+axioms.
 Use `bash research/check-prime-lag.sh --window` with the same prepared dependencies.
 Exact arithmetic on shells $1≤n≤16$ checked 800 weighted windows and
 1,680 charge and endpoint cases. For $n=9,d=3$ the 00 and 11 counts
 are 1 and 2 within the shell and 4 and 5 in the first 18 odd primes.
+
+Author run `71745` exited 0 at `d7bded9` on Lean 4.33.0 `d8b18978`.
+All 246 inputs matched before and after. The 243 fresh local modules
+gave 150 distinct standard-only axiom reports. All 14 temporary
+transformations and 272 prepared source hashes and compiled paths matched.
+Since `29cec70` the only changes within the first 180 modules are the
+public split helpers and the integer-support docstring. Stock `--fresh`
+replayed `research.external.PrimeLagBandCheck` against compiled dependencies.
+Two tactic-style warnings came from temporary copies of `PrimeGapDensity`
+and `GapTailScale`. The log SHA-256 is
+`af9b655dd8bdada47a1485d3caedbf4c41bda89dcd921083d89111c1f9bd647f`.
+Independent replay of the new closure is pending.
+
+**Open higher-order test.** Prove [`graphMomentLaw`](PrimeLagTensorTargets.lean)
+with counting measure, then seek $\sum_x M_x T_x^{2r}≪_r Hnd^{2r}$
+for fixed $r≥2$, $y=⌊n^{1/(252r)}⌋$ and $H=⌈B_r d^2\log n⌉$ with
+a positive projection constant depending on $r$. Hölder would give loss
+$d^{2r/(2r-1)}$, hence $d^{1+ε}$ for each fixed $ε>0$.
+For $m≤r$ distinct offsets the proposed estimate is
+$O_r(H^m(\log y)^{2r-m})$ with no height loss. Bound the product of
+the divisor losses on $x_i$ and $|x_i-x_j|$ by the largest factor
+to power $m(m+1)/2$, then use [fixed moments](PrimeLagLoss.lean).
+For $m>r$ target $O_r(H^r(\log y)^{2r-m}(1+\log H)^{K_r})$.
+One spare $\log y$ absorbs the height loss for polylogarithmic $H$.
+In inclusion-exclusion, equality can be imposed by a parallel edge of
+prime modulus greater than $H$. Tests of the tensor bound on 3,552
+graphs with six or eight slots passed. The general contraction, local
+expansion, moment bound and prime application remain open.
 
 ### Averaged short prime races and a single numerical test
 
