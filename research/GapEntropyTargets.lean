@@ -23,7 +23,7 @@ noncomputable def shellEntropy (N : ℕ) (Y : ℕ → ℕ) : ℝ :=
 /-- The bin width can vary with the shell from one up to o(log N). -/
 def tailEntropyLaw : Prop :=
   ∀ w : ℕ → ℝ, (∀ᶠ N in atTop, 1 ≤ w N) →
-    Tendsto (fun N ↦ log N / w N) atTop atTop →
+    Tendsto (fun N : ℕ ↦ log N / w N) atTop atTop →
     Tendsto (fun N ↦ shellEntropy N (fun i ↦ ⌊gapTail i / w N⌋₊) /
       log (log N / w N)) atTop (𝓝 1)
 
