@@ -349,12 +349,17 @@ guard. The [row proof](ReciprocalXor.lean) at `df71902` passed
 author and independent stock replay on Lean 4.36 with the three
 standard axioms. Run `bash research/check-reciprocal-xor.sh`.
 
-The [joint classification](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
-for every binary stream at the odd-prime positions is a reviewed
-paper result. A finite positive nonincreasing physical weight must be
-integrable, and the retained sign orders must contain a positive
-multiple of every positive integer. These two conditions suffice
-together.
+For every positive nonincreasing physical weight finite at zero and
+integrable on $(0,∞)$, [kernel transfer](PrimeXorKernel.lean) proves
+the same vanishing criterion as the exponential score for each fixed
+set $S$ and stream separately. The [definitions](PrimeXorKernelTargets.lean)
+use the actual odd primes and the unrounded distance in units of the
+bit length of $N$. At `4db15b4`, `kernelTransferLaw_proof` and
+`kernelOrderLaw_proof` passed direct Lean 4.36 checks with only the
+three standard axioms. Stock and independent checks are pending.
+Run `bash research/check-prime-xor-kernel.sh`.
+The [nonintegrable direction](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
+for general $S$ is a reviewed paper result.
 
 With the original exponential weight, the
 [precise order filter](PrimeXorOrderTargets.lean) uses the number
@@ -367,9 +372,10 @@ $S$ contains a positive multiple of each positive integer.
 [Source existence](PrimeXorBlockSource.lean) and a cyclic parity
 code give the counterexample. The [examples](PrimeXorOrderExamples.lean)
 at `aae9947` cover factorial orders for $ρ$, deletion of any fixed
-bounded orders and failure of powers of two. Direct Lean 4.36 checks
-passed with only the three standard axioms. Author and independent
-stock checks of the full classification are pending.
+bounded orders and failure of powers of two. At that pin author stock
+replay on Lean 4.36 passed 88 fresh elaborations and 18 kernel checks.
+All 79 axiom reports show only the three standard axioms. Independent
+replay passed sufficiency and remains pending for the full result.
 Run `bash research/check-prime-xor-orders.sh` or
 `bash research/check-sparse-walsh.sh` for the
 [sparse sign tests](SparseWalsh.lean) alone (author stock at `6707e43`).

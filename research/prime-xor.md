@@ -215,7 +215,7 @@ by the unmarked mass bound. The equivalence requires only $o(1)$.
 A power saving would be stronger, and disagreement with that rate
 would not refute normality.
 The [Lean classification of sign orders](prime-xor-orders.md) and
-[paper classification of physical weights](prime-xor-weights.md)
+[physical weight classification](prime-xor-weights.md)
 concern all binary streams at the odd-prime positions.
 The first separates all two-sign terms from the other correlations.
 The second gives a sharp obstruction for reciprocal distance weights.

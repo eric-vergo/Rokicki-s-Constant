@@ -2,7 +2,9 @@
 
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra).
 
-These are paper deductions using the [prime XOR score](prime-xor.md)
+The [Lean proof](PrimeXorKernel.lean) covers the integrable case
+for every fixed order filter. Necessity of integrability in general
+is a paper result. Use the [prime XOR score](prime-xor.md)
 with the same $N,L=⌊\log_2N⌋+1$, words, shifts and lengths. Keep the
 prime anchors fixed, let the binary stream be arbitrary, and replace
 $W_{mn}$ by $w(t_{mn})$, where $t_{mn}=(p_n-p_m)/L$.
@@ -18,6 +20,19 @@ lower bound below.
 
 ## What integrability gives
 
+[Kernel transfer](PrimeXorKernelTargets.lean) in Lean holds even
+for a fixed filter that fails to detect normality. The [pair sieve](PrimeXorKernelPairs.lean)
+bounds the number of pairs at distance at most $B$ by $CBN$
+simultaneously for all integer $B≥0$. For $t≥2K$ one has
+$w(t)≤w(⌊t/2⌋+K)$. [Summation by parts](PrimeXorKernelBuckets.lean)
+bounds the normalized mass of this majorant by
+$2C\sum_{i≥K}w(i)$, which tends to zero. On bounded distances
+both weights have positive lower bounds. This [compares](PrimeXorKernelTransfer.lean)
+nonnegative pair statistics in both directions, and the
+[overlap bound](PrimeXorKernelScore.lean) handles signed terms.
+Run `bash research/check-prime-xor-kernel.sh`.
+
+Here is a second proof for the unfiltered case.
 For each integer $B≥1$, at most $BN$ pairs have rank $d=n-m≤B$.
 The [triple estimate](prime-xor.md#unconditional-truncation-bounds)
 gives at most $C_0BN$ others with $t_{mn}≤B$ by using $T=B$.

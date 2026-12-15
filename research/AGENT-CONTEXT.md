@@ -50,8 +50,11 @@ short notes after verification. Route paper results below to Lean.
   of each positive integer by the [classification](PrimeXorParity.lean).
   [Examples](PrimeXorOrderExamples.lean) include factorials for $ρ$
   and a nonnormal stream passing the powers of two.
-  [Joint classification](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
-  for general physical weights is a paper result.
+  [Kernel transfer](PrimeXorKernel.lean) preserves score vanishing
+  for each stream and each $S$ under every [positive nonincreasing
+  integrable weight](PrimeXorKernelTargets.lean) finite at zero.
+  The [nonintegrable direction](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
+  of the joint classification remains a paper result.
   [Verification and finite controls](verified-program.md#averaged-short-prime-races-and-a-single-numerical-test)
 * **Erdős #251.** [Forecasts](verified-program.md#one-future-gap-and-matching-packets)
   and the [weighted count criterion](PrimePairBand.lean) leave irrationality
