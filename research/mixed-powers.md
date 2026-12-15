@@ -402,30 +402,51 @@ uses the size bound separately at heights $H$ and $J$.
 
 ### Counting by determinant layers
 
-The following deductions await Lean verification. Let $N$ count
-distinct displacement vectors in $[-k,k]^2$. A single cluster can
-use one anchor and take differences from every hit including itself,
-giving one distinct vector per hit. Across windows, repetitions of
-a vector and isolated hits do not increase this count.
+Assume the same remote pair as above, with $J≥H$ and
+$L=⌊δJ/16⌋$. The [native proof](external/MixedLayersNative.lean)
+bounds the number $N$ of distinct signed displacement vectors in
+$[-k,k]^2$ witnessed at height at least $H$ across the strip.
+For [one cluster](MixedLayerTargets.lean#L40-L49), take a fixed hit
+as anchor and subtract its coordinates from every hit including itself.
+Then $N$ equals the number of **hit positions**. For several windows
+the same vector can occur repeatedly, so the theorem does not bound
+the total occurrences. Isolated hits need not create any nonzero vector.
 
-If the vectors span two directions, choose a shortest nonzero
-difference $d$ in the maximum norm, $R=‖d‖_∞≤2k$. For each vector
-$v$, $P∣\det(d,v)$ by subtraction. At least one determinant is nonzero,
-so $P≤2kR$. There are at most $1+4kR/P$ determinant values.
-In one layer the differences are parallel to $d$, thus spaced at
-least $R$ in its larger coordinate. Each layer has at most $1+2k/R$
-points. Consequently $NP≤24k^2$ and $LN^7<(24k^2)^7$.
+The [explicit bounds](MixedLayerCount.lean) are
+* $L N^7 < (24k^2)^7$ if the vectors span two directions.
+* $N≤1+⌊2k/(1+⌊\log_{6^7} L⌋)⌋$ if all vectors lie on one line through
+  zero, for $L≥1$. At $L=0$ Lean takes the integer logarithm to be
+  zero, giving the trivial line bound $1+2k$.
+
+For example, at $k=4096$ and $L=k^{10}$ these give at most 2782 and
+1171 respectively, compared with 4097 from one hit per ternary row.
+Indeed $6^{42}≤L<6^{49}$, and 2782 is the last integer $N$ satisfying
+the strict seventh-power inequality. This compares the bounds and
+makes no claim about the starting height or occurrence of a remote pair.
+
+For the [two-direction argument](MixedLayers.lean), choose a shortest
+nonzero difference $d$ in the maximum norm, $R=‖d‖_∞≤2k$. For each
+vector $v$, $P∣\det(d,v)$ by subtraction. Some determinant is nonzero,
+so $P≤2kR$. There are at most $1+4kR/P$ determinant values. In one
+layer the differences are parallel to $d$, thus [spaced at least
+$R$ in its larger coordinate](MixedLayerAxis.lean). Each layer has
+at most $1+2k/R$ points. Consequently $NP≤24k^2$.
 
 For $N≤1$ no spacing is needed. Otherwise in the collinear case,
-write $d=(x,y)$ for the same shortest difference. Subtract the
-exponents in the two unit congruences. If all displacements are
-horizontal, use $P∣x$, so $R≥P$. Otherwise 3 is a unit and
-$q$ divides $2^{x_+}3^{y_-}-2^{x_-}3^{y_+}$, where the two parts
-of an integer are its nonnegative positive and negative magnitudes.
-The terms are unequal by unique factorization and each lies between
-1 and $6^R$. Hence $P≤q<6^R$ and $N≤1+2k/R$. To formalize the
-last argument, retain the modulus from reconstruction alongside
-the period. The eventual range $L≥1$ ensures $P>1$.
+write $d=(x,y)$ for the same shortest difference. The [modular proof](MixedLayerSpacing.lean)
+cancels the common powers of 2 and 3 between displacements. If all
+edges are horizontal one may first reset both ternary offsets in each
+edge to zero, avoiding cancellation of 3. Otherwise 3 is a unit.
+Then $q$ divides $2^{x_+}3^{y_-}-2^{x_-}3^{y_+}$, where
+$x_+=\max(x,0)$ and $x_-=\max(-x,0)$, and likewise for $y$.
+The terms are unequal by parity after cancellation or, if $x=0$,
+by distinct powers of 3. Each lies between 1 and $6^R$. Hence
+$P≤q<6^R$ and $(N-1)R≤2k$. With $L<P^7$, this yields the logarithm above.
+
+As a residue check, $q=125$ has $P=100$ and $2^7≡3$. Vectors
+$(7,1),(-9,13)$ satisfy the modular relation and have determinant
+100. They can be written as offsets from $(9,0)$ to $(16,1)$ and
+$(0,13)$. The calculation tests signs and the anchor only.
 
 ## A moving-grid obstruction
 

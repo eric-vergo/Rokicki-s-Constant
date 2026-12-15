@@ -68,7 +68,9 @@ short notes after verification. Route paper results below to Lean.
   edge or nonzero determinant in the strip. Independent replay passed
   at `3349a7a` on all eight modules after 229 fresh elaborations.
   [Counting by determinant layers](mixed-powers.md#counting-by-determinant-layers)
-  is a proposed refinement. Arbitrarily late isolated returns remain open.
+  at `74363e2` bounds distinct vectors across windows and actual positions
+  within one anchored cluster. [Native proof](external/MixedLayersNative.lean),
+  independent replay pending. Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

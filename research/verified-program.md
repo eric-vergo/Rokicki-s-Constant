@@ -154,6 +154,21 @@ reports, 83 warnings and no errors. The reviewer matched all 115 live
 hashes and verified the $q=125$ control at $k=100$. Tau Ceti and Mathlib
 caches were inherited. See `.lake/scratch/far-review.ZTk9K2`.
 
+**Counting by determinant layers.** At `74363e2` the [native application](external/MixedLayersNative.lean)
+bounds distinct displacements, and the hit positions of one cluster,
+in the presence of a remote pair. [Statements](MixedLayerTargets.lean),
+[explicit bounds](MixedLayerCount.lean) and [controls](mixed-powers.md#counting-by-determinant-layers).
+Author elaboration passed on 4.33 with explicit grid and size inputs
+and on 4.37.0-rc2 with both supplied. All reported axioms were standard.
+Session 79799 passed 4.33 stock replay on `MixedLayerAxis`, `MixedLayers`,
+`MixedLayerSpacing` and `MixedLayerReturn`. Session 70309 passed native
+stock replay on `external.MixedLayersNative`. Logs are in
+`.lake/scratch/mixed-shared/layer-r{433,437}.log`. Independent verification
+pending via `bash research/check-mixed-native.sh --layers` for 237 fresh
+inputs and 16 stock replays, including all eight `--far` modules after
+factoring the modulus and scale estimates. The launcher inherits the
+pinned Tau Ceti and Mathlib caches.
+
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
 Roth finiteness. For $ρ$ the mixed, binary–ternary, two-part and fixed-shift
