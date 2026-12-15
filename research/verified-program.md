@@ -1482,6 +1482,25 @@ with six standard-only reports. All three independent angular runs exited
 The separate [hand example](boundary-profile.md#a-nonnormal-stream-with-all-pair-frequencies-uniform)
 with triple 111 frequency $1/12$ is outside this theorem.
 
+### Peak localization
+
+At `95b743e` the [original prime series](external/DigitPeak.lean#L14-L21)
+has the [exact approach scale](DigitPeakSequenceTargets.lean). For unit
+$z_j$ and $r_j→1^-$, $(1-r_j)|F(r_jz_j)|→1/2$ iff
+$|1-z_j|/(1-r_j)→0$. The [uniform bounds](DigitPeakTargets.lean)
+exclude near-maximal amplitudes of $G(w)=w/(1-w)-2F(w)$ everywhere
+and of $F$ outside each fixed positive multiple of the radial scale.
+See the [proof and alternating control](boundary-profile.md#where-the-maximum-can-be-approached).
+The only prime inputs are digit density and a positive normalized lower
+bound for the adjacent 11 mode. No normality or pair-limit assumption.
+Lean 4.33.0 (`d8b18978`) author session 91103 passed on the prepared
+overlay with standard-only reports. Run
+`bash research/check-digit-peak.sh .lake/moments63/lag433/even-00d99e5`
+at `b10259b` for three PNT, ten Fourier and nine peak modules over the
+[verified lag snapshot](check-prime-lag-even-receipts.sh).
+The 295 snapshot modules, adapter core, Wiener, BoundedGaps and Mathlib
+are inherited. Full launcher and independent replay pending.
+
 ### Signed angular orders
 
 [Exact setup and proof](boundary-profile.md#higher-products-to-test).

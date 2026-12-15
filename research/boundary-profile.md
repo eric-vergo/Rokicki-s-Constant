@@ -16,6 +16,57 @@ Let Aₙ = ∑ⱼ₌₁ⁿ(dⱼ−1/2), so Aₙ/n → 0. Summation by parts insi
 
 For any ε > 0 there is M such that |Aₙ| ≤ εn for all n ≥ M. The terms with n < M contribute a bounded amount to the sum. The remaining absolute sum is at most εr/(1−r)². Consequently δ²∑|Aₙ|rⁿ → 0. When |t| ≤ T, z = r exp(itδ) satisfies |1−z| ≤ (1+T)δ. The contribution of the centered series to δF(z) tends uniformly to zero. The [formal Abel estimate](DigitAbel.lean) bounds $|A_n|$ by $εn+B$ at all indices. The [angular limit](DigitProfile.lean#L21-L86) uses the continuous extension of $(\exp w-1)/w$ to $w=0$. This gives $(1-z)/δ → 1-it$ jointly as $r→1^-$ and the angular parameter approaches $t$. Compactness gives uniformity on bounded intervals. The claimed profile follows since |1−it| ≥ 1.
 
+## Where the maximum can be approached
+
+For $r_j→1^-$ and any sequence $|z_j|=1$, the [prime series satisfies](external/DigitPeak.lean#L14-L21)
+
+$$
+(1-r_j)|F(r_j z_j)|→1/2
+\quad\Longleftrightarrow\quad
+|1-z_j|/(1-r_j)→0.
+$$
+
+Indeed, $|F(rz)|≤F(r)$ by nonnegative digits, so the earlier radial profile gives
+the asymptotic maximum. The [uniform gap](DigitPeakTargets.lean) holds outside
+**every** fixed chordal neighborhood $|1-z|<a(1-r)$, $a>0$. For all $r$
+sufficiently close to one, the normalized amplitude outside is at most
+$1/2-c_a$ for some $c_a>0$. This controls height. It does not determine the
+remaining angular energy or rule out smaller peaks.
+
+Write $G(w)=w/(1-w)-2F(w)$, with coefficients $±1$. To prove a uniform gap
+below one for $(1-r)|G(rz)|$, first [align the phase](DigitPeakPhase.lean)
+of the sum. For each rotated signed unit term $v$, use
+$4\Re v≤3+\Re(v^2)$, since the difference is $2(1-\Re v)^2$.
+Squaring removes the sign. Summing with weights $r^{n+1}$ gives
+
+$$
+4|G(rz)|≤3r/(1-r)+r/|1-rz^2|.
+$$
+
+If $|1-rz^2|≥2(1-r)$, this bounds the normalized amplitude by $7/8$.
+Otherwise $|1-rz|\,|1+rz|≤3(1-r)$, so at least one factor is at most
+$3(1-r)$. Near $+1$ the [local Abel estimate](DigitPeakLocal.lean)
+gives $(1-r)|G(rz)|→0$ uniformly. Near $-1$ use [adjacent ones](DigitPeakAdjacent.lean).
+The coefficients of $(1-w)G(w)$ after the first are differences of
+consecutive signs, of magnitude at most two and zero on each 11 pair.
+Such a pair starting at index $n$ saves $2r^{n+2}≥2r^{2n+3}$, so
+
+$$
+|1-rz|\,|G(rz)|≤r+2r^2/(1-r)-2E_1(r).
+$$
+
+The [prime lag bound](external/DigitModeLower.lean) supplies
+$(1-r^2)E_1(r)≥c>0$ eventually. Since $|1-rz|≥2-3(1-r)$ in this case,
+the [signed gap](DigitPeakSigned.lean) follows. For $F$, use this gap
+where $|1-rz|/(1-r)$ is large. Where this ratio is bounded, combine the
+local estimate with [the chord identity](DigitPeakRaw.lean)
+$|1-rz|^2=(1-r)^2+r|1-z|^2$. This gives the uniform raw gap and the
+[sequence equivalence](DigitPeakSequence.lean).
+
+Density alone would fail. The alternating control 1010… gives $F(w)=w/(1-w^2)$,
+so $(1-r)|F(-r)|=r/(1+r)→1/2$ and $E_1(r)=0$. Its signed series
+$G(w)=-w/(1+w)$ also attains normalized amplitude tending to one at $-r$.
+
 ## Fraction of angular mean-square magnitude
 
 For fixed T ≥ 0 the shrinking arc |θ| ≤ Tδ contains a limiting fraction arctan(T)/π of the total integrated squared magnitude. In particular the arc with T = 1 captures one quarter. Taking T → ∞ **after** the radial limit gives one half. Identifying the distribution of the other half on larger angular scales requires more information about the prime digits.

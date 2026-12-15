@@ -94,6 +94,11 @@ short notes after verification. Route paper results below to Lean.
   on Lean 4.33.0 (author stock replay at `8c924f9` over `00d99e5`).
   Use the [snapshot receipt check](check-prime-lag-even-receipts.sh)
   before attaching a 4.33.0 suffix.
+  [Peak localization](external/DigitPeak.lean#L14-L21) at `95b743e`
+  proves that $(1-r)|F(rz)|→1/2$ for unit $z$ along a sequence $r→1^-$
+  exactly when $|1-z|=o(1-r)$. The signed series has a uniform gap
+  below one. These are amplitude bounds using PNT and lag one, independent
+  of normality. See [verification](verified-program.md#peak-localization).
   The [wide-arc lower limit](DigitWideArc.lean) is at least one half.
   [Bounded Tauberian recovery](DigitTauber.lean) gives the exact
   [all-lag pair criterion](DigitWeak.lean#L72) for the normalized angular
