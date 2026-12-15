@@ -11,6 +11,25 @@ open scoped Classical
 namespace RokickiConstant.MarkedMoments.Lag.Words
 open Switch Template
 
+/-- Two returns to one common word, with both closed walks wholly in the shell. -/
+def oppositeIn (n k : ℕ) (S : Finset (Fin k → Fin 2)) : Prop :=
+  ∃ x y u v : ℕ, n ≤ x ∧ y+k ≤ 2*n ∧ n ≤ u ∧ v+k ≤ 2*n ∧ x < y ∧ u < v ∧
+    primeBlock k x = primeBlock k y ∧ primeBlock k x = primeBlock k u ∧
+    primeBlock k u = primeBlock k v ∧
+    (∀ i ∈ Icc x y, primeBlock k i ∈ S) ∧ (∀ i ∈ Icc u v, primeBlock k i ∈ S) ∧
+    Switch.lead x < Switch.lead y ∧ Switch.lead v < Switch.lead u
+
+/-- A small list which covers enough of the shell must contain opposite returns.
+The second alternative controls words occurring at least T times individually. -/
+def returnLaw : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ A : ℝ, 0 ≤ A → ∀ᶠ n : ℕ in atTop,
+    ∀ k : ℕ, 0 < k → (k:ℝ) ≤ (log n)^A →
+      let T := exp (c * sqrt (log n))
+      let F := univ.filter fun w : Fin k → Fin 2 ↦ T ≤ (copies n k w:ℝ)
+      (∀ S : Finset (Fin k → Fin 2), S.card ≤ 2*k →
+        (misses n k S:ℝ) < T → oppositeIn n k S) ∧
+      ((2:ℝ)^k ≤ n / T^2 → F.card ≤ 2*k → oppositeIn n k F)
+
 /-- No list of k+t words covers almost all starts up to polylogarithmic lengths
 at the indicated scale whenever k exceeds the loop threshold. -/
 def loopEscapeLaw : Prop :=
