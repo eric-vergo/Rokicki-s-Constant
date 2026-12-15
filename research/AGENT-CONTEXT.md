@@ -34,8 +34,10 @@ short notes after verification. Route paper results below to Lean.
 * **Cross-base.** For $s=±1$, $3ρ-sF(1/4)$ is rational iff the
   [local correction](CrossBaseLocalTargets.lean) eventually agrees with
   a periodic binary word. [Prime application](external/CrossBaseLocal.lean)
-  Arbitrarily late occurrences of 0010010 or 1101101 would rule out both
-  signs. For $A/(2^tQ)$ with odd $Q$, the [prefix](external/CrossBaseLocalPrefix.lean)
+  Arbitrarily late occurrences in the [four-word union](external/CrossBaseFour.lean)
+  would rule out both signs. The separate signed toggle tests compare
+  $d_i$ with $d_{2i+1}$ when $d_{2i}≠d_{2i+2}$. Recurrence remains open.
+  For $A/(2^tQ)$ with odd $Q$, the [prefix](external/CrossBaseLocalPrefix.lean)
   forces $t≥12283$ for the sum and $t≥12285$ for the difference.
   For either sign the [reduced odd denominator](external/CrossBaseOrbitBound.lean)
   is 15 or at least 9615 with three distinct prime factors in different

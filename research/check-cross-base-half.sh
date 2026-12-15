@@ -25,6 +25,7 @@ for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
     */CrossBaseQuartet*.olean|*/CrossBaseColumn*.olean) continue ;;
     */CrossBaseLayer*.olean|*/CrossBaseOrbit*.olean|*/CrossBaseSync*.olean) continue ;;
     */CrossBaseRunContext*.olean|*/CrossBaseRace*.olean|*/CrossBaseLocal*.olean) continue ;;
+    */CrossBaseFour*.olean) continue ;;
     */PolynomialHeightPrefix.olean|*/PolynomialHeightPrimeInput.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
@@ -44,7 +45,8 @@ if [[ ${1-} == --local ]]; then
     CrossBaseRunContextTargets CrossBaseRunContext external/CrossBaseRunContext
     CrossBaseRaceTargets CrossBaseRace external/CrossBaseRace CrossBaseLocalTargets
     CrossBaseLocalCarry CrossBaseLocalGrid CrossBaseLocalConverse CrossBaseLocal
-    CrossBaseLocalWord external/CrossBaseLocal PolynomialHeightPrefix PolynomialHeightPrimeInput
+    CrossBaseLocalWord external/CrossBaseLocal CrossBaseFourTargets CrossBaseFour
+    external/CrossBaseFour PolynomialHeightPrefix PolynomialHeightPrimeInput
     CrossBaseLocalPrefixTargets CrossBaseLocalPrefix external/CrossBaseLocalPrefix)
 else
   modules=(CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
@@ -106,7 +108,8 @@ for m in "${modules[@]}"; do
       expected=0 ;;
     CrossBaseSyncWindow|PolynomialHeightPrefix) expected=0 ;;
     CrossBaseLocalCarry|CrossBaseLocalWord|CrossBaseLocalPrefix) expected=2 ;;
-    external/CrossBaseLocal) expected=3 ;;
+    CrossBaseFour) expected=2 ;;
+    external/CrossBaseLocal|external/CrossBaseFour) expected=3 ;;
     external/CrossBaseLocalPrefix) expected=1 ;;
     CrossBaseSync|CrossBaseRace) expected=2 ;;
     external/CrossBaseRace) expected=1 ;;
@@ -123,7 +126,7 @@ for m in "${modules[@]}"; do
   fi
 done
 if [[ ${1-} == --local ]]; then
-  for m in CrossBaseSync CrossBaseRunContext CrossBaseRace CrossBaseLocal CrossBaseLocalPrefix; do
+  for m in CrossBaseSync CrossBaseRunContext CrossBaseRace CrossBaseLocal CrossBaseFour CrossBaseLocalPrefix; do
     "$prefix/bin/leanchecker" -v "research.external.$m"
   done
   exit 0

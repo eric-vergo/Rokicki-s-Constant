@@ -121,8 +121,28 @@ $c_i$ [eventually agrees](CrossBaseLocalTargets.lean) with a periodic binary wor
 The words 0010010 and 1101101 contain 0010 and 1101 respectively
 at offsets zero and three. One start is even, giving $H_i=-2$ or $2$,
 impossible when $2i≥t$. Thus a start $j$ forces $j<t$.
-If for every $N$ either word starts at some $j≥N$, both values are
-irrational. No positive frequency is needed. Index zero is prime 3.
+Likewise 1000010 and 0111101 have impossible five-bit prefixes
+at even starts and impossible four-bit suffixes at odd starts.
+[Every six-bit block](CrossBaseFourExample.lean) has a cyclic extension
+of period eight passing $|H_i|≤1$ everywhere. This sharpness applies
+only to the absolute bound, with no prescribed alignment.
+If for every $N$ one of the four words starts at some $j≥N$, both values
+are irrational. No positive frequency is needed. Index zero is prime 3.
+
+The [signed test](external/CrossBaseFour.lean) needs just $d_i$ and
+the triple at $2i≥t$ when its outer bits differ. The middle bit must
+equal $d_i$ for the difference and differ for the sum. At $i=2$ the
+triple is 001 from 13, 17 and 19, while $d_2=1$ from 7. This excludes
+the difference at $t≤4$.
+
+[Maynard, Theorem 3.3, p. 3](https://arxiv.org/pdf/1405.2593v2#page=3)
+counts constant runs without a condition linking indices $i$ and $2i$.
+[Lau, Theorem 1.5, p. 4](https://arxiv.org/pdf/2409.12819v2#page=4)
+selects among patterns for squarefree moduli, excluding modulus four.
+The [Lemke Oliver–Soundararajan Main Conjecture, p. 2](https://arxiv.org/pdf/1603.03720v4#page=2)
+predicts combined frequency $4/2^7=1/32$. Neither the word recurrence
+nor the signed violations follow from the checked theorems.
+
 The [certified prefix test](CrossBaseLocalPrefix.lean) uses $d_{6141}=1$
 and 00011 at 12282, giving $c_{6141}=2$ for the sum. For the difference
 $d_{6142}=0$ and 0111 at 12284 force $c_{6142}<0$ regardless of the
@@ -468,8 +488,8 @@ For the finite signed bounds alone, with the 4.36 project built, run
 )
 ```
 
-For the local criterion, run alignment, race and prefix tests with the
-prepared Lean 4.33 prime adapter, run `bash research/check-cross-base-half.sh --local`.
+To check the local criterion, alignment, race, four words and prefix with
+the prepared Lean 4.33 prime adapter, run `bash research/check-cross-base-half.sh --local`.
 For the period and denominator tests, run
 `bash research/check-cross-base-half.sh`. This recompiles the period, factor, orbit and run
 arguments and their prime adapters in a fresh output directory, checks the
@@ -519,7 +539,8 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseSubsumPeriod CrossBaseSubsumExample CrossBaseRunBoundaryTargets \
     CrossBaseSparseValuation CrossBaseRunBoundary CrossBasePowerReadings CrossBaseRationalCluster \
     CrossBasePeriodicStarts CrossBaseLocalTargets CrossBaseLocalCarry CrossBaseLocalGrid \
-    CrossBaseLocalConverse CrossBaseLocal CrossBaseLocalWord PolynomialHeightPrefix \
+    CrossBaseLocalConverse CrossBaseLocal CrossBaseLocalWord CrossBaseFourTargets \
+    CrossBaseFour CrossBaseFourExample PolynomialHeightPrefix \
     PolynomialHeightPrimeInput CrossBaseLocalPrefixTargets CrossBaseLocalPrefix; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
