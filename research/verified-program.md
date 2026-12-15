@@ -650,11 +650,21 @@ for three with one doubled. Each [band reciprocal sum](PrimeLagBandHarmonic.lean
 is at most 4. At $b=20$ the [supported moduli](PrimeLagBandSupport.lean)
 are at most $y^{42}$ and the [test at 1](PrimeLagBandMass.lean) retains
 at least half the full Euler product, hence at least $(\log y)/2$.
-Direct author checks passed through `29cec70` with standard axioms.
-Use `bash research/check-prime-lag.sh --fourth` for the combined
-closure. Full and independent replay are pending. Products of signed
-expansions across bands, the projection and prime progression errors
-remain open, so the $d^{4/3}$ conclusion remains conditional.
+Author run `25099` exited 0 at `29cec70` on Lean 4.33.0 `d8b18978`.
+Use `bash research/check-prime-lag.sh --fourth`. All 183 inputs matched
+before and after. The 180 fresh local modules comprise the 147 unchanged
+sources at `219e185` and 33 more. All 113 axiom reports list only the
+standard three. The 272 prepared source hashes and compiled import paths
+matched. Stock `--fresh` replay of `research.external.PrimeLagFourthCheck`
+passed against compiled dependencies, with two known style warnings in
+temporary copies. Independent replay is pending. The author log SHA-256 is
+`40115ae87288ef42c44d7f75391e12db82798a8eaadb61989863f11c405f89f9`.
+
+The [joint signed moment](PrimeLagBandMomentTargets.lean), projection
+and prime progression errors remain open, so the $d^{4/3}$ conclusion
+remains conditional. The [higher-order contraction](PrimeLagTensorTargets.lean)
+is a separate target with counting measure and one local assignment
+at an isolated vertex.
 
 ### Averaged short prime races and a single numerical test
 
