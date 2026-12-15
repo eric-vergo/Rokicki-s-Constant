@@ -81,7 +81,7 @@ short notes after verification. Route paper results below to Lean.
   [multiplier extension](PrimeMultipleValuation.lean) covers
   $b≤D^{1+δ}$, $|bD-2^J|≤2^{δJ}$ with $δ=\min(1/16,ε/32)$,
   including [large divisors of either sign](PrimeMultipleDivisor.lean).
-  At `57ee4de` author replay passed, independent review pending.
+  At `57ee4de` author and independent replays passed.
   Denominators without such multiples still need a different test.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)

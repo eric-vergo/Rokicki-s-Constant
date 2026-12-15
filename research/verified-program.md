@@ -416,8 +416,15 @@ See the [targets](PrimeMultipleTargets.lean) and
 At `57ee4de` author session 64305 passed strict Lean 4.33 elaboration
 and stock replay of the four additional modules above the unchanged
 eight. Six standard-only axiom reports, the combined 280-path check
-and both receipt guards passed without diagnostics. Independent
-review of all twelve pending.
+and both receipt guards passed without diagnostics. Independent session
+73669 exited zero at `57ee4de` on Lean 4.33 `d8b18978` with 12 fresh
+strict elaborations, 12 stock replays, 17 standard-only reports,
+280 compiled import paths and no diagnostics. Both pre/post guards
+passed for `00d99e5` (299 sources and 295 objects) and the 26 objects
+at `b233efc`. The first eight source files matched `63bc57c`.
+The audit reproduced the controls at `518496a`, including 180/257,
+3/4, the error-only 21/30 check, the mirrored bits at $D=4097$
+and the thirds family for even $4≤J≤44$.
 Run the combined check with
 `b=.lake/moments63/lag433; bash research/check-prime-near-power.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
 Use `--fresh` in place of the last path to rebuild the 26 modules and
