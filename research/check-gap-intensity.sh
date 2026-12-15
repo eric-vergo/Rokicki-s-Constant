@@ -79,6 +79,7 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapLiftCompositeTargets GapLiftBetween GapLiftComposite GapLiftTypicalTargets GapLiftTypical \
     GapLiftWheelTargets GapLiftCharge GapLiftChargeRate GapLiftSeam GapLiftJoin GapLiftStitch \
     GapHighBits GapLiftWheel GapLiftReadTargets GapLiftRead \
+    GapLiftFilterTargets GapLiftIndex GapLiftFilter GapLiftShift GapLiftFieldTargets GapLiftField \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -110,6 +111,8 @@ import research.GapLiftSharp
 import research.GapLiftTypical
 import research.GapLiftWheel
 import research.GapLiftRead
+import research.GapLiftShift
+import research.GapLiftField
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -161,6 +164,13 @@ open RokickiConstant.GapModel
 #print axioms wheelRationalLaw_proof
 #print axioms allReadingLaw_proof
 #print axioms residueTransferLaw_proof
+#print axioms letter_cast
+#print axioms prime_letter
+#print axioms filtered_primes
+#print axioms filteredLaw_proof
+#print axioms keptLaw_proof
+#print axioms shiftExampleLaw_proof
+#print axioms readingFieldLaw_proof
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof
