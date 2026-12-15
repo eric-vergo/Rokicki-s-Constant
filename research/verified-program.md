@@ -2020,9 +2020,10 @@ the attainable set of pairs has Lebesgue measure zero. A common
 boxes of area $O((n+1)^2/(bc)^n)$. The null bound cannot exclude
 individual rational pairs.
 
-Author strict Lean 4.36 passed on 15 new modules. Stock and independent
-checks pending. Run `bash research/check-gap-intensity.sh` for 296
-modules and four CLIs.
+Author strict Lean 4.36 and serial stock replay passed on 15 new
+modules. All 228 reports use only standard axioms. Independent review
+is pending. Run `bash research/check-gap-intensity.sh` for 296 modules
+and four CLIs.
 
 **Open target for distinct bases with common factors.** For $b<c$
 put $g=\gcd(b,c), B=b/g, C=c/g, D=C-B$. Round full lengths $L$
