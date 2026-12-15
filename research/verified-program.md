@@ -148,8 +148,11 @@ and 5169 exited 0 for stock replay of `MixedFarRatio`, `MixedFar`,
 `MixedFarReturn`, `external.MixedFar` on 4.33 and
 `external.MixedFarNative` on 4.37.0-rc2. See
 `.lake/scratch/mixed-shared/far-r{433,437}.log`. Independent replay
-pending via `bash research/check-mixed-native.sh --far`, with 229 fresh
-inputs, eight stock replays and the inherited Tau Ceti and Mathlib cache.
+via `bash research/check-mixed-native.sh --far` at `3349a7a` passed in
+session 34008 with 229 fresh inputs, eight stock replays, 71 standard-only
+reports, 83 warnings and no errors. The reviewer matched all 115 live
+hashes and verified the $q=125$ control at $k=100$. Tau Ceti and Mathlib
+caches were inherited. See `.lake/scratch/far-review.ZTk9K2`.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
