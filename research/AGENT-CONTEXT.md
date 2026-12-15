@@ -35,6 +35,9 @@ short notes after verification. Route paper results below to Lean.
   is 15 or at least 9615 with three distinct prime factors in different
   [period layers](CrossBaseLayerTargets.lean). The [signed orbit test](external/CrossBaseOrbit.lean)
   rules out 2895, which meets the three-layer condition alone.
+  At 15, long late constant or alternating runs have [aligned starts](external/CrossBaseSync.lean)
+  and [common left contexts](external/CrossBaseRunContext.lean) for equal
+  initial pairs. Violations at arbitrarily late starts remain open.
   The [eighth-period prime adapter](external/CrossBaseEighthPeriod.lean)
   gives $Q∣15A$ if $Q∣4^{8L}-1$, $L$ odd, $Q>0$, and
   $3ρ±F(1/4)=A/(2^tQ)$. The [negating rotation adapter](external/CrossBaseOpposite.lean)

@@ -23,7 +23,7 @@ for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
     */CrossBaseCoprimeGrid.olean|*/CrossBaseHalfPeriod*.olean|*/CrossBaseSignedPeriod.olean) continue ;;
     */CrossBaseEighth*.olean|*/CrossBaseDescent*.olean|*/CrossBaseOpposite*.olean) continue ;;
     */CrossBaseQuartet*.olean|*/CrossBaseColumn*.olean) continue ;;
-    */CrossBaseLayer*.olean) continue ;;
+    */CrossBaseLayer*.olean|*/CrossBaseOrbit*.olean|*/CrossBaseSync*.olean|*/CrossBaseRunContext*.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
   ln -s "$f" "$out/${f#"$tree/"}"
@@ -50,9 +50,15 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     CrossBaseColumnTargets CrossBaseColumnGridTargets CrossBaseColumnCollision CrossBaseColumnSplit \
     CrossBaseColumnPeriod CrossBaseColumnTransfer CrossBaseColumnPath CrossBaseColumnStart \
     CrossBaseColumnGrid external/CrossBaseColumn external/CrossBaseCoprimeGrid \
-    CrossBaseLayerTargets CrossBaseLayers CrossBaseLayerBound external/CrossBaseLayers; do
+    CrossBaseLayerTargets CrossBaseLayers CrossBaseLayerBound external/CrossBaseLayers \
+    CrossBaseOrbitTargets CrossBaseOrbitExample CrossBaseOrbitPhase CrossBaseOrbitFactor \
+    external/CrossBaseOrbit CrossBaseOrbitBoundTargets CrossBaseOrbitSieve CrossBaseOrbitBound \
+    external/CrossBaseOrbitBound CrossBaseSyncTargets CrossBaseSyncWindow CrossBaseSyncTail \
+    CrossBaseSync external/CrossBaseSync CrossBaseRunContextTargets CrossBaseRunContext \
+    external/CrossBaseRunContext; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
     tee "$out/reports"
+  tr -d '\n' < "$out/reports" > "$out/joined"
   expected=1
   case "$m" in
     *Targets|CrossBaseThirdWrap|CrossBaseThirdDivision) expected=0 ;;
@@ -74,6 +80,18 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
         exit 1
       fi
       continue ;;
+    CrossBaseOrbitExample)
+      grep -q 'not_signedOrbit_193.*depends on axioms: \[propext, *Quot.sound\]' "$out/joined" ||
+        exit 1 ;;
+    CrossBaseOrbitSieve)
+      grep -q 'not_signedOrbit_449.*depends on axioms: \[propext, *Quot.sound\]' "$out/joined" ||
+        exit 1
+      grep -q 'cofactor_period.*depends on axioms: \[propext, *Quot.sound\]' "$out/joined" ||
+        exit 1
+      expected=0 ;;
+    CrossBaseSyncWindow) expected=0 ;;
+    CrossBaseSync) expected=2 ;;
+    external/CrossBaseOrbitBound|external/CrossBaseSync|external/CrossBaseRunContext) expected=1 ;;
     CrossBaseDescent) expected=3 ;;
     external/CrossBaseCoprimeGrid) expected=7 ;;
     external/*) expected=2 ;;
@@ -93,3 +111,7 @@ done
 "$prefix/bin/leanchecker" -v research.external.CrossBaseQuartet
 "$prefix/bin/leanchecker" -v research.external.CrossBaseColumn
 "$prefix/bin/leanchecker" -v research.external.CrossBaseLayers
+"$prefix/bin/leanchecker" -v research.external.CrossBaseOrbit
+"$prefix/bin/leanchecker" -v research.external.CrossBaseOrbitBound
+"$prefix/bin/leanchecker" -v research.external.CrossBaseSync
+"$prefix/bin/leanchecker" -v research.external.CrossBaseRunContext

@@ -259,6 +259,18 @@ For Q=5, four has order two modulo five. The coprime-grid argument does not appl
 
 At denominator 15·2ᵗ the sum can equal A/(15·2ᵗ) only if A is congruent to 2ᵗ or 4·2ᵗ modulo 15; the difference requires the negatives of these two classes. A two-sided zero limit in the aligned prime tails forces the sparse predecessor to be strictly interior and periodic with period two. Its only possible words are 01 and 10 repeated: their binary values are 1/3 and 2/3 and their base-four values are 1/15 and 4/15. [Signed numerator test](CrossBaseFifteenths.lean) · [Prime corollary](external/CrossBaseCoprimeGrid.lean)
 
+A [run](CrossBaseSyncTargets.lean) at $n>0$ has period dividing two over
+$l≥3$ digits, with $d_{n-1}≠d_{n+1}$. Under either fifteenths relation
+the [start](external/CrossBaseSync.lean) is divisible by $2^k$ when
+$l+3≥3·2^k$ and $n≥(t+2)2^k$. Thus length nine forces divisibility by four.
+Two such runs beginning with the same pair have the same [preceding
+block](external/CrossBaseRunContext.lean) of length $2^k$ if
+$l+3≥6·2^k$ and both starts are at least $(t+2)2^{k+1}$.
+The five-digit [window test](CrossBaseSyncWindow.lean) pulls a long run
+back to an alternating run at half the starting index. For a fixed
+source bit and phase, three output bits determine the preceding pair.
+The known existence of long prime runs gives no violation of these tests.
+
 Consider the sum phase c=1/15 at an even predecessor index n. All three targets 0, 1/3 and 2/3 have the same value of 3x modulo one. The alternating source 1/3 therefore has an arithmetic edge to each of them. At odd n the phase is 4/15 and the source is 2/3. The target index 2n is always even. Both side choices survive: the sum reverses the side and the difference at the negative phase preserves it. At zero the below-side real representative is one. These arithmetic edges describe admissible periodic limits, not a single digit stream realizing every edge. The alternating word itself gives 16/15 for the sum and 14/15 for the difference, but contains no two consecutive zeros.
 
 No cycle through zero follows from this graph. Its forward images at the sum's even phase, starting from the all-zero word, are exactly 1/45, 16/45 and 31/45, all outside the compressed grid. The local prime-run theorem can exclude a forced macroscopic block with a fixed forbidden word; the finite graph does not place the forward trajectory in such a family. [Exact edges, zero images and periodic example](CrossBaseFifteenths.lean)
@@ -384,7 +396,7 @@ For a fixed periodic binary template, a genuine start is immediately preceded by
 ## Reproduce the Lean checks locally
 
 For a focused check with the prepared Lean 4.33 prime adapter, run
-`bash research/check-cross-base-half.sh`. This recompiles all three period
+`bash research/check-cross-base-half.sh`. This recompiles the period, factor, orbit and run
 arguments and their prime adapters in a fresh output directory, checks the
 axiom reports, and replays the adapters with the stock kernel checker.
 The forty-fifths example is
@@ -419,6 +431,8 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseColumnStart CrossBaseColumnGrid CrossBaseLayerTargets CrossBaseLayers \
     CrossBaseLayerBound CrossBaseOrbitTargets CrossBaseOrbitExample CrossBaseOrbitPhase \
     CrossBaseOrbitFactor CrossBaseOrbitBoundTargets CrossBaseOrbitSieve CrossBaseOrbitBound \
+    CrossBaseSyncTargets CrossBaseSyncWindow CrossBaseSyncTail CrossBaseSync \
+    CrossBaseRunContextTargets CrossBaseRunContext \
     CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
     CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
     CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \
