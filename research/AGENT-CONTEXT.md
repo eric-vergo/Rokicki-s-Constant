@@ -280,8 +280,9 @@ short notes after verification. Route paper results below to Lean.
   area-zero bound below that rate for arbitrary bases $b,c≥2$.
   [Two rational totals](GapBoxRational.lean#L55) preserve $ρ$ and
   [mixed residue fields](GapBoxReading.lean#L65), without deciding #251.
-  Author strict and stock passed on 15 modules with 228 standard-only
-  reports. Independent review pending.
+  Author and independent strict and stock passed on 15 new modules,
+  with 281 matched modules and closures, 228 standard-only reports,
+  seven CLI hashes and 867 signed grid checks.
   Next target is a changing lattice and monotone padding for distinct
   bases sharing prime factors.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the

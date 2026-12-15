@@ -2032,9 +2032,11 @@ boxes of area $O((n+1)^2/(bc)^n)$. The null bound cannot exclude
 individual rational pairs.
 
 Author strict Lean 4.36 and serial stock replay passed on 15 new
-modules. All 228 reports use only standard axioms. Independent review
-is pending. Run `bash research/check-gap-intensity.sh` for 296 modules
-and four CLIs.
+modules. Independent Lean 4.36 review at `d8eb709` passed 15 fresh
+strict and stock replays, 281 matching prior modules and import
+closures, seven CLI hashes and 867 exact signed grid pairs. Launcher
+syntax passed. All 228 reports used only standard axioms.
+Run `bash research/check-gap-intensity.sh` for 296 modules and four CLIs.
 
 **Open target for distinct bases with common factors.** For $b<c$
 put $g=\gcd(b,c), B=b/g, C=c/g, D=C-B$. Round full lengths $L$
