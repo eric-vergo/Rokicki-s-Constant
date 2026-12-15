@@ -10,9 +10,9 @@ open Finset
 open scoped Classical
 namespace RokickiConstant.MarkedMoments.Lag.Words.Loops
 
-variable {I : Finset ℕ} {j : ℕ} {B : Block j} {A C : Walk I j}
+variable {z : ℕ → Fin 2} {I : Finset ℕ} {j : ℕ} {B : Block j} {A C : Walk z I j}
 
-theorem stay (d : uniqueAway I j B) (ha : A.firstReturn B)
+theorem stay (d : uniqueAway z I j B) (ha : A.firstReturn B)
     {a b : ℕ} (ea : 0 < a) (e : A.state a = C.state b) (n : ℕ) (hn : a+n ≤ A.len) :
     A.state (a+n) = C.state (b+n) := by
   induction n with
@@ -21,14 +21,14 @@ theorem stay (d : uniqueAway I j B) (ha : A.firstReturn B)
     exact Walk.next (d _ (A.valid _) _ (C.valid _) (ih (by omega))
       (ha.2 (a+n) (by omega) (by omega)))
 
-private theorem no_repeat (d : uniqueAway I j B) (ha : A.firstReturn B)
+private theorem no_repeat (d : uniqueAway z I j B) (ha : A.firstReturn B)
     {a b : ℕ} (ea : 0 < a) (eab : a < b) (eb : b ≤ A.len) (e : A.state a = A.state b) :
     False := by
   have h := stay d ha (ea.trans eab) e.symm (A.len-b) (by omega)
   rw [Nat.add_sub_of_le eb,A.end_state,ha.1] at h
   exact ha.2 _ (by omega) (by omega) h.symm
 
-private theorem card_path (d : uniqueAway I j B) (ha : A.firstReturn B)
+private theorem card_path (d : uniqueAway z I j B) (ha : A.firstReturn B)
     {n : ℕ} (hn : n ≤ A.len) :
     ((Icc 1 n).image A.state).card = n := by
   rw [card_image_iff.mpr, Nat.card_Icc]
@@ -42,15 +42,15 @@ private theorem card_path (d : uniqueAway I j B) (ha : A.firstReturn B)
 
 /-- A collision early enough on the first cycle gives the required
 overlap. The second cycle need not be aligned in advance. -/
-private theorem meet {s : ℕ} (h : (I.image (primeBlock j)).card ≤ j+s)
-    (d : uniqueAway I j B) (ha : A.firstReturn B) (hc : C.firstReturn B) :
+private theorem meet {s : ℕ} (h : (I.image (word z j)).card ≤ j+s)
+    (d : uniqueAway z I j B) (ha : A.firstReturn B) (hc : C.firstReturn B) :
     ∃ a b : ℕ, 0 < a ∧ a ≤ A.len ∧ a+C.len ≤ j+s+1 ∧ A.state a = C.state b := by
   by_cases h₀ : A.len+C.len ≤ j+s+1
   · exact ⟨A.len,C.len,A.pos,le_rfl,h₀,by rw [A.end_state,C.end_state,ha.1,hc.1]⟩
   let n := j+s+1-C.len
   let X := (Icc 1 n).image A.state
   let Y := (Icc 1 C.len).image C.state
-  have hu : X ∪ Y ⊆ I.image (primeBlock j) := by
+  have hu : X ∪ Y ⊆ I.image (word z j) := by
     intro w hw
     rcases mem_union.mp hw with hw|hw
     · obtain ⟨i,_,rfl⟩ := mem_image.mp hw
@@ -72,7 +72,7 @@ private theorem meet {s : ℕ} (h : (I.image (primeBlock j)).card ≤ j+s)
   exact ⟨a,b,by omega,by omega,by omega,he.symm⟩
 
 theorem excursionLaw_proof : excursionLaw := by
-  intro I j s hj h B d A C ha hc hp hq
+  intro z I j s hj h B d A C ha hc hp hq
   obtain ⟨a,b,ea,ua,eb,e⟩ := meet h d ha hc
   have hl : j < A.len+C.len := by
     by_contra! hn
