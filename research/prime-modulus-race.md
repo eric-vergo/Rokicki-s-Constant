@@ -202,7 +202,8 @@ $$
  P \gg (\log D)^{1/6}/(\log\log D)^8.
 $$
 The [order theorem](PowerOrder.lean) uses elementary polynomial bounds
-on $p_n$. Substituting $p_n∼n\log n$ sharpens $8$ to $47/6$ on paper.
+on $p_n$. The [arbitrary-denominator test](#arbitrary-denominators-and-two-sided-weights)
+sharpens $8$ to $47/6$ using the growth of $p_n$.
 The least such $P$ is at most $q$, so the same estimate applies to $q$,
 including for ordinary convergents by strict quadratic approximation.
 
@@ -212,6 +213,46 @@ like $j^{7/6}/(\log j)^8$. This works for any odd part dividing $2^j-1$.
 Having just one factor dividing $2^j-1$ would not control the full order.
 For even $j$ the word consisting of $j/2$ zeros followed by $j/2$ ones
 is balanced, so imbalance alone cannot exclude all such periodic words.
+
+## Arbitrary denominators and two-sided weights
+
+Let $D=2^nq$ with $q$ odd. Fix $ε>0$. For all sufficiently large
+$D$, **every** $a∈ℤ$ satisfying $|ρ-a/D|≤D^{-1-ε}$ has $q>1$ and
+$$
+ P\gg_ε (\log D)^{1/6}/(\log\log D)^{47/6}
+ \qquad(P≥1,\ q∣2^P-1).
+$$
+This uses the [uniform grid rate](PowerRateTargets.lean) for the
+denominator as written, with no reduction. If $P>n$, $\log D≤n+P$
+already suffices. Otherwise $\log D≤2n$, so the grid rate forces
+$p_n^{1/6}≤C_ε(\log p_n)^8P$. The [prime-index bounds](WideOrderScale.lean)
+give $n\log p_n≤2p_n$ and $\log p_n≤4\log\log D$. Multiplying
+$\log D≤2n$ by $\log p_n$ before taking sixth roots saves exactly
+$1/6$ in the logarithmic exponent. At $q=1$, $P=1$ would contradict
+the [resulting inequality](WideOrder.lean).
+
+For $a≠0$, put $T=2^{v_2(|a|)}$ and $R=|Dρ-a|q/T$.
+Common scaling by $g≥1$ multiplies $R$ by the square of the odd
+part of $g$. The [two-coordinate proof](WeightedResidual.lean)
+gives $R>D^{-η}$ eventually for any algebraic irrational in place of
+$ρ$, each fixed $η>0$ and all $1≤a≤D$. Thus it would suffice to find
+[arbitrarily large](WideOrderTargets.lean) $D$ and $a≠0$ with
+$$
+ |ρ-a/D|≤D^{-1-ε},\qquad q≤T D^{ε-η}
+$$
+for **fixed** $ε,η>0$. The first inequality forces $1≤a≤D$ eventually.
+Together they give $R≤D^{-η}$. Scaling cannot improve this residual
+test. For a reduced presentation with $1≤a≤D$, either $T=1$ or $q=D$,
+so [a residual hit alone](ResidualOrder.lean) forces the order bound at
+exponent $η$. The sufficient test itself needs no coprimality.
+
+For $ε>1$ the weight budget holds automatically on choosing
+$η=(ε-1)/2$. For $0<ε≤1$ a quadratic error alone need not supply the
+saving. The first eight odd primes $3,5,7,11,13,17,19,23$ give
+$179/256≤ρ≤180/256$. Thus [the fraction $5/7$](FiveSevenths.lean)
+has error below $1/49$ and $1/2<R<1$, but $7>7^{1-η}$ for every
+$η>0$. This checks the distinction at $ε=1$ without testing an
+asymptotic cutoff. Arbitrarily large qualifying denominators remain open.
 
 ## Uniform separation and root limits
 

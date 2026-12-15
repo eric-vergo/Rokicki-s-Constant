@@ -27,6 +27,11 @@ short notes after verification. Route paper results below to Lean.
   [signed grid obstruction](SignedGridTargets.lean) charges the product
   of the coefficient magnitudes with bounded term count and small
   doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
+  [Every denominator](WideOrderTargets.lean) with error at most
+  $D^{-1-ε}$ must have large doubling order under the uniform grid rate.
+  [The two-sided residual](WeightedResidualTargets.lean) charges common
+  odd factors quadratically. The [native adapter](external/WideOrder.lean)
+  is staged for both tests. Infinite occurrence remains open.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

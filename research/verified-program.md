@@ -144,6 +144,19 @@ Full commands
 are `bash research/check-mixed-native.sh`, `bash research/check-primitive-mean.sh`,
 and `bash research/check-prime-modulus-race.sh`.
 
+**Every presentation.** At `e89dca0` author elaboration on 4.36
+passed for the [order implication](WideOrder.lean) from the uniform
+grid rate and the [two-sided criterion](WeightedTest.lean) from the
+[weighted lower bound](WeightedResidual.lean) implied by the single-form
+Subspace Theorem. For fixed $ε>0$, error at most $D^{-1-ε}$ forces
+$q>1$ and $P\gg_ε(\log D)^{1/6}/(\log\log D)^{47/6}$ for every
+positive doubling period of $q$, even without reduction.
+[The residual version](ResidualOrderTargets.lean) of the necessary
+order bound assumes reduction. [Exact budgets and finite check](prime-modulus-race.md#arbitrary-denominators-and-two-sided-weights)
+The [native adapter](external/WideOrder.lean) is staged at `154ba3d`.
+Run `bash research/check-mixed-native.sh --wide` on the same prepared
+sources as `--joint`. Native verification and independent review are pending.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$
