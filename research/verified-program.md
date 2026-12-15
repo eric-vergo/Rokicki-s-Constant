@@ -1408,6 +1408,23 @@ Run `bash research/check-two-square-parity.sh` on Lean 4.36.0 (`611c117b`).
 Author session 97177 passed all 14 local modules fresh and stock,
 four standard-only reports and no diagnostics. Independent replay pending.
 
+### Dyadic dilates of the two-square count
+
+At `275fc16`, [no nonzero real linear combination](TwoSquareDilation.lean)
+of $B(n),…,B(2^h n)$ is bounded on the naturals. The
+[truncated valuation digits](TwoSquareDilationTargets.lean) are
+$g(\min(h,v_2(s_k)))$ on the increasing positive sums of two squares.
+Every nonconstant assignment on $0,…,h$ with digits less than the
+integer base $b≥2$ gives an [irrational constant](TwoSquareBin.lean).
+The case $s_k≡2$ modulo four is explicit. See the
+[argument and finite check](two-squares-squarefree.md#dyadic-dilates).
+This is a statement about counts and individual valid digit series.
+It gives no independence claim for real values.
+Direct Lean 4.36.0 sessions 38930 and 2975 passed, four standard-only reports.
+`bash research/check-two-square-dilation.sh` builds 18 local modules, including
+12 compared with `9664aa6`, and stock replays the six new ones.
+Full launcher and independent check pending.
+
 ## 3. Literature inputs about the digits
 
 | # | Claim | Level | Source and exact scope |

@@ -15,6 +15,8 @@
   discrepancy from every linear trend. Its constant is irrational in every integer
   base at least two. [The proof](#35-unconditional-parity-proof) uses reciprocal sums
   of primes, without assuming Landau’s asymptotic for `B`.
+* **Orders of two.** Every nonconstant base-$b$ digit assignment on
+  [finitely truncated orders of two](#dyadic-dilates) gives an irrational number.
 * **Open here.** Finer residue digits of the sums of two squares, such as `[s_k ≡ 1 mod 8]`
   (§3.6), and the transcendence of all of these constants.
 
@@ -76,8 +78,8 @@ element in the window has the property).
 |---|---|---|---|
 | `[s_k ≡ 3 mod 4]` | `0` | rational | `x² + y² ≢ 3 (mod 4)` |
 | `[s_k odd] = [s_k ≡ 1 mod 4]` | `0.5831631619` | irrational (**Lean**, §3.5) | doubling `2S = S ∩ 2ℕ` |
-| `[s_k ≡ 0 mod 4]` | `0.1584673252` | same as parity (paper) | `4S = S ∩ 4ℕ` |
-| `[s_k ≡ 2 mod 4]` | `0.2583695129` | same as parity (paper) | `2·(S ∩ odd) = S ∩ (2 mod 4)` |
+| `[s_k ≡ 0 mod 4]` | `0.1584673252` | [irrational in Lean](#dyadic-dilates) | `4S = S ∩ 4ℕ` |
+| `[s_k ≡ 2 mod 4]` | `0.2583695129` | [irrational in Lean](#dyadic-dilates) | `2·(S ∩ odd) = S ∩ (2 mod 4)` |
 | `[p ∣ s_k]`, `p = 2` or `p ≡ 1 mod 4`; `[q ∣ s_k]`, `q ≡ 3 mod 4` | — | same as parity (paper) | `pS = S ∩ pℕ`, `q²S = S ∩ qℕ` |
 | `[s_k ≡ 1 mod 8]` | `0.5167242299` | **open here** | no self-similarity (§3.6) |
 | `[s_k is a square]` | `0.6427041311` | **irrational (Lean)** | windows `(t², (t+1)²)` |
@@ -180,6 +182,50 @@ $d/(dα-1)$ in the reciprocal estimate. In the fast case use
 $j≥⌊\log_d p⌋$ in the disjointness argument. A test for residue two
 modulo four instead involves three counts $B(n),B(2n),B(4n)$ and does
 not directly have this single-dilation form.
+
+#### Dyadic dilates
+
+For any $h≥0$, the functions $B(n),B(2n),…,B(2^h n)$ are
+[linearly independent modulo bounded functions](TwoSquareDilation.lean).
+In other words, a real linear combination bounded in absolute value at
+every natural $n$ must have all coefficients zero.
+
+To see why, write $T$ for doubling the argument. Divide the coefficient
+polynomial by $X-2$. A putative bounded combination becomes
+
+$$
+A(2n)-2A(n)+a B(n)=O(1),
+$$
+
+where $A$ uses one fewer dilate. For some $L>0$ and positive integer $M$,
+$|A(n)|≤L B(Mn)≤LMn$. Substitute $n=2^k$, divide by $2^k$ and sum.
+The $A$ terms telescope to a bounded quantity, and the geometric series
+bounds the accumulated error. But the
+[dyadic mass](TwoSquareDyadicMass.lean) $\sum_k B(2^k)/2^k$ diverges.
+Each prime $p≡1\pmod4$ contributes at least $1/(2p)$ at
+$k=1+⌊\log_2 p⌋$. Hence $a=0$.
+
+If $|A(2n)-2A(n)|≤C$ but $|A(n_0)|>C$, then
+$|A(2^j n_0)|≥2^j(|A(n_0)|-C)+C$. The [elimination step](TwoSquareDilationStep.lean)
+absorbs the positive constant by advancing a fixed number of doublings,
+forcing $B(2^j m)≥2^j$ for every $j$ on one fixed ray. This contradicts
+the packing bound of §3.5. So $A$ is itself bounded, and induction finishes.
+
+The [digit application](TwoSquareBin.lean) reads $g(\min(h,v_2(s_k)))$,
+where $v_2$ counts factors of two. For $b≥2$, $g$ must take values in
+$0,…,b-1$ on $0,…,h$, with at least two different values there.
+The last bin includes every valuation at least $h$. At the cutoff
+$2^h n$, the count for bin $i<h$ is $B(2^{h-i}n)-B(2^{h-i-1}n)$
+and the last count is $B(n)$. Thus bounded discrepancy around any
+linear trend would [force all weights equal](TwoSquareBin.lean#L42-L52).
+This excludes periodic tails and proves irrationality in base $b$.
+It does not assert linear independence of the numerical series.
+
+For $h=2$ the bins correspond to residues $1,2,0$ modulo four.
+The [explicit middle-bin theorem](TwoSquareBin.lean) takes digits
+$0,1,0$. Through 20, the sequence is
+`1,2,4,5,8,9,10,13,16,17,18,20`. Exactly `2,10,18` lie in the middle
+bin, agreeing with $B(10)-B(5)=7-4=3$.
 
 **Why counting is the only handle for residue digits.** For `n ↦ 2n`, the frequencies `1/2, 1/4,
 1/4` of the residues `1, 0, 2` inside `S` are forced by self-similarity together with Landau's
