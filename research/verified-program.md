@@ -1341,8 +1341,18 @@ The [span and divisor cutoffs](GapPairScales.lean) leave at most
 $N/u$ exceptional starts. Each fixed word leaves [only k free
 offsets](GapPairLifts.lean). [Summing dyadic tails](GapInformationLayers.lean)
 gives $B_k=\log C_k+8(D+1)\log 2$ on the actual $N−2k$ starts.
-Author strict Lean 4.36 elaboration passed. Stock and independent
-checks pending.
+Author strict and stock Lean 4.36 checks passed for all six new
+modules, the exposed `primeOffset_sum` and its two wheel callers.
+The five new queries use only standard axioms. Independent checks
+are pending.
+
+At `499d9b5` the [tuple sieve](PrimeMovingTuple.lean) exposes
+`variable_tuple_bound` before fixing dimension or level.
+The isolated public declaration passed strict and stock Lean 4.36
+checks with only standard axioms. The downstream refresh covers
+44 affected modules of `bash research/check-gap-intensity.sh` on
+4.36 plus the 4.33 `bash research/check-prime-lag.sh --power`
+chain. Both refreshes and independent checks are pending.
 
 For full retention the sufficient lower target is
 $H_k≥(k+1)(ℓ+1−\log 2+\log(N/(N−2k))−ε)$ for each $ε>0$
