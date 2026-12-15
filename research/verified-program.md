@@ -1016,6 +1016,33 @@ In each setting one $j∈\{d,e\}$ satisfies $C_a(j)≥(1/2-η)gn/(d+e)$ for both
 digits. Direct Lean 4.33 checks passed. Sharpness for the primes and
 limiting frequencies are open.
 
+[Explicit consequences](external/PrimeLagCycleSharp.lean) at `bef1951`
+apply to shells and prefixes. For each $η>0$ and real $A≥0$, eventually
+for every $1≤d≤(\log n)^A$, one of $d,2d$ gives both counts at least
+$(1/6-η)n$. If either count at $d$ is $≤Kn/d$ for any $K≥0$,
+**both** counts at $2d$ are at least $(1/2-η-2K/d)n$. The proof uses
+exponent $A+1$ to include the doubled lag. For fixed $0≤K<1/5$, any
+two such small-count lags within a factor of two and in the same
+logarithmic range must have equal 2-adic valuations.
+[Balanced periodic controls](PrimeLagCycleSharp.lean) `0011011001` and
+`001011` show the limits of balance alone. In $k$ periods, each digit
+gives respectively $(2k,k)$ and $(k,k)$ equal pairs at lags $(1,2)$,
+up to losses of at most the lag at the right endpoint.
+
+At `36a608d`, author run `12507` on Lean 4.33.0 `d8b18978` exited 0.
+All 19 inputs matched. The 17 fresh modules passed individual stock
+replays with 21 standard-only reports. At `bef1951`, run `47178`
+exited 0 with three fresh modules and three individual stock replays
+on those same 17 objects, seven standard-only reports and no warnings
+in either run. The 22 inputs matched, with both snapshot guards passing.
+The log SHA-256 digests are
+`5fb2008aa18e9a21224cb6bd2cfaf5ccecd2f06560de6e44ffc12c1944baaee0`
+and `e084df0952729313302a6c9fd0417bab8f0c2946b3429a9e3ce5b72014b8566a`.
+The combined input receipt has SHA-256
+`4b1dcc250d8c10ffb2c191e63f832f8511241b57327987a12e8f5578c865093c`.
+Use `bash research/check-prime-lag-cycle.sh .lake/moments63/lag433/even-00d99e5`
+for the [combined replay](check-prime-lag-cycle.sh). Independent checks are pending.
+
 ### Averaged short prime races and a single numerical test
 
 [Binary normality is equivalent](AveragedRace.lean) to a one-sided

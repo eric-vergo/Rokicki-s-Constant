@@ -164,9 +164,13 @@ short notes after verification. Route paper results below to Lean.
   Author and independent stock replay passed at `d90300f`. For
   $g=\gcd(d,e)$ and $d/g+e/g$ odd, the [two-lag shell and prefix bounds](external/PrimeLagCycle.lean)
   give both counts at one lag at least $(1/2-η)gn/(d+e)$ for each $η>0$
-  in the same range. Direct Lean 4.33 checks passed at `36a608d`.
-  The [conditional transfer](external/PrimeLagIntervalAdapter.lean) at
-  `7641cba` gives $c/d$ at every lag from one good width per lag.
+  in the same range. [Doubling](external/PrimeLagCycleSharp.lean) gives
+  both counts at least $(1/6-η)n$ at one of $d,2d$. Two bad lags in
+  $[D,2D]$ with fixed $0≤K<1/5$ must have the same power of two dividing
+  them exactly. Author stock checks passed at `36a608d` and `bef1951`.
+  Independent replay is pending. The [conditional transfer](external/PrimeLagIntervalAdapter.lean) at
+  `7641cba` gives $c/d$ throughout the logarithmic shell range and for
+  fixed lags in prefixes from one good width per lag.
   The [signed average](PrimeLagIntervalTailTargets.lean) over $D≤m≤CD$
   would supply such a width. This estimate is open.
   The independently checked $d^{4/3}$ [shell proof](external/PrimeLagFourThirds.lean)
