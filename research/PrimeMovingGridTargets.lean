@@ -24,7 +24,7 @@ def movingLaw : Prop :=
 every near-power multiple with b ≤ D^(1+1/16), at every exponent k. -/
 def tripleLaw : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ᶠ J : ℕ in atTop,
-    let D := 3*2^J-1
+    let D : ℕ := 3*2^J-1
     (∀ b k : ℕ, 0 < b → (b:ℝ) ≤ (D:ℝ)^((1:ℝ)+1/16) →
       (2:ℝ)^((k:ℝ)/16) < |(b:ℝ)*D - 2^k|) ∧
     (∀ P : ℕ, 0 < P → 2^P ≡ 1 [MOD D] → 3*J ≤ P) ∧
