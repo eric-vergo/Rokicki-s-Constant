@@ -377,8 +377,9 @@ short notes after verification. Route paper results below to Lean.
   bound](GapGridWindow.lean#L37) and [one-sided sparse criterion](GapGridQuiet.lean#L36)
   need no BFT input. No suitable rational witness is known.
   Next prove the lower edit rate for each individual rational
-  correction using the finite bound. Author 4.36 and prepared 4.33
-  strict and stock passed, independent review pending.
+  correction using the finite bound. Author and independent 4.36
+  and prepared 4.33 strict and stock checks passed for 13 and six
+  modules respectively, with the actual BFT import and both controls checked.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

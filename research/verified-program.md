@@ -2714,8 +2714,15 @@ and [full family](external/GapGridFamily.lean) proofs. The same BFT import
 and license boundary apply. Author strict and stock checks passed for
 all six modules in two groups, the second using the four byte-matched
 predecessor sources and their compiled objects. All 30 checksums passed
-and all 16 reports used the standard three axioms. Independent review
-of the two launchers is pending.
+and all 16 reports used the standard three axioms.
+
+Independent replay of both launchers at `4d384e8` passed syntax and
+both finite controls. Lean 4.36 passed 13 fresh strict builds and
+serial stock replays, with 345 prior modules and import closures
+plus seven CLI hashes matched and 338 standard-only reports. Lean
+4.33 passed 30 source hashes, six fresh strict builds, six stock
+replays and 16 standard-three reports. The generated sources and
+actual BFT theorem were confirmed against the prepared upstream imports.
 
 ### How rare can the prime-gap witnesses be?
 
