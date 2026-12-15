@@ -157,7 +157,7 @@ theorem exists_norm_primePowerPart_le : ∃ M : ℝ, ∀ s : ℂ, 1 ≤ s.re →
     (by norm_num)).mul_left 2).hasSum fun k ↦ norm_primePowerPart_term_le k (by norm_num) hs⟩
 
 /-- For real `σ > 1 / 2`, the real part of `primePowerPart σ` is at least
-`∑ₖ pₖ₊₂ ^ (-2σ) / 2` minus a constant, because `χ₄ p ^ 2 = 1`. -/
+`∑ₖ pₖ₊₂ ^ (-2σ) / 2` minus a constant, because `χ₄ p ^ 2 = 1` for every odd prime `p`. -/
 theorem le_re_primePowerPart {σ : ℝ} (hσ : 1 / 2 < σ) :
     (∑' k : ℕ, (oddPrime k : ℝ) ^ (-(2 * σ))) / 2 -
       2 * ∑' k : ℕ, (oddPrime k : ℝ) ^ (-3 / 2 : ℝ) ≤ (primePowerPart σ).re := by

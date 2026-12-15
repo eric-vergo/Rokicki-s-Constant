@@ -47,13 +47,14 @@ $`\operatorname{Re} s = 1`.
 # From prime powers to primes
 
 :::definition "theta_ap" (lean := "RokickiConstant.PNT.thetaAP")
-For natural numbers $`q`, $`a` and $`N`, the Chebyshev function of the progression is
+For natural numbers $`q \ge 1`, $`0 \le a < q` and $`N`, the Chebyshev function of the progression is
 $$`\vartheta(N; q, a) = \sum_{\substack{p < N \\ p \equiv a \ (\mathrm{mod}\ q)}} \log p,`
-the sum running over primes $`p`.
+the sum running over primes $`p`. Lean tests equality of the remainder to $`a`.
+The restriction $`a < q` makes this equivalent to congruence.
 :::
 
 :::lemma_ "prime_powers_negligible" (lean := "RokickiConstant.PNT.sum_vonMangoldt_sub_thetaAP_mem_Icc, RokickiConstant.PNT.tendsto_psi_sub_theta_div") (uses := "theta_ap")
-Let $`\psi` and $`\theta` be the Chebyshev functions. For all $`q`, $`a` and $`N`,
+Let $`\psi` and $`\theta` be the Chebyshev functions. For these same moduli, residues and cutoffs,
 $$`0 \leq \sum_{\substack{n < N \\ n \equiv a \ (\mathrm{mod}\ q)}} \Lambda(n) - \vartheta(N; q, a) \leq \psi(N) - \theta(N),`
 and $`(\psi(N) - \theta(N)) / N \to 0`.
 :::
@@ -149,7 +150,7 @@ replace that step by the prime number theorem. The prime number theorem in arith
 progressions says that $`\pi(x; 4, 1) - \pi(x; 4, 3) = o(\pi(x))`, which is what a bounded $`S`
 predicts, so it cannot contradict boundedness. Under the hypothesis that $`S` is bounded,
 summation by parts gives $`\sum_{p \leq x} \chi(p) \log p = O(\log x)`, and then
-$$`\sum_{n \leq x} \chi(n) \Lambda(n) = \sum_{p \leq \sqrt{x}} \log p + O(x^{1/3}) \sim \sqrt{x},`
+$$`\sum_{n \leq x} \chi(n) \Lambda(n) = \sum_{2 < p \leq \sqrt{x}} \log p + O(x^{1/3}) \sim \sqrt{x},`
 because $`\chi(p^2) = 1` for every odd prime. The contradiction has to come from this secondary
 term of size $`\sqrt{x}`, which the prime squares produce. Seeing that it is incompatible with
 the analytic properties of $`L(s, \chi)` needs information about $`L(s, \chi)` at $`s = 1/2`,

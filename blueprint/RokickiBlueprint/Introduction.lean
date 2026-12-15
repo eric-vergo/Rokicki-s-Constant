@@ -30,8 +30,8 @@ from a numerical computation with exact rational arithmetic,
 
 # Strategy
 
-A real number with binary digits $`(b_k)` is rational if and only if the digit sequence is
-eventually periodic. So it suffices to show that the pattern of residues of the odd primes modulo
+A real number with binary digits $`(b_k)` has eventually periodic digits if it is rational.
+This is the direction of the periodicity criterion that we prove. So it suffices to show that the pattern of residues of the odd primes modulo
 $`4` is not eventually periodic. Let $`\chi = \chi_4` be the nontrivial Dirichlet character
 modulo $`4`, so that $`\chi(p_k) = 1 - 2 b_k` for odd $`p_k`, and let
 $`S(n) = \sum_{k < n} \chi(p_{k+2})` be its partial sums over the odd primes. If the digits were
@@ -50,8 +50,8 @@ and $`\sum_p 1/p` diverges.
 * If $`c = 0`, the partial sums $`S(n)` are bounded, so summation by parts continues
   $`\sum_p \chi(p) p^{-s}` to a holomorphic function on $`\operatorname{Re} s > 0`. The prime-power
   part is holomorphic on $`\operatorname{Re} s > 1/2`, so by the identity theorem the exponential
-  formula holds on $`\operatorname{Re} s > 1/2`. But as real $`\sigma \to 1/2^+` the $`m = 2` terms
-  $`\sum_p p^{-2\sigma}/2` tend to $`+\infty` while everything else stays bounded, so
+  formula holds on $`\operatorname{Re} s > 1/2`. But as real $`\sigma \to 1/2^+` the $`m = 2` terms for odd primes
+  $`\sum_{p>2} p^{-2\sigma}/2` tend to $`+\infty` while everything else stays bounded, so
   $`|L(\sigma, \chi)| \to \infty`, contradicting the continuity of the entire function
   $`L(\cdot, \chi)` at $`1/2`.
 

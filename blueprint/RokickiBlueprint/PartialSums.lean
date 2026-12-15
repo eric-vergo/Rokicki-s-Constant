@@ -25,7 +25,7 @@ $`\operatorname{Re} s > 0`.
 # Eventually periodic sequences
 
 :::lemma_ "eventually_periodic_bounded" (lean := "Function.EventuallyPeriodic.exists_forall_abs_le") (uses := "eventually_periodic")
-An eventually periodic real sequence is bounded.
+A real sequence that is eventually periodic with a positive period is bounded.
 :::
 
 :::proof "eventually_periodic_bounded" (uses := "eventually_periodic_exists")

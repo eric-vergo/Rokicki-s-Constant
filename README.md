@@ -11,7 +11,19 @@ computation outside it (see [Numerical value](#numerical-value)).
 
 `ρ` is the limit of `A362583(n) / 2^(n-1)`, where [OEIS A362583](https://oeis.org/A362583) is the
 integer whose binary digits record, prime by prime, whether `p_k ≡ 3 (mod 4)`. Tom Rokicki
-observed that this normalized sequence converges.
+observed that this normalized sequence converges. The OEIS index starts at `n = 2`.
+Lean counts digits instead. For a prefix of length `m ≥ 1` the index is `n = m + 1`,
+so `Real.oeisA362583 m / 2^m` represents the same fraction. The empty prefix has value zero.
+
+```text
+prime          p₂      p₃    …   pₘ₊₁
+odd prime      q₀      q₁    …   qₘ₋₁
+binary digit   d₀      d₁    …   dₘ₋₁
+weight         2⁻¹     2⁻²   …   2⁻ᵐ
+```
+
+Dividing the prefix by `2^m` changes each place value `2^(m-1-k)` into `1/2^(k+1)`.
+Thus the normalized prefixes are exactly the partial sums of the defining series.
 
 The blueprint, with the statements beside their Lean code and a dependency graph, is at
 <https://eric-vergo.github.io/Rokicki-s-Constant/>.

@@ -92,8 +92,8 @@ $`|{-\log(1-z)} - z - z^2/2| \leq 2|z|^3`.
 :::
 
 :::proof "log_tail_bounds"
-Mathlib bounds the remainder of the Taylor series of $`\log(1-z)^{-1}`:
-$`\big| \log(1-z)^{-1} - \sum_{j \leq n} z^j/j \big| \leq |z|^{n+1} (1-|z|)^{-1} / (n+1)`, and
+Mathlib bounds the remainder of the Taylor series of $`\log((1-z)^{-1})`:
+$`\big| \log((1-z)^{-1}) - \sum_{1 \leq j \leq n} z^j/j \big| \leq |z|^{n+1} (1-|z|)^{-1} / (n+1)`, and
 $`(1 - |z|)^{-1} \leq 4`.
 :::
 

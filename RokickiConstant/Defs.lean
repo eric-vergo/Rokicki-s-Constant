@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 module
 
@@ -16,8 +16,8 @@ Let `3 = p₂ < p₃ < p₄ < ⋯` be the odd primes in increasing order (so `p�
 constant** is the real number
 $$`\rho = \sum_{k \geq 2} \frac{[p_k \equiv 3 \pmod 4]}{2^{k-1}} = 0.70040013796579773\ldots,`
 whose binary expansion `0.1011001101…` records, prime by prime, whether `pₖ ≡ 3 (mod 4)`.
-The sequence OEIS A362583 lists the integers `aₙ` with binary digits `[p₂ ≡ 3], …, [pₙ ≡ 3]`;
-Tom Rokicki observed that `aₙ / 2 ^ (n - 1)` converges, and `ρ` is its limit.
+The sequence OEIS A362583 lists the integers with binary digits `[p₂ ≡ 3], …, [pₘ ≡ 3]` for `m ≥ 2`.
+Tom Rokicki observed that `A362583(m) / 2 ^ (m - 1)` converges, and `ρ` is its limit.
 
 ## Main definitions
 
@@ -26,13 +26,13 @@ Tom Rokicki observed that `aₙ / 2 ^ (n - 1)` converges, and `ρ` is its limit.
 * `Real.rokickiConstant`: Rokicki's constant `ρ = ∑ₖ rokickiDigit k / 2 ^ (k + 1)`, with scoped
   notation `ρ` in the `RokickiConstant` namespace.
 * `Real.oeisA362583 n`: the integer with binary digits `rokickiDigit 0, …, rokickiDigit (n - 1)`,
-  that is, the term `A362583 (n + 1)` of the OEIS sequence.
+  the term `A362583 (n + 1)` for `n ≥ 1`, with the empty prefix defined to be zero.
 * `RokickiConstant.oddPrime k`: the `k`-th odd prime `pₖ₊₂`, counting from `oddPrime 0 = 3`.
 
 ## Main statements
 
 * `Real.rokickiConstant_mem_Icc`: `0 ≤ ρ ≤ 1`.
-* `Real.tendsto_oeisA362583_div_two_pow`: `A362583 n / 2 ^ (n - 1) → ρ`.
+* `Real.tendsto_oeisA362583_div_two_pow`: `oeisA362583 n / 2 ^ n → ρ`.
 * `RokickiConstant.χ₄_oddPrime`: the `k`-th digit is encoded by the value of the nontrivial
   Dirichlet character modulo `4` at the corresponding odd prime, `χ₄ pₖ₊₂ = 1 - 2 · rokickiDigit k`.
 
@@ -62,7 +62,7 @@ congruent to `3` modulo `4`, and `0` otherwise. -/
 noncomputable def rokickiDigit (k : ℕ) : ℕ := if Nat.nth Nat.Prime (k + 1) % 4 = 3 then 1 else 0
 
 /-- **Rokicki's constant** `ρ = 0.70040013796579773…`: the real number whose binary expansion
-`0.b₀ b₁ b₂ …` has `bₖ = 1` exactly when the odd prime `pₖ₊₂` is `3` modulo `4`. It is the limit of
+`0.d₀ d₁ d₂ …` has `dₖ = 1` exactly when the odd prime `pₖ₊₂` is `3` modulo `4`. It is the limit of
 `A362583 n / 2 ^ (n - 1)`, as observed by Tom Rokicki. -/
 noncomputable def rokickiConstant : ℝ := ∑' k : ℕ, (rokickiDigit k : ℝ) / 2 ^ (k + 1)
 
@@ -103,11 +103,11 @@ theorem rokickiConstant_mem_Icc : rokickiConstant ∈ Set.Icc (0 : ℝ) 1 := by
   rw [rokickiConstant, ← binaryTail_zero]
   exact binaryTail_mem_Icc rokickiDigit_le_one 0
 
-/-- The integer whose binary digits are `rokickiDigit 0, …, rokickiDigit (n - 1)`. This is the
-term `A362583 (n + 1)` of the OEIS sequence, whose offset is `2`. -/
+/-- The integer whose binary digits are `rokickiDigit 0, …, rokickiDigit (n - 1)`. For `n ≥ 1` this is
+the term `A362583 (n + 1)` (offset `2`). At `n = 0` the empty sum is zero. -/
 noncomputable def oeisA362583 (n : ℕ) : ℕ := ∑ k ∈ Finset.range n, rokickiDigit k * 2 ^ (n - 1 - k)
 
-/-- Tom Rokicki's observation: `A362583 (n + 1) / 2 ^ n` converges, and its limit is `ρ`. -/
+/-- Tom Rokicki's observation: `oeisA362583 n / 2 ^ n` converges, and its limit is `ρ`. -/
 theorem tendsto_oeisA362583_div_two_pow :
     Tendsto (fun n : ℕ ↦ (oeisA362583 n : ℝ) / 2 ^ n) atTop (𝓝 rokickiConstant) := by
   refine summable_rokickiDigit_div_two_pow.hasSum.tendsto_sum_nat.congr fun n ↦ ?_

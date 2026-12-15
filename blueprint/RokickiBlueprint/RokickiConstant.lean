@@ -73,7 +73,9 @@ $`T_d(0)` of {ref "chapter-binary-expansion"}[the next chapter].
 
 :::definition "oeis" (lean := "Real.oeisA362583") (uses := "digit")
 $`a_n = \sum_{k < n} d_k\, 2^{\,n-1-k}` is the integer with binary digits $`d_0 d_1 \cdots d_{n-1}`.
-It equals $`A362583(n+1)`; the OEIS sequence has offset $`2`.
+Here $`q_k = p_{k+2}` and $`d_k = b_{k+2}`. For $`n \ge 1` we have
+$`a_n = A362583(n+1)` because the OEIS sequence has offset $`2`.
+The empty prefix $`a_0 = 0` extends the sequence.
 :::
 
 :::theorem "tendsto_oeis" (lean := "Real.tendsto_oeisA362583_div_two_pow") (uses := "oeis, rokicki_constant")
