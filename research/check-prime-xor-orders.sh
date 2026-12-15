@@ -30,10 +30,12 @@ for m in PrimeTupleSelberg PrimeTupleLocalCounts PrimeTupleKernel PrimeTupleKern
     PrimeXorTargets PrimeXorBridgeTargets PrimeXorExpansion PrimeXorRank PrimeXorMoving \
     PrimeXorSlices SparseWalshTargets SparseWalshMoment SparseWalsh \
     PrimeXorOrderTargets PrimeXorOrderBridgeTargets PrimeXorOrderMask PrimeXorOrderBoundary \
-    PrimeXorOrderApprox PrimeXorOrderReverse PrimeXorOrderMoving PrimeXorOrderForward; do
+    PrimeXorOrderApprox PrimeXorOrderReverse PrimeXorOrderMoving PrimeXorOrderForward \
+    PrimeXorParityTargets PrimeXorParityBasics PrimeXorParityLimit PrimeXorBlockSource \
+    PrimeXorParity; do
   echo "Compiling research.$m"
   "$bin/lean" -j1 -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   case "$m" in
-    SparseWalsh*|PrimeXorOrder*) "$bin/leanchecker" -v "research.$m" ;;
+    SparseWalsh*|PrimeXorOrder*|PrimeXorParity*|PrimeXorBlockSource) "$bin/leanchecker" -v "research.$m" ;;
   esac
 done

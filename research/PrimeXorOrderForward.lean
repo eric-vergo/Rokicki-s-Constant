@@ -71,34 +71,33 @@ theorem lag_le (N k : ℕ) : lag S x N k ≤ mass N k := by
   exact mul_le_of_le_one_left ((piece_nonneg S x N k 1).trans (piece_le S x N k 1))
     ((geom_interval 0 _ (Nat.zero_le _)).trans_eq (pow_zero _))
 
-theorem piece_limit (hx : Normal x) (k r : ℕ) :
+theorem piece_limit (hx : selectedDecay S x) (k r : ℕ) :
     Tendsto (fun N ↦ piece S x N k r) atTop (𝓝 0) := by
   let T := (range r).powerset.filter (fun J ↦ J.Nonempty)
   have hi (J) (hj : J ∈ T) : (J ∆ shift J (k+1)).Nonempty := by
     simpa [DampedRace.shift] using shift_distinct (mem_filter.mp hj).2 (by omega : 0 ≠ k+1)
-  have ht := tendsto_finsetSum T fun J hj ↦ character_moving hx (hi J hj)
+  have hv (I : Finset ℕ) (hI : I.Nonempty) :
+      Tendsto (fun N : ℕ ↦ (∑ m ∈ range N, whole S x (depth N) m I) / N) atTop (𝓝 0) := by
+    by_cases hu : 2 * I.card ∈ S
+    · simpa only [whole,hu,ite_true,avg,Nat.zero_add] using moving_of_selected hx hI hu
+    · simp [whole,hu]
+  have ht := tendsto_finsetSum T fun J hj ↦ hv _ (hi J hj)
   simp only [sum_const_zero] at ht
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht
     (Eventually.of_forall fun _ ↦ piece_nonneg _ _ _ _ _) (Eventually.of_forall fun N ↦ ?_)
-  simp only [avg_zero]
   rw [piece,← sum_div,sum_comm (s := T)]
   apply div_le_div_of_nonneg_right _ (by positivity)
   refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (range_mono (Nat.sub_le N (k+1)))
-    (fun _ _ _ ↦ by positivity))
+    (fun _ _ _ ↦ sum_nonneg fun _ _ ↦ whole_nonneg _ _ _ _ _))
   apply sum_le_sum
   intro m _
   refine le_trans (mul_le_of_le_one_left (mul_nonneg (by positivity)
     (sum_nonneg fun _ _ ↦ whole_nonneg _ _ _ _ _)) (weight_le_one _ _ _)) ?_
   refine le_trans (mul_le_of_le_one_left (sum_nonneg fun _ _ ↦ whole_nonneg _ _ _ _ _)
     (pow_le_one₀ (by norm_num) (by norm_num))) ?_
-  apply sum_le_sum
-  intro J _
-  unfold whole
-  split
-  · exact le_rfl
-  · exact sq_nonneg _
+  exact le_rfl
 
-private theorem lag_limit (h : Normal x) (k : ℕ) :
+private theorem lag_limit (h : selectedDecay S x) (k : ℕ) :
     Tendsto (fun N ↦ lag S x N k) atTop (𝓝 0) := by
   rw [Metric.tendsto_nhds]
   intro ε he
@@ -120,7 +119,7 @@ private theorem lag_limit (h : Normal x) (k : ℕ) :
   exact (add_lt_add hs (htail.trans_lt hr)).trans_eq (add_halves ε)
 
 /-- Truncate the lag first. Its tail is bounded by the first weighted rank moment. -/
-theorem whole_of_normal (h : Normal x) : Tendsto (wholeScore S x) atTop (𝓝 0) := by
+theorem whole_of_selected (h : selectedDecay S x) : Tendsto (wholeScore S x) atTop (𝓝 0) := by
   obtain ⟨C,_,hw⟩ := weightedRankBound_proof
   rw [Metric.tendsto_nhds]
   intro ε he
@@ -154,13 +153,17 @@ theorem whole_of_normal (h : Normal x) : Tendsto (wholeScore S x) atTop (𝓝 0)
 
 end Orders
 
+theorem order_of_selected {S : Set ℕ} {x : ℕ → Bit} (h : selectedDecay S x) :
+    Tendsto (orderScore S x) atTop (𝓝 0) := by
+  simpa only [sub_add_cancel,add_zero] using
+    (orderApproxLaw_proof S x).add (Orders.whole_of_selected S x h)
+
 theorem orderSufficientLaw_proof : orderSufficientLaw := by
   intro S hs x
   have ht := orderApproxLaw_proof S x
   constructor
   · intro hx
-    have hu := ht.add (Orders.whole_of_normal S x hx)
-    simpa only [sub_add_cancel,add_zero] using hu
+    exact order_of_selected (fun I hi _ ↦ (normal_iff_bias x).mp hx I hi)
   · intro h
     apply normal_of_whole hs
     have hu := h.sub ht
