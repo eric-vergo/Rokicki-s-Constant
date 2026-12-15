@@ -1209,7 +1209,19 @@ The launcher `bash research/check-gap-intensity.sh` includes 168 modules
 and 90 queries. Author strict elaboration and stock replay passed
 all seven benchmark modules at `644a657`. Of the nine new queries,
 `modelValue_inj` used only `propext` and `Quot.sound`. The other eight
-used those plus `Classical.choice`. Independent review is pending.
+used those plus `Classical.choice`.
+
+Independent Lean 4.36 replay passed through `644a657`.
+At `5867afb` the reviewer ran fresh strict and stock checks on 25
+modules, matched 136 previously verified modules, checked all 81
+axiom queries and matched the three launcher CLIs to the passing
+`e879e65` files. At `644a657` the seven fresh wheel modules and
+161 matched modules covered the full launcher. All 90 axiom queries
+used only the standard set, with the two-axiom exception above.
+Both jobs exited 0. The standalone `f69c589` CLI separately exited 0
+and reproduced all rows including the 256800 retained prime starts.
+The reviewer also checked the `77577e9` folded-peak note on paper.
+The empirical input remains open.
 
 ### How rare can the prime-gap witnesses be?
 
