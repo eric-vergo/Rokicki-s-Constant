@@ -109,6 +109,10 @@ short notes after verification. Route paper results below to Lean.
   needs one open liminf estimate for a statistic of finitely many
   consecutive gaps on each shell. [Lean proof](GapPacketCollision.lean)
   and [finite checks](check-gap-entropy.py).
+  The shorter [past signature tests](GapSignatureTargets.lean) use
+  zero-based ranks and collisions within the same phases. The
+  [rank input](GapSignatureRank.lean) is open and follows from the
+  [collision input](GapSignatureCompare.lean).
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)

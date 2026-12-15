@@ -971,6 +971,19 @@ with [sum $9/2$](gap-intensity.md#finite-collision-control). True integer tails 
 The decoder, integer enclosures and entropy samples are numerical checks
 only. No finite comparison settles the liminf.
 
+At `6965d7b`, put $s_i=A_{i-L,L}\bmod 2^L$ for terminal indices
+$N≤i<2N$, $2L≤N$. Within each $T_N$-phase, rationality would
+[determine](GapSignaturePhase.lean) every such $s_i$ from $⌊Y_i/2⌋$
+eventually. [Signature collision](GapSignatureCollision.lean) at most
+$(8/9+ε)/\log N$ for every $ε>0$ on arbitrarily late shells therefore
+suffices. This [implies](GapSignatureCompare.lean) the weaker
+[rank hypothesis](GapSignatureTargets.lean) that the optimal average
+zero-based rank reaches $(1/2-ε)\log N$ on arbitrarily late shells.
+Both allow choosing $L$ on each shell. Both are open. Under rationality,
+[rotating the smallest ranks](GapSignatureRank.lean) using the quadratic
+small-tail bound gives strict saving below $1/2$. Author 4.36 elaboration
+and the entropy CLI passed. Independent replay is pending.
+
 ### How rare can the prime-gap witnesses be?
 
 Use zero-based primes p₀ = 2. Let Tₙ be the weighted average of pₙ, pₙ₊₁, … with weights 1/2, 1/4, … . Then 2ⁿS differs from Tₙ by an integer, and Gₙ = Tₙ − pₙ. Thus all three numbers have the same fractional part. If S = a/b, those parts lie on the grid of multiples of 1/b. Conversely, if two fractional parts repeat at distinct indices u and v, then (2ᵘ−2ᵛ)S is an integer, so S is rational. Lean also proves that arbitrarily close approaches to an integer from either fixed side force an infinite set of fractional parts. The special case of approaches to six from above gives the criterion used in the scan. At n = 0 one can check the normalization directly, since T₀ = S and G₀ = S−2. [Lean proof](../RokickiConstant/General/ErdosTailOrbit.lean)
