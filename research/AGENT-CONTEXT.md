@@ -538,6 +538,9 @@ short notes after verification. Route paper results below to Lean.
   has an explicit Mahler exception. A relation beyond forced affine
   identities remains missing. The [quadratic certificate](deletion-order.md#quadratic-kernel-certificate)
   is finite. [Checked scope](verified-program.md#distribution-of-the-individual-prime-limits)
+* **Lean 4.33 adapter.** Use the [private build](verified-program.md#6-external-formalizations)
+  with `--fresh` when other checks need the prepared cache. The author
+  run at `8630127` passed. Independent clean-build review pending.
 * **Other routes.** Use the [milestone map](verified-program.md#coverage-of-the-six-program-milestones)
   and [open questions](verified-program.md#7-open-questions). Check
   explicit inputs before using a conditional transfer or a finite experiment.

@@ -2072,6 +2072,24 @@ confirmed the 49 fresh builds, 13 stock replays and 36 standard-only reports.
 
 ## 6. External formalizations
 
+**Clean adapter build.** At `8630127` run
+`LEAN_NUM_THREADS=1 bash research/external/check-shiu.sh --fresh --with-christol`
+on the prepared Lean 4.33 `d8b18978`, Mathlib `db584cd6`, Shiu `8822f7dd`
+and BoundedGaps `ffbb65c2` environment. Author session 20715 exited zero
+after 269 local prerequisites, 54 adapters and 16 digest-checked Christol
+sources. It used no shared adapter objects. All 176 required adapter
+reports passed. All 361 printed reports used only standard axioms.
+The 297 warnings were linter and deprecation diagnostics. All 326 source
+and 519 shared adapter and Christol cache file digests matched before
+and after the run. The prepared upstream dependencies were reused.
+Separate stock replay in session 86016 passed for GeneratingSeries,
+CrossBaseErrorCurveTargets, CrossBaseErrorCurve, Shiu, RunDiscrepancy,
+CharacterSeries, CharacterCoordinateRank, CharacterTraceRank,
+CharacterOrbitRank, CharacterSubgroupRank, CommonModulusRelations and
+CommonModulusGenerators. Independent clean-build review pending.
+The [order test](external/test-shiu-order.sh) at `5517dd0` rejects a
+late, missing or duplicate GeneratingSeries input.
+
 * The external Lean 4.33 proof of the Banks–Freiberg–Turnage-Butterbaugh bounded-span theorem implies Shiu’s prime runs. The local adapter checks the closed weighted classification, linear relations, character encodings, quartic independence and the extrema of the original errors. The classification adapter checks nine axiom reports. The discrepancy adapter checks seven more. The nonautomaticity adapter checks six declarations for the digits and the generating series. Three further declarations cover the growth of block complexity. Six declarations check the independence of the class series over rational functions, with both prime-enumeration conventions and the original binary coefficients. Nine more check character independence at actual inverse bases, constant-weight classification over imaginary quadratic fields and formal character-series independence. The [joint input theorem](external/PrimeDigitInputs.lean) checks density one half and arbitrarily long zero runs for the same zero-indexed sequence. It compiles this branch’s density proof against the pinned upstream Wiener module. All of these checks report only the standard three axioms. Redistribution rights for the external implementation are unclear. Verification compiles the pinned upstream code in a separate local checkout. [Upstream theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean) · [Combined theorems](external/Shiu.lean) · [Local commands](../RESEARCH.md)
 
 * Szegő's theorem (a power series with finitely many distinct coefficients is rational or has

@@ -24,6 +24,17 @@ The full natural-boundary theorem uses an optional external proof. To check the 
 
 The classification for arbitrary weights and the extrema of the original truncation error have a separate unconditional check on Lean 4.33. Preparing that environment requires a large download on first use. Run `bash research/external/prepare-shiu.sh`, then `bash research/external/check-shiu.sh`. The latter audits nine classification and error declarations and seven discrepancy declarations against the pinned bounded-span prime theorem. A further check combines digit density one half and arbitrarily long zero runs in the same kernel. It uses this branch’s digit-density proof and the pinned upstream Wiener module. The same command checks six unconditional finite-automaton exclusions for the digit sequence and generating-series coefficients and three block-complexity theorems, including p(L) − 2L → +∞. Six class-series checks give independence over K(X) for every field K, with both prime enumerations, and identify the original modulo-four series coefficient by coefficient. [Class-series theorems](research/external/ClassSeries.lean)
 
+Use `bash research/external/check-shiu.sh --check-order` to check the local
+import order without Lean. The [regression test](research/external/test-shiu-order.sh)
+also checks late, missing and duplicate inputs. For a clean run on the
+prepared upstream dependencies use
+`LEAN_NUM_THREADS=1 bash research/external/check-shiu.sh --fresh --with-christol`.
+This builds project and Christol objects in a temporary directory, ignores
+the shared adapter cache and deletes the private build on exit. The
+optional Christol check retrieves any missing pinned sources. The script
+elaborates the modules and checks the adapter axiom reports. Separate
+stock kernel replay covers [selected modules](research/verified-program.md#6-external-formalizations).
+
 The same check verifies nine character-value declarations, including independence at actual inverse integer bases over imaginary quadratic fields and formal independence in any characteristic. [Character-value theorems](research/external/CharacterSeries.lean)
 
 The same local command checks the unconditional independence of the prime-bit coordinates, their finite-bit products, and the irrationality of each finite section of the Erdős prime series that retains at least two bits. The two-bit section is exactly 3/2 + ρ. [Coordinate family](research/external/CoordinateIndependence.lean) · [Erdős series assembly](RokickiConstant/General/ErdosPrimeSeries.lean)
