@@ -191,6 +191,24 @@ sieve endpoints. All five tests, the direct checks through 321 and
 the explicit low-precision failures passed. Logs are under
 `.lake/scratch/shifts-review.RjMu4i`.
 
+**Finite-prime sparsity.** [Statements](SmoothPackingTargets.lean) at
+`b0e3112` take any real input $x$ and any finite set of primes $S$,
+including the empty set. Write $U(n)$ for the part of $n$ supported
+on $S$ and $R_S=|Dx-a|D/(U(a)U(D))$. Count reduced pairs $1≤a≤D$.
+For $B>1$, $M$ a nonnegative integer and $B^M≤D<B^{M+1}$, at most
+$(2M+1)^{|S|}$ pairs satisfy $R_S≤1/(2B^{|S|+1})$.
+[Signed bins](SmoothBins.lean) combine both signs below $B$ into zero.
+In one bin the [determinant](SmoothPacking.lean) is strictly smaller
+in absolute value than the product of the two common divisors.
+For fixed $η>0$ the [global theorem](SmoothCount.lean) gives at most
+$C(S,η)\log\log X$ hits with $R_S≤D^{-η}$ and $D≤X$ for $X≥3$.
+Choose a positive integer $M$ with $Mη>|S|+2$ and use consecutive shells
+$B_i=\exp(((M+1)/M)^i)$, bounding smaller heights separately.
+At `670f0e6` Lean 4.37.0-rc2 author elaboration and targeted stock
+replay passed on these four modules, with two standard-only reports.
+Independent verification is pending. This upper bound allows infinitely
+many isolated hits for $ρ$.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$
