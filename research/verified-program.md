@@ -1198,8 +1198,10 @@ conditional distribution, with no assumption that real prime
 residues follow the model. See [the distinction and exact samples](gap-intensity.md#the-empirical-two-gap-test)
 and run `python3 -I -B research/check-gap-innovation.py` at `f69c589`.
 The launcher `bash research/check-gap-intensity.sh` includes 168 modules
-and 90 queries. Author strict elaboration passed. Author stock replay
-of the seven benchmark modules and independent checks are pending.
+and 90 queries. Author strict elaboration and stock replay passed
+all seven benchmark modules at `644a657`. Of the nine new queries,
+`modelValue_inj` used only `propext` and `Quot.sound`. The other eight
+used those plus `Classical.choice`. Independent review is pending.
 
 ### How rare can the prime-gap witnesses be?
 
