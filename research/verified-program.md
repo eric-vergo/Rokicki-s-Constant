@@ -1502,7 +1502,19 @@ stock replays passed with 38 distinct standard-only reports and no warnings.
 All 280 compiled import paths matched. Both snapshot guards passed before
 and after the run. The log SHA-256 is
 `dabaede61cb72c103759155c44f8ce785db65c37f2d598311442eb6dc26b38e5`.
-Independent checks are pending. Run
+Independent session `90735` exited 0 at `60b616b` on Lean 4.33.0
+`d8b18978`. All 29 inputs matched the pin and manifest before and after.
+The 28 fresh strict elaborations and individual stock replays passed with
+38 standard-only reports and no diagnostics. All 280 compiled paths matched.
+Both snapshot guards passed before and after replay. The reviewer confirmed
+the balanced case and the moving ranges. Independent controls
+covered 119 columns and 18,874,368 certified bits, reproducing both
+263,108 shell counts and giving $(525700,525701)$ in $[0,2n-1)$.
+The replay, author controls and independent controls have SHA-256 digests
+`4149e5c780b4a80e91e13c9038823bd755ef286d50fb8671e8004abcdb309bcb`,
+`151a5b73b72f8bfa8a9036e47277667403ada4fb812a69cd5cdc49089ea13a5b`
+and `77e3dba86c9206650768f4f18788b999d9ce2ba055b6484e32095fd39f81b297`.
+Run
 `bash research/check-prime-mersenne.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
 **Next Lean target, open.** For $R∣q$, $R>0$, $q∤u$ and

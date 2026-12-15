@@ -250,7 +250,7 @@ short notes after verification. Route paper results below to Lean.
   covers $p(ρ-1/q^2)$ with $q=2^H-1$, $p(2^h-1)∣q$ and $p,h>0$.
   For some $c,κ>0$, eventually both directed counts in both intervals
   are at least $cn/(Hq^2)$ simultaneously for $2≤H≤κ\sqrt{\log n}$.
-  All 28 modules passed author stock replay. Independent checks are pending.
+  All 28 modules passed author and independent stock replay.
   See the [exact excess and open generalization](verified-program.md#directed-unequal-pairs).
   Positive density of switches at $ρ$ remains open.
   For every $ε>0$ one $c_ε>0$ works for all fixed
