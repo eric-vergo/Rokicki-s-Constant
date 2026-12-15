@@ -33,6 +33,10 @@ short notes after verification. Route paper results below to Lean.
   odd factors quadratically. The [native adapter](external/WideOrder.lean)
   at `154ba3d` proves both tests on 4.37.0-rc2. Independent review
   covered 219 fresh modules and stock replay of the adapter.
+  The [signed-shift test](shift-convergents.md) at `04061d3` converts
+  unbounded residual hits into an equivalent reduced convergent criterion.
+  Author stock replay passed for the six added modules. The [finite CLI](check-shift-convergents.py)
+  at `baff97c` also covers nonconvergents through the strict cutoff.
   Infinite occurrence remains open.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)

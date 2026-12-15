@@ -169,6 +169,21 @@ Shiu or Erdős project sources were imported. The reviewer checked scaling,
 the unreduced boundary, the $5/7$ example and $ε>1$. See
 `.lake/scratch/wide-native-review.GIrCMv/replay.log`.
 
+**Signed shifts.** [For fixed $η>0$](ShiftConvergentTargets.lean),
+unbounded residual hits with $1≤a≤D$ are equivalent to unbounded
+reduced hits from odd-over-odd convergents of $2^tρ$ with
+$t=v_2(D)-v_2(a)$. The [native implication](external/ShiftConvergent.lean)
+at `04061d3` requires only this open occurrence hypothesis.
+Author Lean 4.37.0-rc2 elaboration and targeted stock replay passed
+for the six new modules including the [finite bracket bound](ShiftBand.lean).
+All five additional reports used only the standard three axioms.
+Run `bash research/check-mixed-native.sh --shifts` for the 225-module
+closure with the same inherited dependencies as `--wide`.
+Independent replay is pending. The [exact search and controls](shift-convergents.md#checking-finite-heights)
+at `baff97c` cover all reduced denominators through $2^{64}$
+at $η=1/4,1/100$ using interval arithmetic in Python. The respective
+counts are 25 and 930. At $1/100$ a convergents-only search misses 108.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$
