@@ -66,7 +66,8 @@ for m in RokickiConstant/{BinaryExpansion,Defs,General/Expansion,PartialSums,Chi
     research/external/{MixedLocalTargets,MixedLocal,MixedConsequences,MixedSubspace} \
     research/{DyadicRepeatTargets,DyadicRepeat,BlockSumTargets,BlockSum} \
     research/{CarryBlockTargets,CarryResidual,CarryBlock,CarryTileTargets,CarryTile} \
-    research/external/{DyadicRepeat,BlockSum,CarryBlock}; do
+    research/{MixedSpacingTargets,MixedJointTargets,MixedShiftSize} \
+    research/external/{DyadicRepeat,BlockSum,CarryBlock,MixedShiftSize}; do
   mkdir -p "$out/$(dirname "$m")"
   echo "Elaborating $m"
   "$bin/lean" -DautoImplicit=false -R "$root" -o "$out/$m.olean" "$root/$m.lean"
@@ -75,6 +76,7 @@ cat > "$out/CheckMixed.lean" <<'LEAN'
 import research.external.DyadicRepeat
 import research.external.BlockSum
 import research.external.CarryBlock
+import research.external.MixedShiftSize
 import research.CarryTile
 import research.RidoutBoundary
 LEAN

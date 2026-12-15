@@ -24,7 +24,9 @@ for m in PrimeCompletionTargets PrimeGram PrimeCompletion PrimitiveMeanTargets P
     ProportionalDensity ProportionalGrid PowerRateTargets PowerRate \
     SignedGridTargets SignedGridLoss SignedGridScale SignedGrid \
     MixedPowerTargets BlockSumTargets SignedBlockTargets SignedBlock \
-    CarryBlockTargets CarryResidual CarryOrderTargets CarryOrder; do
+    CarryBlockTargets CarryResidual CarryOrderTargets CarryOrder \
+    MixedSpacingTargets MixedSpacingOffset MixedSpacingGrid MixedSpacing MixedSpacingTransfer \
+    MixedJointTargets MixedJoint MixedJointTransfer MixedShiftSize; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
