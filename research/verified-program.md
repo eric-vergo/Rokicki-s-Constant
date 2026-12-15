@@ -1393,7 +1393,16 @@ stock replays passed with 26 distinct standard-only reports and no warnings.
 The checker verified 280 compiled import paths. Both snapshot guards
 passed before and after the run. The log SHA-256 is
 `3adb5eb8774d8a49ac878da987e62d5d46f34056c42655f30b1efb0ae090e7da`.
-Independent checks are pending. Run
+Independent session `15515` exited 0 at `66be741` on Lean 4.33.0
+`d8b18978`. All 18 inputs matched before and after. All 17 strict
+elaborations and individual stock replays passed with 26 standard-only
+reports and no warnings. The reviewer checked 280 compiled paths, both
+snapshot guards before and after, the fixed cases and uniform directions.
+The replay, author controls and independent controls have SHA-256 digests
+`51f03c66bef24a7cea5bc4f828fd123887487b99bfb680a51bb5c30bc1c14aec`,
+`d9d73aee168bfbdefb9e25822ba9dcd12718ebce27d45e67a9653a4c10509933`
+and `e89d878f2efcddb6213042dcde6733208497ac31f7bb1055c1f675345e63045f`.
+Run
 `bash research/check-prime-switch-uniform.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
 **Next Lean target, open.** For $1/λ^2$ test $P-2W=H-2$, verified by
