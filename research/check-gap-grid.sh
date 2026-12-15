@@ -67,9 +67,21 @@ export LEAN_SYSROOT="${bin%/bin}" PATH="$bin:$PATH" LEAN_NUM_THREADS=1
 } | sed -e 's/\.range_inj_of_wellFoundedLT /.range_inj /' \
   -e 's/^    convert single_le_sum /    convert! single_le_sum /' > "$out/research/GapModDyadic.lean"
 
-cp research/external/GapModDyadic.lean "$out/research/external/"
+# Concatenate only project modules. Their declarations and proofs are
+# unchanged. The existing signed dyadic definition is shared verbatim.
+{
+  echo 'import research.GapModDyadic'
+  echo 'namespace RokickiConstant.GapModel'
+  sed -n '/^def dyadic /p' research/GapJointTargets.lean
+  echo 'end RokickiConstant.GapModel'
+  for f in GapGridTargets GapGridFlat GapGridSigned GapGridOrbit GapGridRational GapGridSharp; do
+    sed '/^import /d' "research/$f.lean"
+  done
+} > "$out/research/GapGridSharp.lean"
+
+cp research/external/{GapModDyadic,GapGridRigid}.lean "$out/research/external/"
 cd "$out"
-for m in GapModDyadic external/GapModDyadic; do
+for m in GapModDyadic external/GapModDyadic GapGridSharp external/GapGridRigid; do
   "$bin/lean" -DautoImplicit=false -o "research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.${m//\//.}"
 done
