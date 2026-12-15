@@ -649,11 +649,11 @@ This already gives positive lower density for each fixed $d$.
 The quadratic bound concerns only the two endpoints and allows
 $d≤(\log n)^A$ with polynomial dependence on $d$.
 
-**Fourth moment, conditional.** The [test](PrimeLagFourthTargets.lean)
+**Fourth moment transfer.** The [test](PrimeLagFourthTargets.lean)
 asks for $\sum M_xT_x^4≪d^4 Hn$ and a projection $≥κHn$ for the same
 test, with $(Z+H)d^2≤κHn/2$. [Two weighted Cauchy–Schwarz inequalities](PrimeLagFourth.lean)
 and the [conditional prime proof](external/PrimeLagFourth.lean) give
-loss $d^{4/3}$ under this hypothesis. The [prime-band candidate](PrimeLagBandTargets.lean)
+loss $d^{4/3}$ under this hypothesis. The [prime-band test](PrimeLagBandTargets.lean)
 retains at most $b+j$ factors in $y^{2^{-j-1}}<p≤y^{2^{-j}}$, with
 $y=⌊n^{1/(12(2b+2))}⌋$.
 
@@ -727,6 +727,30 @@ leaves only [`Band.projectionLaw`](PrimeLagBandWindowTargets.lean)
 for the conditional $d^{4/3}$ conclusion. Both direct author checks
 (`66353`, `96150`) passed on Lean 4.33 with standard axioms. Stock
 and independent checks of these later results are pending.
+
+**Four-thirds lag loss on Lean 4.33.** At `d7bded9`,
+[`primeLagFourthLaw_proof`](external/PrimeLagFourThirds.lean) gives one
+absolute $c>0$ such that for every fixed real $A≥0$, all sufficiently
+large $n$, all $1≤d≤(\log n)^A$ and both digits $a$, there are at least
+$cn/d^{4/3}$ starts $n≤i<2n-d$ with $b_i=b_{i+d}=a$.
+[`fixedLagFourthLaw_proof`](external/PrimeLagFourthPrefix.lean) gives
+$cN/(3d^{4/3})$ starts $0≤i<N-d$ eventually for each fixed $d≥1$.
+This gives a lower density. Neither limiting frequency follows.
+
+The [unit mean and CRT expansion](PrimeLagBandCovariance.lean)
+give the same correlation at every shift. The [signed sum](PrimeLagBandTaper.lean)
+controls off-diagonal shifts. Both [mixed](PrimeLagBandMixed.lean)
+and [squared](PrimeLagBandSquared.lean) shift errors are bounded by
+$n/(\log n)^j$ for arbitrary fixed $j$ and polylogarithmic shifts.
+The [projection](PrimeLagBandProjection.lean) is at least $Hn/10000$.
+The [parameters](PrimeLagBandParameterTargets.lean) are $H=⌈140001d^2\log n⌉$,
+$y=⌊n^{1/504}⌋$ and $b=20$. The [printed signatures and controls](external/PrimeLagBandControls.lean)
+include $8^{4/3}=16$. Direct author check `83011` passed with standard
+axioms. Combined stock and independent checks are pending.
+Use `bash research/check-prime-lag.sh --window` with the same prepared dependencies.
+Exact arithmetic on shells $1≤n≤16$ checked 800 weighted windows and
+1,680 charge and endpoint cases. For $n=9,d=3$ the 00 and 11 counts
+are 1 and 2 within the shell and 4 and 5 in the first 18 odd primes.
 
 ### Averaged short prime races and a single numerical test
 

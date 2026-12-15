@@ -113,23 +113,18 @@ short notes after verification. Route paper results below to Lean.
   leave occurrence in the prime stream open. Neither sign is known irrational.
 * **Actual prime pairs.** At each rank lag $1≤d≤(\log n)^A$ the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each
-  at least $cn/d^2$ for one absolute $c>0$, each fixed real $A≥0$
-  and all sufficiently large $n$. The [quadratic proof](external/PrimeLagQuadratic.lean)
-  and [fixed-lag prefix bound](external/PrimeLagQuadraticPrefix.lean)
-  passed author and independent Lean 4.33 stock replay at `219e185`,
-  including the [prime-weighted second moment](PrimeLagSquareTargets.lean).
-  Author and independent stock replay at `29cec70` cover the conditional
-  [fourth-moment transfer](external/PrimeLagFourth.lean) to loss
-  $d^{4/3}$, the [finite band expansion](PrimeLagBandExpansion.lean),
-  [offset cancellation](PrimeLagBandEvent.lean) and
-  [prime-value mass](PrimeLagBandMass.lean).
-  The [signed unit average](PrimeLagBandMoment.lean) passed individual
-  stock checks at `7fd8112`. The [prime comparison](external/PrimeLagBandRate.lean)
-  for up to four displacements and [one-sided fourth moment](external/PrimeLagBandSide.lean)
-  passed direct checks through `ffcfe59`. The [weighted window](external/PrimeLagBandWindow.lean)
-  and the [reduction](external/PrimeLagBandWidth.lean) passed direct checks
-  at `9275183` and `f6af67a`. The remaining hypothesis is the lower bound
-  [`Band.projectionLaw`](PrimeLagBandWindowTargets.lean).
+  at least $cn/d^{4/3}$ for one absolute $c>0$, each fixed real $A≥0$
+  and all sufficiently large $n$. The [shell proof](external/PrimeLagFourThirds.lean)
+  and [fixed-lag prefix bound](external/PrimeLagFourthPrefix.lean) passed
+  direct Lean 4.33 checks at `d7bded9`. The [projection](PrimeLagBandProjection.lean)
+  and [weighted fourth moment](external/PrimeLagBandWindow.lean) use the same
+  [physical width](PrimeLagBandParameterTargets.lean) $⌈140001 d^2\log n⌉$.
+  Run `bash research/check-prime-lag.sh --window` for the combined replay.
+  Stock and independent checks of this closure are pending.
+  Independent stock replay at `29cec70` covers the [conditional transfer](external/PrimeLagFourth.lean)
+  and finite band tests. The [quadratic proof](external/PrimeLagQuadratic.lean)
+  and [prefix bound](external/PrimeLagQuadraticPrefix.lean) passed author
+  and independent replay at `219e185`.
   The [higher-moment proof](external/PrimeLagPower.lean)
   and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
   $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)
