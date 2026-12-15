@@ -1370,7 +1370,12 @@ at `7e5697b` give the following eventual bounds, with $T=\exp(c\sqrt{\log n})$.
 For example $t=3$ is excluded from $k=6$ onward, giving ten frequent
 words at length six. The count does not establish positive limiting
 frequency, normality or transcendence. The [assembly](external/PrimeWordGain.lean#L18-L28)
-passed direct author elaboration on Lean 4.33.0. Full replay is pending.
+passed fresh author elaboration and stock replay on Lean 4.33.0
+(`d8b18978`) for all 39 modules, with 64 standard-only axiom reports
+and no diagnostics. Both 280-path checks, all three snapshot guard
+checks and all 41 input hashes matched. The strengthened inequality
+passed 30,416 finite controls for periods up to eight. Independent
+replay of the prime assembly is pending.
 
 Run `b=.lake/moments63/lag433; bash research/check-prime-word-gain.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
 The [weaker bound](external/PrimeWordGain.lean#L10-L16) uses $k≤2t^2+t$
