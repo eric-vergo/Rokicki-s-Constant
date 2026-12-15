@@ -93,7 +93,9 @@ short notes after verification. Route paper results below to Lean.
   of radius $δ\log N$ capture only $o(N)$ starts for fixed $s<1$
   by the [cover theorem](GapCoverDimension.lean). The
   [entropy rate](GapEntropy.lean) gives $H(⌊G_i⌋)∼\log\log N$.
-  The [conditional entropy criterion](GapEntropyPhaseTargets.lean) is staged.
+  The [conditional entropy criterion](GapEntropyPhase.lean) still needs
+  an additive lower bound. Two successive integer tails
+  [recover each odd-prime gap](GapTailDecode.lean).
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)

@@ -836,7 +836,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 88 modules, 28 axiom checks and
+`bash research/check-gap-intensity.sh` for 94 modules, 32 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -895,8 +895,17 @@ in nats. The [entropy theorem](GapEntropy.lean) at `aaedf17` proves
 $H(⌊G_i/w_N⌋)∼\log(\log N/w_N)$ whenever $w_N≥1$ eventually and
 $w_N=o(\log N)$. In particular $H(⌊G_i⌋)∼\log\log N$.
 Author 4.36 elaboration passed all 28 standard axiom checks.
-Independent replay is pending. The [parity and conditional entropy targets](GapEntropyPhaseTargets.lean)
-are staged at `0c46ddb`. No matching additive lower constant is known here.
+Independent replay is pending.
+
+Write $Y_i=⌊G_i⌋$. At `6bf9e1b`, $Y_i\bmod2$ is the [binary digit](GapTailParity.lean)
+at one-based position $i≥2$ of $S$. For $i≥1$, $g_i=2Y_i-2⌊Y_{i+1}/2⌋$
+[recovers every odd prime and $ρ$](GapTailDecode.lean) starting at 3.
+Rationality would imply, for some fixed positive $t$,
+$H(Y_i\mid i\bmod t)≤\log\log N+1-\log2+o(1)$.
+The [criterion](GapEntropyPhase.lean) asks for every $t≥1$ to beat this
+bound by a fixed positive margin depending on $t$ on arbitrarily late
+shells. This additive lower estimate is open. All 32 standard axiom
+checks passed author 4.36 elaboration. Independent replay is pending.
 
 ### How rare can the prime-gap witnesses be?
 
