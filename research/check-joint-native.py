@@ -27,6 +27,7 @@ LOCAL = {"RokickiConstant", "RokickiConstantPNT", "research"}
 IMPORT = re.compile(r"^(?:(?:public|meta|private|all) )*import (?:all )?([.\w]+)", re.M)
 SMOOTH = sys.argv[1:] == ["--smooth"]
 END = {
+    "--layers": "research.external.MixedLayersNative",
     "--far": "research.external.MixedFarNative",
     "--shared": "research.external.MixedSharedNative",
     "--cluster": "research.external.MixedBoxNative",
@@ -52,6 +53,10 @@ FAR_MODULES = (
     "MixedFarTargets", "MixedFarStripTargets", "MixedFarPeriodTargets",
     "MixedFarRatio", "MixedFar", "MixedFarReturn", "external.MixedFar",
     "external.MixedFarNative",
+)
+LAYER_MODULES = FAR_MODULES + (
+    "MixedLayerTargets", "MixedLayerAxis", "MixedLayers", "MixedLayerSpacing",
+    "MixedLayerCountTargets", "MixedLayerCount", "MixedLayerReturn", "external.MixedLayersNative",
 )
 PATCHES = {
     "GranvilleRamarePrefix": ("| h X ih =>", "| ind X ih =>", 1),
@@ -179,6 +184,8 @@ def check(work):
                        cwd=src, env=env, check=True)
     if SMOOTH:
         replay = ["research." + m for m in SMOOTH_MODULES]
+    elif sys.argv[1:] == ["--layers"]:
+        replay = ["research." + m for m in LAYER_MODULES]
     elif sys.argv[1:] == ["--far"]:
         replay = ["research." + m for m in FAR_MODULES]
     elif sys.argv[1:] == ["--shared"]:
@@ -193,7 +200,7 @@ def check(work):
 
 if __name__ == "__main__":
     if Path.cwd() != BASE or Path(os.environ["HOME"]) != BASE / "home":
-        raise SystemExit("Run bash research/check-mixed-native.sh --joint, --wide, --shifts, --cluster, --shared, --far or --smooth")
+        raise SystemExit("Run bash research/check-mixed-native.sh --joint, --wide, --shifts, --cluster, --shared, --far, --layers or --smooth")
     if not SMOOTH:
         rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=GAPS, text=True)
         if rev.strip() != "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1":

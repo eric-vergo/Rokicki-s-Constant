@@ -10,7 +10,7 @@ import research.MixedFarPeriodTargets
 open Filter Real
 namespace RokickiConstant.MixedPower
 
-private theorem lift_edge {δ : ℝ} (hδ : 0 < δ) {J k n : ℕ}
+theorem lift_height_edge {δ : ℝ} (hδ : 0 < δ) {J k n : ℕ}
     (hsize : ∀ i j : ℕ, J ≤ max i j → (2:ℝ)^((J:ℝ)/2) ≤ |(2:ℝ)^i-3^j|)
     (hle : k ≤ ⌊δ*J/16⌋₊) {u v : ℕ × ℕ} (huv : heightEdge δ J k n u v) :
     mixedEdge ⌊δ*J/16⌋₊ n u v := by
@@ -32,13 +32,11 @@ private theorem lift_edge {δ : ℝ} (hδ : 0 < δ) {J k n : ℕ}
     exact ⟨hi.trans hle,hj.trans hle,hw _ _ hmax hh⟩
   exact ⟨m,hl u (by simp),hl v (by simp)⟩
 
-theorem mixedFarPeriod_of_size (h : mixedFarStripLaw) (hs : jointSizeLaw) :
-    mixedFarPeriodLaw := by
-  intro δ hδ C
-  obtain ⟨M,hM⟩ := eventually_atTop.mp hs
+theorem far_scales {δ : ℝ} (hδ : 0 < δ) {C N n H J : ℕ}
+    (hlarge : ⌈32/δ⌉₊*(N+1) ≤ H) (hn : n ≤ C*H) (hJ : H ≤ J) :
+    N+1 ≤ ⌊δ*H/16⌋₊ ∧ n ≤ C*⌈32/δ⌉₊*⌊δ*H/16⌋₊ ∧ ⌊δ*H/16⌋₊ ≤ ⌊δ*J/16⌋₊ := by
   let B : ℕ := ⌈32/δ⌉₊
-  obtain ⟨N,hN⟩ := eventually_atTop.mp (h (C*B))
-  filter_upwards [eventually_ge_atTop M,eventually_ge_atTop (B*(N+1))] with H hH hlarge n J hn hJ k E u v hne huv
+  let k := ⌊δ*H/16⌋₊
   have hC : 32 ≤ δ*B := by
     rw [mul_comm]
     exact (div_le_iff₀ hδ).mp (Nat.le_ceil _)
@@ -61,9 +59,19 @@ theorem mixedFarPeriod_of_size (h : mixedFarStripLaw) (hs : jointSizeLaw) :
   have hle : k ≤ ⌊δ*J/16⌋₊ := Nat.floor_mono (by
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (by exact_mod_cast hJ) hδ.le)
       (by norm_num))
-  have hh := lift_edge hδ (hM J (hH.trans hJ)) hle huv
+  exact ⟨hk,hn',hle⟩
+
+theorem mixedFarPeriod_of_size (h : mixedFarStripLaw) (hs : jointSizeLaw) :
+    mixedFarPeriodLaw := by
+  intro δ hδ C
+  obtain ⟨M,hM⟩ := eventually_atTop.mp hs
+  let B : ℕ := ⌈32/δ⌉₊
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (h (C*B))
+  filter_upwards [eventually_ge_atTop M,eventually_ge_atTop (B*(N+1))] with H hH hlarge n J hn hJ k E u v hne huv
+  obtain ⟨hk,hn',hle⟩ := far_scales hδ hlarge hn hJ
+  have hh := lift_height_edge hδ (hM J (hH.trans hJ)) hle huv
   have near (a b : ℕ × ℕ) (he : E a b) : mixedEdge k n a b :=
-    lift_edge hδ (hM H hH) le_rfl he
+    lift_height_edge hδ (hM H hH) le_rfl he
   obtain ⟨m,hm⟩ := huv
   obtain ⟨P,hP,hb,hd,hr⟩ := hN k (by omega) n _ hn' hle u v hne
     (hm u (by simp)).1 (hm u (by simp)).2.1 (hm v (by simp)).1 (hm v (by simp)).2.1 hh

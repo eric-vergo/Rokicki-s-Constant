@@ -32,8 +32,8 @@ case "$(uname -s)-$(uname -m)" in
   *) echo "No pinned release archive for this platform." >&2; exit 1 ;;
 esac
 case "${1-}" in
-  --prepare|--joint|--wide|--shifts|--cluster|--shared|--far|--smooth|"") ;;
-  *) echo "Usage: bash research/check-mixed-native.sh [--prepare|--joint|--wide|--shifts|--cluster|--shared|--far|--smooth]" >&2; exit 1 ;;
+  --prepare|--joint|--wide|--shifts|--cluster|--shared|--far|--layers|--smooth|"") ;;
+  *) echo "Usage: bash research/check-mixed-native.sh [--prepare|--joint|--wide|--shifts|--cluster|--shared|--far|--layers|--smooth]" >&2; exit 1 ;;
 esac
 name="lean-4.37.0-rc2-$platform"
 export LEAN_SYSROOT="$base/$name"
@@ -53,7 +53,7 @@ fi
 bin="$LEAN_SYSROOT/bin"
 "$bin/lean" --version | grep -F 97c12b4b3a30da846df0acb6ea9bedffa21428ea
 python3 -I -B "$root/research/prepare-mixed-native.py" "$@"
-if [[ ${1-} = --joint || ${1-} = --wide || ${1-} = --shifts || ${1-} = --cluster || ${1-} = --shared || ${1-} = --far || ${1-} = --smooth ]]; then
+if [[ ${1-} = --joint || ${1-} = --wide || ${1-} = --shifts || ${1-} = --cluster || ${1-} = --shared || ${1-} = --far || ${1-} = --layers || ${1-} = --smooth ]]; then
   ulimit -s 65520
   exec python3 -I -B "$root/research/check-joint-native.py" "$1"
 fi

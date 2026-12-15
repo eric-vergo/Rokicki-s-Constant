@@ -45,7 +45,15 @@ private theorem far_period {k n L q : ℕ} (hkL : k ≤ L) (hk : 2 ≤ k)
   rw [Nat.modEq_iff_dvd,Nat.cast_add,add_sub_cancel_left] at hh'
   exact Int.natCast_dvd_natCast.mp hh'
 
-theorem mixedFarStrip_of_grid (h : Stammer.proportionalGridLaw) : mixedFarStripLaw := by
+/-- Keep the common modulus for comparisons of two arbitrary displacements. -/
+theorem mixedFarWitness_of_grid (h : Stammer.proportionalGridLaw) :
+    ∀ C : ℕ, ∀ᶠ k : ℕ in atTop, ∀ n L : ℕ, n ≤ C*k → k ≤ L →
+      ∀ u v : ℕ × ℕ, u ≠ v → u.1 ≤ k → u.2 ≤ k → v.1 ≤ k → v.2 ≤ k →
+        mixedEdge L n u v →
+        ∃ q P : ℕ, L < P^7 ∧ P ≤ q ∧ q ≤ 2^(4*k) ∧ q.Coprime 2 ∧ edgeSystem k n q ∧
+          (∀ a b c d : ℕ × ℕ, mixedEdge k n a b → mixedEdge k n c d →
+            (P:ℤ) ∣ ((a.1:ℤ)-b.1)*((c.2:ℤ)-d.2) - ((c.1:ℤ)-d.1)*((a.2:ℤ)-b.2)) ∧
+          ∀ i j r : ℕ, mixedEdge k n (i,j) (i+r,j) → P ∣ r := by
   intro C
   obtain ⟨N,hN⟩ := eventually_atTop.mp (exclude_cell_period h (C+4))
   filter_upwards [eventually_ge_atTop N,eventually_ge_atTop 2] with
@@ -72,7 +80,14 @@ theorem mixedFarStrip_of_grid (h : Stammer.proportionalGridLaw) : mixedFarStripL
   have hs' : edgeSystem k n q := fun a b hh ↦ Nat.ModEq.of_dvd hd (hs a b hh)
   obtain ⟨P,hP,hqP,hh⟩ := far_period hkL hk' hq (Nat.coprime_ordCompl Nat.prime_two hD.ne').symm
     (hN L (hk.trans hkL) (n+t) q hn' hq z hz') hs'
-  exact ⟨P,hP,hqP.trans ((Nat.le_of_dvd hD hd).trans hb),hh⟩
+  exact ⟨q,P,hP,hqP,(Nat.le_of_dvd hD hd).trans hb,
+    (Nat.coprime_ordCompl Nat.prime_two hD.ne').symm,hs',hh⟩
+
+theorem mixedFarStrip_of_grid (h : Stammer.proportionalGridLaw) : mixedFarStripLaw := by
+  intro C
+  filter_upwards [mixedFarWitness_of_grid h C] with k hk n L hn hkL u v hne hu hu' hv hv' he
+  obtain ⟨q,P,hP,hq,hb,-,-,hh⟩ := hk n L hn hkL u v hne hu hu' hv hv' he
+  exact ⟨P,hP,hq.trans hb,hh⟩
 
 theorem mixedFar_of_strip (h : mixedFarStripLaw) : mixedFarLaw := by
   intro C
