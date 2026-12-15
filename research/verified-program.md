@@ -1406,7 +1406,12 @@ and [disjoint dilates](TwoSquarePacking.lean). The counting asymptotic
 in 2.4 is neither needed nor established.
 Run `bash research/check-two-square-parity.sh` on Lean 4.36.0 (`611c117b`).
 Author session 97177 passed all 14 local modules fresh and stock,
-four standard-only reports and no diagnostics. Independent replay pending.
+four standard-only reports and no diagnostics. Independent 4.36.0
+session 40530 at `9664aa6` also exited 0 with 14 strict builds, 14 stock
+replays, four standard-only reports and no diagnostics. All 15 source
+and launcher hashes matched before and after. Independent enumeration
+through 10 and 1000 confirmed the counts and discrepancy signs.
+Logs in `.lake/scratch/two-square-parity-review.nVkqgG`.
 
 ### Dyadic dilates of the two-square count
 
@@ -1423,7 +1428,8 @@ It gives no independence claim for real values.
 Direct Lean 4.36.0 sessions 38930 and 2975 passed, four standard-only reports.
 `bash research/check-two-square-dilation.sh` builds 18 local modules, including
 12 compared with `9664aa6`, and stock replays the six new ones.
-Full launcher and independent check pending.
+Author session 16320 exited 0 with all 18 fresh builds, six stock replays
+and four standard-only reports without diagnostics. Independent check pending.
 
 ## 3. Literature inputs about the digits
 

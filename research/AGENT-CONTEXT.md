@@ -130,11 +130,13 @@ short notes after verification. Route paper results below to Lean.
 * **Sums of two squares.** [Unconditional parity](verified-program.md#parity-of-sums-of-two-squares)
   at `9664aa6` gives unbounded discrepancy from every linear trend and
   irrationality for all bases at least two. The Landau counting asymptotic
-  is a separate sufficient input. Author 4.36.0 stock replay passed.
+  is a separate sufficient input. Independent 4.36.0 stock replay passed
+  all 14 modules.
   The [dyadic independence theorem](verified-program.md#dyadic-dilates-of-the-two-square-count)
   at `275fc16` gives irrationality for every nonconstant digit reading of
   the truncated order of two, including the residue-two digit modulo four.
-  Direct 4.36.0 elaboration passed. Possible extension to other prime
+  Author 4.36.0 replay passed for all six new modules. Independent review
+  is pending. Possible extension to other prime
   dilations remains separate, with the scaling rule to be checked for
   primes congruent to three modulo four.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
