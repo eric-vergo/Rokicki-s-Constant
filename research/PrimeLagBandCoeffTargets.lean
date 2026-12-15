@@ -16,14 +16,14 @@ def support (y : ℕ) :=
 
 def moduli (y : ℕ) := (squarefreeRange (y^42)).filter (· ∣ period (allPrimes y))
 
-noncomputable def weight (y d : ℕ) := ∑ r ∈ (support y).filter (d ∣ ·), beta r d
+noncomputable def divWeight (y d : ℕ) := ∑ r ∈ (support y).filter (d ∣ ·), beta r d
 
 /-- The test has a short divisor expansion. Even a heavily repeated divisor
 has total coefficient bounded by one copy of the complete Euler product. -/
 def divisorExpansion : Prop :=
   ∀ y : ℕ, 2 ≤ y →
-    (∀ i : ℕ, test y 20 i = ∑ d ∈ moduli y, weight y d * (if d ∣ i then 1 else 0)) ∧
-    ∀ d ∈ moduli y, |weight y d| ≤ euler (allPrimes y)
+    (∀ i : ℕ, test y 20 i = ∑ d ∈ moduli y, divWeight y d * (if d ∣ i then 1 else 0)) ∧
+    ∀ d ∈ moduli y, |divWeight y d| ≤ euler (allPrimes y)
 
 def tupleModuli (y k : ℕ) := Fintype.piFinset (fun _ : Fin k ↦ moduli y)
 
