@@ -296,8 +296,8 @@ $34,24,34,24,22,34,38,34$. Only the anchors 53 and 61 have positive
 weight, each $1/8$. Both windows of length six contain exactly one
 prime at the **included** endpoint, 59 and 67 respectively.
 
-Run `bash research/check-gap-intensity.sh` for 105 Lean 4.36 modules,
-including direct callers of the generalized sieve, and 37 axiom
+Run `bash research/check-gap-intensity.sh` for 110 Lean 4.36 modules,
+including direct callers of the generalized sieve, and 41 axiom
 checks. The statements are in [GapIntensityTargets](GapIntensityTargets.lean),
 [PrimePairBandTargets](PrimePairBandTargets.lean),
 [GapMangoldtTargets](GapMangoldtTargets.lean) and

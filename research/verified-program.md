@@ -837,7 +837,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 105 modules, 37 axiom checks and
+`bash research/check-gap-intensity.sh` for 110 modules, 41 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -908,7 +908,8 @@ $H(Y_i\mid i\bmod t)≤\log\log N+1-\log2+o(1)$.
 The [criterion](GapEntropyPhase.lean) asks for every $t≥1$ to beat this
 bound by a fixed positive margin depending on $t$ on arbitrarily late
 shells. This additive lower estimate is open. All 32 standard axiom
-checks passed author 4.36 elaboration. Independent replay is pending.
+checks passed author 4.36 elaboration. Independent stock replay at `6bf9e1b`
+passed all six added modules and 32 standard axiom queries.
 
 For every fixed $k≥1$, form $Y_i,…,Y_{i+k-1}$ with $N≤i<2N$
 and no wraparound. The [block entropy theorem](GapBlockEntropy.lean)
@@ -916,8 +917,8 @@ at `8465977` gives $H(Y_i,…,Y_{i+k-1})/\log\log N→k$.
 The [finite product comparison](GapProductCost.lean) uses a common
 empirical reference sample without assuming independence. The
 [tuple bound](GapWordFiber.lean) controls each word on good starts.
-Author 4.36 elaboration passed all 34 standard axiom checks.
-Independent replay of this extension is pending.
+Author elaboration and independent 4.36 stock replay passed all six
+added modules and 34 standard axiom checks.
 
 Let $n_{ry}$ count starts with $i≡r\pmod t$ and $Y_i=y$, and $n_r=∑_y n_{ry}$.
 The [conditional collision probability](GapPhaseCollisionTargets.lean)
@@ -929,11 +930,20 @@ for every fixed $t≥1$ suffices. This upper estimate is open. A
 [shifted tent](GapCollisionTent.lean) uses the quadratic small-tail bound
 to include equality. All 37 standard axiom checks passed author
 4.36 elaboration. Independent replay is pending.
-[A single moving test](GapMovingPhaseTargets.lean) is staged at `847827d`.
+
+At `a507da8`, the [single moving test](GapMovingPhase.lean)
+takes $t=T_N=(⌊\log_2⌊\log_2 N⌋⌋)!$. Every fixed $t$ divides $T_N$
+eventually and $T_N^3≤N$ eventually. [Refining a phase](GapCollisionRefinement.lean)
+only increases collisions. Thus $\liminf_N(\log N)C_{T_N}(N)≤8/9$
+suffices. The [equivalent diagonal test](GapAdaptivePhaseTargets.lean)
+for the fixed family allows choosing shells where $k!$ may lag behind $T_N$.
+The converse for the explicit schedule is not claimed.
+All 41 standard axiom queries passed author elaboration.
+[Finite corrected packets](GapPacketCollisionTargets.lean) are staged at `e165282`.
 
 Run `python3 -I -B research/check-gap-entropy.py` for [finite checks](check-gap-entropy.py)
-at `a18d903`. At $N=262144$ and $t=1$, the prime data give
-$(\log N)C_t=0.582798…$ versus $0.899878…$ for the rational control
+at `a507da8`. At $N=262144$ and $t=T_N=24$, the prime data give
+$(\log N)C_t=0.583813…$ versus $0.910120…$ for the rational control
 with sum $9/2$. The decoder, integer enclosures and entropy samples
 are numerical checks only. No finite comparison settles the liminf.
 
