@@ -201,7 +201,9 @@ short notes after verification. Route paper results below to Lean.
   one for every eventually positive $\log k=o(ℓ)$. The [finite bound](GapPairFinite.lean)
   gives $H_k≥k(ℓ−38\log ℓ)$ through $k≤ℓ^2$. Author strict Lean
   elaboration and stock replay passed with 133 standard-only reports.
-  Independent review is pending. The additive threshold for #251 remains open.
+  Independent Lean 4.36 replay passed at `12a7334` with 12 fresh
+  and 197 matched modules, 133 standard-only reports and four matched
+  CLI trees. The additive threshold for #251 remains open.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

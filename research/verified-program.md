@@ -1557,7 +1557,12 @@ every eventually positive sequence with $\log k=o(ℓ)$.
 At `0e47f60` author strict Lean 4.36 elaboration and stock replay
 passed for all twelve additions to the verified `8dbf4a9` modules.
 Of 133 reports, 132 use the standard three axioms and
-`modelValue_inj` omits choice. Independent review is pending.
+`modelValue_inj` omits choice. Independent Lean 4.36 verification
+at `12a7334` includes the title correction in
+[the target file](GapPairLongTargets.lean). All twelve additions
+passed fresh strict elaboration and stock replay, 197 modules matched
+the verified baseline and all 133 reports used only standard axioms.
+Seven source and helper hashes matched the four passing CLI trees.
 Run `bash research/check-gap-intensity.sh` for all 209 modules,
 133 queries and four CLIs.
 
