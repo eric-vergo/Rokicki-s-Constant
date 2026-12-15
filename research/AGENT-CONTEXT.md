@@ -90,17 +90,18 @@ short notes after verification. Route paper results below to Lean.
   leave occurrence in the prime stream open. Neither sign is known irrational.
 * **Actual prime pairs.** At each rank lag $1≤d≤(\log n)^A$ the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each
-  at least $c_ε n/d^{2+ε}$ for every fixed $ε>0$, fixed real $A≥0$
-  and all sufficiently large $n$. The [shell bound](external/PrimeLagPower.lean)
-  and its [fixed-lag prefix version](external/PrimeLagPowerPrefix.lean)
-  passed [author and independent Lean 4.33 stock checks](verified-program.md#short-intervals-and-consecutive-signs)
-  through `065942c`. The author repeated these checks with the public
-  tuple wrapper at `499d9b5`.
-  The [Lean 4.33 application](external/PrimeLag.lean) also gives the
+  at least $cn/d^2$ for one absolute $c>0$, each fixed real $A≥0$
+  and all sufficiently large $n$. The [quadratic proof](external/PrimeLagQuadratic.lean)
+  and [fixed-lag prefix bound](external/PrimeLagQuadraticPrefix.lean)
+  passed author direct Lean 4.33 checks at `219e185`, including the
+  [prime-weighted second moment](PrimeLagSquareTargets.lean). Stock and
+  independent replay are pending. The [higher-moment proof](external/PrimeLagPower.lean)
+  and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
+  $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)
+  through `065942c`, with author replay of the public tuple wrapper at
+  `499d9b5`. The [prime application](external/PrimeLag.lean) gives the
   quarter lower bound for every polylogarithmic physical window width.
-  The [quadratic reduction](external/PrimeLagSquare.lean) passed direct
-  checks. Its [prime-weighted second moment](PrimeLagSquareTargets.lean)
-  and limiting pair frequencies remain open.
+  Limiting frequencies and positive lower densities for 01 and 10 remain open.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
   The limit for the actual prime signs remains open. The

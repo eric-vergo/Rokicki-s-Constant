@@ -476,28 +476,41 @@ replay passed, with the same two style warnings. The author log SHA-256 is
 `124ffe608e47ba3992112bccef7ecc5e20978c61d2d4ea96fd513fff4a89d896`.
 Independent replay of this wrapper is pending.
 
-**Quadratic lag target, conditional.** With the same $H$, $Y=p_n$, $Z=p_{2n}$,
-$c=n/(Z-Y)$, use $1≤R≤⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
-$L=\texttt{divisorTest}\ R\ 1\ Y\ Z\ c$. Put
-$T_x=\texttt{testWindow}\ Z\ H\ \texttt{turnIm}\ L\ x$
-and let $D_x$ be the shell lead.
-The [prime application](external/PrimeLagSquare.lean) proves
-$\sum(2D_xT_x-T_x^2)≥Hn/8$ for some such $R$ at every fixed
-polylogarithmic physical width range. The [cutoff](PrimeLagSixth.lean)
-ensures $\operatorname{lcm}(q,r)≤R^2≤⌊n^{1/3}⌋$ for $q,r≤R$.
+**Quadratic lag loss on Lean 4.33.** One absolute $c>0$ gives $cn/d^2$
+pairs of each of 00 and 11 among $n≤i<i+d<2n$, eventually for all
+$1≤d≤(\log n)^A$ at every fixed real $A≥0$. The
+[shell proof](external/PrimeLagQuadratic.lean) establishes the
+[uniform statement](PrimeLagSquareTargets.lean). The
+[prefix proof](external/PrimeLagQuadraticPrefix.lean) gives
+[$c'N/d^2$ for $0≤i<i+d<N$](PrimeLagQuadraticPrefixTargets.lean)
+for each fixed positive $d$ and all sufficiently large $N$ depending on $d$.
+No claim of convergence of frequencies follows.
+
+With $H=⌈256d^2\log n⌉$, $Y=p_n$, $Z=p_{2n}$, $c_0=n/(Z-Y)$,
+take $L=\texttt{divisorTest}\ R\ 1\ Y\ Z\ c_0$ and
+$T_x=\texttt{testWindow}\ Z\ H\ \texttt{turnIm}\ L\ x$.
+For shell lead $D_x$ the [prime projection](external/PrimeLagSquare.lean)
+gives $\sum(2D_xT_x-T_x^2)≥Hn/8$ for some $1≤R≤⌊n^{1/6}⌋$.
+The [cutoff](PrimeLagSixth.lean) ensures
+$\operatorname{lcm}(q,r)≤R^2≤⌊n^{1/3}⌋$ for $q,r≤R$.
+The [weighted estimate](PrimeLagCenter.lean)
+$\sum_{0≤x<Z+H}M_xT_x^2≪d^2Hn$ holds uniformly over this cutoff range.
+[Splitting at an actual prime](PrimeLagSplit.lean) gives two
+[one-sided windows](PrimeLagSideBound.lean) and a bounded center.
+The [residue count](PrimeLagAnchor.lean) charges both boundaries and
+the [progression errors](PrimeLagRepeated.lean) allow the square
+of the divisor count for repeated moduli. For the main term use
+[reduced residues](PrimeLagUnit.lean), [alternation away from the diagonal](PrimeLagTurn.lean)
+and the [signed pair bound](PrimeLagAssemble.lean) to obtain
+[$O(H(1+\log R+(1+\log H)^2))$](PrimeLagMain.lean).
 [Completing two squares](PrimeLagWeighted.lean) and
-[balancing signs](PrimeLagSquare.lean) give $cn/d^2$ assuming the single
-[open estimate](PrimeLagSquareTargets.lean) $\sum_{0≤x<Z+H} M_x T_x^2 ≪ d^2 H n$
-uniformly in these cutoffs and the same lag range.
-The [reduced-residue identity](PrimeLagUnitTargets.lean) for its main term
-[holds for every squarefree pair](PrimeLagUnit.lean). The prime
-application and identity passed author direct Lean 4.33 checks at
-`a4e67b6` and `8f22a87` with standard axioms. The [gcd and divisor sums](PrimeLagMass.lean)
-and [Ramanujan bounds](PrimeLagAtom.lean) passed direct checks at
-`61c8b3d` with standard axioms. The [alternating progression estimate](PrimeLagTurn.lean)
-passed direct checking at `f6c4631`. Stock and independent
-checks are pending. Still needed are estimates on weighted progression
-errors and off-diagonal cancellation of $(-1)^{a/2}$ over even offsets $a$.
+[balancing signs](PrimeLagSquare.lean) finish the proof.
+
+At `219e185` direct author run `7718` exited 0 on both applications.
+All five endpoint axiom reports used the standard three. Run
+`bash research/check-prime-lag.sh --square` for the complete power
+check plus the quadratic proof, with [both roots](external/PrimeLagAll.lean)
+in one stock replay. Stock and independent checks are pending.
 
 ### Averaged short prime races and a single numerical test
 
