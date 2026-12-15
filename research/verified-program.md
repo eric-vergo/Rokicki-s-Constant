@@ -1428,9 +1428,43 @@ and `e89d878f2efcddb6213042dcde6733208497ac31f7bb1055c1f675345e63045f`.
 Run
 `bash research/check-prime-switch-uniform.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
-**Next Lean target, open.** For $1/λ^2$ test $P-2W=H-2$, verified by
-exact division for $2≤H≤15$. A uniform lower bound proportional to
-$(H-2)n/P^2$ for $H≥3$ would retain this sign excess.
+**Exact excess and growing periods.** At `60b616b` direct Lean 4.33
+checks passed. With the same [common-weight hypotheses](PrimeSwitchUniformTargets.lean)
+as above and $S=|P-2W|$, the [prime discrepancy estimate](PrimeMersenneRange.lean)
+gives some $κ>0$ such that eventually, uniformly for $P≤\exp(κ\sqrt{\log n})$,
+each directed count is at least $Sn/(24P^2)$ in $[n,2n)$ and
+$Sn/(72P^2)$ in $[0,n)$. The [proof](PrimeMersenneExcess.lean) keeps
+the full signed imbalance. These bounds alone are zero when $2W=P$.
+
+Take $H≥2$, $q=2^H-1$, $P=Hq$ and $y=p(ρ-1/q^2)$ with positive
+integers $p,h$ and $p(2^h-1)∣q$. At $1/q^2$ the [first $H-1$ columns](PrimeMersenneColumn.lean)
+each have $(q-1)/2$ ones, and the [last column](PrimeMersenneThreshold.lean)
+has $(q+1)/2$. Thus [$P-2W=H-2$](PrimeMersenneWeight.lean).
+For $H≥3$ this yields the [growing-period bounds](PrimeMersenneSwitch.lean)
+with $S=H-2$. At $H=2$ the six-bit period has three ones. The previous
+common-weight theorem covers this balanced case. Combining them gives
+absolute $c,κ'>0$ such that eventually, simultaneously for every
+$2≤H≤κ'\sqrt{\log n}$, [each directed count in both intervals](PrimeMersenneHeightTargets.lean)
+is at least $cHn/P^2=cn/(Hq^2)$.
+
+Exact controls checked 15 weights, 65 columns and 288 directed counts.
+With $n=2^{20}$, the first $2n+100$ odd primes give an enclosure of
+$ρ$ whose endpoints agree on the first $2n$ fractional bits after each
+tested transform. For $7ρ-1/7$ at lag one both shell counts are 263,108
+and both counts in $[0,2n)$ are 525,701. The maximum absolute prime-sign
+sum through $2n$ is 574. It gives $2P⋅574+28P^3≤n/2$ at $P=21$,
+so the [finite estimate](PrimeMersenneDiscrepancy.lean) already forces
+each shell count to be at least 100.
+
+Stock and independent checks are pending. Run
+`bash research/check-prime-mersenne.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
+
+**Next Lean target, open.** For $R∣q$, $R>0$, $q∤u$ and
+$\gcd(R,|u|)=1$, test whether the first $HR$ bits of $u/(qR)$ have
+the same signed excess as the first $H$ bits of $u/q$. In each column
+the $R$ lifts should be equally spaced. Exact checks passed for 20,832
+signed cases with $2≤H≤10$. For $p(2^h-1)∣R$ also test the common-weight
+hypothesis and moving switch bounds for $p(ρ-u/(qR))$.
 
 ### Averaged short prime races and a single numerical test
 

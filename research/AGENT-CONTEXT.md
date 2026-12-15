@@ -245,8 +245,13 @@ short notes after verification. Route paper results below to Lean.
   at `66be741` give positive lower density for each direction in both
   shells and prefixes at gap one for $7ρ-1/7$ and $3ρ-1/3$, and at
   every fixed positive $h∣H$ for $ρ-1/(2^H-1)^2$ with fixed $H≥2$.
-  Constants may depend on $H,h$. All 17 modules passed author and
-  independent stock replay. See the [uniform bounds](verified-program.md#directed-unequal-pairs).
+  All 17 modules passed author and independent stock replay.
+  At `60b616b` the [moving-range theorem](external/PrimeMersenne.lean)
+  covers $p(ρ-1/q^2)$ with $q=2^H-1$, $p(2^h-1)∣q$ and $p,h>0$.
+  For some $c,κ>0$, eventually both directed counts in both intervals
+  are at least $cn/(Hq^2)$ simultaneously for $2≤H≤κ\sqrt{\log n}$.
+  Direct checks passed. Stock and independent checks are pending.
+  See the [exact excess and open generalization](verified-program.md#directed-unequal-pairs).
   Positive density of switches at $ρ$ remains open.
   For every $ε>0$ one $c_ε>0$ works for all fixed
   real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the
