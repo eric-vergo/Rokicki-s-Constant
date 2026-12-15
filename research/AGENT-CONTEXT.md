@@ -32,7 +32,8 @@ short notes after verification. Route paper results below to Lean.
   $3ρ±F(1/4)=A/(2^tQ)$. See the [index](verified-program.md#results-for-the-research-program)
   for replay and independent review. [All-period descent](CrossBaseDescent.lean)
   gives a common fixed reading. [Two equations](CrossBaseDescentExample.lean)
-  can hold without a third. The [branch results](CrossBaseEscapeCheck.lean)
+  can hold without a third. The [sixteenth-period test](check-cross-base-sixteenth.lean)
+  is diagnostic only. The [branch results](CrossBaseEscapeCheck.lean)
   leave occurrence in the prime stream open. Neither sign is known irrational.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
