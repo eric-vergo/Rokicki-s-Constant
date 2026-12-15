@@ -22,7 +22,7 @@ for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
   case "$f" in
     */CrossBaseCoprimeGrid.olean|*/CrossBaseHalfPeriod*.olean|*/CrossBaseSignedPeriod.olean) continue ;;
     */CrossBaseEighth*.olean|*/CrossBaseDescent*.olean|*/CrossBaseOpposite*.olean) continue ;;
-    */CrossBaseQuartet*.olean) continue ;;
+    */CrossBaseQuartet*.olean|*/CrossBaseColumn*.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
   ln -s "$f" "$out/${f#"$tree/"}"
@@ -45,7 +45,10 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     external/CrossBaseEighthPeriod CrossBaseDescentTargets CrossBaseDescent \
     CrossBaseOppositeTargets CrossBaseOpposite CrossBaseOppositeGrid external/CrossBaseOpposite \
     CrossBaseQuartetTargets CrossBaseQuartet CrossBaseQuartetWeights CrossBaseQuartetDifference \
-    CrossBaseQuartetGrid external/CrossBaseQuartet; do
+    CrossBaseQuartetGrid external/CrossBaseQuartet \
+    CrossBaseColumnTargets CrossBaseColumnGridTargets CrossBaseColumnCollision CrossBaseColumnSplit \
+    CrossBaseColumnPeriod CrossBaseColumnTransfer CrossBaseColumnPath CrossBaseColumnStart \
+    CrossBaseColumnGrid external/CrossBaseColumn; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
     tee "$out/reports"
   expected=1
@@ -53,6 +56,13 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     *Targets|CrossBaseThirdWrap|CrossBaseThirdDivision) expected=0 ;;
     CrossBaseEighthMachine|CrossBaseEighthDivision|CrossBaseEighthSource) expected=0 ;;
     CrossBaseEighthFraction|CrossBaseEighthRotation) expected=0 ;;
+    CrossBaseColumnSplit)
+      if [[ $(grep -c 'depends on axioms:' "$out/reports") -ne 1 ]] ||
+          ! grep -q 'split_next.*depends on axioms: \[propext, Quot.sound\]' "$out/reports"; then
+        echo "Unexpected axiom report for $m" >&2
+        exit 1
+      fi
+      continue ;;
     CrossBaseEighthCertificate)
       if [[ $(grep -c 'depends on axioms:' "$out/reports") -ne 2 ]] ||
           ! grep -q 'starts_checked.*depends on axioms: \[propext, Quot.sound\]' "$out/reports" ||
@@ -78,3 +88,4 @@ done
 "$prefix/bin/leanchecker" -v research.external.CrossBaseEighthPeriod
 "$prefix/bin/leanchecker" -v research.external.CrossBaseOpposite
 "$prefix/bin/leanchecker" -v research.external.CrossBaseQuartet
+"$prefix/bin/leanchecker" -v research.external.CrossBaseColumn

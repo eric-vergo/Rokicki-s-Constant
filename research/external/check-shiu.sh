@@ -187,6 +187,15 @@ research/CrossBaseQuartet.lean
 research/CrossBaseQuartetWeights.lean
 research/CrossBaseQuartetDifference.lean
 research/CrossBaseQuartetGrid.lean
+research/CrossBaseColumnTargets.lean
+research/CrossBaseColumnGridTargets.lean
+research/CrossBaseColumnCollision.lean
+research/CrossBaseColumnSplit.lean
+research/CrossBaseColumnPeriod.lean
+research/CrossBaseColumnTransfer.lean
+research/CrossBaseColumnPath.lean
+research/CrossBaseColumnStart.lean
+research/CrossBaseColumnGrid.lean
 research/CrossBaseFifteenths.lean
 research/CrossBaseFifteenthsWord.lean
 research/CrossBasePrimeWord.lean
@@ -354,7 +363,8 @@ audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGr
   audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseRepunit 1 && audit_adapter CrossBaseIrrationality 12 && audit_adapter CrossBaseBias 1 && audit_adapter CrossBaseBiasExcess 2 && audit_adapter CrossBaseBiasRunEnd 1 &&
   audit_adapter CrossBaseCoprimeGrid 7 && audit_adapter CrossBaseHalfPeriod 2 &&
   audit_adapter CrossBaseQuarterPeriod 2 && audit_adapter CrossBaseEighthPeriod 2 &&
-  audit_adapter CrossBaseOpposite 2 && audit_adapter CrossBaseQuartet 2 || exit 1
+  audit_adapter CrossBaseOpposite 2 && audit_adapter CrossBaseQuartet 2 &&
+  audit_adapter CrossBaseColumn 2 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

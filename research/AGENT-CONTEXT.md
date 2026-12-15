@@ -30,7 +30,9 @@ short notes after verification. Route paper results below to Lean.
 * **Cross-base.** The [eighth-period prime adapter](external/CrossBaseEighthPeriod.lean)
   gives $Q∣15A$ if $Q∣4^{8L}-1$, $L$ odd, $Q>0$, and
   $3ρ±F(1/4)=A/(2^tQ)$. The [negating rotation adapter](external/CrossBaseOpposite.lean)
-  gives the same conclusion for $Q∣3(4^N+1)$ at any $N>0$.
+  gives the same conclusion for $Q∣3(4^N+1)$ at any $N>0$, as does the
+  [mixed column argument](external/CrossBaseColumn.lean) for
+  $Q∣(4^{2^a L}+1)(4^L-1)$ with odd $L$.
   The [two-scale adapter](external/CrossBaseQuartet.lean) excludes all
   $Q∣(4^N+1)(4^M+1)$ with positive $N,M$ and $2M∣N$.
   See the [index](verified-program.md#results-for-the-research-program)
