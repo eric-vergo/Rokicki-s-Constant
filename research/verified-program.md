@@ -489,7 +489,7 @@ All 108 inputs matched that pin. Its 105 fresh local modules,
 272 hashes and compiled paths, 65 standard-only reports and full stock
 replay passed, with the same two style warnings. The author log SHA-256 is
 `124ffe608e47ba3992112bccef7ecc5e20978c61d2d4ea96fd513fff4a89d896`.
-Independent replay of this wrapper is pending.
+The combined quadratic check below also covers this wrapper.
 
 **Quadratic lag loss on Lean 4.33.** One absolute $c>0$ gives $cn/d^2$
 pairs of each of 00 and 11 among $n≤i<i+d<2n$, eventually for all
@@ -525,7 +525,16 @@ At `219e185` direct author run `7718` exited 0 on both applications.
 All five endpoint axiom reports used the standard three. Run
 `bash research/check-prime-lag.sh --square` for the complete power
 check plus the quadratic proof, with [both roots](external/PrimeLagAll.lean)
-in one stock replay. Stock and independent checks are pending.
+in one stock replay. Author run `20314` exited 0 at `219e185` on
+Lean 4.33.0 `d8b18978`. All 150 inputs matched before and after,
+including the 105 power modules at `499d9b5`. All 147 local modules
+elaborated freshly, with 100 standard-only axiom reports including
+`variable_tuple_bound`. The 272 prepared source hashes and compiled
+import paths matched. Two style warnings were confined to temporary
+adapter copies. The combined compiled closure passed `--fresh`, using
+the prepared upstream build. Independent replay is pending.
+The author log SHA-256 is
+`733e347d4d6e398004306d61688a984215944963d273083a60b9e697aa0ab623`.
 
 **Comparison with results on runs.** [Maynard, Theorem 3.3, p. 3](https://arxiv.org/pdf/1405.2593#page=3)
 and [Radomskii, Theorem 1.1, p. 1](https://arxiv.org/pdf/2012.12672#page=1)

@@ -97,9 +97,10 @@ short notes after verification. Route paper results below to Lean.
   at least $cn/d^2$ for one absolute $c>0$, each fixed real $A≥0$
   and all sufficiently large $n$. The [quadratic proof](external/PrimeLagQuadratic.lean)
   and [fixed-lag prefix bound](external/PrimeLagQuadraticPrefix.lean)
-  passed author direct Lean 4.33 checks at `219e185`, including the
-  [prime-weighted second moment](PrimeLagSquareTargets.lean). Stock and
-  independent replay are pending. The [higher-moment proof](external/PrimeLagPower.lean)
+  passed author Lean 4.33 stock replay at `219e185`, including the
+  [prime-weighted second moment](PrimeLagSquareTargets.lean). Independent
+  replay is pending. The [fourth moment](PrimeLagFourthTargets.lean) is
+  an unproved target. The [higher-moment proof](external/PrimeLagPower.lean)
   and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
   $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)
   through `065942c`, with author replay of the public tuple wrapper at
