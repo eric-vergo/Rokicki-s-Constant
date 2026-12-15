@@ -248,9 +248,12 @@ short notes after verification. Route paper results below to Lean.
   Author strict and stock checks passed on nine new modules, all 182
   queries standard-only. Independent replay passed on nine fresh and
   254 matched modules with all 182 reports standard-only and four CLI
-  trees matched by hash. For coprime-filtered
-  readings align the common tail after the two respective counts of
-  retained prefix entries, allowing a signed power of the base.
+  trees matched by hash. [Coprime-filtered readings](GapLiftFilterTargets.lean#L37)
+  at `09a4883` have a rational affine correction with exponent equal to
+  the prime retained count minus the replacement retained count before
+  alignment. [Both signs occur](GapLiftShift.lean#L32). [Mixed families](GapLiftFieldTargets.lean)
+  generate identical fields over $ℚ$. Author strict and stock passed on six
+  new modules, 189 standard-only reports. Independent review pending.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

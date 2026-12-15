@@ -1774,19 +1774,41 @@ integer base $b≥2$. Including all entries from index zero gives an
 [explicit rational difference](GapLiftReadTargets.lean), preserving
 irrationality. In particular reading $x_i\bmod m$ is irrational for
 $m≥3$, $b>m$ by the [prime theorem](../RokickiConstant/General/ResidueConstant.lean).
-For a reading that omits nonunits, unequal numbers omitted in the two
-prefixes could also cause a power-of-$b$ factor. The filtered comparison
-remains a separate target.
 
 Author strict elaboration and stock replay passed on Lean 4.36 for
 nine new modules. All 182 axiom queries used only standard axioms.
-Run `bash research/check-gap-intensity.sh` for 263 modules and four CLIs.
 At `a30c42e` independent Lean 4.36 verification passed with nine fresh
 strict elaborations and stock replays. The remaining 253 modules from
 `e6178cf` and `GapHighBits` from `7343525` matched verified sources and
 import closures. All 182 reports used only standard axioms, with
 `modelValue_inj` omitting choice. Seven source and helper hashes
 matched the four passing CLI trees.
+
+At `09a4883` the [filtered transfer](GapLiftFilterTargets.lean#L37)
+holds for each `wheelOutput M N x y`, modulus $m≥1$, integer base $b≥2$
+and rational weights on units modulo $m$. Take any $k$ from which
+$x_i≡p_i$ modulo $m$ and $p_i$ is coprime to $m$. Such a $k$ exists.
+For $z=x,p$, let $a_z$ count retained indices $i<k$ and $P_z$ sum
+their weights in retained order with factors $b^{-j-1}$ starting at $j=0$.
+The [enumeration](GapLiftIndex.lean#L50) and [affine formula](GapLiftFilter.lean#L42)
+give $X=P_x+b^{a_p-a_x}(Y-P_p)$ for the filtered reading $X$ and
+$Y=$ `Real.weightedResidueConstant`. They have the same membership in
+every intermediate field over $ℚ$, with explicit irrationality and
+transcendence equivalences. [Field equality](GapLiftField.lean#L13)
+also holds for arbitrary mixed families of filtered and all-index
+readings, with any common additional generators.
+
+If every prime divisor of $m$ lies in the unchanged prefix, $a_p≥a_x$.
+For $m∣M$ the counts and readings [agree exactly](GapLiftFilter.lean#L67).
+[One rational example](GapLiftShift.lean#L32) with unchanged $ρ$ replaces
+$p_8=23$ by $27$, adding $1/128$ to a rational total. The common prefix
+now ends at $19$, and $x_9=29$. At cutoff $9$, modulus $3$ loses one
+retained letter and modulus $23$ gains one, giving factors $b$ and
+$1/b$ respectively. Neither congruence holds at index eight.
+Author strict elaboration and serial stock replay passed for six new
+modules on Lean 4.36. All 189 queries used only standard axioms.
+Independent replay is pending.
+Run `bash research/check-gap-intensity.sh` for 269 modules and four CLIs.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
