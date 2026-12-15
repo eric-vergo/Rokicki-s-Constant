@@ -121,8 +121,9 @@ short notes after verification. Route paper results below to Lean.
   $d^{4/3}$, the [finite band expansion](PrimeLagBandExpansion.lean),
   [offset cancellation](PrimeLagBandEvent.lean) and
   [prime-value mass](PrimeLagBandMass.lean). Independent replay is pending.
-  The [common test](PrimeLagFourthTargets.lean) remains open.
-  Next check the [signed unit average](PrimeLagBandMomentTargets.lean).
+  The [signed unit average](PrimeLagBandMoment.lean) passed individual
+  stock checks at `7fd8112`. The [prime comparison](PrimeLagBandAnchorTargets.lean)
+  and [common test](PrimeLagFourthTargets.lean) remain open.
   The [higher-moment proof](external/PrimeLagPower.lean)
   and its [prefix version](external/PrimeLagPowerPrefix.lean) with loss
   $d^{2+ε}$ passed [author and independent stock checks](verified-program.md#short-intervals-and-consecutive-signs)

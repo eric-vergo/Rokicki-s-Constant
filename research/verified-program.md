@@ -673,11 +673,20 @@ passed against compiled dependencies, with two known style warnings in
 temporary copies. Independent replay is pending. The author log SHA-256 is
 `40115ae87288ef42c44d7f75391e12db82798a8eaadb61989863f11c405f89f9`.
 
-The [joint signed moment](PrimeLagBandMomentTargets.lean), projection
-and prime progression errors remain open, so the $d^{4/3}$ conclusion
-remains conditional. The [higher-order contraction](PrimeLagTensorTargets.lean)
-is a separate target with counting measure and one local assignment
-at an isolated vertex.
+The [joint expansion](PrimeLagBandGlobal.lean) across all bands costs
+$O((\log y)^{4-m})$ for $m$ different shifts times $K/p$ per exceptional
+prime. [Only visible primes](PrimeLagBandVisible.lean) contribute.
+The [signed moment](PrimeLagBandMoment.lean) of the product of unit
+averages over bands is at most
+$C(H\log^3 y+H^2\log^2 y+H^2(1+\log y)\log^k H)$
+for absolute $C,k$ and $y,H≥2$. [Five multiplicities](PrimeLagBandMultiplicity.lean)
+give the coefficients $1,4,3,6,1$. Individual author stock checks
+`31578` passed for 18 further modules at `7fd8112` and the separate
+[higher-order contraction target](PrimeLagTensorTargets.lean).
+Combined and independent checks of these additions are pending.
+The [prime comparison](PrimeLagBandAnchorTargets.lean) and projection
+remain open, so the $d^{4/3}$ conclusion remains conditional. The test
+sums over the integers in $[Y,Z)$, with primes providing the anchors.
 
 ### Averaged short prime races and a single numerical test
 
