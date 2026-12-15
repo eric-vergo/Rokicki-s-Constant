@@ -58,7 +58,7 @@ def rational_control(end):
         x.append(x[-1]+gap)
         tail = 2*tail-x[i]
         assert tail == x[-1]+g[i+1]
-    return g[:end]
+    return x, g[:end]
 
 
 def certified_integers(end):
@@ -77,7 +77,7 @@ def certified_integers(end):
         prefix = 2*prefix+p[i]
     assert y[:6] == [1, 2, 2, 3, 2, 3]
     assert all(2*(y[i]-y[i+1]//2) == p[i+1]-p[i] for i in range(1, end-1))
-    return y
+    return p, y
 
 
 def cost(counts):
@@ -95,6 +95,25 @@ def entropy(y, n, k, t):
     return max(0, (a-d)//n), -((c-b)//n), col
 
 
+def rounded_packets(stream, n):
+    """Uses exactly the starting primes at n through 2*n-1+depth."""
+    base = 1 << (n.bit_length()-1).bit_length()
+    depth = 4*(base.bit_length()-1)
+    assert 2*n+depth <= len(stream)
+    modulus = base**4
+    packet = helpers["packet"]
+    value = packet(stream, n, depth)
+    result = [None]*n
+    for i in range(n, 2*n):
+        if i in (n, n+1, n+n//2, 2*n-1):
+            assert value == packet(stream, i, depth)
+        result.append((value+base**3)//modulus)
+        if i+1 < 2*n:
+            value = (2*value - modulus*(stream[i+1]-stream[i])
+                     + stream[i+depth+1]-stream[i+depth])
+    return result, depth
+
+
 def fixed(lo, hi):
     """Certify six decimals by rounding toward negative infinity."""
     assert lo <= hi
@@ -104,17 +123,18 @@ def fixed(lo, hi):
 
 
 def main():
-    end = 2**19+2
+    end = 2**19+20
     prime = certified_integers(end)
     model = rational_control(end)
     assert entropy([0, 1]*8, 8, 1, 1)[2] == Fraction(1, 2)
     assert entropy([0, 1]*8, 8, 1, 2)[2] == 1
     print("stream N k t T_N H_nats H/loglogN H-loglogN logN*collision")
+    print("packets stream N T_N depth changed logN*packetCollision")
     for n in (8, 32, 256, 4096, 65536, 262144):
         x, z = log_bounds(n)
         moving = factorial((n.bit_length()-1).bit_length()-1)
         a, b = log_bounds(x, D)[0], log_bounds(z, D)[1]
-        for name, y in (("prime", prime), ("rational", model)):
+        for name, (stream, y) in (("prime", prime), ("rational", model)):
             collisions = {}
             for k, t in sorted({(1, 1), (1, 3), (1, 7), (1, moving), (2, 1)}):
                 l, h, col = entropy(y, n, k, t)
@@ -128,6 +148,13 @@ def main():
                     total = sum(y[n:2*n])
                     # Exact unshifted finite inequality with positive scale x/D.
                     assert 16*x*n*D-8*total*D**2-16*n*D**2 <= 9*x*x*n*col
+            rounded, depth = rounded_packets(stream, n)
+            changed = sum(rounded[i] != y[i] for i in range(n, 2*n))
+            col = entropy(rounded, n, 1, moving)[2]
+            assert n*abs(col-collisions[moving]) <= 2*changed
+            if name == "rational":
+                assert changed == 0
+            print("packets", name, n, moving, depth, changed, fixed(col*x, col*z))
 
 
 if __name__ == "__main__":
