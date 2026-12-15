@@ -219,7 +219,9 @@ take the repeated words $v=1010$, $u=0101$, $w=1001$ in the roles
 of $x_a,x_{a-1},x_{a-2}$. Then $X(v)-X(u)=1/3$ and
 $3(X(v)-X(w))=1/5=Y(v)-Y(u)$. But $3X(v)=2$ while
 $Y(v)-Y(w)=3/255$, so the relation with $x_1=w$ fails.
-For $a=3$ the next test is to enforce both relations simultaneously.
+For $a=3$ an [exploratory finite check](cross-base-eighth.md) enforces
+both relations simultaneously. Its reduction from real tails and its
+coverage of all allowed words still require verification.
 
 ### Denominators five and fifteen
 
@@ -243,8 +245,9 @@ Write a periodic source in an even number P of binary digits and let J = 4ᴾ �
 fewer one than half its length.** The displayed lengths are $P_j=2·6^j$.
 At the same time, for $j≥1$ each period read cyclically contains a constant
 run of length at least $2^j$ and both alternating words of that length.
-These are statements about periodic branches of a proposed relation. The
-prime digits need not contain any such branch for an entire period.
+These are statements about periodic branches of a proposed relation.
+They do not establish which branches occur in the prime digits or where
+their blocks would start.
 
 Here is the calculation. Let $e$ be the alternating word starting with
 either bit. Its base-four value is $1/15$ or $4/15$. Let $w$ have even
