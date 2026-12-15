@@ -134,9 +134,13 @@ short notes after verification. Route paper results below to Lean.
   logarithmic. The [attained minimum](GapRankMinimum.lean) has exponent
   one. A [limsup of at least $1/2$](GapRankMinimumTargets.lean) after
   division by $\log N$ remains open. [Hand check](gap-intensity.md#past-signature-rank)
-  [Stride two](GapRankMoment.lean) leaves a phase-tagged second moment
-  open for arbitrarily large fixed word lengths and then arbitrarily
-  late shells. [Stride one fails](GapRankFixed.lean) in that same order.
+  The [untagged stride-two test](GapRawStrideTargets.lean) permits
+  trimming an arbitrarily small fraction. The critical scale
+  $(c\log N)^k$ for every $0<c<e/2$ remains open. At the short depth
+  [every power below k](GapRawTrimTargets.lean) works unconditionally
+  for each fixed length $k$ and stride. [Stride one fails](GapRankFixed.lean)
+  at critical scale. See the [evidence](verified-program.md#one-weighted-count-of-future-primes)
+  for the order of limits and the review boundary.
   [Local coprimality](GapRankLocal.lean) suffices to realize every even
   two-step transition but does not give prime frequencies.
   [Formulas and controls](gap-intensity.md#fixed-signature-words).

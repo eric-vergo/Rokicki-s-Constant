@@ -1097,6 +1097,33 @@ in both sources and imports. All 69 endpoint queries reported only
 The review of `efde561` checked ties, the order of the two limits
 and the coprimality scope. The local construction permits composites.
 
+The [untagged criterion](GapRawStrideTargets.lean) at `d63b42b`
+removes the phase tag from the data. Put $x=\log N$. For every
+$ε>0$ and $0<c<e/2$, seek arbitrarily large fixed $h$, each with
+arbitrarily late $N$, some $2L≤N$ and a subset of at least $(1−ε)N$
+starts in $[N,2N−2h)$ such that
+$(cx)^{h+1}∑_w n_w^2≤N^2$. Count raw words of $h+1$ preceding
+$L$-gap signatures at stride two, including self-pairs.
+[The proof](GapRawStride.lean) fixes a single period $t$ under
+rationality, uses the strict rank saving to choose $a<1/2$ and
+$ea<c<e/2$, then absorbs $t(ea/c)^{h+1}$. No bound on $t$ is needed.
+[Cauchy–Schwarz](GapTrimCriterion.lean) bounds the raw sum by
+$U_N$ times the tagged sum on the same starts.
+
+**Proved range.** At `4fa7b43` and `cc76cf4`, for every fixed
+stride $d≥1$, length $k=h+1$ and $s<k$, any $x^s$ words cover
+$o(N)$ starts, [uniformly](GapWordSpread.lean) for $L≤N$ and
+$2^L≥x$. For every $ε>0$, all sufficiently late $N$ admit at least
+$(1−ε)N$ starts in $[N,2N−dh)$ at the short rank depth with
+$x^s∑_w n_w^2≤N^2$ [without tags](GapRawTrimTargets.lean) and
+$x^s U_N∑_{r,w} n_{r,w}^2≤N^2$ [with tags](GapWordTrim.lean).
+The missing step is the **critical exponent and constant**. The
+subcritical result holds even at stride one. Author Lean 4.36 strict
+elaboration passed through `cc76cf4` including the generic packing
+change and its callers. Author stock replay at `4fa7b43` passed
+seven modules and three standard axiom checks. Later stock and
+independent checks are pending. Run `bash research/check-gap-intensity.sh`.
+
 ### How rare can the prime-gap witnesses be?
 
 Use zero-based primes p₀ = 2. Let Tₙ be the weighted average of pₙ, pₙ₊₁, … with weights 1/2, 1/4, … . Then 2ⁿS differs from Tₙ by an integer, and Gₙ = Tₙ − pₙ. Thus all three numbers have the same fractional part. If S = a/b, those parts lie on the grid of multiples of 1/b. Conversely, if two fractional parts repeat at distinct indices u and v, then (2ᵘ−2ᵛ)S is an integer, so S is rational. Lean also proves that arbitrarily close approaches to an integer from either fixed side force an infinite set of fractional parts. The special case of approaches to six from above gives the criterion used in the scan. At n = 0 one can check the normalization directly, since T₀ = S and G₀ = S−2. [Lean proof](../RokickiConstant/General/ErdosTailOrbit.lean)
