@@ -1331,12 +1331,25 @@ $(3/2)\log N$. The sieve bounds the fraction below $c\log N$ by
 $O(c^2)$, allowing a [rank permutation](GapPairRanks.lean)
 that strictly improves the geometric upper bound.
 
+At `0d5af76` the [actual additive bound](GapPairAdditive.lean) is
+$H_k≥kℓ−B_k$ for each fixed $k$ and all sufficiently large $N$.
+Write $D=k+2(2k+1)^2$. The [small-set estimate](GapPairSmallSets.lean)
+gives one $C_k≥1$ such that for all late shells, every $u≥1$ and
+every finite set $S$ of words, at most
+$N/u+|S|C_ku^D N/(\log N)^k$ starts in $[N,2N)$ give words in $S$.
+The [span and divisor cutoffs](GapPairScales.lean) leave at most
+$N/u$ exceptional starts. Each fixed word leaves [only k free
+offsets](GapPairLifts.lean). [Summing dyadic tails](GapInformationLayers.lean)
+gives $B_k=\log C_k+8(D+1)\log 2$ on the actual $N−2k$ starts.
+Author strict Lean 4.36 elaboration passed. Stock and independent
+checks pending.
+
 For full retention the sufficient lower target is
 $H_k≥(k+1)(ℓ+1−\log 2+\log(N/(N−2k))−ε)$ for each $ε>0$
 and arbitrarily large $k$ on arbitrarily late shells. The difference
 between the upper and target additive constants per letter is
 $\log 3−η$ before charging the extra letter. The fixed-length
-limit supplies no additive lower constant. Taking $ℓ=o(k)$
+limit alone supplies no additive lower constant. Taking $ℓ=o(k)$
 would make the extra cost per pair vanish. The elementary constraint
 $H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
 

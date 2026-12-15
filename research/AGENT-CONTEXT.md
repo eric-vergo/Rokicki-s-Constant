@@ -168,8 +168,9 @@ short notes after verification. Route paper results below to Lean.
   geometric upper bound holds for total information.
   The [retained bound](GapPairRetained.lean) at `ec5f220` requires
   $k=Ω(\log\log N)$ even with trimming, author stock passed.
-  The additive
-  lower threshold for growing $k$ remains open.
+  At `0d5af76` the [additive deficit](GapPairAdditive.lean) is bounded
+  for each fixed $k$ on actual primes, author strict elaboration.
+  The additive lower threshold for growing $k$ remains open.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
