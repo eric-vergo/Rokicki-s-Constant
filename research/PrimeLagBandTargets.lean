@@ -24,7 +24,8 @@ noncomputable def truncated (B : Finset ℕ) (L i : ℕ) : ℝ :=
 noncomputable def test (y b i : ℕ) : ℝ :=
   ∏ j ∈ range (y+1), truncated (primes y j) (b+j) i
 
-/-- Signed physical test at the actual odd primes in the shell. -/
+/-- Signed window sum over all integers in the prime-bounded shell [Y,Z).
+Only the mixed projection and the window multiplicities sample prime anchors. -/
 noncomputable def windowTest (n H y b : ℕ) :=
   let Y := oddPrime n
   let Z := oddPrime (2*n)

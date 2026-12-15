@@ -30,7 +30,7 @@ theorem weighted_sum_test (n H R : ℕ) :
       ext; simp only [mem_filter,mem_Ico,mem_range]; omega]
   rw [sum_Ico_eq_sum_range,show oddPrime i + H - oddPrime i = H by omega]
 
-private theorem split_interval (p t l : ℕ) (hp : l ≤ p) (f : ℕ → ℝ) :
+theorem lag_split_interval (p t l : ℕ) (hp : l ≤ p) (f : ℕ → ℝ) :
     ∑ i ∈ Ico (p-l) (p+t+1), f i =
       (∑ a ∈ Ioc 0 l, f (p-a)) + f p + ∑ a ∈ Ioc 0 t, f (p+a) := by
   have h₁ : ∑ a ∈ Ioc 0 l, f (p-a) = ∑ i ∈ Ico (p-l) p, f i := by
@@ -58,14 +58,14 @@ private theorem split_interval (p t l : ℕ) (hp : l ≤ p) (f : ℕ → ℝ) :
   rw [h₁,h₂,← sum_Ico_consecutive f (by omega : p-l ≤ p+1) (by omega : p+1 ≤ p+t+1),
     sum_Ico_succ_top (by omega : p-l ≤ p)]
 
-private theorem shift_plus {p : ℕ} (hp : p % 4 = 1 ∨ p % 4 = 3) (a : ℕ) :
+theorem turnIm_shift_plus {p : ℕ} (hp : p % 4 = 1 ∨ p % 4 = 3) (a : ℕ) :
     turnIm (p+a) = turnIm p * turnRe a := by
   have h : a % 4 < 4 := Nat.mod_lt _ (by decide)
   unfold turnRe turnIm
   rw [Nat.add_mod]
   rcases hp with hp|hp <;> rw [hp] <;> interval_cases a % 4 <;> norm_num
 
-private theorem shift_minus {p a : ℕ} (hp : p % 4 = 1 ∨ p % 4 = 3) (ha : a ≤ p) :
+theorem turnIm_shift_minus {p a : ℕ} (hp : p % 4 = 1 ∨ p % 4 = 3) (ha : a ≤ p) :
     turnIm (p-a) = turnIm p * turnRe a := by
   have h : p-a ≡ p+3*a [MOD 4] := by
     apply Nat.ModEq.add_right_cancel' a
@@ -75,7 +75,7 @@ private theorem shift_minus {p a : ℕ} (hp : p % 4 = 1 ∨ p % 4 = 3) (ha : a �
   have he : turnRe (3*a) = turnRe a := by
     unfold turnRe
     split_ifs <;> first | omega | norm_num
-  rw [← he,← shift_plus hp]
+  rw [← he,← turnIm_shift_plus hp]
   unfold turnIm
   rw [show (p-a)%4 = (p+3*a)%4 from h]
 
@@ -104,14 +104,14 @@ theorem split_test (n H R p t : ℕ) (hp : p ∈ intervalPrimes (oddPrime n) (od
         have := mem_Ico.mp hi
         exact hn (mem_filter.mpr ⟨mem_range.mpr hu,mem_Ico.mpr (by unfold l at *; omega)⟩)
       simp [f,L,divisorTest,not_lt_of_ge hu]
-  rw [hw,split_interval _ _ _ hl,mul_add,mul_add]
+  rw [hw,lag_split_interval _ _ _ hl,mul_add,mul_add]
   have h₁ : ∑ a ∈ Ioc 0 l, f (p-a) = turnIm p * side n (H-t-1) R false p := by
     unfold side
     dsimp only [offset]
     rw [mul_sum]
     refine sum_congr rfl fun a ha ↦ ?_
     unfold f
-    rw [shift_minus hm ((mem_Ioc.mp ha).2.trans hl),mul_assoc]
+    rw [turnIm_shift_minus hm ((mem_Ioc.mp ha).2.trans hl),mul_assoc]
     rfl
   have h₂ : ∑ a ∈ Ioc 0 t, f (p+a) = turnIm p * side n t R true p := by
     unfold side
@@ -119,7 +119,7 @@ theorem split_test (n H R p t : ℕ) (hp : p ∈ intervalPrimes (oddPrime n) (od
     rw [mul_sum]
     refine sum_congr rfl fun a _ ↦ ?_
     unfold f
-    rw [shift_plus hm,mul_assoc]
+    rw [turnIm_shift_plus hm,mul_assoc]
     rfl
   rw [h₁,h₂]
 
