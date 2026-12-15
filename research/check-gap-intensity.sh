@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 python3 -I -B research/check-gap-intensity.py
 python3 -I -B research/check-gap-entropy.py
 python3 -I -B research/check-gap-rank-words.py
+python3 -I -B research/check-gap-word-shannon.py
 out=$(mktemp -d "$PWD/.lake/gap-intensity.XXXXXX")
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/research"
@@ -56,6 +57,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapInnovationTargets GapFoldPeak GapFoldResidue GapWeightFiber GapInnovationStep \
     GapInnovation GapWheelModelTargets GapWheelMass GapWheelTilt GapWheelModel \
     GapWheelPosteriorTargets GapWheelPosterior GapWheelBudget \
+    GapWordShannonTargets GapPhaseCode GapWordShannon GapShannonMoment \
+    GapPredictiveTargets GapPredictive GapUnfoldedTargets GapUnfolded \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -76,6 +79,8 @@ import research.GapWordTrim
 import research.GapTrimCriterion
 import research.GapInnovation
 import research.GapWheelBudget
+import research.GapShannonMoment
+import research.GapUnfolded
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -167,5 +172,13 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms modelValue_inj
 #print axioms modelValue_window
 #print axioms posterior_model
+#print axioms rationalWordCeiling_proof
+#print axioms wordShannonCriterion_proof
+#print axioms marginalShannonCriterion_proof
+#print axioms shannonOfRaw_proof
+#print axioms predictiveLaw_proof
+#print axioms predictiveCriterion_proof
+#print axioms pairWord_cost
+#print axioms pairShannonCriterion_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
