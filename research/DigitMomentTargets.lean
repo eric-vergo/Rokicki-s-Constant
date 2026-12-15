@@ -14,12 +14,12 @@ def moment (a : ℕ → ℝ) (m : ℕ) : Prop :=
   ∀ J : Finset ℕ, J.card = m →
     Tendsto (fun N : ℕ ↦ (∑ n ∈ range N, ∏ u ∈ J, a (n+u)) / N) atTop (𝓝 1)
 
-/-- For normalized bits a∈{0,2}, two sufficiently separated orders pin
+/-- For normalized bits a∈{0,2}, any two distinct orders pin
 all smaller moments. The same holds throughout [0,2]. -/
 def twoOrderLaw : Prop :=
   ∀ a : ℕ → ℝ, (∀ n, a n ∈ Set.Icc (0:ℝ) 2) →
-    ∀ m ℓ : ℕ, 0 < m → 2*m ≤ ℓ → moment a m → moment a ℓ →
-      ∀ j : ℕ, j ≤ m → moment a j
+    ∀ m ℓ : ℕ, 0 < m → m < ℓ → moment a m → moment a ℓ →
+      ∀ j : ℕ, j ≤ ℓ → moment a j
 
 /-- Once the density is known, one higher order suffices. -/
 def oneOrderLaw : Prop :=
