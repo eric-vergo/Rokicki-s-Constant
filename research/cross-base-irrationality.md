@@ -102,8 +102,7 @@ Thus a reduced odd denominator of 45 is impossible, since $45$ divides $4^6-1$.
 In this example $45∣15A$ means $3∣A$, so any surviving fraction reduces
 to denominator $15·2^t$. The reduced odd denominators 65 and 91 are
 also impossible. The factor 15 cannot be discarded by this argument.
-The only remaining reduced odd denominators are 15 and those whose base-four
-multiplicative order is divisible by four. [General theorem](CrossBaseHalfPeriod.lean) ·
+[General theorem](CrossBaseHalfPeriod.lean) ·
 [Original primes and the 45 example](external/CrossBaseHalfPeriod.lean)
 
 Choose an index modulus $D$ divisible by $4L$ so that the rational offset has a
@@ -134,11 +133,93 @@ integral. Combining this with $(2^D-1)2^t r$ integral for $r=A/(2^tQ)$ gives
 $15·2^t r$ integral. The previous numerator test at denominator 15 applies
 to the resulting integer.
 
-For period $2^a L$ with $a≥2$, comparing differences at successive predecessor
-steps still halves the period down to $L$. The first step can now have two
-distinct targets differing by a third. A later collision need not involve
-the endpoint zero. In particular the preceding argument no longer forces
-an alternating word at that collision.
+### Base-four periods dividing four times an odd number
+
+**The same conclusion $Q∣15A$ holds for $Q∣4^{4L}-1$ and odd $L$.**
+For example $4^4-1=255=15·17$, so $A/(255·2^t)$ requires $17∣A$.
+Together with the grid exclusions at 1, 3 and 5, this leaves 15 and
+denominators for which the multiplicative order of four is divisible by eight.
+The order condition is a necessary test and does not assert that all such
+denominators are possible. [General theorem](CrossBaseQuarterPeriod.lean) ·
+[Original primes](external/CrossBaseQuarterPeriod.lean)
+
+Fix the phase as before and take four successive interior predecessors
+$x_1,x_2,x_3,x_4$ of $x_0=0$. Each has period $4L$ and satisfies
+$3x_{i-1}≡c+sY(x_i)$ modulo one. The signed period argument puts
+$x_1-x_2$ on the binary grid of period $2L$ and $x_2-x_3$ on that of
+period $L$. Thus $Y(x_3)-Y(x_4)$ is also on the latter grid.
+
+Every signed sparse difference on this last grid vanishes. Let $f_i$
+be the difference at shift $i$ and put $h=(L+1)/2$. Multiplication by
+$4^h=2·2^L$ acts as doubling modulo one on the grid, so
+$2f_i-f_{i+h}$ is integral. Its absolute value is at most one, with
+equality requiring $|f_i|=1/3$. The odd period excludes thirds. Thus
+$f_{i+h}=2f_i$ exactly, and boundedness forces $f_0=0$.
+Consequently $3(x_2-x_3)$ is integral, and the same coprimality yields
+$x_2=x_3$. [Odd grid lemma](CrossBaseOddDifference.lean)
+
+Now put $u=x_1$, $v=x_2$, using the same letters for their periodic words.
+The identities reduce to
+
+$$
+3X(u)≡3X(v)≡s(Y(v)-Y(u))\pmod 1.
+$$
+
+If $u=v$, then $3X(u)$ is integral, so $u$ alternates and the conclusion
+follows. Suppose they differ. Interchanging them and reversing $s$ if
+necessary puts $X(v)-X(u)≡1/3$ modulo one. Let $e_i=i\bmod2$ and let
+$r_i$ be one when $X_i(v)<X_i(u)$, zero otherwise. Doubling gives
+
+$$
+3(X_i(v)-X_i(u))=1+e_i-3r_i,\qquad
+v_i-u_i=e_i-2r_i+r_{i+1}.
+$$
+
+The fractional part of $Y_i(v)-Y_i(u)$ therefore has first two binary
+digits $r_i,e_i$. In fact the signed sparse difference has the same sign
+as the binary difference. Adding $r_i$ to it gives a number strictly
+between zero and one. Multiplication by four leaves the corresponding
+fraction at the next shift after subtracting $2r_i+e_i$. Reversing the
+sign complements both bits. Write the resulting pair as $b_i,p_i$.
+[Wrap digits](CrossBaseThirdWrap.lean) · [Division equations](CrossBaseThirdDivision.lean)
+
+Put $K_n=⌊3X_n(u)⌋$, taking values in $\{0,1,2\}$. Dividing the
+interleaved digits by three gives $K_{2i+1}≡2K_{2i}+b_i$ and
+$K_{2i+2}≡2K_{2i+1}+p_i$ modulo three. Let $z_i=[r_i≠e_i]$ and
+let $D_i$ be $K_{2i}$ when $p_i=0$, or $1-K_{2i}$ modulo three
+otherwise. Since $r_n=1$ exactly when $K_n≥2-e_n$, the twelve
+possibilities for $(K_{2i},b_i,p_i)$ give
+
+$$
+D_{i+1}=(1-D_i+z_i)\bmod3,\qquad
+z_{2i}=[D_i=2],\qquad z_{2i+1}=[D_i=z_i]=[D_{i+1}=1].
+$$
+
+These three rules admit no periodic solution. For $i>0$ the pair
+$z_{2i-1},z_{2i}$ determines $D_i$. An even period $2P$ of $z$
+therefore gives period $P$ for $D$ away from index zero. The first
+rule gives period $P$ for $z$ there, hence everywhere by periodicity.
+An odd period is impossible too. Each of the three initial states forces
+$D_2=1,z_2=0,z_3=1$ and then $z_4z_5z_6z_7=0000$. Four zeros
+starting at any odd position would force two consecutive states equal
+to zero, contrary to the first rule. This rules out the distinct pair.
+[No-period proof](CrossBaseThirdMachine.lean) ·
+[Collision theorem](CrossBaseThirdCollision.lean)
+
+For period $2^aL$ with $a≥3$, the same signed difference descent leads
+to a fixed word $x_a=x_{a+1}$. The previous word $x_{a-1}$ may differ
+from it by a third modulo one. The fixed relation now involves
+$Y(x_a)-Y(x_1)$, whereas the wrap digits involve $Y(x_a)-Y(x_{a-1})$.
+The three-state calculation requires these to be the same pair. Comparing
+$x_a$ and $x_{a-2}$ instead gives
+$3(x_a-x_{a-2})≡s(Y(x_a)-Y(x_{a-1}))$ modulo one. The two digit
+differences share $x_a$ and cannot have opposite nonzero signs at
+the same index. These conditions alone are insufficient. For $s=1$
+take the repeated words $v=1010$, $u=0101$, $w=1001$ in the roles
+of $x_a,x_{a-1},x_{a-2}$. Then $X(v)-X(u)=1/3$ and
+$3(X(v)-X(w))=1/5=Y(v)-Y(u)$. But $3X(v)=2$ while
+$Y(v)-Y(w)=3/255$, so the relation with $x_1=w$ fails.
+For $a=3$ the next test is to enforce both relations simultaneously.
 
 ### Denominators five and fifteen
 
@@ -270,9 +351,9 @@ For a fixed periodic binary template, a genuine start is immediately preceded by
 ## Reproduce the Lean checks locally
 
 For a focused check with the prepared Lean 4.33 prime adapter, run
-`bash research/check-cross-base-half.sh`. This recompiles the half-period
-argument and the prime adapter in a fresh output directory, checks the
-axiom reports, and replays the adapter with the stock kernel checker.
+`bash research/check-cross-base-half.sh`. This recompiles the two period
+arguments and their prime adapters in a fresh output directory, checks the
+axiom reports, and replays the adapters with the stock kernel checker.
 The forty-fifths example is
 `External.three_mul_add_sub_digitSeries_fourth_ne_forty_fifths`.
 
@@ -295,6 +376,8 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
     CrossBaseHalfPeriodTargets CrossBaseSignedPeriod CrossBaseHalfPeriod \
+    CrossBaseThirdTargets CrossBaseThirdMachine CrossBaseThirdWrap CrossBaseThirdDivision \
+    CrossBaseThirdCollision CrossBaseOddDifference CrossBaseQuarterPeriod \
     CrossBaseEscapeTargets CrossBaseEscapeRunTargets CrossBaseEscape \
     CrossBaseEscapeOrbitTargets CrossBaseEscapeLift CrossBaseEscapeSign CrossBaseEscapeOrbit \
     CrossBaseEscapeCheckTargets CrossBaseEscapeCheck \

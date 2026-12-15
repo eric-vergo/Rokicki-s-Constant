@@ -9,7 +9,7 @@ import research.CrossBaseSignedPeriod
 
 namespace RokickiConstant.CrossBase.CoprimeGrid
 
-private theorem alternating_of_third {w : ℕ → ℕ} (hw : ∀ j, w j ≤ 1)
+theorem alternating_of_third {w : ℕ → ℕ} (hw : ∀ j, w j ≤ 1)
     (hi : binaryTail w 0 ∈ Set.Ioo 0 1) {n : ℤ} (hn : 3 * binaryTail w 0 = n) :
     (∀ j, w j + w (j + 1) = 1) ∧
       ∃ a : ℤ, 15 * expansionTail 4 w 0 = a := by
@@ -49,7 +49,7 @@ private theorem alternating_of_third {w : ℕ → ℕ} (hw : ∀ j, w j ≤ 1)
   push_cast
   linarith
 
-private theorem odd_coprime {L : ℕ} (hL : Odd L) : Nat.Coprime 3 (2 ^ L - 1) := by
+theorem odd_coprime {L : ℕ} (hL : Odd L) : Nat.Coprime 3 (2 ^ L - 1) := by
   obtain ⟨j, hj⟩ := hL
   apply Nat.prime_three.coprime_iff_not_dvd.mpr
   have hp : 2 ^ L ≡ 2 [MOD 3] := by
@@ -163,6 +163,23 @@ private theorem phase_fifteenths {d : ℕ → ℕ} {D L : ℕ} {s : ℤ} {c : �
   push_cast
   linear_combination -15 * hb - (s : ℝ) * hA
 
+/-- Transfer a fifteenths phase at a multiple of the period back to the
+original intercept, keeping the original power of two. -/
+theorem lift_fifteenths {r : ℚ} {P D t : ℕ} {c : ℝ} {a : ℤ}
+    (hgrid' : ∃ A : ℤ, (2 : ℝ) ^ t * (2 ^ P - 1) * r = A)
+    (hdvd : P ∣ D) (hc : ∀ i : ℕ, D ∣ i → D ≤ i → IntCongr (2 ^ i * r) c)
+    (ha : 15 * c = a) : ∃ B : ℤ, (2 : ℝ) ^ t * 15 * r = B := by
+  obtain ⟨b, hb⟩ := hc D dvd_rfl le_rfl
+  obtain ⟨A, hA⟩ := hgrid'
+  obtain ⟨k, hk⟩ := hdvd
+  obtain ⟨m, hm⟩ := pow_one_sub_dvd_pow_mul_sub_one (2 : ℤ) P k
+  rw [← hk] at hm
+  have hm' : (2 : ℝ) ^ D - 1 = (2 ^ P - 1) * m := by exact_mod_cast hm
+  refine ⟨2 ^ t * (a + 15 * b) - 15 * m * A, ?_⟩
+  push_cast
+  linear_combination (2 : ℝ) ^ t * ha + 15 * 2 ^ t * hb - 15 * (m : ℝ) * hA -
+    15 * 2 ^ t * (r : ℝ) * hm'
+
 /-- An odd half-period forces the entire rational intercept onto the fifteenths grid. -/
 theorem oddHalfPeriodRestriction_proof : oddHalfPeriodRestriction := by
   intro d L t r hL hd h₀ h₁ hgrid hrel
@@ -185,16 +202,7 @@ theorem oddHalfPeriodRestriction_proof : oddHalfPeriodRestriction := by
       (by decide : 2 ≤ 2) (by decide : 0 < 3) (by omega : 0 < 2 * L)
       ((dvd_mul_left _ _).trans hdvd) hs hr hg hc hx
     exact ⟨v, ⟨hv, hi, x, hx, he⟩, he⟩)
-  obtain ⟨b, hb⟩ := hc D dvd_rfl le_rfl
-  obtain ⟨A, hA⟩ := hgrid'
-  obtain ⟨k, hk⟩ := hdvd
-  obtain ⟨m, hm⟩ := pow_one_sub_dvd_pow_mul_sub_one (2 : ℤ) (2 * (2 * L)) k
-  rw [← hk] at hm
-  have hm' : (2 : ℝ) ^ D - 1 = (2 ^ (2 * (2 * L)) - 1) * m := by exact_mod_cast hm
-  refine ⟨2 ^ t * (a + 15 * b) - 15 * m * A, ?_⟩
-  push_cast
-  linear_combination (2 : ℝ) ^ t * ha + 15 * 2 ^ t * hb - 15 * (m : ℝ) * hA -
-    15 * 2 ^ t * (r : ℝ) * hm'
+  exact lift_fifteenths hgrid' hdvd hc ha
 
 end RokickiConstant.CrossBase.CoprimeGrid
 

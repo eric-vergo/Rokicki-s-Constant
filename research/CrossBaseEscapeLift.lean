@@ -43,7 +43,8 @@ private theorem diff_bounds {w : ℕ → ℕ} (hw : ∀ i, w i ≤ 1) (a : ℕ) 
     rcases hs with rfl | rfl <;> norm_num [diff] <;> constructor <;>
       linarith [h₁.1, h₁.2, h₂.1, h₂.2]
   unfold borrow
-  rcases lt_or_gt_of_ne hn with h | h <;> split <;> push_cast <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [hb.1, hb.2]
+  rcases lt_or_gt_of_ne hn with h | h <;> split <;> push_cast <;>
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [hb.1, hb.2]
 
 /-- A strict integer bracket for three times each of the two binary tails.
 These brackets detect comparison with either alternating word. -/

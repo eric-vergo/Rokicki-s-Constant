@@ -158,6 +158,13 @@ research/CrossBaseCoprimeGrid.lean
 research/CrossBaseHalfPeriodTargets.lean
 research/CrossBaseSignedPeriod.lean
 research/CrossBaseHalfPeriod.lean
+research/CrossBaseThirdTargets.lean
+research/CrossBaseThirdMachine.lean
+research/CrossBaseThirdWrap.lean
+research/CrossBaseThirdDivision.lean
+research/CrossBaseThirdCollision.lean
+research/CrossBaseOddDifference.lean
+research/CrossBaseQuarterPeriod.lean
 research/CrossBaseFifteenths.lean
 research/CrossBaseFifteenthsWord.lean
 research/CrossBasePrimeWord.lean
@@ -323,7 +330,8 @@ audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGr
   audit_adapter ReplacementSectionThresholds 2 && audit_adapter PrescribedSections 1 &&
   audit_adapter CrossBaseRelations 5 && audit_adapter CrossBaseRunGrowth 2 &&
   audit_adapter CrossBaseTwoScale 2 && audit_adapter CrossBaseRepunit 1 && audit_adapter CrossBaseIrrationality 12 && audit_adapter CrossBaseBias 1 && audit_adapter CrossBaseBiasExcess 2 && audit_adapter CrossBaseBiasRunEnd 1 &&
-  audit_adapter CrossBaseCoprimeGrid 7 && audit_adapter CrossBaseHalfPeriod 2 || exit 1
+  audit_adapter CrossBaseCoprimeGrid 7 && audit_adapter CrossBaseHalfPeriod 2 &&
+  audit_adapter CrossBaseQuarterPeriod 2 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

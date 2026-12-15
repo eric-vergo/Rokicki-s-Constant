@@ -50,7 +50,8 @@ private theorem phase_interior (a i : ℕ) : binaryTail (phase a) i ∈ Set.Ioo 
 /-- Two strict binary comparisons give the corresponding signed sparse comparisons. -/
 theorem diff_sign {u : ℕ → ℕ} (hu : ∀ i, u i ≤ 1) (a i : ℕ) :
     (3 * binaryTail u i < 1 + phase a i → expansionTail 4 u i < expansionTail 4 (phase a) i) ∧
-    (1 + (phase a i : ℝ) < 3 * binaryTail u i → expansionTail 4 (phase a) i < expansionTail 4 u i) :=
+    (1 + (phase a i : ℝ) < 3 * binaryTail u i →
+      expansionTail 4 (phase a) i < expansionTail 4 u i) :=
   ⟨fun h ↦ sparse_of_binary_lt hu (phase_bit a) (.inr (phase_interior a))
     (by linarith [phase_binary a i]),
    fun h ↦ sparse_of_binary_lt (phase_bit a) hu (.inl (phase_interior a))
@@ -66,11 +67,13 @@ private theorem detect {u : ℕ → ℕ} (hu : ∀ i, u i ≤ 1) (a i : ℕ) {k 
       exact_mod_cast (show k + 1 ≤ 1 + (phase a i : ℤ) by omega)
     have ht := (diff_sign hu a i).1 (hb.2.trans_le hk)
     rcases hs with rfl | rfl <;> unfold borrow diff <;>
-      norm_num [h, ht, ht.not_ge, sub_neg.mpr ht, ne_of_lt ht, sub_ne_zero.mpr ht.ne, sub_ne_zero.mpr ht.ne', ht.le]
+      norm_num [h, ht, ht.not_ge, sub_neg.mpr ht, ne_of_lt ht, sub_ne_zero.mpr ht.ne,
+        sub_ne_zero.mpr ht.ne', ht.le]
   · have hk : 1 + (phase a i : ℝ) ≤ k := by exact_mod_cast le_of_not_gt h
     have ht := (diff_sign hu a i).2 (hk.trans_lt hb.1)
     rcases hs with rfl | rfl <;> unfold borrow diff <;>
-      norm_num [h, ht, ht.not_ge, not_lt.mpr ht.le, ne_of_gt ht, sub_ne_zero.mpr ht.ne', sub_ne_zero.mpr ht.ne]
+      norm_num [h, ht, ht.not_ge, not_lt.mpr ht.le, ne_of_gt ht,
+        sub_ne_zero.mpr ht.ne', sub_ne_zero.mpr ht.ne]
 
 /-- At a lifted word the signed sparse differences never vanish, and exactly half
 are negative, regardless of sign or phase. -/
