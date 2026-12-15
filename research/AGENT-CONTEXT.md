@@ -376,10 +376,18 @@ short notes after verification. Route paper results below to Lean.
   exactly the dyadics as rational differences. The [finite window
   bound](GapGridWindow.lean#L37) and [one-sided sparse criterion](GapGridQuiet.lean#L36)
   need no BFT input. No suitable rational witness is known.
-  Next prove the lower edit rate for each individual rational
-  correction using the finite bound. Author and independent 4.36
+  Author and independent 4.36
   and prepared 4.33 strict and stock checks passed for 13 and six
   modules respectively, with the actual BFT import and both controls checked.
+  [Individual rational corrections](verified-program.md#individual-rational-corrections-and-the-exact-edit-rate)
+  cost at least $\log 2$ in lower shell edit rate for infinitely many
+  one-sided logarithmic raises. No congruence or monotonicity is
+  required. The [increasing examples](GapGridExact.lean#L50) attain
+  this limit for edits and composites at each non-dyadic rational
+  correction in a positive interval. This prescribes $u-S$, leaving
+  #251 open. At `c4bd889` author Lean 4.36 strict and stock passed
+  all five additional modules, independent replay pending.
+  Next test the dependence on a growing aligned prefix divisor.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

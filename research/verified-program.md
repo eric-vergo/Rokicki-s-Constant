@@ -2695,13 +2695,6 @@ on the $n/\log\log n$ scale. No such rational witness has been found.
 The constructions with $o(\log i/\log\log i)$ displacements would
 be eventually unchanged under this divisibility requirement.
 
-**Next target after independent review.** Sum the finite bound over
-unchanged runs. Test whether every rational correction for an infinite
-one-sided edit sequence forces $\liminf_{n→∞}E_n\log\log n/n$ at least $\log 2$
-using $q=1$, and $\log 2/(1-θ)$ when every sufficiently late prefix
-has an aligned divisor $q≥c(\log n)^θ$ for $0<θ<1$. This would concern each rational
-correction individually, beyond the measure estimate above.
-
 At `4d384e8`, run `bash research/check-gap-intensity.sh` on Lean 4.36
 for 358 modules, 338 axiom reports and four CLIs. Author strict and
 serial stock checks passed for all 13 new modules in two groups. The
@@ -2723,6 +2716,64 @@ plus seven CLI hashes matched and 338 standard-only reports. Lean
 4.33 passed 30 source hashes, six fresh strict builds, six stock
 replays and 16 standard-three reports. The generated sources and
 actual BFT theorem were confirmed against the prepared upstream imports.
+
+### Individual rational corrections and the exact edit rate
+
+Let $E_n=\#\{i∈[n,2n): x_i\ne p_i\}$. Suppose the binary series
+for the natural sequence $x$ has total $u$, with $u-S$ rational of
+reduced denominator $b$. Suppose there are infinitely many positive
+edits and $0≤x_i-p_i≤A\log i$ eventually for some $A>0$.
+The [shell bound](GapGridCost.lean#L31) for every $n≥1$ from which
+the displacement condition holds is
+$$n\log 2 ≤ (E_n+1)\bigl(\log(bA(1+\log(2n)))+\log 2\bigr).$$
+Each edit interrupts at most $L$ windows of length $L$. Take $L$
+to be the least positive integer with $2^L>bA(1+\log(2n))$.
+The finite bound at $q=1$ rules out an unchanged window of that
+length inside the shell. The extra unit covers the right boundary.
+
+[Consequently](GapGridRate.lean#L41) for every $c<\log 2$,
+eventually $c n≤E_n\log\log n$. No monotonicity, congruence or
+cluster hypothesis is used. Finitely many changes would give
+a dyadic correction with eventual $E_n=0$, so infinitely many
+changes are essential. A [rational total](GapGridRate.lean#L64)
+with the stated infinite raises and $E_n\log\log n<c n$
+arbitrarily late for one such $c$ would prove Erdős #251.
+No such total has been found.
+
+For an elementary control, add seven at indices $i≡2\bmod 3$.
+The correction is $7\sum_{k≥1}8^{-k}=1$. At $n=2048$ we can take
+$A=1$ and there are $683$ edits. The two sides round to $1419.57$
+and $2000.75$. This control only tests the shell bound.
+
+**Exact attainment.** For each $M≥1$, $N≥0$ there is a positive
+interval $[a,b]$ with $a<b$ containing non-dyadic rationals.
+For every such rational $r$ in the interval the
+[checked theorem](GapGridExact.lean#L50) gives one strictly
+increasing natural sequence $x$ of total $S+r$. It retains $p_0$
+through $p_N$, the whole mod-4 reading $ρ$ and indeed each entry
+modulo $4M$. It agrees eventually modulo each fixed positive modulus,
+with a cutoff depending on the modulus. All [wheel bounds](GapLiftWheelTargets.lean#L15)
+hold, including $0≤x_i-p_i=o(\log i/\log\log i)$.
+Both $E_n$ and the number of composite entries in $[n,2n)$,
+multiplied by $\log\log n/n$, **tend** to $\log 2$.
+
+Here the rational number prescribed is the difference $r$.
+The arithmetic of the total $S+r$ depends on that of $S$.
+A non-dyadic correction forces infinitely many edits. Applying the
+individual lower bound to [the same sequence](GapGridExact.lean#L13)
+as the wheel upper bound gives the limit. Changed entries that are
+prime have negligible normalized count. Infinitely many replacements
+are composite and strictly between their original prime and the next one.
+This example does not give growing dyadic divisibility at scale $\log i$.
+
+**Open.** Test the lower constant $\log 2/(1-θ)$ when every
+sufficiently late prefix has an aligned divisor $q≥c(\log n)^θ$
+for $0<θ<1$, $c>0$.
+
+At `c4bd889`, `bash research/check-gap-intensity.sh` covers 363
+modules on Lean 4.36, 345 axiom reports and four CLIs. Author
+strict builds and serial stock replay passed all five additions in
+two groups. All 345 reports used only standard axioms. Independent review is pending.
 
 ### How rare can the prime-gap witnesses be?
 
