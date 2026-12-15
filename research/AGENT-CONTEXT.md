@@ -161,7 +161,7 @@ short notes after verification. Route paper results below to Lean.
   counts at least $c_ε n(|S|/D)^{1+ε}$ in the same logarithmic range.
   In $[D,2D]$ only $O_ε(KD^ε)$ lags can have either count $≤Kn/d$.
   For an absolute small $K>0$ they are [odd multiples of one integer](PrimeLagPackBadTargets.lean).
-  Author stock passed at `d90300f`. Independent review is pending. Next test the
+  Author and independent stock replay passed at `d90300f`. Next test the
   [signed average](PrimeLagIntervalTailTargets.lean) over $D≤m≤CD$ for one
   good physical width per lag. The estimate and transfer remain open.
   The independently checked $d^{4/3}$ [shell proof](external/PrimeLagFourThirds.lean)

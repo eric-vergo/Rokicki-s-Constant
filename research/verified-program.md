@@ -975,7 +975,17 @@ with 21 distinct standard-only axiom reports and no warnings. The receipt
 and log SHA-256 digests are
 `b6993b6d0a227264d9c2b5f9875aac94d9e566cd0acc80cfd0506fc6e9ed4675`
 and `f622386ebf1c092ff257f760905c5303ce801f8e94ac78127d6304b5a7f1a5ce`.
-Independent review is pending.
+
+Independent run `5032` exited 0 at `d90300f` on Lean 4.33.0 `d8b18978`.
+All 14 pinned source hashes and bytes matched before and after. The
+snapshot guards and receipts passed. All 12 modules compiled afresh
+under strict settings and passed individual stock replays. The 21
+reports used only standard axioms, with no warnings. The reviewer
+reproduced all finite controls and checked that the same lag works for
+both digits and that the common divisor is local to one dyadic interval.
+The log and controls SHA-256 digests are
+`8655e8231c7fe5bfcf2737cc1d268385bb627f4f5ad0eee54e00642905ef2ec0`
+and `6d87d4bfbfdc156c60e30a35c14bcf4bfeb9ba7bbadce7435eca846150264601`.
 
 **Open averaged test.** The [staged target](PrimeLagIntervalTailTargets.lean)
 at `c723c40` asks for a fixed integer $C≥1$ and arbitrarily large fixed $K$.
