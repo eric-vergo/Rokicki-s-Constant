@@ -372,10 +372,10 @@ $S$ contains a positive multiple of each positive integer.
 [Source existence](PrimeXorBlockSource.lean) and a cyclic parity
 code give the counterexample. The [examples](PrimeXorOrderExamples.lean)
 at `aae9947` cover factorial orders for $ρ$, deletion of any fixed
-bounded orders and failure of powers of two. At that pin author stock
-replay on Lean 4.36 passed 88 fresh elaborations and 18 kernel checks.
-All 79 axiom reports show only the three standard axioms. Independent
-replay passed sufficiency and remains pending for the full result.
+bounded orders and failure of powers of two. Author and independent
+stock replay on Lean 4.36 passed 88 fresh elaborations and 18 kernel checks.
+All 79 axiom reports show only the three standard axioms. The independent
+check matched all 162 inputs to that pin before and after replay.
 Run `bash research/check-prime-xor-orders.sh` or
 `bash research/check-sparse-walsh.sh` for the
 [sparse sign tests](SparseWalsh.lean) alone (author stock at `6707e43`).

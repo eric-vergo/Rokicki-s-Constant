@@ -49,7 +49,8 @@ short notes after verification. Route paper results below to Lean.
   $S$ of [retained support sizes](PrimeXorOrderTargets.lean) after
   canceling repeated sign indices. The exponential score detects
   normality for every stream iff $S$ contains a positive multiple
-  of each positive integer by the [classification](PrimeXorParity.lean).
+  of each positive integer by the independently replayed
+  [classification](PrimeXorParity.lean).
   [Examples](PrimeXorOrderExamples.lean) include factorials for $ρ$
   and a nonnormal stream passing the powers of two.
   [Kernel transfer](PrimeXorKernel.lean) preserves score vanishing
