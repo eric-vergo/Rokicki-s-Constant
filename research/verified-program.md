@@ -1432,8 +1432,7 @@ offsets](GapPairLifts.lean). [Summing dyadic tails](GapInformationLayers.lean)
 gives $B_k=\log C_k+8(D+1)\log 2$ on the actual $N−2k$ starts.
 Author strict and stock Lean 4.36 checks passed for all six new
 modules, the exposed `primeOffset_sum` and its two wheel callers.
-The five new queries use only standard axioms. Independent checks
-are pending.
+The five new queries use only standard axioms.
 
 At `499d9b5` the [tuple sieve](PrimeMovingTuple.lean) exposes
 `variable_tuple_bound` before fixing dimension or level.
@@ -1443,11 +1442,12 @@ checks with only standard axioms. The downstream refresh covers
 4.36 plus the 4.33 `bash research/check-prime-lag.sh --power`
 chain. Both author refreshes passed. The 4.36 job checked all
 44 affected modules, 112 queries including the wrapper and four
-launcher CLIs. Independent refreshes are pending.
+launcher CLIs. The 4.36 independent refresh is included below.
 
 The [variable-dimensional sieve](PrimeTupleVariable.lean) at `8b7634a`
-bounds the count of prime translates below $X$ with $r$ distinct
-nonnegative shifts by
+counts prime anchors $n<X$ with $n+t$ prime for $r$ distinct
+nonnegative shifts $t$. The translated primes may exceed $X$.
+The upper bound is
 $e^{128r^6} X (\log X)^{-r}\prod_{d>0}\mathrm{tripleLoss}(d)$.
 Here $d$ runs over distinct positive differences, $X>1$, $r>0$,
 and $r\log\log X≤(\log X)/2$. The shifts have no diameter limit.
@@ -1465,7 +1465,12 @@ sequence with $k^5=o(ℓ)$. All [statements](GapPairGrowingTargets.lean)
 passed strict author Lean 4.36 elaboration and stock replay.
 The 10-module addendum to the wrapper refresh exited 0. Of 119
 queries, 118 use exactly `propext`, `Classical.choice`, `Quot.sound`
-and `modelValue_inj` omits choice. Independent refresh is pending.
+and `modelValue_inj` omits choice. Independent Lean 4.36 verification
+passed at `8dbf4a9` with 56 fresh strict and stock replays, 141
+verified unchanged modules and all 119 standard-only reports.
+All four CLI trees including helpers matched the passing `5510a76`
+files. The review confirmed the retained length requirements and
+the growing-length ratio.
 Run `bash research/check-gap-intensity.sh` for all 197 modules
 and four CLIs.
 
@@ -1499,7 +1504,7 @@ $B≤k(\log 3−η+ε)$ and $(k+1)B≤\log m$.
 Thus even with trimming, fixed small tolerance requires order at least
 $\log\log N$. Author strict and stock checks passed for both new
 modules and the refactored `GapPairRate` on Lean 4.36 with the standard
-three axioms. Independent replay pending.
+three axioms. Independent replay passed through `8dbf4a9`.
 
 Run `python3 -I -B research/check-gap-word-shannon.py`. At
 $N=65536$, $L=5$, three letters and $65532$ starts, the raw Shannon
