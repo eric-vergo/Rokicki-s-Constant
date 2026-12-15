@@ -1338,7 +1338,12 @@ with the six-triple result giving $k+3$ words.
 
 Run `b=.lake/moments63/lag433; bash research/check-prime-word-gain.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
 The [final adapter](external/PrimeWordGain.lean#L10-L16) imports both
-proofs. Combined elaboration and stock verification are in progress.
+proofs. At `0244ef0` all 39 modules, including the 19 from the six-triple
+proof, passed fresh elaboration and author stock replay on 4.33.0
+(`d8b18978`). All 53 reports had only standard axioms, without diagnostics.
+The 280 external import paths matched in both checks, the two snapshot
+guards passed before and after replay and all 41 input files matched the
+pin. Independent combined review pending.
 
 ### Directed unequal pairs
 
