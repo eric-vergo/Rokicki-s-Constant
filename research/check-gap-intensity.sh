@@ -93,6 +93,11 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapChannelPulse GapChannelResponse GapChannelFrame GapChannelPlacement \
     GapChannelDensity GapChannelGreedy GapChannelTrace GapChannelPattern \
     GapChannelControls \
+    GapModTargets GapModSieve GapModRoom GapModWidth \
+    GapModBase GapModSchedule GapModCharge GapModRate \
+    GapModFill GapModInterval GapModWheelTargets GapModWheel \
+    GapModCompress GapModShell GapModConverse GapModClusterTargets \
+    GapModOrder GapModBlock GapModTail GapModLocal \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -131,8 +136,31 @@ import research.GapBoxVolume
 import research.GapBoxRational
 import research.GapLatticeRectangle
 import research.GapChannelControls
+import research.GapModWheel
+import research.GapModConverse
+import research.GapModLocal
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
+#print axioms MovingMod.allStarts
+#print axioms MovingMod.translatesLaw_proof
+#print axioms MovingMod.span_defect
+#print axioms MovingMod.small_room
+#print axioms MovingMod.width_budget
+#print axioms MovingMod.Plan.strict
+#print axioms MovingMod.Plan.rate
+#print axioms MovingMod.Plan.fill
+#print axioms MovingMod.powerLaw_proof
+#print axioms MovingMod.benchmarkLaw_proof
+#print axioms MovingMod.wheelLaw_proof
+#print axioms MovingMod.compressed_error
+#print axioms MovingMod.shell_words
+#print axioms MovingMod.converseLaw_proof
+#print axioms MovingMod.ordered_bound
+#print axioms MovingMod.short_words
+#print axioms MovingMod.local_tail
+#print axioms MovingMod.free_prefix
+#print axioms MovingMod.local_volume
+#print axioms MovingMod.localLaw_proof
 #print axioms liftBaseLaw_proof
 #print axioms LiftPlan.local_sum
 #print axioms LiftPlan.interval
