@@ -119,7 +119,8 @@ newmods=(RokickiConstant/General/PrimeBlocks)
 compile "${newmods[0]}"
 for m in PrimeWordShellTargets PrimeWordPeriod PrimeWordBalance PrimeWordMark \
     PrimeWordBudget PrimeWordBoundary PrimeWordCost PrimeWordCount PrimeWordScale \
-    external/PrimeWordShell; do
+    external/PrimeWordShell PrimeWordSixTargets PrimeWordExtend PrimeWordTriples \
+    PrimeWordSeed PrimeWordLift PrimeWordSixScale PrimeWordFlow external/PrimeWordSix; do
   newmods+=("research/$m")
   compile "research/$m"
 done
@@ -128,7 +129,8 @@ done
 # path to the checked manifests and verify the pinned SW and PNT modules.
 cat > "$out/CheckImports.lean" <<'LEAN'
 import Lean
-import research.external.PrimeWordShell
+import research.external.PrimeWordSix
+import research.PrimeWordFlow
 
 run_cmd do
   for m in (← Lean.getEnv).header.moduleNames do

@@ -11,26 +11,31 @@ open scoped Classical
 namespace RokickiConstant.MarkedMoments.Lag.Words
 open Switch Template
 
-private theorem deterministic {I : Finset ℕ} (hne : I.Nonempty) {k : ℕ}
-    (h : (I.image (primeBlock k)).card ≤ k) :
-    ∃ j < k, ∀ u ∈ I, ∀ v ∈ I, primeBlock j u = primeBlock j v →
-      primeBlock (j+1) u = primeBlock (j+1) v := by
-  have hg : ∃ j < k, (I.image (primeBlock (j+1))).card ≤ (I.image (primeBlock j)).card := by
+theorem deterministic_from {I : Finset ℕ} {u k : ℕ} (hu : u ≤ k)
+    (h : (I.image (primeBlock k)).card + u < (I.image (primeBlock u)).card + k) :
+    ∃ j, u ≤ j ∧ j < k ∧ ∀ x ∈ I, ∀ y ∈ I, primeBlock j x = primeBlock j y →
+      primeBlock (j+1) x = primeBlock (j+1) y := by
+  have hg : ∃ j, u ≤ j ∧ j < k ∧
+      (I.image (primeBlock (j+1))).card ≤ (I.image (primeBlock j)).card := by
     by_contra! hn
-    have hh (j : ℕ) (hj : j ≤ k) : j < (I.image (primeBlock j)).card := by
-      induction j with
-      | zero => exact card_pos.mpr (hne.image _)
-      | succ j ih => exact Nat.succ_le_of_lt (lt_of_le_of_lt (ih (by omega)) (hn j hj))
-    exact (hh k le_rfl).not_ge h
-  obtain ⟨j,hj,hd⟩ := hg
+    have hh (j : ℕ) (hj : u ≤ j) (hj' : j ≤ k) :
+        (I.image (primeBlock u)).card + j ≤ (I.image (primeBlock j)).card + u := by
+      induction j, hj using Nat.le_induction with
+      | base => exact le_rfl
+      | succ j hj ih =>
+        have := ih (by omega)
+        have := hn j hj hj'
+        omega
+    exact h.not_ge (hh k hu le_rfl)
+  obtain ⟨j,hju,hj,hd⟩ := hg
   let f (w : Fin (j+1) → Fin 2) : Fin j → Fin 2 := fun i ↦ w i.castSucc
   have he : (I.image (primeBlock (j+1))).image f = I.image (primeBlock j) := by
     rw [image_image]; rfl
   have hi : Set.InjOn f (I.image (primeBlock (j+1))) :=
     card_image_iff.mp (le_antisymm card_image_le (by rw [he]; exact hd))
-  exact ⟨j,hj,fun u hu v hv e ↦ hi (mem_image_of_mem _ hu) (mem_image_of_mem _ hv) e⟩
+  exact ⟨j,hju,hj,fun u hu v hv e ↦ hi (mem_image_of_mem _ hu) (mem_image_of_mem _ hv) e⟩
 
-private theorem shift {j u v : ℕ} (h : primeBlock (j+1) u = primeBlock (j+1) v) :
+theorem shift {j u v : ℕ} (h : primeBlock (j+1) u = primeBlock (j+1) v) :
     primeBlock j (u+1) = primeBlock j (v+1) := by
   funext t
   apply Fin.ext
@@ -41,7 +46,9 @@ theorem periodic_suffix {a b k : ℕ} (hab : a+k < b)
     (h : ((Ico a b).image (primeBlock k)).card ≤ k) :
     ∃ p : ℕ, 0 < p ∧ p ≤ k ∧ ∀ i, a+k ≤ i → i+p < b →
       raceSign (i+p) = raceSign i := by
-  obtain ⟨j,hj,he⟩ := deterministic (nonempty_Ico.mpr (by omega)) h
+  have h₀ : 0 < ((Ico a b).image (primeBlock 0)).card :=
+    card_pos.mpr ((nonempty_Ico.mpr (by omega)).image _)
+  obtain ⟨j,_,hj,he⟩ := deterministic_from (I := Ico a b) (Nat.zero_le k) (by omega)
   have hs : Set.MapsTo (primeBlock k) (Icc a (a+k)) ((Ico a b).image (primeBlock k)) :=
     fun i hi ↦ mem_image_of_mem _ (mem_Ico.mpr (by have := mem_Icc.mp hi; omega))
   obtain ⟨u,hu,v,hv,huv,heq⟩ := exists_ne_map_eq_of_card_lt_of_maps_to

@@ -71,10 +71,10 @@ private theorem rare_count (n k : ℕ) (T : ℝ) (hT : 0 ≤ T) (S : Finset (Fin
   · rw [nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_card sdiff_subset)) hT
 
-theorem rare_bounds (n k : ℕ) (hk : 0 < k) (T : ℝ) (hT : 0 ≤ T)
-    (hs : (frequent n k T).card ≤ k) :
+theorem rare_bounds_of_card (n k : ℕ) (hk : 0 < k) (T : ℝ) (hT : 0 ≤ T)
+    {p : ℕ} (hs : (frequent n k T).card ≤ p) :
     ((bad n k (frequent n k T)).card : ℝ) ≤ 2^k*T+1 ∧
-    ((boundary (bad n k (frequent n k T))).card : ℝ) ≤ 4*k*T+2 := by
+    ((boundary (bad n k (frequent n k T))).card : ℝ) ≤ 4*p*T+2 := by
   constructor
   · have h := rare_count n k T hT univ
     simp only [mem_univ,and_true,card_univ,Fintype.card_fun,Fintype.card_fin,Nat.cast_pow,
@@ -98,10 +98,16 @@ theorem rare_bounds (n k : ℕ) (hk : 0 < k) (T : ℝ) (hT : 0 ≤ T)
     have h₀ : (boundary (bad n (m+1) S)).card ≤ J.card + 2 :=
       (card_le_card hsub).trans ((card_insert_le _ _).trans (Nat.succ_le_succ (card_insert_le _ _)))
     have h₁ : (J.card:ℝ) ≤ R.card*T := rare_count _ _ _ hT R
-    have h₂ : (R.card:ℝ) ≤ 4*((m+1:ℕ):ℝ) := by
+    have h₂ : (R.card:ℝ) ≤ 4*(p:ℝ) := by
       exact_mod_cast (card_neighbors S).trans (Nat.mul_le_mul_left 4 hs)
     refine (Nat.cast_le.mpr h₀).trans ?_
     rw [Nat.cast_add,Nat.cast_ofNat]
     exact add_le_add_left (h₁.trans (mul_le_mul_of_nonneg_right h₂ hT)) _
+
+theorem rare_bounds (n k : ℕ) (hk : 0 < k) (T : ℝ) (hT : 0 ≤ T)
+    (hs : (frequent n k T).card ≤ k) :
+    ((bad n k (frequent n k T)).card : ℝ) ≤ 2^k*T+1 ∧
+    ((boundary (bad n k (frequent n k T))).card : ℝ) ≤ 4*k*T+2 := by
+  exact rare_bounds_of_card n k hk T hT hs
 
 end RokickiConstant.MarkedMoments.Lag.Words
