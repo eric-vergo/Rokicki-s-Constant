@@ -99,6 +99,7 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapModCompress GapModShell GapModConverse GapModClusterTargets \
     GapModOrder GapModBlock GapModTail GapModLocal \
     GapModDyadicTargets GapModPrefix GapModGrid GapModDivisor GapModDyadic \
+    GapGridTargets GapGridFlat GapGridSigned GapGridOrbit GapGridRational GapGridSharp \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -141,6 +142,7 @@ import research.GapModWheel
 import research.GapModConverse
 import research.GapModLocal
 import research.GapModDyadic
+import research.GapGridSharp
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms MovingMod.allStarts
@@ -172,6 +174,25 @@ open RokickiConstant.GapModel
 #print axioms MovingMod.late_grid
 #print axioms MovingMod.null_grid
 #print axioms MovingMod.binaryGridLaw_proof
+#print axioms MovingMod.flat_pair
+#print axioms MovingMod.displacement
+#print axioms MovingMod.shift_prefix
+#print axioms MovingMod.constant_run
+#print axioms MovingMod.signed_bound
+#print axioms MovingMod.pair_cutoff
+#print axioms MovingMod.orbit_window
+#print axioms MovingMod.gridOrbitLaw_proof
+#print axioms MovingMod.rational_step
+#print axioms MovingMod.rationalGridLaw_proof
+#print axioms MovingMod.prime_realizes
+#print axioms MovingMod.rational_correction
+#print axioms MovingMod.prime_stride
+#print axioms MovingMod.patch_strict
+#print axioms MovingMod.patch_tail
+#print axioms MovingMod.patch_realizes
+#print axioms MovingMod.one_mismatch
+#print axioms MovingMod.sharpGridLaw_proof
+#print axioms MovingMod.rational_difference_iff
 #print axioms liftBaseLaw_proof
 #print axioms LiftPlan.local_sum
 #print axioms LiftPlan.interval
