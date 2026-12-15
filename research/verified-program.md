@@ -860,9 +860,23 @@ Direct checks `73629` and `63100` passed with standard axioms. The [controls](ex
 include $r=2,3,51$, $32^{6/5}=64$ and the exact margin. Scratch check
 `37657` covered 800 weighted windows and 1,680 lag charges per order
 $r=2,3,4$ plus the prefix endpoints for $2≤N≤200$, $1≤d≤N+1$.
-At $n=2,d=1$ the digits 1011 give shell and prefix ($N=4$) counts 0 and 1.
+At $d=1$ the first four digits 1011 give counts $(00,11)=(0,1)$ both
+in the $n=2$ shell and in the $N=4$ prefix.
 Run `bash research/check-prime-lag-even.sh` at `00d99e5` on the prepared dependencies.
-Author stock and independent replay remain pending.
+Author run `35592` exited 0 on Lean 4.33.0 `d8b18978`. All 299 inputs
+matched the pin before and after, including all 246 from `d7bded9`.
+The 295 fresh modules in the import closure gave 188 distinct standard-only
+axiom reports. All 14 temporary transformations, 272 prepared hashes and
+resolved compiled paths matched. Stock `--fresh` replayed
+`research.external.PrimeLagEvenCheck` against the compiled closure.
+The two tactic-style warnings were in the temporary copies of
+`PrimeGapDensity` and `GapTailScale`. The log SHA-256 is
+`2e8945c772bbbcad51503e6c5537c9fca1a3d6f96b8d6a6fe789bf73a6bbf878`.
+The read-only snapshot in `.lake/moments63/lag433/even-00d99e5` passed
+receipt checks in run `1459`. Its source and object manifest SHA-256
+digests are `d5d3acbc834bd986f405aad8d5c6f2f967078f3efd6f2e4edcba0d6899a2234b`
+and `31cfc31f1e64f620003589cb72611c02c7be8828e79a148144cd42ecd8c056fd`.
+Independent replay remains pending.
 
 ### Averaged short prime races and a single numerical test
 
