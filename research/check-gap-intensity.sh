@@ -51,7 +51,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapRankWheelScale GapRankStrideTargets GapRankFixedTargets GapRankWheelLimit \
     GapRankStride GapRankMoment GapRankFixed GapRankLocalTargets GapRankLocal \
     GapWordSpreadTargets GapWordGrid GapWordCount GapWordUniform GapWordSpread \
-    GapWordPeriod GapWordTrim GapTrimCriterionTargets GapTrimCriterion \
+    GapWordPeriod GapWordTrim GapRawStrideTargets GapRawCost GapRawStride \
+    GapRawTrimTargets GapTrimCriterionTargets GapTrimCriterion \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -143,6 +144,11 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms wordSpreadLaw_proof
 #print axioms rankPeriod_subpower
 #print axioms wordTrimLaw_proof
+#print axioms fixed_phase_rank
+#print axioms rawStrideCriterion_proof
+#print axioms rawTrimLaw_proof
+#print axioms raw_le_tagged
+#print axioms raw_of_trimmed
 #print axioms trimmedStrideCriterion_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
