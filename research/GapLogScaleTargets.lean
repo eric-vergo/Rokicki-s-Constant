@@ -20,9 +20,9 @@ def logScaleLaw : Prop :=
 positive upper frequency of switches in the corresponding binary orbit. -/
 def logScaleEquivalence : Prop :=
   ∀ b : ℕ, 0 < b →
-    (∃ ζ : ℝ, 0 < ζ ∧ ∃ᶠ N : ℕ in atTop, ζ*N ≤ switches b N) ↔
+    ((∃ ζ : ℝ, 0 < ζ ∧ ∃ᶠ N : ℕ in atTop, ζ*N ≤ switches b N) ↔
     ∃ A δ : ℝ, 0 < A ∧ 0 < δ ∧ ∃ᶠ N : ℕ in atTop, ∃ L : ℕ,
       A * b * log N ≤ (2:ℝ)^L ∧ (2:ℝ)^L ≤ 2 * A * b * log N ∧
-      (1+δ) * b * N * log N < residueSum b N L
+      (1+δ) * b * N * log N < residueSum b N L)
 
 end RokickiConstant.GapCarry
