@@ -1503,7 +1503,8 @@ For any binary stream and integers $0<a<m$, [weight](PrimeWordSlopeTargets.lean#
 each digit $z_i$ by $a-mz_i$. Retain the common endpoint word and closed
 list coverage above. A positive return sum puts its frequency of ones
 strictly below $a/m$, a negative sum strictly above. [Two such returns](PrimeWordSlope.lean)
-with at most $k+t$ distinct words force $4(k+t)≤m(t+1)^2$.
+with at most $k+t$ distinct words force the [integer inequality](PrimeWordSlopeFloorTargets.lean)
+$k+t≤m⌊(t+1)^2/4⌋$ and hence $4(k+t)≤m(t+1)^2$.
 No reduction to lowest terms is required. This finite implication takes
 the returns as hypotheses.
 
@@ -1514,10 +1515,45 @@ recover the half-slope theorem and check `00010100` at starts $0,1,6$.
 At slope $1/3$ the two sums are $+1,-1$ and the three length-two words
 give equality. Complementing the stream reverses both signs at $2/3$.
 
-At `92f537e`, `bash research/check-prime-word-slope.sh` passed 15 strict
-builds and serial stock replays on prepared Lean 4.33.0 (`d8b18978`),
-Mathlib `db584cd6`. The eight balanced modules match `7e5697b`.
-Independent replay is pending.
+**Exact reciprocal threshold.** For every $m≥2$, $a=1$ or $a=m-1$,
+$k≥1$ and $t≥0$, the integer inequality is also [sufficient](PrimeWordSlopeCapacity.lean#L64)
+in arbitrary binary streams. The minimum is $k$ plus the least such $t$.
+At $m=2$ this reduces to $2k≤t^2+1$. At $m=4,t=2$ the [boundary check](PrimeWordSlopeBoundary.lean)
+permits $k=6$ and excludes $k=7$, although the coarser square bound allows both.
+
+More generally take $b,r≥1$ and $P≥b$ with $aP+1=mb$. Set
+$Q=(ar-1)P+r$, so $P+Q=mbr$. The [blocks](PrimeWordSlopeBlocks.lean)
+$U=0^{P-b}1^b$, $V=U^{ar-1}0^r$ have sums $-1,+1$. Their periodic
+repetitions agree on $(ar-1)P+P-b$ initial digits. For every $n≥2$
+the [stream](PrimeWordSlopePeak.lean) $VVU^nV^∞$ has return sums
+$+1,1-n$ at starts $0,Q,2Q+nP$. The same starts use at most $k+t$
+words whenever $t=b+r-1$, $1≤k≤mbr-t$. For $a=1$ and $t≥1$ take
+$b=⌊t/2⌋+1$, $r=⌊(t+1)/2⌋$, $P=mb-1$. Complementation exchanges the
+two signs. At $m=k+1$ the [unit-excess witness](PrimeWordSlopeControlTargets.lean)
+returns to $0^k$ with scores $+1,-k$ and exactly $k+1$ distinct words.
+
+Run `bash research/check-prime-word-slope.sh` at `0438fe6` on prepared
+Lean 4.33.0 (`d8b18978`), Mathlib `db584cd6`. All endpoints passed
+author elaboration. Combined stock and independent checks are pending.
+The weaker square bound at `92f537e` passed 15 strict builds and stock replays.
+
+**Next Lean target, unproved.** [Compare numerators at denominator seven](PrimeWordSlopeSeventhsTargets.lean)
+at length 25. The reciprocal threshold gives 28 words for $1/7$. For
+$2/7$ the construction $b=3,r=2,P=10$ gives at most 29. With at most
+28 words the length-24 count would have to be 27 by strict growth and
+the integer inequality. The single branch would require $P+Q=28$,
+24 common digits, and period sums $+1,-1$. For each candidate $P$,
+identify positions $i\bmod P$ and $i\bmod Q$ for $0≤i<24$. The
+following finite calculation awaits kernel certificates and the formal
+reduction from equality. A component contributes either its entire
+pair of sizes to the two one-counts or zero.
+
+| $P$ | Component sizes (left, right) | Required ones |
+|---:|---|---|
+| 4 | four $(1,6)$ | $(1,7)$ |
+| 11 | three $(2,3)$ and one $(5,8)$ | $(3,5)$ |
+| 18 | two $(2,1)$ and two $(7,4)$ | $(5,3)$ |
+| 25 | one $(1,0)$ and three $(8,1)$ | $(7,1)$ |
 
 #### Application to prime words
 

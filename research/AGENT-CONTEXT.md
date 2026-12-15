@@ -271,10 +271,14 @@ short notes after verification. Route paper results below to Lean.
   builds and stock replay passed all 14 modules, with the first four
   minima independently enumerated as 2, 4, 6, 7. See the
   [graph reduction and related results](opposite-returns.md).
-  **Unequal densities.** The [rational return test](PrimeWordSlopeTargets.lean)
-  with integer weight $a-mz_i$, $0<a<m$, gives $4(k+t)≤m(t+1)^2$.
-  At `92f537e` the author checked 15 modules by strict 4.33 builds and
-  stock replay. Independent replay is pending. See the [finite scope](verified-program.md#rational-return-slopes).
+  **Unequal densities.** With integer weights $a-mz_i$, $0<a<m$,
+  [two returns](PrimeWordSlopeFloorTargets.lean) force
+  $k+t≤m⌊(t+1)^2/4⌋$. This is [exact](PrimeWordSlopeCapacity.lean#L64)
+  in arbitrary binary streams for $a=1,m-1$. At `0438fe6` the author
+  checked the declarations on 4.33. Combined stock and independent
+  checks are pending. See the [finite scope](verified-program.md#rational-return-slopes).
+  Next [compare](PrimeWordSlopeSeventhsTargets.lean) $1/7$ with $2/7$
+  at $k=25$. The predicted minima 28 and 29 await the second lower bound.
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
