@@ -118,6 +118,10 @@ short notes after verification. Route paper results below to Lean.
   multiplier. [The prime control](carry-blocks.md#prime-control) is finite.
   See the [audit logs and scope](verified-program.md#approximations-to-the-original-value)
   for the three toolchains.
+* **RH and primitive GRH.** The [source comparison](rh-source.md) at
+  `180c83d` covers headers and literal imports only. The stronger
+  [marker horizon](RHThresholdTargets.lean) and [AP transfer](RootAPTransfer.lean)
+  still need the respective analytic estimates. No upstream kernel replay.
 * **Angular profile.** The [series defining $ρ$](boundary-profile.md) has
   a [uniform boundary profile](DigitBoundary.lean) on the angular scale
   $1-r$. The arc of this half-width captures one quarter of the full

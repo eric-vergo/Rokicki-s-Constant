@@ -8,7 +8,15 @@ are formal versions of classical facts.
 
 For a new or resumed assignment, use the [research agent starting points](AGENT-CONTEXT.md).
 
-The [arithmetic tensor geometry and companion RH research directions](PROGRAM.md#arithmetic-tensor-geometry-and-the-companion-rh-results) record proposed transfers, prototype tests and their independent verification gates. Their verification levels will be recorded here as each target is checked.
+For the [companion RH directions](PROGRAM.md#arithmetic-tensor-geometry-and-the-companion-rh-results),
+the [source comparison](rh-source.md) at `180c83d` matched both RH and
+primitive GRH headers, the trivial-zero definitions and 1,081 OAI files
+in the solution's literal import closure at `0a7d702`. Both local and
+temporary-fetch checks passed with matching receipts. Independent
+source review pending. No upstream comparator or kernel verification.
+The [marker horizon](RHThreshold.lean) and [unbalanced-period estimate](RootGridGrowth.lean)
+retain explicit prime-count inputs. See also the
+[tensor tests](#character-matrices-and-the-transfer-across-places).
 
 ### Approximations to the original value
 
