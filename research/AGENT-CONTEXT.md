@@ -30,8 +30,10 @@ short notes after verification. Route paper results below to Lean.
 * **Cross-base.** At [the odd quarter-period theorem](external/CrossBaseQuarterPeriod.lean),
   $Q∣4^{4L}-1$ with odd $L$, $Q>0$, and $3ρ±F(1/4)=A/(2^tQ)$ imply
   $Q∣15A$. The [branch results](CrossBaseEscapeCheck.lean) leave
-  occurrence in the prime stream open. Check the [index](verified-program.md#results-for-the-research-program)
-  for the strongest verified denominator range. Neither sign is known irrational.
+  occurrence in the prime stream open. The [eightfold period bound](CrossBaseEighthPeriod.lean)
+  has passed the author’s generic Lean 4.36 check. Its prime adapter and
+  independent review remain pending. See the [index](verified-program.md#results-for-the-research-program).
+  Neither sign is known irrational.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
   The limit for the actual prime signs remains open. The

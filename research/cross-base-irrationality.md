@@ -220,9 +220,8 @@ take the repeated words $v=1010$, $u=0101$, $w=1001$ in the roles
 of $x_a,x_{a-1},x_{a-2}$. Then $X(v)-X(u)=1/3$ and
 $3(X(v)-X(w))=1/5=Y(v)-Y(u)$. But $3X(v)=2$ while
 $Y(v)-Y(w)=3/255$, so the relation with $x_1=w$ fails.
-For $a=3$ an [exploratory finite check](cross-base-eighth.md) enforces
-both relations simultaneously. Its reduction from real tails and its
-coverage of all allowed words still require verification.
+For $a=3$ the [coupled division proof](cross-base-eighth.md) enforces
+both relations simultaneously for arbitrary streams with both long-run hypotheses.
 
 ### Denominators five and fifteen
 
