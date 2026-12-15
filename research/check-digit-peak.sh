@@ -43,7 +43,8 @@ done
 export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix" LEAN_NUM_THREADS=1
 ulimit -s 65520
 "$prefix/bin/lean" --version | grep -F d8b18978322de05a8f3dba51ef03cf5461676c17
-mods=(RokickiConstantPNT/CharacterSums RokickiConstantPNT/DigitDensity)
+mods=(RokickiConstantPNT/CharacterSums RokickiConstantPNT/DigitDensity
+  RokickiConstantPNT/LeastNonresidue)
 for m in DigitProfileTargets DigitAbel DigitProfile DigitOrthogonal DigitParseval \
     DigitFourierTargets DigitLagPolynomial DigitFourier DigitModeLower external/DigitModeLower \
     DigitPeakTargets DigitPeakSequenceTargets DigitPeakPhase DigitPeakAdjacent DigitPeakLocal \
