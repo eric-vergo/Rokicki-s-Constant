@@ -385,7 +385,10 @@ set $S$ and stream separately. The [definitions](PrimeXorKernelTargets.lean)
 use the actual odd primes and the unrounded distance in units of the
 bit length of $N$. At `4db15b4`, `kernelTransferLaw_proof` and
 `kernelOrderLaw_proof` passed direct Lean 4.36 checks with only the
-three standard axioms. Stock and independent checks are pending.
+three standard axioms. At `fcee0d5` author stock replay passed 95 fresh
+elaborations, six kernel checks and all 83 standard-only axiom queries.
+The two updated dependencies are `PrimeTripleSupport` and `PrimeTripleLoss`.
+Independent replay of the six kernel modules is pending.
 Run `bash research/check-prime-xor-kernel.sh`.
 The [nonintegrable direction](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
 for general $S$ is a reviewed paper result.
