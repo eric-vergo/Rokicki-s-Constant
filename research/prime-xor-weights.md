@@ -88,10 +88,11 @@ The length-one contribution is at least
 $$
  \frac{L/2}{4·8·66·L}=\frac1{4224}.
 $$
-Every other length is nonnegative. The
-[finite Lean target](ReciprocalXorTargets.lean) isolates the row
-estimate and even allows unsorted anchors by truncating negative gaps
-to zero. For $0≤s<1$ a single group of all $N$ rows already gives
+Every other length is nonnegative. The [finite Lean statement](ReciprocalXorTargets.lean)
+and [proof](ReciprocalXor.lean) isolate the row estimate and even
+allow unsorted anchors by truncating negative gaps to zero.
+Run `bash research/check-reciprocal-xor.sh` on the prepared Lean
+4.36 checkout. For $0≤s<1$ a single group of all $N$ rows already gives
 $S_N((1+t)^{-s})≥(N/L-1)/(8(1+32N)^s)$.
 
 ## A normal counterexample tailored to any nonintegrable weight
@@ -139,3 +140,88 @@ costs at most $(1+C_0)/(j+1)$ by the uniform pair bound. Later
 terms together cost at most $2N/H_{j+2}≤2/N_{j+1}$ by the trivial
 pair count. Thus the score tends to zero. No one normal stream
 fails for every nonintegrable weight.
+
+## Choosing the weight and the retained sign orders together
+
+Here is a joint paper theorem. Fix a weight $w$ as above and a set
+$S⊆\mathbf N$, possibly containing zero. In $S_N(w)$ retain exactly
+the [orders in S](prime-xor-orders.md). The resulting limit detects
+normality of **every** stream if and only if both conditions hold.
+
+1. The integral of $w$ is finite.
+2. The set $S$ contains a positive multiple of every positive integer.
+
+When the integral is finite the proof for retained orders applies
+unchanged. It needs the uniform rank and length tails and a positive
+weight lower bound on bounded distances, both established above.
+
+For the other direction put $G(x)=w(0)+\int_0^xw(t)\,dt$ and
+assume $G(x)→∞$. The normalized physical mass is $O(G(N))$.
+Indeed all $t_{mn}≤32N$ eventually, so the dyadic argument above
+stops at $32N$ and $G(32N)≤32G(N)$ by monotonicity.
+For any fixed pair $(m,n)$ and length $r$, the mask
+$I=J\triangle(J+d)$ has at most $2r$ elements. Only shift
+differences lying in $I-I$ can give overlapping translates. There
+are at most $4r^2$ such signed differences, with at most $L$ ordered
+shift pairs for each. Thus the discrepancy between filtering
+individual products and filtering whole squares is at most
+$4r^2/L$ per mask before weighting. Summing
+$4^{-r}(2^r-1)4r^2$ gives an absolute constant. Consequently the
+error after all weights and normalizations is $O(G(N)/L)$,
+uniformly over $S$ and the stream.
+
+Suppose first $4q∈S$ for some integer $q≥1$. Use the periodic stages
+above and take $J=[0,q)$, $r=q$. For $d=kP_j$ at a sufficiently late
+stage, $d≥q$ and $2|I|=4q$. For starts in the same final interval
+as above, the entire $L+q-1$ windows remain inside the stage for
+large $j$. Periodicity gives $y_{m+i}=1$ at all shifts.
+Thus this one family of retained squares contributes at least
+$$
+ \frac{4^{-q}}{16}\sum_{1≤k≤N_j/(8P_j)}w(256kP_j)
+ ≥\frac{4^{-q}}{4096P_j}\big(G(N_j)-G(256P_j)\big).
+$$
+The inequality integrates over successive intervals starting at
+$256kP_j$, through at least $N_j$. Choose $N_j$ so large that also
+$G(N_j)≥2G(256P_j)$, $G(N_j)≥jP_j$ and $L_j≥jP_j$.
+The whole-square sum has only nonnegative terms. The filtering
+error is little-oh of $G(N_j)/P_j$. Hence the retained score is
+unbounded along this subsequence of a normal stream.
+
+Finally suppose $S$ contains no positive multiple of four.
+Write $D_N$ for the order-zero contribution if $0∈S$, and zero
+otherwise. This is deterministic, independent of all signs. For
+$d≥2L$ the two shifted copies of
+$(J+i)\triangle(J+j)$ at offsets zero and $d$ are disjoint.
+Their total size is twice an even number. All positive retained
+orders therefore have $d<2L$.
+
+Use two separate probability models. In the first all signs are
+independent and fair. In the second use independent length-four
+blocks, each uniform among the product-one sign words. In either
+model every retained positive-order product has expectation zero.
+For the second model such a product must select a nonempty proper
+part of some block, since its size is indivisible by four.
+Write the retained score minus $D_N$ as $N^{-1}\sum_{m<N}Z_{N,m}$
+by left anchor. The $Z_{N,m}$ are mean zero, bounded by $2Lw(0)$
+by summing over ranks and masks, and depend only on signs with
+indices in $[m,m+4L)$. In each residue class modulo $4L+4$ these
+variables are independent.
+
+For completeness, in one class of size $a$, the fourth moment
+of its sum is at most $3a^2(2Lw(0))^4$ because only quadruples
+with no singleton survive. Each class has $a≤2N/(4L+4)$ for
+large $N$. Convexity over the $4L+4$ class sums gives
+$$
+ \mathbf E\left|N^{-1}\sum_{m<N}Z_{N,m}\right|^4
+ =O_w(L^6/N^2).
+$$
+This is summable. Markov's inequality and the first Borel–Cantelli
+lemma imply almost sure convergence to zero. The first model is
+almost surely normal by applying the strong law to disjoint starts
+in each residue class modulo each tested word length. The second
+is almost surely nonnormal because the mean product of four
+consecutive signs tends to $1/4$, by the same disjoint-start
+argument on each block phase. If $D_N$ does not tend to zero,
+the first model gives a normal stream failing the test. If $D_N$
+tends to zero, the second gives a nonnormal stream passing it.
+This covers inclusion of the diagonal as well as its removal.
