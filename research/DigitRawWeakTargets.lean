@@ -8,6 +8,7 @@ import research.DigitWeakTargets
 /-! # Consequences of fixed and dyadic uncentered orders -/
 
 namespace RokickiConstant.Angular
+open Real
 
 def rawWeakLaw : Prop :=
   ∀ m : ℕ, 2 ≤ m → rawOrder digitSeries m → angularWeakLimit
