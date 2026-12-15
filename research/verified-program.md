@@ -132,7 +132,11 @@ only, elaborated on 4.33 and outside this replay. See the
 [scope and example](mixed-powers.md#displacements-across-disjoint-ternary-windows).
 Run `bash research/check-mixed-native.sh --shared` for 232 fresh inputs
 and 19 stock replays including all ten `--cluster` modules, reusing
-the pinned Tau Ceti and Mathlib cache. Independent replay pending.
+the pinned Tau Ceti and Mathlib cache. Independent session 66641 at
+`63cc628` exited 0 with these 232 elaborations and 19 replays, 75
+standard-only reports, 83 warnings and no errors. All 119 live hashes
+matched and the reviewer checked the determinant −1 example. See
+`.lake/scratch/shared-review.qDi3TQ`.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
