@@ -435,8 +435,14 @@ $0≤i<i+d<N$. The constants are independent of $d$. Author run
 run `23920` exited 0 on both prefix modules with direct checking and
 individual stock replay. All new axiom reports used the standard three.
 Run `bash research/check-prime-lag.sh --power` for all 105 local modules
-and combined stock replay through the prefix proof. Independent review
-of the improvement is pending.
+and combined stock replay through the prefix proof. Independent run
+`30158` exited 0 at `065942c` on Lean 4.33.0 `d8b18978`.
+All 108 local inputs matched byte for byte before and after. It built
+105 modules, checked 65 standard-only axiom reports, matched 272 prepared
+source hashes and resolved compiled paths, and replayed the prefix
+closure with `--fresh`. Two temporary copies gave nonfatal style warnings.
+The independent log SHA-256 is
+`741bbeb9de0e5986f5bd284f6c3a1ca010d2cac03401a6ed5d82eb6cc3e2a069`.
 
 **Quadratic lag target, conditional.** With the same $H$, $Y=p_n$, $Z=p_{2n}$,
 $c=n/(Z-Y)$, use $1≤R≤⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
@@ -454,7 +460,9 @@ uniformly in these cutoffs and the same lag range.
 The [reduced-residue identity](PrimeLagUnitTargets.lean) for its main term
 [holds for every squarefree pair](PrimeLagUnit.lean). The prime
 application and identity passed author direct Lean 4.33 checks at
-`a4e67b6` and `8f22a87` with standard axioms. Stock and independent
+`a4e67b6` and `8f22a87` with standard axioms. The [gcd and divisor sums](PrimeLagMass.lean)
+and [Ramanujan bounds](PrimeLagAtom.lean) passed direct checks at
+`61c8b3d` with standard axioms. Stock and independent
 checks are pending. Still needed are estimates on weighted progression
 errors and off-diagonal cancellation of $(-1)^{a/2}$ over even offsets $a$.
 

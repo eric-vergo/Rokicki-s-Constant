@@ -86,12 +86,10 @@ short notes after verification. Route paper results below to Lean.
   at least $c_ε n/d^{2+ε}$ for every fixed $ε>0$, fixed real $A≥0$
   and all sufficiently large $n$. The [shell bound](external/PrimeLagPower.lean)
   and its [fixed-lag prefix version](external/PrimeLagPowerPrefix.lean)
-  passed author Lean 4.33 stock checks through `065942c`.
-  Independent review of this improvement is pending.
+  passed [author and independent Lean 4.33 stock checks](verified-program.md#short-intervals-and-consecutive-signs)
+  through `065942c`.
   The [Lean 4.33 application](external/PrimeLag.lean) also gives the
   quarter lower bound for every polylogarithmic physical window width.
-  [Author and independent stock replays](verified-program.md#short-intervals-and-consecutive-signs)
-  passed for the $d^4$ result through `24f6e73`.
   The [quadratic reduction](external/PrimeLagSquare.lean) passed direct
   checks. Its [prime-weighted second moment](PrimeLagSquareTargets.lean)
   and limiting pair frequencies remain open.
