@@ -27,6 +27,7 @@ LOCAL = {"RokickiConstant", "RokickiConstantPNT", "research"}
 IMPORT = re.compile(r"^(?:(?:public|meta|private|all) )*import (?:all )?([.\w]+)", re.M)
 SMOOTH = sys.argv[1:] == ["--smooth"]
 END = {
+    "--cluster": "research.external.MixedBoxNative",
     "--shifts": "research.external.ShiftConvergent",
     "--wide": "research.external.WideOrder",
 }.get(sys.argv[1] if len(sys.argv) > 1 else "", "research.external.MixedJointNative")
@@ -34,6 +35,11 @@ SMOOTH_MODULES = (
     "SmoothPackingTargets", "SmoothBins", "SmoothPacking", "SmoothCount",
     "SmoothModelTargets", "SmoothModel", "SmoothBridgeTargets", "SmoothBridge",
     "SmoothExampleTargets", "SmoothExample",
+)
+CLUSTER_MODULES = (
+    "MixedClusterTargets", "MixedClusterRatio", "MixedClusterDivisor", "MixedPattern",
+    "MixedCluster", "MixedAreaTargets", "MixedArea", "MixedBox", "external.MixedCluster",
+    "external.MixedBoxNative",
 )
 PATCHES = {
     "GranvilleRamarePrefix": ("| h X ih =>", "| ind X ih =>", 1),
@@ -159,14 +165,19 @@ def check(work):
         print(f"{i}/{len(modules)} {name}", flush=True)
         subprocess.run([BIN / "lean", *options, "-R", src, "-o", obj, src / path],
                        cwd=src, env=env, check=True)
-    replay = ["research." + m for m in SMOOTH_MODULES] if SMOOTH else [END]
+    if SMOOTH:
+        replay = ["research." + m for m in SMOOTH_MODULES]
+    elif sys.argv[1:] == ["--cluster"]:
+        replay = ["research." + m for m in CLUSTER_MODULES]
+    else:
+        replay = [END]
     for name in replay:
         subprocess.run([BIN / "leanchecker", "-v", name], cwd=src, env=env, check=True)
 
 
 if __name__ == "__main__":
     if Path.cwd() != BASE or Path(os.environ["HOME"]) != BASE / "home":
-        raise SystemExit("Run bash research/check-mixed-native.sh --joint, --wide, --shifts or --smooth")
+        raise SystemExit("Run bash research/check-mixed-native.sh --joint, --wide, --shifts, --cluster or --smooth")
     if not SMOOTH:
         rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=GAPS, text=True)
         if rev.strip() != "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1":
