@@ -77,7 +77,12 @@ short notes after verification. Route paper results below to Lean.
   $2^{v_2(|a|D)}≥D^ε$ at quadratic accuracy eventually whenever
   $J-L≤\min(1/2,ε/8)J$, even without reduction. See the
   [index](verified-program.md#approximations-to-the-original-value)
-  for the `63bc57c` checks and qualifications.
+  for the `63bc57c` checks and qualifications. The
+  [multiplier extension](PrimeMultipleValuation.lean) covers
+  $b≤D^{1+δ}$, $|bD-2^J|≤2^{δJ}$ with $δ=\min(1/16,ε/32)$,
+  including [large divisors of either sign](PrimeMultipleDivisor.lean).
+  At `57ee4de` author replay passed, independent review pending.
+  Denominators without such multiples still need a different test.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

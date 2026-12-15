@@ -293,3 +293,37 @@ The signed bound fails for unrestricted $D$ at precision $1/D$ and $x=0$. Take $
 and $D=⌊a/ρ⌋$, giving $|Dρ-a|<ρ<1$ with only one term.
 The [arbitrary-denominator order test](WideOrderTargets.lean)
 requires error at most $D^{-1-ε}$.
+
+## A multiple near a power of two
+
+Fix $ε>0$ and $δ=\min(1/16,ε/32)$. For all sufficiently large $J$,
+let $b,D$ be positive integers with $b≤D^{1+δ}$ and
+$|bD-2^J|≤2^{δJ}$. For every integer $a$ with $|ρ-a/D|≤1/D^2$,
+the [multiplier theorem](PrimeMultipleValuation.lean) gives
+$bD≠2^J$, $a≠0$ and $2^{v_2(|a|D)}<D^ε$. There are no coprimality
+requirements. In particular one may take $b≤D$.
+
+The [height estimate](PrimeMultipleHeight.lean) gives $2^{J-1}≤D^3$
+and bounds both $|bD-2^J|$ and $b/D$ by $2^R$ for $R≤2δJ$.
+Hence $|2^Jρ-ba|≤2^{R+1}$. A binary factor of $a$ cancels in
+$ba/2^J$ even if $b$ is even. The dyadic clearance bound gives
+$v_2(|a|)<3δJ$. Exact equality $bD=2^J$ would make $D$ a large
+power of two. Otherwise $v_2(D)≤R$ by divisibility of the residual.
+
+This [includes both signs](PrimeMultipleDivisor.lean) when $D$ divides
+$2^J±1$ and is at least its cofactor. For even $J≥4$ take
+$D=(2^J-1)/3$, so $5·2^J/16≤D≤3·2^J/8$. Its doubling order is exactly
+$J$, already large enough for the [order test](WideOrderTargets.lean).
+For example $J=10$ gives $D=341$. Infinitely many quadratic approximants
+in this family remain unproved. The proof gives no such bound on the
+binary part of the product for denominators with no qualifying multiple.
+Infinitely many hits outside the excluded families remain open.
+
+**Finite controls.** The quadratic hit $180/257$ above has
+$255·257=2^{16}-1$. Its binary factor $4$ exceeds $257^{1/5}$,
+so one cannot remove the large-$J$ condition. The same enclosure gives
+$|ρ-21/30|≤33569/83886080<1/30^2$ with $17·30=2^9-2$. This
+unreduced hit checks the error calculation only, since the residual
+$2$ exceeds $2^{9δ}$ for every allowed $δ$.
+Also $|ρ-3/4|≤208037/4194304<1/4^2$
+with $4·4=2^4$, so eventuality matters even for exact powers.

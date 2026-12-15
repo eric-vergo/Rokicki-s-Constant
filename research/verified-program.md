@@ -402,7 +402,23 @@ $J→∞$ and $(J-L)/J→0$. No reduction is needed. See the
 At `63bc57c` author session 3522 passed Lean 4.33 strict elaboration
 and stock replay on eight modules, 11 standard-only axiom reports,
 280 resolved imports and both pre/post guards for `00d99e5` and the
-26 retained `b233efc` modules. Independent review pending. Run
+26 retained `b233efc` modules.
+
+**Near-power multiples.** Fix $ε>0$ and $δ=\min(1/16,ε/32)$. The
+[product exclusion](PrimeMultipleValuation.lean) holds eventually in
+$J$ for any positive integers $b,D$ with $b≤D^{1+δ}$ and
+$|bD-2^J|≤2^{δJ}$. Every $|ρ-a/D|≤1/D^2$ forces $bD≠2^J$,
+$a≠0$ and $2^{v_2(|a|D)}<D^ε$. This includes
+[large divisors](PrimeMultipleDivisor.lean) of $2^J±1$ with cofactor
+at most $D$, such as $D=(2^J-1)/3$ for even $J$, of doubling order $J$.
+See the [targets](PrimeMultipleTargets.lean) and
+[controls](shift-convergents.md#a-multiple-near-a-power-of-two).
+At `57ee4de` author session 64305 passed strict Lean 4.33 elaboration
+and stock replay of the four additional modules above the unchanged
+eight. Six standard-only axiom reports, the combined 280-path check
+and both receipt guards passed without diagnostics. Independent
+review of all twelve pending.
+Run the combined check with
 `b=.lake/moments63/lag433; bash research/check-prime-near-power.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
 Use `--fresh` in place of the last path to rebuild the 26 modules and
 compare the same digests.
