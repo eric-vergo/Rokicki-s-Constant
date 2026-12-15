@@ -1885,7 +1885,65 @@ stock checks. The remaining 263 modules and import closures plus seven
 CLI source and helper hashes matched `a30c42e`. Launcher syntax and all
 189 standard-only queries passed, with `modelValue_inj` omitting choice.
 The cutoff-nine example was checked at base five for moduli 1, 3 and 23.
-Run `bash research/check-gap-intensity.sh` for 269 modules and four CLIs.
+**Balanced switches and all higher bases.** At `e28cfaa`, put
+$F_b(x)=\sum_{i≥0}x_i/b^{i+1}$, with $p_0=2$. For any $M≥1,N≥0$,
+the [interval theorem](GapLiftIndependent.lean#L13) gives $l<r$.
+For each $y∈[l,r]$ and each countable subfield $K⊂ℝ$ there is a
+[`wheelOutput M N x y`](GapLiftWheelTargets.lean#L15) for which the
+whole family $F_3(x),F_4(x),…$ is algebraically independent over $K$.
+
+The [rational specialization](GapLiftSourceTargets.lean#L38)
+chooses $q>S$ rational with $q-S$ not dyadic **before** an arbitrary
+countable $T⊆ℝ$. The witness $x$ may depend on $T$. It has $F_2(x)=q$,
+$x_i=p_i$ for $i≤N$, and $x_i≥p_i$ with congruence modulo $M$ and
+4 everywhere. The [reading](GapSparseModelTargets.lean#L18) starting
+at $x_1$ is exactly $ρ$. Here $K$ is generated over $ℚ$ by $T$, $ρ$,
+all actual prime sums $F_b(p)$ for $b≥2$ and all rational residue
+readings of the primes, both unfiltered and coprime-filtered, at every
+positive modulus and integer base $b≥2$. The [field proof](GapLiftSource.lean)
+counts restrictions to finite alphabets and places both kinds of
+replacement readings in that same field. Independence concerns the
+replacement full sums in bases $b≥3$ only.
+
+The same strictly increasing witness preserves each fixed modulus
+eventually, has $x_i-p_i=o(\log i/\log\log i)$ and retains the
+$\log 2$ upper limsup on edits in $[n,2n)$ normalized by
+$\log\log n/n$. The prime-valued edits have normalized limit zero.
+The existing [between-primes lemma](GapLiftBetween.lean#L21) then
+gives infinitely many composite entries strictly between $p_i,p_{i+1}$.
+
+The [prime-pair selection](GapLiftSlots.lean#L13) leaves space to
+place $(a_i,0)$ or $(0,2a_i)$ at sparse pairs $i,i+1$ with
+[at most two extra edits per shell](GapLiftReserve.lean#L18).
+[One switch](GapLiftAmplitude.lean#L71) changes $F_b$ by
+$±(b-2)a_i/b^{i+2}$. In any putative polynomial identity on an
+open set of switches, divide the change by that for the least
+base involved. The [limit](GapLiftDirection.lean) forces the
+corresponding partial derivative to vanish there too. Minimal
+degree and [Baire's theorem](GapLiftScales.lean#L47) exclude all
+nonzero polynomial relations simultaneously on a dense set.
+Author strict Lean 4.36 elaboration and serial stock replay passed
+on all twelve new modules. All 205 reports used only standard axioms.
+Independent review is pending. Run `bash research/check-gap-intensity.sh`
+for 281 modules and four CLIs.
+
+**Open target.** Prescribe a rectangle for $(F_2,F_3)$ with edit rate
+$\log 6$. For block lengths $L_j$ try a single endpoint displacement
+$M_jd_j$, $0≤d_j<6^{L_j}$, with $M_j∣M_{j+1}$. Work backwards from
+target numerators divisible by the final modulus. After division by
+$M_j$, match the two residues modulo $2^{L_j},3^{L_j}$ by CRT.
+Subtract $M_jd_j$ and divide by the respective powers. The earlier
+numerators remain multiples of $M_j$. Check uniform endpoint room
+including singleton retries, convergence of the finite grids,
+and coverage by lattice translates before invoking Baire.
+For pairwise coprime bases the candidate constant is $\log B$,
+$B=\prod b_j$. For the lower bound on typical vectors, extend
+the prefix-count argument to boxes of volume
+$O((\log n)^r B^{-n})$ for $r$ bases and logarithmic
+displacement. This would give no lower bound for an individual
+rational target. With shared prime factors the diagonal residue
+has order $\operatorname{lcm}(b_j)^L$, below $B^L$; the single-slot
+CRT argument would miss target residues.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.

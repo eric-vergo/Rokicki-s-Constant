@@ -259,6 +259,17 @@ short notes after verification. Route paper results below to Lean.
   new modules, 189 standard-only reports. Independent review passed six
   fresh and 263 matched modules, all 189 reports, seven CLI hashes and
   the base-five shift controls for moduli 1, 3 and 23.
+  [Balanced switches](GapLiftSwitchTargets.lean#L21) at `e28cfaa`
+  make all higher-base full sums of one replacement algebraically
+  independent at any prescribed binary total in an interval.
+  [One rational specialization](GapLiftSourceTargets.lean#L38)
+  keeps $ρ$ and the critical sparse bounds. Its independence field
+  contains all actual full sums and both residue families. The
+  witness can depend on countably many extra field generators.
+  No independence of the true prime sums follows. Author strict and
+  stock passed for 12 new modules, 205 standard-only reports.
+  Independent review pending. Next open target
+  is an exact two-base rectangle via backwards CRT.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
