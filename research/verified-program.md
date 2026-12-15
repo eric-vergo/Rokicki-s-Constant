@@ -1405,8 +1405,8 @@ use the prime digit mean, divergence of both [prime reciprocal sums](TwoSquareRe
 and [disjoint dilates](TwoSquarePacking.lean). The counting asymptotic
 in 2.4 is neither needed nor established.
 Run `bash research/check-two-square-parity.sh` on Lean 4.36.0 (`611c117b`).
-All 14 local modules compiled with four standard-only reports. Stock and
-independent checks pending.
+Author session 97177 passed all 14 local modules fresh and stock,
+four standard-only reports and no diagnostics. Independent replay pending.
 
 ## 3. Literature inputs about the digits
 
@@ -1550,7 +1550,9 @@ overlay with standard-only reports. Run
 at `b10259b` for three PNT, ten Fourier and nine peak modules over the
 [verified lag snapshot](check-prime-lag-even-receipts.sh).
 The 295 snapshot modules, adapter core, Wiener, BoundedGaps and Mathlib
-are inherited. Full launcher and independent replay pending.
+are inherited. Author session 64067 passed 22 fresh and stock modules,
+16 standard-only reports and both receipt checks without diagnostics.
+Independent replay pending.
 
 ### Signed angular orders
 

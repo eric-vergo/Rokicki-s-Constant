@@ -107,7 +107,8 @@ short notes after verification. Route paper results below to Lean.
   proves that $(1-r)|F(rz)|→1/2$ for unit $z$ along a sequence $r→1^-$
   exactly when $|1-z|=o(1-r)$. The signed series has a uniform gap
   below one. These are amplitude bounds using PNT and lag one, independent
-  of normality. See [verification](verified-program.md#peak-localization).
+  of normality. Author 4.33.0 stock replay passed on all 22 modules.
+  See [verification](verified-program.md#peak-localization).
   The [wide-arc lower limit](DigitWideArc.lean) is at least one half.
   [Bounded Tauberian recovery](DigitTauber.lean) gives the exact
   [all-lag pair criterion](DigitWeak.lean#L72) for the normalized angular
@@ -128,7 +129,7 @@ short notes after verification. Route paper results below to Lean.
 * **Sums of two squares.** [Unconditional parity](verified-program.md#parity-of-sums-of-two-squares)
   at `9664aa6` gives unbounded discrepancy from every linear trend and
   irrationality for all bases at least two. The Landau counting asymptotic
-  is a separate sufficient input. Author 4.36.0 elaboration passed.
+  is a separate sufficient input. Author 4.36.0 stock replay passed.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).
   Every embedding other than the selected real one must contract the base.
