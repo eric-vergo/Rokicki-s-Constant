@@ -268,8 +268,10 @@ short notes after verification. Route paper results below to Lean.
   witness can depend on countably many extra field generators.
   No independence of the true prime sums follows. Author strict and
   stock passed for 12 new modules, 205 standard-only reports.
-  Independent review pending. Next open target
-  is an exact two-base rectangle via backwards CRT.
+  Independent 4.36 replay passed all 12 new modules, 269 matched
+  modules with import closures, 205 standard-only reports, seven CLI
+  hashes and the finite switch at index 281. Next open target is an
+  exact two-base rectangle via backwards CRT.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

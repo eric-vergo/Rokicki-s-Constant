@@ -1924,8 +1924,13 @@ degree and [Baire's theorem](GapLiftScales.lean#L47) exclude all
 nonzero polynomial relations simultaneously on a dense set.
 Author strict Lean 4.36 elaboration and serial stock replay passed
 on all twelve new modules. All 205 reports used only standard axioms.
-Independent review is pending. Run `bash research/check-gap-intensity.sh`
-for 281 modules and four CLIs.
+Independent Lean 4.36 replay at `e28cfaa` passed all twelve new modules,
+269 matched modules with their import closures, seven CLI hashes and
+205 standard-only reports. At $i=281$ the primes $1831,1847,1861$
+allow increments $(4,0)$ and $(0,8)$ on the first pair, both strictly
+increasing and congruent to the primes modulo four. The first reading
+minus the second is $4(b-2)/b^{283}$, zero at base two.
+Run `bash research/check-gap-intensity.sh` for 281 modules and four CLIs.
 
 **Open target.** Prescribe a rectangle for $(F_2,F_3)$ with edit rate
 $\log 6$. For block lengths $L_j$ try a single endpoint displacement
