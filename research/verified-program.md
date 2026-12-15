@@ -951,12 +951,17 @@ needs **for every $ε>0$, arbitrarily late shells with
 $(\log N)\widehat C_N≤8/9+ε$**. This is open. Under rationality
 the [scaled discrepancy](GapPacketCollision.lean#L17-L49) is eventually
 at most $4/\log N$. No unconditional comparison is claimed.
-All 46 axiom checks passed author elaboration. Independent replay is pending.
+All 46 axiom checks passed author elaboration. Independent Lean 4.36
+stock replay passed the five final modules and all 46 queries reported
+only the three standard axioms. The staged replays through `b5c001b`
+cover all 115 modules in `bash research/check-gap-intensity.sh` and
+36 additional modules through `AveragedRace`. Both numerical scripts
+passed independent checks.
 
 Run `python3 -I -B research/check-gap-entropy.py` for [finite checks](check-gap-entropy.py)
 at `b5c001b`. At $N=262144$, $L=20$, $t=24$, the prime data give
 $(\log N)\widehat C_N=0.583745…$ versus $0.910120…$ for the rational control
-with sum $9/2$. True integer tails give $0.583813…$ and $0.910120…$.
+with [sum $9/2$](gap-intensity.md#finite-collision-control). True integer tails give $0.583813…$ and $0.910120…$.
 The decoder, integer enclosures and entropy samples are numerical checks
 only. No finite comparison settles the liminf.
 
