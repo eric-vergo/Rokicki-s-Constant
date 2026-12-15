@@ -342,9 +342,26 @@ expansion of any $u/(2^t q)$, $u$ integral, $t≤n$, $q>0$ dividing
 $2^P-1$, without reduction. The
 [discrepancy budget](PrimeTemplateTargets.lean) allows the model mean
 to vary with the shell. [Prime theorem](external/PrimeTemplate.lean)
-passed direct 4.33 elaboration at `2f0a152`, standard axioms.
-Stock and independent checks pending. Run
+at `2f0a152` passed fresh Lean 4.33 author checks and stock replay of all
+ten modules. Run
 `bash research/check-prime-template.sh .lake/moments63/lag433/even-00d99e5`.
+
+**Nonconstant rational shifts.** Under the same quantifiers write
+$r=u/(2^t q)$ with $t≤n$, $q>0$ dividing $2^P-1$ and $q∤|u|$.
+For $|ρ-r-\sum_{v∈S}σ_v2^{-v}|≤2^{-(2n+P+1)}$ with finite
+$S⊆ℕ$ and signs $σ_v=±1$, at least $c_ε n/P^{2+ε}$ exponents
+lie in $(n,2n+P+1]$. Independently, $ρ-r$ has at least
+$c'_ε n/P^{2+ε}$ adjacent binary changes starting in $[n,2n+P)$.
+For every fixed non-dyadic rational $r$, including $1/3$, $ρ-r$ has a
+positive lower density of changes. This gives no unshifted bound or
+limiting frequency. [Signed bound](external/PrimeTemplateSigned.lean) ·
+[Change theorem](external/PrimeTemplateChange.lean) ·
+[Proof and hand control](shift-convergents.md#distance-from-short-rational-templates).
+At `43de518` the nine extra Lean 4.33 modules passed author elaboration
+with standard axioms. Stock and independent checks pending. The combined
+command for all 19 modules checks the sealed `00d99e5` snapshot before
+and after. Run
+`bash research/check-prime-template-extensions.sh .lake/moments63/lag433/even-00d99e5`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,

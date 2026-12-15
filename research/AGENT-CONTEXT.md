@@ -56,7 +56,11 @@ short notes after verification. Route paper results below to Lean.
   from each rank-periodic template in at least $c_ε n/P^{1+ε}$
   places for all $1≤P≤(\log n)^A$ eventually for each fixed $A≥0$.
   The [uniform budget](PrimeTemplateTargets.lean) allows any model
-  mean. Direct 4.33 check at `2f0a152`.
+  mean. For each fixed non-dyadic rational $r$, including $1/3$,
+  $ρ-r$ has a [positive lower density of binary changes](external/PrimeTemplateChange.lean).
+  The [signed correction bound](external/PrimeTemplateSigned.lean)
+  also requires a nonconstant grid. See the [index](verified-program.md#approximations-to-the-original-value)
+  for the 4.33 checks at `43de518`.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

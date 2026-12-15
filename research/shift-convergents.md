@@ -177,3 +177,57 @@ $d=1$ and $u/D=699/998$. The [24-bit interval](CrossBaseBias.lean)
 gives the error bound. The prime block 0011 has one pair of each kind,
 and $2097/998$ has block 1001. The test concerns ordinary bits. Signed representations may have
 fewer terms.
+
+## Distance from short rational templates
+
+Fix $ε>0$. Each lower bound below has its own $c_ε>0$. For every fixed
+$A≥0$ the bounds hold eventually in $n$, simultaneously for all
+$1≤P≤(\log n)^A$. Use zero-based fractional digits and terminating
+expansions at dyadics.
+
+1. Every binary word periodic from index $n$ with period $P$ differs
+   from the prime digits in at least $c_ε n/P^{1+ε}$ places on $[n,2n)$.
+   This includes $r=u/(2^t q)$ for all integers $u$, $0≤t≤n$ and
+   $q>0$ dividing $2^P-1$. No reduction or balance assumption is needed.
+2. Now require $q∤|u|$. Suppose
+   $|ρ-r-\sum_{v∈S}σ_v2^{-v}|≤2^{-(2n+P+1)}$ for a finite set $S$ of
+   nonnegative integers and $σ_v=±1$. Then at least $c_ε n/P^{2+ε}$
+   exponents belong to $(n,2n+P+1]$.
+3. Under the same nonconstant grid condition, with no approximation
+   hypothesis, the binary digits of $ρ-r$ change between $j$ and $j+1$
+   for at least $c_ε n/P^{2+ε}$ indices $j∈[n,2n+P)$. In particular,
+   for each fixed non-dyadic rational $r$, some $c_r>0$ gives at least
+   $c_r N$ changes wholly within the first $N$ places eventually.
+   [The fixed theorem](PrimeTemplateFixed.lean) includes $ρ-1/3$.
+   The existence of a limiting frequency and normality remain open.
+
+For the [first assertion](external/PrimeTemplate.lean), any model period
+has sign mean $m$ and centered discrepancy at most $4P$ on every
+subinterval. Give each wrong place weight two. The [weighted window
+test](PrimeTemplateWindow.lean) with lag parameter $4P$ charges these
+weights and $|m|$ to the prime windows. [Modulus-four balance](PrimeTemplateMean.lean)
+controls the total cost $n|m|$ using the same errors, $4P$ and the
+prime progression error. The [even moment](PrimeTemplateBudget.lean)
+can have any fixed order, giving the stated loss.
+
+A [mismatch at i](PrimeTemplateMatch.lean) forces a signed exponent
+in $(i,i+P+2]$ in the second assertion or a change in $[i,i+P+1)$
+in the third. Otherwise the scaled correction lies within $2^{-P-2}$
+of an integer. The nonconstant grid keeps $2^i r$ at distance
+at least $1/q>2^{-P}$ from every integer. Each exponent is charged
+at most $P+2$ times and each change at most $P+1$ times.
+
+**Hand check.** Take $n=4$, $r=1/3$, $P=2$. On $[4,8)$ the blocks
+0011 and 0101 differ twice. The [24-bit enclosure](CrossBaseBias.lean)
+puts $ρ-1/3$ in the eleven-bit cell 01011101111. The changes in
+$[4,10)$ start at 5 and 6. The signed correction
+$2^{-1}-2^{-3}-2^{-7}=47/128$ has error at most
+$1519/12582912<2^{-11}$. Only exponent 7 lies in $(4,11]$.
+These check the finite charges, without using an asymptotic threshold.
+
+A next test concerns $D=2^r(2^L-1)$ for even $L≥4$. For
+$0≤a≤D$ and $|ρ-a/D|≤D^{-2}$, put $B=a-D/3$. Replacing $B/D$ by
+$B/2^{r+L}$ costs at most $2^{-L}$. This suggests applying the signed
+bound at $n=(L-4)/2$ to obtain a linear lower bound in $L$ for the
+number of nonzero signed binary terms in $B$. This integer consequence
+has not been formalized.
