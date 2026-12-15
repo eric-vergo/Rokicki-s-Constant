@@ -327,3 +327,42 @@ $O(M^2/N)$ in shell mass. Thus the unconditioned true-tail score on
 these shells tends to $8/9$, but the mass at four is of order
 $1/\log N$, violating the [quadratic estimate](GapSmallTail.lean).
 This sharpness check is on paper. It gives no prime liminf estimate.
+
+## Past signature rank
+
+At a terminal start $N≤i<2N$ use $s_i=A_{i-L,L}\bmod 2^L$.
+This reads only preceding gaps, with no tail rounding.
+For the [single short test](GapRankTargets.lean) take
+$m=1+⌊\log_2⌊\log_2 N⌋⌋$, $L=m+1$ and
+$U_N=(⌊\log_2(m-1)⌋)!$. The CLI calls this row `short`.
+Rows marked `past` use $T_N=(m-1)!$ instead and vary $L$.
+
+Within each phase $i\bmod U_N$ sort the nonzero signature counts
+$n_0≥n_1≥⋯$. The cheapest total rank is $∑_j j n_j$. Indeed, giving
+every visit the smallest rank used for its label preserves decoding,
+unused ranks can be compressed, and any inversion can be swapped
+without increasing cost. Equivalently twice the cost equals
+$∑_{j,k}\min(n_j,n_k)-∑_j n_j$ by counting ordered pairs.
+Add phase costs and divide by $N\log N$. The CLI truncates downward
+to six decimals and checks the sorted code, the double sum and all
+permutations in classes of up to seven labels.
+
+For $N=8$, $L=3$, $U_N=1$, use the primes from 13 through 53.
+The first residue is $4·4+2·2+4≡0\pmod8$. Advance by doubling and
+adding each new gap, obtaining $0,6,6,2,0,2,0,6$. Counts $3,3,2$
+give total rank 7 and score $7/(8\log 8)=0.420786…$.
+At $N=262144$, $L=6$, $U_N=2$, the prime score is $1.148282…$,
+versus $0.454180…$ on the rational control. These are finite checks.
+
+Under rationality the terminal half-integer code $⌊G_i/2⌋$ determines
+the signature in each phase for all large $N$. The quadratic small-tail
+estimate lets one move a sparsely occupied initial interval of that
+code to the back of a fixed multiple of $\log N$ ranks, saving a
+positive multiple of $N\log N$. Thus a limsup of at least $1/2$
+would suffice. [Unconditionally](GapRankLower.lean), the mean rank
+eventually exceeds $(\log N)^s$ for every fixed $s<1$. The proof
+recovers blocks of ordinary gaps from consecutive signatures by
+including their quotients modulo $2^L$. On blocks of bounded total
+span in units of $\log N$ each quotient has boundedly many choices.
+The [prime tuple sieve](GapPacketSieve.lean) then rules out too few
+codes. This does not yet supply the required constant.

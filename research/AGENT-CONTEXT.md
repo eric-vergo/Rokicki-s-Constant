@@ -115,6 +115,11 @@ short notes after verification. Route paper results below to Lean.
   zero-based ranks and collisions within the same phases. The
   [rank input](GapSignatureRank.lean) is open and follows from the
   [collision input](GapSignatureCompare.lean).
+  For the [single short rank test](GapRankTargets.lean) with a slower
+  period, the [prime lower bound](GapRankLower.lean) gives every fixed
+  exponent below one and the [upper bound](GapRankCeiling.lean) is
+  logarithmic. A [limsup of at least $1/2$](GapRankScale.lean) after
+  division by $\log N$ remains open. [Hand check](gap-intensity.md#past-signature-rank)
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)

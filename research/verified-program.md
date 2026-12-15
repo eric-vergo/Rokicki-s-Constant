@@ -862,7 +862,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 115 modules, 46 axiom checks and
+`bash research/check-gap-intensity.sh` for 127 modules, 56 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -979,7 +979,7 @@ at most $4/\log N$. No unconditional comparison is claimed.
 All 46 axiom checks passed author elaboration. Independent Lean 4.36
 stock replay passed the five final modules and all 46 queries reported
 only the three standard axioms. The staged replays through `b5c001b`
-cover all 115 modules in `bash research/check-gap-intensity.sh` and
+cover all 115 launcher modules at that pin and
 36 additional modules through `AveragedRace`. Both numerical scripts
 passed independent checks.
 
@@ -1002,6 +1002,18 @@ Both allow choosing $L$ on each shell. Both are open. Under rationality,
 [rotating the smallest ranks](GapSignatureRank.lean) using the quadratic
 small-tail bound gives strict saving below $1/2$. Author 4.36 elaboration
 and the entropy CLI passed. Independent replay is pending.
+
+The [single short statistic](GapRankTargets.lean#L13-L30) at `185bd42`
+uses $L=m+1$ and $U_N=T_{⌊\log_2 N⌋}$. Let $R_N$ be the minimum average
+zero-based rank for $s_i$, coding separately within each $U_N$-phase.
+For every fixed $s<1$, [eventually](GapRankLower.lean#L83)
+$R_N≥(\log N)^s$ unconditionally. The [even alphabet](GapRankCeiling.lean#L27)
+at `a3536a6` gives $R_N≤2^L/4-1/2≤\log N/\log 2$ for all large $N$.
+The [sufficient condition](GapRankScale.lean#L49) for irrationality,
+$\limsup R_N/\log N≥1/2$, is open. Author Lean 4.36 elaboration passed
+all 56 standard axiom checks at `a3536a6`. Independent replay is pending.
+Run `python3 -I -B research/check-gap-entropy.py` for the
+[short rank sample and controls](gap-intensity.md#past-signature-rank).
 
 ### How rare can the prime-gap witnesses be?
 
