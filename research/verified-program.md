@@ -968,7 +968,14 @@ Exact finite checks in `22664` covered every nonempty subset of $[1,14]$
 transport cases and 16,472 prefix endpoints. For $S=\{13,14\}$ the shortest
 odd zero sum has length 27. For $S=\{7,11\}$ the displacement is 1 at length 5.
 Run `bash research/check-prime-lag-pack.sh .lake/moments63/lag433/even-00d99e5`
-on the retained snapshot. Author stock and independent review are pending.
+on the retained snapshot. Author run `89976` exited 0 on Lean 4.33.0
+`d8b18978` at `d90300f`. All 14 inputs matched. The snapshot guard passed
+before and after. The 12 fresh modules passed individual stock replays
+with 21 distinct standard-only axiom reports and no warnings. The receipt
+and log SHA-256 digests are
+`b6993b6d0a227264d9c2b5f9875aac94d9e566cd0acc80cfd0506fc6e9ed4675`
+and `f622386ebf1c092ff257f760905c5303ce801f8e94ac78127d6304b5a7f1a5ce`.
+Independent review is pending.
 
 **Open averaged test.** The [staged target](PrimeLagIntervalTailTargets.lean)
 at `c723c40` asks for a fixed integer $C≥1$ and arbitrarily large fixed $K$.
