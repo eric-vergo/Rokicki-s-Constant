@@ -54,7 +54,9 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapWordPeriod GapWordTrim GapRawStrideTargets GapRawCost GapRawStride \
     GapRawTrimTargets GapTrimCriterionTargets GapTrimCriterion \
     GapInnovationTargets GapFoldPeak GapFoldResidue GapWeightFiber GapInnovationStep \
-    GapInnovation PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
+    GapInnovation GapWheelModelTargets GapWheelMass GapWheelTilt GapWheelModel \
+    GapWheelPosteriorTargets GapWheelPosterior GapWheelBudget \
+    PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
 done
@@ -73,6 +75,7 @@ import research.GapRankLocal
 import research.GapWordTrim
 import research.GapTrimCriterion
 import research.GapInnovation
+import research.GapWheelBudget
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -155,5 +158,14 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms geometric_fold
 #print axioms raw_innovation_bound
 #print axioms innovationCriterion_proof
+#print axioms geometricPair_convolution
+#print axioms wheelTiltLaw_proof
+#print axioms modelMass_limit
+#print axioms wheelModelLaw_proof
+#print axioms posteriorLaw_proof
+#print axioms modelLiftLaw_proof
+#print axioms modelValue_inj
+#print axioms modelValue_window
+#print axioms posterior_model
 LEAN
 "$bin/lean" "$out/Check.lean"
