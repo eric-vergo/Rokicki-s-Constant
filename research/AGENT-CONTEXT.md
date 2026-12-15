@@ -121,6 +121,10 @@ short notes after verification. Route paper results below to Lean.
   Independent 4.36.0 replay at `87bb2f6` passed for all 27 signed
   and 13 new raw modules, with the same 69 inherited objects.
   The actual higher-order limits are open.
+* **Sums of two squares.** [Unconditional parity](verified-program.md#parity-of-sums-of-two-squares)
+  at `9664aa6` gives unbounded discrepancy from every linear trend and
+  irrationality for all bases at least two. The Landau counting asymptotic
+  is a separate sufficient input. Author 4.36.0 elaboration passed.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).
   Every embedding other than the selected real one must contract the base.

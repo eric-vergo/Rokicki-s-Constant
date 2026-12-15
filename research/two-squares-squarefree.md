@@ -1,7 +1,7 @@
 # Sums of two squares and squarefree numbers in place of the primes
 
 **Status.** Part of Direction 4 (`PROGRAM.md`; rows 7–9 of `sequences.md`). Formalized in
-`RokickiConstant/General/TwoSquares.lean`, with no `sorry` and only the standard axioms
+`RokickiConstant/General/TwoSquares.lean` and [the parity modules](TwoSquareParity.lean), with no `sorry` and only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`):
 
 * **Squarefree numbers, unconditional.** Every finite word over the residues `{1, 2, 3}` occurs,
@@ -11,10 +11,10 @@
   is a CRT construction plus a union bound over primes (§4); it replaces Mirsky's pattern count.
 * **Sums of two squares, unconditional.** The digits `[s_k is a square]` and `[s_k is prime]`
   are not eventually periodic, so their constants are irrational (§3.2, §3.3).
-* **Sums of two squares, conditional.** The parity digit `[s_k odd]` (row 8) is not eventually
-  periodic if `B(n)/n → 0` and `B(n)/B(2n) → 1/2`; in particular if Landau's asymptotic
-  `B(n) ~ K n/√(log n)` holds (§3.4). Landau is not in Mathlib. An elementary unconditional proof
-  exists on paper (§3.5) but is not formalized.
+* **Sums of two squares, parity.** The digit `[s_k odd]` (row 8) has unbounded
+  discrepancy from every linear trend. Its constant is irrational in every integer
+  base at least two. [The proof](#35-unconditional-parity-proof) uses reciprocal sums
+  of primes, without assuming Landau’s asymptotic for `B`.
 * **Open here.** Finer residue digits of the sums of two squares, such as `[s_k ≡ 1 mod 8]`
   (§3.6), and the transcendence of all of these constants.
 
@@ -44,6 +44,7 @@ exactly when `(d_k)` is not eventually periodic (`irrational_tsum_div_pow`).
 | `Nat.not_eventuallyPeriodic_sumTwoSq_mod_two_of_tendsto` | `B(n)/n → 0` and `B(n)/B(2n) → 1/2` ⇒ `s_k mod 2` is not eventually periodic |
 | `Nat.not_eventuallyPeriodic_sumTwoSq_mod_two_of_landau` | `B(n)√(log n)/n → K > 0` ⇒ the same |
 | `Real.irrational_sumTwoSqParityConstant_of_landau` | under Landau, `Σ (s_k mod 2)/b^{k+1}` is irrational |
+| [`parityIrrationalLaw_proof`](TwoSquareParity.lean) | the parity constant is irrational for every base `b ≥ 2` unconditionally |
 | `Nat.squarefreeNth` | `u_k` |
 | `Nat.card_filter_not_squarefree_le` | the sieve bound (§4.2) |
 | `Nat.nth_count_add_eq_of_window` | an exact window gives consecutive elements of `nth p` |
@@ -59,13 +60,12 @@ exactly when `(d_k)` is not eventually periodic (`irrational_tsum_div_pow`).
 `n ≥ N`. If `d(k) = d(k+1) = ⋯ = d(k+P-1) = v` for some `k ≥ N`, then `d(n) = v` for all `n ≥ k`.
 
 So a sequence that has arbitrarily late runs of `v` of every length, and that takes a value
-`≠ v` arbitrarily late, is not eventually periodic. This is how every unconditional result below
-is proved. Runs along the enumeration `nth p` come from *windows*: an interval `[M, M + W)` of
+`≠ v` arbitrarily late, is not eventually periodic. This proves the square and prime digit results below. Runs along the enumeration `nth p` come from *windows*: an interval `[M, M + W)` of
 integers that contains at least `L` elements of `p`, all with the property `B`. The elements of
 `p` in the window are consecutive in the enumeration, starting at index `count p M`.
 
 The point of runs is that they need control of *every* element of the sequence in a window. So
-each proof below has two parts: inclusion (enough elements in the window) and exclusion (every
+each run proof has two parts: inclusion (enough elements in the window) and exclusion (every
 element in the window has the property).
 
 ## 3. Sums of two squares
@@ -75,7 +75,7 @@ element in the window has the property).
 | Digit `d_k` | `x` (base 2) | Status | Input |
 |---|---|---|---|
 | `[s_k ≡ 3 mod 4]` | `0` | rational | `x² + y² ≢ 3 (mod 4)` |
-| `[s_k odd] = [s_k ≡ 1 mod 4]` | `0.5831631619` | irrational if `B(n)/n → 0`, `B(n)/B(2n) → 1/2` (**Lean**); unconditional on paper (§3.5) | doubling `2S = S ∩ 2ℕ` |
+| `[s_k odd] = [s_k ≡ 1 mod 4]` | `0.5831631619` | irrational (**Lean**, §3.5) | doubling `2S = S ∩ 2ℕ` |
 | `[s_k ≡ 0 mod 4]` | `0.1584673252` | same as parity (paper) | `4S = S ∩ 4ℕ` |
 | `[s_k ≡ 2 mod 4]` | `0.2583695129` | same as parity (paper) | `2·(S ∩ odd) = S ∩ (2 mod 4)` |
 | `[p ∣ s_k]`, `p = 2` or `p ≡ 1 mod 4`; `[q ∣ s_k]`, `q ≡ 3 mod 4` | — | same as parity (paper) | `pS = S ∩ pℕ`, `q²S = S ∩ qℕ` |
@@ -100,7 +100,7 @@ Let `R = (L + 2)²` and `t = R!·(N + 1)`. For `2 ≤ j ≤ R` we have `j ∣ t`
 The prime digit picks out the norms of the degree-one Gaussian primes among all norms. It is
 `0.3174157330…` in base 2.
 
-### 3.4 The parity digit (formalized, conditionally)
+### 3.4 The parity digit from a counting asymptotic
 
 **Exact identity.** `n ∈ S ⇔ 2n ∈ S`. The forward direction is `2(x² + y²) = (x+y)² + (x-y)²`.
 For the converse, `2n = a² + b²` forces `a ≡ b (mod 2)`; writing `a = b + 2e` gives
@@ -137,44 +137,49 @@ The same argument works for the other self-similar digits in the table:
 * **`[m ∣ s_k]`.** For `m = p` (with `p = 2` or `p ≡ 1 mod 4`) or `m = q²` (with `q ≡ 3 mod 4`),
   we have `#{s ≤ x : m ∣ s} = B(x/m)`, and the argument is the same with `m` in place of `4`.
 
-### 3.5 An elementary unconditional proof of the parity case (sketch, not formalized)
+### 3.5 Unconditional parity proof
 
-Landau can be avoided. Run the argument with a free `c`, writing `β = 1 − c`. By (*):
+Write `D_c(K)` for the number of odd terms among the first `K` elements of
+`S`, minus `cK`. At the exact cutoff `K=B(2n)` the [doubling identity](TwoSquareParity.lean)
+gives `D_c(K)=(1−c)B(2n)−B(n)`. We prove unboundedness above for
+`c<1/2` and below for `c≥1/2`. This rules out every eventual period,
+since partial sums of a periodic tail have bounded error about its mean.
 
-* **`β < 1/2`.** `B(2n) ≥ (B(n) − C)/β` makes `B` grow faster than `x^{1+δ}`, which is absurd
-  since `B(x) ≤ x`.
-* **`β = 1/2`.** This is step 2 of §3.4. It needs only **density zero**, `B(x) = o(x)`.
-* **`β > 1/2`.** `B(2n) + C' ≤ (B(n) + C')/β` gives `B(x) ≪ x^θ` with `θ = log₂(1/β) < 1`. This
-  is contradicted by `B(x) ≥ x^{1−o(1)}`.
+Both odd prime classes have [divergent reciprocal sums](TwoSquareReciprocals.lean).
+Indeed their index densities are one half by the prime number theorem in
+progressions. For either class, its indicator minus one quarter has partial
+sums bounded below. Summation by parts with the decreasing odd-prime
+reciprocals keeps the weighted partial sums bounded below. The full sum of
+odd-prime reciprocals diverges.
 
-Both inputs are elementary:
+* For `α=1−c>1/2`, a bound `D_c(K)≤C` with `C≥0` implies
+  `αB(2n)≤B(n)+C`. Put `H(n)=Σ_{s∈S, s≤n} 1/s` and `L=2/(2α−1)`.
+  Since `H(2n)−H(n)≤B(2n)/n`, the quantity
+  `H(n)+(L B(n)+2LC)/n` [cannot increase under doubling](TwoSquareDoubling.lean).
+  This bounds `H(2^j)`, although every prime congruent to one modulo four is in `S`.
+* For `α≤1/2`, a bound `D_c(K)≥−C` implies `B(2n)≥2B(n)−2C`.
+  Choose `m` with `B(m)≥2C+1`. Iteration gives `B(2^j m)≥2^j`.
+  For distinct primes `p≡3 mod 4`, the sets `pS` are [pairwise disjoint](TwoSquarePacking.lean).
+  The exponent of `p` is odd in `pS` and even in each other set. For any finite
+  family choose `j≥⌊log₂ p⌋` for all its members. Below or at `2^(j+1)m`
+  each set contributes at least `B(2^(j−⌊log₂ p⌋)m)≥2^j/p` integers.
+  Disjointness bounds the reciprocal sum by `2m`, a contradiction.
 
-* **Density zero.** Let `A_F` be the set of `n` with `¬(q ∥ n)` for every `q` in a finite set `F`
-  of primes `≡ 3 (mod 4)`. Then `S ⊆ A_F`. Counting `A_F` needs no CRT, only the exact recursion
-  `A_{F∪{q}}(x) = A_F(x) − A_F(x/q) + A_F(x/q²)`. This gives
-  `A_F(x) = x ∏_{q∈F}(1 − 1/q + 1/q²) + O(3^{|F|})`, and the product tends to `0` because
-  `Σ_{q ≡ 3 (4)} 1/q = ∞`. Mathlib has `not_summable_residueClass_prime_div`, which is
-  `Σ_{p ≡ a} log p/p = ∞`. That is weaker than what we need; the divergence of `Σ 1/p` would
-  come from Mertens' theorem in progressions, which Mathlib lacks.
-* **`B(x) ≥ x^{1−o(1)}`.** About `πx/4` lattice points have `x² + y² ≤ x`. Each `n` has
-  `r₂(n) ≤ 4d(n) = n^{o(1)}` representations (Jacobi's `r₂ = 4Σ_{d∣n} χ₄(d)` and the divisor
-  bound). A cheaper bound is not enough. For example, the values `A² + b²` with `A ≍ √x` and
-  `b < x^{1/4}` are pairwise distinct, but they give only `B(x) ≫ x^{3/4}`. That rules out only
-  `β ≥ 2^{-3/4}`.
+For a hand check, the positive sums of two squares through ten are
+`1,2,4,5,8,9,10`. Three are odd and `B(5)=4`, so `D_{1/2}(7)=−1/2`.
+At `x=1000`, `B(x)=330` and `B(x/2)=177`, giving twice the discrepancy
+equal to `−24`. No rate for the discrepancy follows here. The first-order
+Landau asymptotic alone does not justify subtracting main terms to obtain
+a second-order equivalent.
 
-So the parity, `0 mod 4` and `[m ∣ s_k]` constants are unconditionally irrational: the same case
-analysis applies with `m` in place of `2`. For `2 mod 4` the analysis runs over the roots of
-`cλ² = λ − 1`, using `u_j = B(2^j y)`:
-
-* complex roots (`c > 1/4`) have `|λ| < 2`;
-* a double root (`c = 1/4`) gives `λ = 2`;
-* for real roots (`c < 1/4`), `λ₊ > 2 > λ₋`.
-
-The bound `B(x) ≤ x` kills the `λ₊` component. The lower bound kills `|λ| < 2`, and density zero
-kills `λ = 2`. The obstruction to formalizing any of this is the two pieces of analytic number
-theory that Mathlib lacks.
-The numerics (§5) show `B(x) − 2B(x/2)` growing like Landau's prediction
-`−K x log 2/(2(log x)^{3/2})`, so the `O(1)` that periodicity would demand fails visibly.
+The proofs for other residues and divisibility in §3.4 are separate from the
+[parity launcher](check-two-square-parity.sh). On paper, the same argument
+for a fixed dilation $d>1$ works whenever $dS$ is exactly the subfamily
+being counted. In the slow case replace $2$ by $d$ and $L$ by
+$d/(dα-1)$ in the reciprocal estimate. In the fast case use
+$j≥⌊\log_d p⌋$ in the disjointness argument. A test for residue two
+modulo four instead involves three counts $B(n),B(2n),B(4n)$ and does
+not directly have this single-dilation form.
 
 **Why counting is the only handle for residue digits.** For `n ↦ 2n`, the frequencies `1/2, 1/4,
 1/4` of the residues `1, 0, 2` inside `S` are forced by self-similarity together with Landau's

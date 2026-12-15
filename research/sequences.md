@@ -55,7 +55,7 @@ is argued in this note and is neither formalized nor taken from the literature.
 | 5 | `p ≡ 1 mod 4`, `p = a²+b²`, `a` odd `> 0`: `[a ≡ 3 mod 4]` | `0.2600033884` | **not settled here** | infinitely many Grössencharacters; method fails | no |
 | 6 | `p = a²+b²`: `[b ≡ 2 mod 4]` | — | = `[p ≡ 5 mod 8]` (checked) | `χ₈` in disguise; along `p ≡ 1 mod 4` a case of §3.1 | along all primes: `irrational_tsum` |
 | 7 | sums of two squares, `[n ≡ 3 mod 4]` | `0` | rational (never `3`) | — | — |
-| 8 | sums of two squares, `[n odd]` | `0.5831631619` | irrational (sketch, elementary) | self-similarity `n ∈ S ⇔ 2n ∈ S` + density 0 | no |
+| 8 | sums of two squares, `[n odd]` | `0.5831631619` | irrational | doubling and reciprocal sums of primes | [yes](TwoSquareParity.lean) |
 | 9 | squarefree, `[s ≡ 3 mod 4]` | `0.1451579508` | irrational; every word occurs (sketch, elementary); transc. open | CRT + Mirsky's pattern count | no |
 | 10 | Beatty `⌊k√2⌋`, `[⌊k√2⌋ ≡ 3 mod 4]` | `0.0357058388` | **transcendental** (lit.) | rotation coding, `p(L) = 2L`; Adamczewski–Bugeaud 2007 | no |
 | 11 | Sturmian `[⌊(k+1)√2⌋ − ⌊k√2⌋ = 2]` | `0.1612942612` | **transcendental** (lit.) | `p(L) = L+1`; Ferenczi–Mauduit 1997 | no |
@@ -139,40 +139,16 @@ rational `0`. The residues of elements of `S` take only the values `0, 1, 2`, wi
 `1/4, 1/2, 1/4` inside `S`. A nontrivial binary encoding is `d_k = [n_k odd]` (equivalently
 `[n_k ≡ 1 mod 4]`), or the full residue in base `3`.
 
-**Claim (sketch; elementary).** `(d_k)` is not eventually periodic, so row 8 is irrational.
+**Unconditional in Lean.** [The proof](two-squares-squarefree.md#35-unconditional-parity-proof)
+uses the exact count of odd terms through `2n`, namely `B(2n)−B(n)`,
+and divergence of both odd prime classes’ reciprocal sums. The odd-count
+discrepancy from half the terms is unbounded below. The sequence is not
+eventually periodic and its constant is irrational in every base `b≥2`.
+This conclusion does not require a counting asymptotic for `B`.
 
-*Proof.* Two facts are used:
-
-* **Scaling.** `n ∈ S ⇔ 2n ∈ S`, using `2(a²+b²) = (a+b)² + (a−b)²` and its converse. So the
-  even elements of `S` up to `x` are exactly `2·(S ∩ [1, x/2])`, and
-  `#{odd n ∈ S, n ≤ x} = B(x) − B(x/2)`.
-* **Density zero.** `B(x) = o(x)`. This follows from `Σ_{p ≡ 3 (4)} 1/p = ∞`, which in turn
-  follows from `L(1,χ₄) = π/4 ≠ 0`.
-
-If `(d_k)` were eventually periodic with frequency `α`, then counting odd elements among the
-first `N` elements of `S` would give `B(x) − B(x/2) = α B(x) + O(1)` for all `x`. So
-`B(x/2) = β B(x) + O(1)` with `β = 1 − α`. Iterating:
-
-* `β < 1/2` forces `B(x) ≫ x^{θ}` with `θ > 1`, which is absurd because `B(x) ≤ x`.
-* `β > 1/2` forces `B(x) ≪ x^{θ}` with `θ < 1`. This contradicts the elementary lower bound
-  `B(x) ≫ x/log³x`, which follows from Cauchy–Schwarz with `Σ_{n≤x} r₂(n) ~ πx` and
-  `r₂(n) ≤ 4d(n)`.
-* `β = 1/2` gives `B(x) = 2B(x/2) + O(1)`, hence `|B(x)/x − B(y)/y| ≤ 2C/y` whenever
-  `x = 2^j y`. Since `B(y) ≥ √y` (the squares), this keeps `B(x)/x` bounded below along
-  `x = 2^j y`, contradicting density zero. ∎
-
-Numerics: `B(x) − 2B(x/2)` is `−24, −137, −892, −6417, −48852` at `x = 10^3, …, 10^7`, so it is
-not `O(1)`; it matches Landau's `B(x) ~ K x/√log x`, which gives
-`B(x) − 2B(x/2) ≈ −K x log 2 /(2 (log x)^{3/2})`.
-
-`χ₄` sits behind the scenes in two places:
-
-* Landau's theorem comes from `Σ_{n∈S} n^{-s} = (ζ(s)L(s,χ₄))^{1/2} · H(s)`, with `H`
-  holomorphic and nonzero on `re s > 1/2`.
-* Density zero uses `L(1,χ₄) = π/4`.
-
-The character-sum method itself does not transfer. There is no Euler product of the indexed kind
-(`Σ_k χ(n_k) n_k^{-s}` with `χ` a character), and the elementary proof above is better.
+Numerically `B(x)−2B(x/2)` is `−24, −137, −892, −6417, −48852` at
+`x=10³,…,10⁷`. The scale `−K x log 2 /(2 (log x)^{3/2})` is a heuristic
+from differencing the leading terms. These finite values do not prove a rate.
 
 ### 2.4 Squarefree numbers (row 9)
 
@@ -504,7 +480,7 @@ transcendence theory, which is exactly Liouville's theorem.
 * row 2 via the product `Π_S L(s, χψ_S)`;
 * row 3 via Hadamard and the parity mismatch;
 * row 4's coefficient `c = 1`;
-* rows 8–9 (elementary irrationality and full complexity);
+* the pattern-count approach to row 9;
 * the transcendence of row 16 via Roth (a direct application) and the Liouville property via
   Shiu;
 * the explanation of the bias of row 5.

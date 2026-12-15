@@ -1354,6 +1354,7 @@ For hand checks, the first odd prime 3 contributes the first binary digit 1 of �
 | 1.10′ | `π(2x) ≤ 28 π(x)` for `x ≥ 6`; digits versus dyadic approximation | L | `Nat.primeCounting_two_mul_le`, `one_div_two_pow_le_abs_tsum_sub_div_two_pow` (`Diophantine.lean`) |
 | 1.11 | Rokicki digits at factorial positions give a Liouville, hence transcendental, number | L | `liouville_rokickiLacunary`, `transcendental_rokickiLacunary` (`Lacunary.lean`) |
 | 1.12 | Beatty digits non-periodic for irrational `α`; squarefree words modulo 4; two-squares square and prime digits | L | `irrational_beattyConstant` (`Beatty.lean`); `exists_squarefreeNth_mod_four_eq`, `irrational_squarefreeConstant`, `irrational_sumTwoSqSquareConstant`, `irrational_sumTwoSqPrimeConstant` (`TwoSquares.lean`) |
+| 1.13 | The [parity digits of sums of two squares](#parity-of-sums-of-two-squares) have unbounded discrepancy from every linear trend. Their constant is irrational in every integer base at least two. | L | [`parityDirectionLaw_proof` and `parityIrrationalLaw_proof`](TwoSquareParity.lean) |
 
 What 1.1–1.6 do **not** say: none of them gives a sign change of `S`. "Unbounded" and `Ω₋` are
 both compatible with `S ≤ 0` for all large `n`. Sign changes need `Ω₊`, which needs nonreal zeros
@@ -1367,9 +1368,27 @@ of `L(s, χ)` (`landau.md` §5).
 | 2.2 | `ρ` normal in base 2 | `ConsecutivePrimesEquidistributed 4` | open; predicted by a uniform form of the Hardy–Littlewood conjecture, not known to follow from its fixed-tuple form | A | `Real.isNormal_rokickiConstant_of_consecutivePrimesEquidistributed` |
 | 2.3 | Even unions with `ν(A) ≠ |A|`: constants irrational | `ChowlaHypothesis q` (`L(1/2, χ) ≠ 0` for nonprincipal `χ` mod `q`) | open in general | A | `Real.irrational_unionConstant_of_chowla` |
 | 2.3′ | The same digit sequences not eventually periodic | as 2.3 | as 2.3 | L | `Nat.not_eventuallyPeriodic_nthPrime_mem_of_chowla` |
-| 2.4 | Two-squares parity digit not eventually periodic; its constant irrational | `B(n)√(log n)/n → K > 0` | theorem (Landau 1908), C; not in Mathlib | L | `irrational_sumTwoSqParityConstant_of_landau` |
+| 2.4 | Alternative conditional proof of [1.13](#parity-of-sums-of-two-squares) for nonperiodicity and irrationality | `B(n)√(log n)/n → K > 0` | theorem (Landau 1908), C; not in Mathlib | L | `irrational_sumTwoSqParityConstant_of_landau` |
 
 The Lean premise quantifies over every nonprincipal complex character at the specified modulus. A result for a positive proportion of quadratic characters does not supply this premise. Soundararajan discusses the historical quadratic conjecture in the introduction. [Nonvanishing of quadratic Dirichlet L-functions at the central point](https://www.maths.tcd.ie/EMIS/journals/Annals/152_2/soundar.pdf)
+
+### Parity of sums of two squares
+
+At `9664aa6`, [the unconditional proof](TwoSquareParity.lean) uses
+the increasing sequence `Nat.sumTwoSq` of positive integers representable as
+a sum of two squares. The [directional bound](TwoSquareDirectionTargets.lean)
+holds at the exact cutoffs $K=B(2n)$ counting such integers through $2n$.
+The number of odd terms among the first $K$, minus $cK$, is unbounded
+above for $c<1/2$ and below for $c≥1/2$.
+Hence [no eventual period and irrationality](TwoSquareParityTargets.lean)
+of `Real.sumTwoSqParityConstant b` for every integer $b≥2$.
+The [proof and controls](two-squares-squarefree.md#35-unconditional-parity-proof)
+use the prime digit mean, divergence of both [prime reciprocal sums](TwoSquareReciprocals.lean)
+and [disjoint dilates](TwoSquarePacking.lean). The counting asymptotic
+in 2.4 is neither needed nor established.
+Run `bash research/check-two-square-parity.sh` on Lean 4.36.0 (`611c117b`).
+All 14 local modules compiled with four standard-only reports. Stock and
+independent checks pending.
 
 ## 3. Literature inputs about the digits
 
