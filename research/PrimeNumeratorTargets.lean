@@ -3,6 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.PrimeTemplateSignedTargets
+import Mathlib.Data.Nat.BitIndices
 
 /-! # Signed powers in numerators near Rokicki's constant -/
 
@@ -34,5 +35,13 @@ def fixedNumeratorLaw : Prop :=
       manyTerms c r L (⌊(D:ℝ)*rokickiConstant⌋-⌊(D:ℝ)*x⌋) ∧
         (b ∣ D → ∀ a : ℤ, |rokickiConstant - a/(D:ℝ)| ≤ 1/(D:ℝ)^2 →
           manyTerms c r L (a-u*(D/b:ℕ)))
+
+/-- The ordinary binary expansion of the absolute rounded difference. -/
+def binaryNumeratorLaw : Prop :=
+  ∀ (u : ℤ) (t q : ℕ), 0 < q → q.Coprime 2 → ¬ q ∣ u.natAbs →
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ L : ℕ in atTop, ∀ r : ℕ,
+      let D : ℝ := blockDen r L
+      let B := ⌊D*rokickiConstant⌋ - ⌊D*(u/((2:ℝ)^t*q))⌋
+      c*L ≤ (B.natAbs.bitIndices.toFinset ∩ Ico (r+L/4) (r+3*L/4)).card
 
 end RokickiConstant.MarkedMoments.Lag.Template
