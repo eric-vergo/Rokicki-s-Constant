@@ -206,13 +206,29 @@ short notes after verification. Route paper results below to Lean.
   is diagnostic only. The [branch results](CrossBaseEscapeCheck.lean)
   leave occurrence in the prime stream open. Neither sign is known irrational.
 * **Frequent prime words.** [Shell counts](verified-program.md#frequent-prime-words)
-  at `b6989d0` give $k+1$ different complete words each with at least
-  $T=\exp(c\sqrt{\log n})$ overlapping starts whenever $2^k≤n/T^2$,
-  simultaneously in every late shell $[n,2n)$. Each list of size $k$
-  misses many starts up through any fixed power of $\log n$. Direct
-  4.33 checks and both stock replays passed on all 11 modules. Test
-  whether the two equal-pair lags force six frequent triple prefixes
-  and hence $k+3$ words for $k≥3$ by controlling rare boundaries.
+  at `d0fab84` give $k+3$ different complete words for $k≥3$, each with
+  at least $T=\exp(c\sqrt{\log n})$ overlapping starts whenever $2^k≤n/T^2$,
+  simultaneously in every late shell $[n,2n)$. Each list of size $k+2$
+  misses many starts up through any fixed power of $\log n$. The basic
+  $k+1$ result at `b6989d0` passed 11 independent 4.33 stock replays.
+  Direct 4.33 six-triple proof checked, stock and independent review pending.
+  **Open model test.** Concatenate $W_m=(110)^m(11000)^m$ for $m=1,2,\ldots$.
+  Verify the seven-word length-four bound and all three inputs, including
+  the common-mean budget using phase means $-1/3$ and $1/5$. Only the
+  [finite cycle](PrimeWordFlow.lean) is checked.
+  **Distinct open target.** Try $k+c\sqrt{k}$ frequent words. Force a
+  strongly connected component with both signs of cycle sum in the
+  frequent word graph by the discrepancy budget. If all cycles have
+  nonnegative sum, erasing cycles bounds any path's drop by the vertex
+  count. Charge increases in the running maximum, and pad the few joins
+  in each good run. Reverse signs in the other case. Project to an order
+  $j≥k/2$ with just one branching vertex if growth is small. For excess
+  $t$ over $j$, check whether two opposite-sign cycles of lengths $p≤q$
+  agree on $p+q-O(t)$ symbols. Compare the $p$ length-$q$ window sums
+  on the shorter cycle. Adjacent sums differ by at most two, suggesting
+  $p+q=O(t^2)$ including the case $p≤t$. Check the possible obstruction
+  to stronger slopes from $u=1^m0^{m+1}$ and $v=u^{m-1}1^m$ at $k=|v|$.
+  Their signed excesses are opposite units and $v$ starts the periodic $u$ stream.
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in

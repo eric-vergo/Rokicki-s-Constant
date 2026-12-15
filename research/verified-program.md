@@ -1206,20 +1206,22 @@ are positive. For $e=2d$ or $d=2e$ use the gcd factor.
 
 ### Frequent prime words
 
-At `b6989d0` the [closed 4.33 endpoints](external/PrimeWordShell.lean#L42-L63)
+At `d0fab84` the [closed 4.33 endpoints](external/PrimeWordSix.lean#L15-L24)
 use the original [prime blocks](../RokickiConstant/General/PrimeBlocks.lean#L35-L37).
-[Count](PrimeWordShellTargets.lean#L14-L47) every start $n≤i$ with
+[Count](PrimeWordShellTargets.lean#L14-L21) every start $n≤i$ with
 $i+k≤2n$, including overlaps. Write $T=\exp(c\sqrt{\log n})$.
-For some $c>0$, eventually for **all** $k≥1$ with $2^k≤n/T^2$, at
-least $k+1$ different words occur at least $T$ times **each**. In
+For some $c>0$, eventually for **all** $k≥3$ with $2^k≤n/T^2$, at
+least $k+3$ different words occur at least $T$ times **each**. In
 particular one $c>0$ works for every fixed $0<γ<1$ and eventually all
-$2^k≤n^γ$. The start threshold can depend on $γ$. The same counts
+$3≤k≤γ\log_2 n$. The start threshold can depend on $γ$. The same counts
 are lower bounds inside the first $2n$ digits. The frequent list can
 change with the shell. No positive limiting frequency follows.
-For every fixed real $A≥0$, eventually at **every** $1≤k≤(\log n)^A$,
-the shell contains at least $k+1$ words. In fact each list of size
-at most $k$ misses at least $\exp(c'\sqrt{\log n})$ complete starts,
-with $c'>0$ independent of $A$.
+For every fixed real $A≥0$, eventually at **every** $3≤k≤(\log n)^A$,
+[each list](PrimeWordSixTargets.lean#L14-L30) of at most $k+2$ words
+misses at least $\exp(c'\sqrt{\log n})$ complete starts, with $c'>0$
+independent of $A$. The [basic endpoints](external/PrimeWordShell.lean#L42-L63)
+give the analogous conclusions with $k+1$ words and lists of size $k$
+starting at length one.
 
 On a long interval covered by $k$ words the [prefix counts](PrimeWordPeriod.lean)
 must tie at successive lengths, giving a deterministic extension
@@ -1231,6 +1233,21 @@ rare starts and one radius-$O(kE)$ neighborhood per boundary, where
 $E$ bounds absolute prime-sign partial sums through $3n$. The
 [finite dichotomy](PrimeWordCost.lean) and [scale argument](PrimeWordScale.lean)
 use the same discrepancy and budget inputs as the mixed pairs.
+
+The [stronger estimate](PrimeWordSixScale.lean#L15-L31) also uses
+linear counts of 00 and 11 at rank lags one and two. If few starts
+are marked, [find these pairs](PrimeWordSeed.lean#L30-L69) far from
+any omitted word and the shell ends. The [run ends](PrimeWordTriples.lean#L33-L72)
+give 001, 100, 110 and 011. Lag two supplies one of 000 and 010
+and one of 101 and 111. A list of at most $k+2$ words with these
+six prefixes has a tie in prefix counts between lengths $3$ and $k$
+(or is already impossible at $k=3$). On runs of good starts the
+[tie fixes two extra digits](PrimeWordExtend.lean#L15-L46).
+The [length-$k+2$ budget](PrimeWordLift.lean#L15-L59) then applies,
+since doubling the marking radius covers the starts lost in the extension.
+The [cyclic control](PrimeWordFlow.lean#L15-L32) `11011000` has six triples,
+seven four-letter words, and all four ordered pairs at each lag 1 through 7.
+It has no unequal pairs at lag 8, so it only tests short-lag support.
 The [Shiu result](external/RecurrentPrimeWords.lean) gives $2k$ words
 infinitely often for fixed $k$, without their counts in each shell.
 
@@ -1241,7 +1258,10 @@ only. The proof gives no numerical starting shell.
 
 Run `b=.lake/moments63/lag433; bash research/check-prime-word-shell.sh "$b/even-00d99e5" "$b/switch-b233efc"`.
 The two guarded inputs supply 295 and 26 compiled dependencies.
-Author 4.33.0 (`d8b18978`) fresh elaboration and stock replay passed
+At `d0fab84` direct author elaboration passed. Stock replay in progress,
+independent verification pending.
+
+At `b6989d0` author 4.33.0 (`d8b18978`) fresh elaboration and stock replay passed
 for all 11 modules including `PrimeBlocks`, with 280 import paths checked,
 14 standard-three reports and no diagnostics. Independent fresh checks
 and stock replay matched all 11 modules, 280 imports and 14 reports.
