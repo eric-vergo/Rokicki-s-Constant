@@ -31,6 +31,8 @@ short notes after verification. Route paper results below to Lean.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the
   multiplier. [The prime control](carry-blocks.md#prime-control) is finite.
+  See the [audit logs and scope](verified-program.md#approximations-to-the-original-value)
+  for the three toolchains.
 * **Cross-base.** For $s=±1$, $3ρ-sF(1/4)$ is rational iff the
   [local correction](CrossBaseLocalTargets.lean) eventually agrees with
   a periodic binary word. [Prime application](external/CrossBaseLocal.lean)

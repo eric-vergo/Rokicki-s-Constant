@@ -95,7 +95,13 @@ six native additions, the four portable order modules on 4.36 and
 4.33, both versions of the shared SignedBlock proof and the 4.33
 order adapter. All axiom checks reported only the standard three.
 The prime control passed on 4.36 and 4.37.0-rc2.
-Independent kernel review of all three increments is pending. Full commands
+The independent audit logs end in `COMPLETE 433`, `COMPLETE 436` and
+`COMPLETE repeat` (4.37.0-rc2), respectively covering 10, 8 and 6
+stock module replays with 9, 6 and 7 standard-only axiom reports.
+The 14 staged Lean files match `deb835d`. The two CLI logs agree
+on 26 counts and both length-12 examples after sorting. This check
+used saved logs, with no independent process exit status retrieved.
+Full commands
 are `bash research/check-mixed-native.sh`, `bash research/check-primitive-mean.sh`,
 and `bash research/check-prime-modulus-race.sh`.
 
