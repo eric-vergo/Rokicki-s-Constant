@@ -6,6 +6,7 @@ import research.PrimeTripleUniform
 import research.PrimeTripleLoss
 import research.PrimeTripleCount
 import research.GapIntensity
+import research.GapSmallTailTargets
 
 /-! # Uniform integrability of the future prime counts on each shell -/
 
@@ -28,10 +29,10 @@ private theorem prime_at_triple :
   have hx := log_pos (show 1 < (n:ℝ) by exact_mod_cast hn')
   simpa only [mul_assoc] using (div_le_iff₀ (by positivity)).mp hn
 
-theorem countMomentLaw_proof : countMomentLaw := by
+theorem factorialMomentLaw_proof : factorialMomentLaw := by
   obtain ⟨C,hC,htr⟩ := uniformTripleLaw_proof
   obtain ⟨A,hA,havg⟩ := tripleLossLaw_proof
-  refine ⟨1+24*C*A, by positivity, ?_⟩
+  refine ⟨12*C*A, by positivity, ?_⟩
   have hm : StrictMono allPrime := Nat.nth_strictMono Nat.infinite_setOfPred_prime
   have ht : Tendsto (fun n : ℕ ↦ allPrime (3*n)) atTop atTop :=
     hm.tendsto_atTop.comp (tendsto_atTop_mono (f := id) (fun n ↦ by simp only [id_eq]; omega)
@@ -43,10 +44,10 @@ theorem countMomentLaw_proof : countMomentLaw := by
   have hx := log_pos (show 1 < (N:ℝ) by exact_mod_cast hn)
   have hle : log N ≤ log X := log_le_log (by positivity)
     (Nat.cast_le.mpr ((show N ≤ 3*N by omega).trans (hm.id_le _)))
-  have hH : (H:ℝ) ≤ log N := (Nat.cast_le.mpr (Nat.floor_mono ha)).trans (Nat.floor_le hx.le)
+  have hH : (H:ℝ) ≤ a := Nat.floor_le ha
   let U := ∑ h ∈ Ioc 0 H, ∑ k ∈ Ioc h H,
     (primeCount (fun p ↦ (p+h).Prime ∧ (p+k).Prime) X : ℝ)
-  have hg : U * log N ^ 3 ≤ C * (6*N*log N) * (A * log N ^ 2) := by
+  have hg : U * log N ^ 3 ≤ C * (6*N*log N) * (A * a ^ 2) := by
     calc
       _ ≤ U * log X ^ 3 :=
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx.le hle _) (by unfold U; positivity)
@@ -55,16 +56,34 @@ theorem countMomentLaw_proof : countMomentLaw := by
         unfold U
         simp only [sum_mul, mul_sum]
         exact sum_le_sum fun h hh ↦ sum_le_sum fun k hk ↦ hp h k (mem_Ioc.mp hh).1 (mem_Ioc.mp hk).1
-      _ ≤ C * X * (A * log N ^ 2) := mul_le_mul_of_nonneg_left ((havg H).trans
+      _ ≤ C * X * (A * a ^ 2) := mul_le_mul_of_nonneg_left ((havg H).trans
         (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg _) hH 2) hA.le))
           (by positivity)
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hX hC.le) (by positivity)
-  have hu : U ≤ 6*C*A*N := by
+  have hu : U ≤ 6*C*A*N*(a / log N)^2 := by
     apply le_of_mul_le_mul_right _ (show 0 < log N ^ 3 by positivity)
-    exact hg.trans_eq (by ring)
-  refine (future_second_sum hL a).trans ?_
-  change (N:ℝ)+4*U ≤ _
-  linarith
+    exact hg.trans_eq (by field_simp)
+  refine (future_factorial_sum hL a).trans ?_
+  change 2*U ≤ _
+  linarith only [hu]
+
+theorem countMomentLaw_proof : countMomentLaw := by
+  obtain ⟨C,hC,hf⟩ := factorialMomentLaw_proof
+  refine ⟨1+2*C, by positivity, ?_⟩
+  filter_upwards [hf, eventually_gt_atTop 1] with N hN hn L hL a ha
+  have hx := log_pos (show 1 < (N:ℝ) by exact_mod_cast hn)
+  have hm := hN L hL (log N) hx.le
+  rw [div_self hx.ne', one_pow, mul_one] at hm
+  have h (n : ℕ) : (futureCount n a : ℝ)^2 ≤
+      1 + 2 * ((futureCount n (log N) : ℝ) * (futureCount n (log N) - 1 : ℝ)) := by
+    have hs : futureCount n a ≤ futureCount n (log N) :=
+      card_le_card (filter_subset_filter _ (Icc_subset_Icc_right (Nat.floor_mono ha)))
+    refine (pow_le_pow_left₀ (Nat.cast_nonneg _) (Nat.cast_le.mpr hs) _).trans ?_
+    nlinarith [sq_nonneg ((futureCount n (log N) : ℝ) - 1)]
+  refine (sum_le_sum fun i _ ↦ h (i+L)).trans ?_
+  rw [sum_add_distrib, sum_const, Nat.card_Ico, show 2*N-N=N by omega,
+    nsmul_eq_mul, mul_one, ← mul_sum]
+  linarith only [hm]
 
 theorem countMassLaw_proof : countMassLaw := by
   obtain ⟨C,hC,hm⟩ := countMomentLaw_proof

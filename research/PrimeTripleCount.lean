@@ -26,15 +26,15 @@ private theorem count_triangle (f : ℕ → ℝ) (hf : ∀ d, f d ^ 2 = f d) (H 
 
 private noncomputable def shift (n h : ℕ) : ℝ := if (allPrime n+h).Prime then 1 else 0
 
-private theorem future_second (n : ℕ) (a : ℝ) :
-    (futureCount n a : ℝ)^2 ≤
-      1 + 4 * ∑ h ∈ Ioc 0 ⌊a⌋₊, ∑ k ∈ Ioc h ⌊a⌋₊, shift n h * shift n k := by
+private theorem future_factorial (n : ℕ) (a : ℝ) :
+    (futureCount n a : ℝ) * (futureCount n a - 1 : ℝ) =
+      2 * ∑ h ∈ Ioc 0 ⌊a⌋₊, ∑ k ∈ Ioc h ⌊a⌋₊, shift n h * shift n k := by
   have he : (futureCount n a : ℝ) = ∑ h ∈ Ioc 0 ⌊a⌋₊, shift n h := by
     rw [futureCount, show Icc 1 ⌊a⌋₊ = Ioc 0 ⌊a⌋₊ by ext; simp; omega]
     simp [shift, sum_boole]
   rw [he]
   have ht := count_triangle (shift n) (fun d ↦ by unfold shift; split <;> norm_num) ⌊a⌋₊
-  nlinarith only [ht, sq_nonneg ((∑ h ∈ Ioc 0 ⌊a⌋₊, shift n h) - 1)]
+  linarith
 
 private theorem count_le_triples {N L : ℕ} (hl : L ≤ N) (h k : ℕ) :
     ∑ i ∈ Ico N (2*N), shift (i+L) h * shift (i+L) k ≤
@@ -56,15 +56,24 @@ private theorem count_le_triples {N L : ℕ} (hl : L ≤ N) (h k : ℕ) :
   · intro i _ j _ hij
     exact Nat.add_right_cancel (hm.injective hij)
 
+theorem future_factorial_sum {N L : ℕ} (hl : L ≤ N) (a : ℝ) :
+    ∑ i ∈ Ico N (2*N), (futureCount (i+L) a : ℝ) * (futureCount (i+L) a - 1 : ℝ) ≤
+      2 * ∑ h ∈ Ioc 0 ⌊a⌋₊, ∑ k ∈ Ioc h ⌊a⌋₊,
+        (primeCount (fun p ↦ (p+h).Prime ∧ (p+k).Prime) (allPrime (3*N)) : ℝ) := by
+  simp_rw [future_factorial]
+  rw [← mul_sum, sum_comm]
+  refine mul_le_mul_of_nonneg_left (sum_le_sum fun h _ ↦ ?_) (by norm_num)
+  rw [sum_comm]
+  exact sum_le_sum fun k _ ↦ count_le_triples hl h k
+
 theorem future_second_sum {N L : ℕ} (hl : L ≤ N) (a : ℝ) :
     ∑ i ∈ Ico N (2*N), (futureCount (i+L) a : ℝ)^2 ≤
       N + 4 * ∑ h ∈ Ioc 0 ⌊a⌋₊, ∑ k ∈ Ioc h ⌊a⌋₊,
         (primeCount (fun p ↦ (p+h).Prime ∧ (p+k).Prime) (allPrime (3*N)) : ℝ) := by
-  refine (sum_le_sum (fun i _ ↦ future_second (i+L) a)).trans ?_
+  have h (x : ℝ) : x^2 ≤ 1 + 2 * (x * (x-1)) := by nlinarith [sq_nonneg (x-1)]
+  refine (sum_le_sum fun i _ ↦ h (futureCount (i+L) a)).trans ?_
   rw [sum_add_distrib, sum_const, Nat.card_Ico, show 2*N-N=N by omega,
-    nsmul_eq_mul, mul_one, ← mul_sum, sum_comm]
-  refine add_le_add le_rfl (mul_le_mul_of_nonneg_left (sum_le_sum fun h _ ↦ ?_) (by norm_num))
-  rw [sum_comm]
-  exact sum_le_sum fun k _ ↦ count_le_triples hl h k
+    nsmul_eq_mul, mul_one, ← mul_sum]
+  linarith only [future_factorial_sum hl a]
 
 end RokickiConstant.PrimeTupleSelberg
