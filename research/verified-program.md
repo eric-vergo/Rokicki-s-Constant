@@ -1367,6 +1367,37 @@ checks with only standard axioms. The downstream refresh covers
 4.36 plus the 4.33 `bash research/check-prime-lag.sh --power`
 chain. Both refreshes and independent checks are pending.
 
+The [variable-dimensional sieve](PrimeTupleVariable.lean) at `8b7634a`
+bounds the count of prime translates below $X$ with $r$ distinct
+nonnegative shifts by
+$e^{128r^6} X (\log X)^{-r}\prod_{d>0}\mathrm{tripleLoss}(d)$.
+Here $d$ runs over distinct positive differences, $X>1$, $r>0$,
+and $r\log\log X≤(\log X)/2$. The shifts have no diameter limit.
+[Counting positive differences](GapPairOrdered.lean) once per
+unordered pair improves the above exponent to $D=k+2k(2k+1)$.
+The [uniform spread estimate](GapPairSmallSets.lean) uses
+$C_k=6e^{128(2k+1)^6}(2B(2k+1))^D$ for one absolute $B≥1$,
+simultaneously for $2k≤N$ and $2k+1≤3ℓ$ on all late shells.
+
+At `8dbf4a9` the [polynomial loss](GapPairPolynomial.lean) is
+$H_k≥kℓ−(100000+42B)k^6$ simultaneously for $1≤k≤ℓ$.
+The [entropy ratio](GapPairGrowing.lean) $H_k/(kℓ)$ tends to one
+uniformly for $1≤k≤ℓ^{1/6}$, and along every eventually positive
+sequence with $k^5=o(ℓ)$. All [statements](GapPairGrowingTargets.lean)
+passed strict author Lean 4.36 elaboration. The launcher has 197
+modules and 119 queries. Stock and independent refreshes are pending.
+
+The leading loss comes from using only one progression modulo
+$(2r^2+r^4)!$ for the harmonic mass and then raising to power $r$.
+The [open target](GapPairLongTargets.lean) is $H_k≥k(ℓ−C\log ℓ)$
+up to $k≤ℓ^2$. Try removing each prime up to $B$ in turn with
+[reciprocal mass](PrimeTupleHarmonic.lean) loss at most $1/p$,
+leaving at least $1/B$ of the original mass. For span $H≈kℓ\log N$
+take $B$ a sufficiently large multiple of $k^2\log H$ so larger
+prime divisors of all differences together cost at most half of
+the remaining mass. This would reach the required lengths at first
+order but leave a diverging loss per pair.
+
 For full retention the sufficient lower target is
 $H_k≥(k+1)(ℓ+1−\log 2+\log(N/(N−2k))−ε)$ for each $ε>0$
 and arbitrarily large $k$ on arbitrarily late shells. The difference

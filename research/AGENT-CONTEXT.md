@@ -175,9 +175,11 @@ short notes after verification. Route paper results below to Lean.
   $k=Ω(\log\log N)$ even with trimming, author stock passed.
   At `0d5af76` the [additive deficit](GapPairAdditive.lean) is bounded
   for each fixed $k$ on actual primes, author strict and stock pass.
-  The [finite sieve](PrimeMovingTuple.lean) at `499d9b5` exposes
-  `variable_tuple_bound` for the growing-length analysis.
-  The additive lower threshold for growing $k$ remains open.
+  At `8dbf4a9` the [growing length law](GapPairGrowing.lean) yields
+  $H_k/(kℓ)→1$ for every eventually positive $k^5=o(ℓ)$ with
+  $ℓ=\log\log N$. Author strict elaboration passed.
+  The [next length range](GapPairLongTargets.lean) includes $k≈ℓ$.
+  Both this extension and the additive lower threshold remain open.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
