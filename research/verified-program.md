@@ -430,6 +430,23 @@ Run the combined check with
 Use `--fresh` in place of the last path to rebuild the 26 modules and
 compare the same digests.
 
+**Moving coefficients.** Fix $0<α<1/6$, $ε>0$ and $δ=\min(1/16,ε/32)$.
+The [closed theorem](external/PrimeMovingGrid.lean) holds for all sufficiently
+large $J$ and all positive integers $A,P,b,D$ with $A∣2^P-1$, $P≤J^α$,
+$b≤D·2^{δJ}$ and $|bD-A2^J|≤2^{δJ}$. Every integer $a$ with
+$|ρ-a/D|≤1/D^2$ forces $bD≠A2^J$, $a≠0$ and $2^{v_2(|a|D)}<D^ε$,
+without reduction. The [targets](PrimeMovingGridTargets.lean) include
+[separation](PrimeMovingGridSeparation.lean) for $D=3·2^J-1$ from
+every coefficient-one test above. Every positive doubling period of
+this $D$ is at least $3J$. See [proof and controls](shift-convergents.md#moving-coefficients-of-small-order).
+At `b9f6e9f` author Lean 4.33 session 97860 freshly elaborated 46
+prerequisites with 33 standard-only reports. Session 1920 passed six
+fresh strict elaborations, six stock replays, seven standard-only
+reports and 98 compiled import paths. Both grid receipts and the
+`00d99e5` guards passed without diagnostics. Independent replay pending.
+Rebuild the 46 prerequisites privately and replay the six modules with
+`bash research/check-prime-moving-grid.sh .lake/moments63/lag433/even-00d99e5 --fresh`.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$

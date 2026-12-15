@@ -327,3 +327,33 @@ unreduced hit checks the error calculation only, since the residual
 $2$ exceeds $2^{9δ}$ for every allowed $δ$.
 Also $|ρ-3/4|≤208037/4194304<1/4^2$
 with $4·4=2^4$, so eventuality matters even for exact powers.
+
+## Moving coefficients of small order
+
+Fix $0<α<1/6$ and $ε>0$, with $δ=\min(1/16,ε/32)$ as above.
+For all sufficiently large $J$, take any positive integers $A,P,b,D$
+with $A∣2^P-1$, $P≤J^α$, $b≤D·2^{δJ}$ and $|bD-A2^J|≤2^{δJ}$.
+The [moving coefficient theorem](external/PrimeMovingGrid.lean) gives
+$bD≠A2^J$, $a≠0$ and $2^{v_2(|a|D)}<D^ε$ for every integer $a$
+with $|ρ-a/D|≤1/D^2$, even for unreduced fractions.
+
+Put $S=⌊δJ⌋+1$. Eventually $10S<J$, $A≤2^S$ and the
+[prime grid bound](PrimeMovingGridScale.lean) puts $A2^nρ$ at distance
+at least $2^{-S}$ from every integer for $J/2≤n≤J$.
+Since $|A2^Jρ-ba|≤2^{S+1}$, the [earlier grid](PrimeMovingGridFinite.lean)
+at $J-4S$ rules out $2^{4S}∣ba$. If $bD=A2^J$, then $D≥2^{J-4S}$,
+but the grid at $J$ gives $2^{-S}≤b/D$, hence $D^2≤2^{J+2S}$,
+a contradiction. The nonzero residual gives $v_2(D)≤S$.
+The product valuation is thus below $5S$, sufficient since $D^2≥2^{J-1-S}$.
+
+**New denominators.** For $D=3·2^J-1$ use $A=3,P=2,b=1,α=1/7$.
+The period cutoff holds from $J=128$. In contrast, for $J≥8$
+the [arithmetic separation](PrimeMovingGridSeparation.lean) gives
+$|bD-2^k|>2^{k/16}$ for every $0<b≤D^{1+1/16}$ and every $k≥0$.
+For $k≥3J$ use $bD≤2^{k-1}$. For $k=hJ+r<3J$ with $0≤r<J$,
+$3^h(bD-2^k)+2^r$ is a nonzero multiple of $D$, giving
+$D≤18|bD-2^k|$ for every positive $b$. Thus every positive doubling
+period of $D$ is at least $3J$. At $J=8$ the order of $767$ is $348$,
+and over all positive $b$ and $0≤k<24$ the minimum residual is $71$
+at $b=10937,k=23$. This checks separation only. Infinitely many
+quadratic hits in this family remain unproved.

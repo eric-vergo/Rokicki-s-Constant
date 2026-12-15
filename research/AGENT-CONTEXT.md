@@ -82,7 +82,11 @@ short notes after verification. Route paper results below to Lean.
   $b≤D^{1+δ}$, $|bD-2^J|≤2^{δJ}$ with $δ=\min(1/16,ε/32)$,
   including [large divisors of either sign](PrimeMultipleDivisor.lean).
   At `57ee4de` author and independent replays passed.
-  Denominators without such multiples still need a different test.
+  The [moving coefficient test](external/PrimeMovingGrid.lean) allows
+  $|bD-A2^J|≤2^{δJ}$, $0<b≤D·2^{δJ}$ with $A>0$ of doubling period
+  $0<P≤J^α$ for fixed $0<α<1/6$. It reaches $D=3·2^J-1$ outside
+  the preceding test. At `b9f6e9f` author replay passed, independent
+  review pending. General denominators remain open.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.
