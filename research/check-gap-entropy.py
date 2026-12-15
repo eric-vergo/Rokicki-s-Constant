@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Exact finite checks for the prime-tail decoder, entropy and phase collisions.
+
+Released under Apache 2.0 license as described in LICENSE.
+Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
+"""
+from collections import Counter
+from fractions import Fraction
+from functools import cache
+from itertools import islice
+from pathlib import Path
+from runpy import run_path
+
+helpers = run_path(str(Path(__file__).with_name("check-gap-mean.py")))
+D = 10**18
+K = 20
+
+
+@cache
+def small_log(a, b):
+    """Bounds for D log(a/b), b ≤ a ≤ 2b. The residual is less than one unit."""
+    assert 0 < b <= a <= 2*b
+    # log(a/b) = 2 atanh((a-b)/(a+b)), with argument in [0,1/3].
+    assert 2*D*9 < 8*(2*K+1)*3**(2*K+1)
+    lo = sum((2*D*(a-b)**j)//(j*(a+b)**j) for j in range(1, 2*K, 2))
+    return lo, lo+K+1
+
+
+@cache
+def log_bounds(a, b=1):
+    """Outward integer bounds for D log(a/b) when a ≥ b > 0."""
+    assert a >= b > 0
+    e = a.bit_length()-b.bit_length()
+    e -= a < b << e
+    return tuple(e*l+r for l, r in zip(small_log(2, 1), small_log(a, b << e)))
+
+
+def rational_control(end):
+    """Even integer tails G_i in expanding triangular histograms, for i ≥ 1."""
+    g = [0]
+    while len(g) < end:
+        n = len(g)
+        lo, hi = log_bounds(n)
+        m = max(1, 3*lo//(2*D))
+        assert m == max(1, 3*hi//(2*D))
+        row = [4+2*j for j in range(m) for _ in range(m-j)]
+        g.extend(row*(n//len(row)) + [4]*(n%len(row)))
+    # x_0 = 2, x_1 = 3, T_1 = 3 + G_1 = 7, hence S = (2+7)/2.
+    x = [2, 3]
+    tail = 7
+    for i in range(1, end-1):
+        gap = 2*g[i]-g[i+1]
+        assert gap >= 2 and gap % 2 == 0
+        x.append(x[-1]+gap)
+        tail = 2*tail-x[i]
+        assert tail == x[-1]+g[i+1]
+    return g[:end]
+
+
+def certified_integers(end):
+    p = list(islice(helpers["primes_from"](2), end+224))
+    scale = helpers["SCALE"]
+    lo, hi = helpers["prime_tails"](p)
+    y = [lo[i]//scale-p[i] for i in range(end)]
+    assert all(y[i] == hi[i]//scale-p[i] for i in range(end))
+    # Also check the common prefix directly against PrimeSeriesCertificate.lean.
+    a, b = 9316329258278604653134747666625, 9316329258278604653134747843057
+    prefix = 0
+    for i in range(72):
+        digit = a >> (101-i)
+        assert digit == b >> (101-i) == prefix+p[i]+y[i]
+        assert (digit % 2 == y[i] % 2) == (i != 1)
+        prefix = 2*prefix+p[i]
+    assert y[:6] == [1, 2, 2, 3, 2, 3]
+    assert all(2*(y[i]-y[i+1]//2) == p[i+1]-p[i] for i in range(1, end-1))
+    return y
+
+
+def cost(counts):
+    return tuple(sum(n*log_bounds(n)[j] for n in counts.values()) for j in (0, 1))
+
+
+def entropy(y, n, k, t):
+    """Return D times interval endpoints in nats and exact conditional collision."""
+    classes = Counter(i % t for i in range(n, 2*n))
+    pairs = Counter((i % t, tuple(y[i:i+k])) for i in range(n, 2*n))
+    assert 2*n+k-1 <= len(y) and sum(pairs.values()) == sum(classes.values()) == n
+    a, b = cost(classes)
+    c, d = cost(pairs)
+    col = sum(Fraction(v*v, classes[r]*n) for (r, _), v in pairs.items())
+    return max(0, (a-d)//n), -((c-b)//n), col
+
+
+def fixed(lo, hi):
+    """Certify all six displayed decimals by truncation, including signed values."""
+    assert lo <= hi
+    q = int(lo*10**6//D)
+    assert q == hi*10**6//D
+    return f"{'-' if q < 0 else ''}{abs(q)//10**6}.{abs(q)%10**6:06d}"
+
+
+def main():
+    end = 2**19+2
+    prime = certified_integers(end)
+    model = rational_control(end)
+    assert entropy([0, 1]*8, 8, 1, 1)[2] == Fraction(1, 2)
+    assert entropy([0, 1]*8, 8, 1, 2)[2] == 1
+    print("stream N k t H_nats H/loglogN H-loglogN logN*collision")
+    for n in (8, 32, 256, 4096, 65536, 262144):
+        x, z = log_bounds(n)
+        a, b = log_bounds(x, D)[0], log_bounds(z, D)[1]
+        for name, y in (("prime", prime), ("rational", model)):
+            for k, t in ((1, 1), (1, 3), (1, 7), (2, 1)):
+                l, h, col = entropy(y, n, k, t)
+                print(name, n, k, t, fixed(l, h),
+                      fixed(Fraction(D*l, b), Fraction(D*h, a)),
+                      fixed(l-b, h-a), fixed(col*x, col*z))
+                if name == "rational" and k == 1:
+                    total = sum(y[n:2*n])
+                    # Exact unshifted finite inequality with positive scale x/D.
+                    assert 16*x*n*D-8*total*D**2-16*n*D**2 <= 9*x*x*n*col
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O to enable all checks")
+    main()

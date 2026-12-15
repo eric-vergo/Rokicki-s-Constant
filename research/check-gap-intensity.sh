@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 -I -B research/check-gap-intensity.py
+python3 -I -B research/check-gap-entropy.py
 out=$(mktemp -d "$PWD/.lake/gap-intensity.XXXXXX")
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/research"
