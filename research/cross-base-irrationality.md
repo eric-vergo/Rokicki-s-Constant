@@ -99,7 +99,9 @@ For q=3 and b=4 the condition holds whenever Q divides 4ᴸ−1 for some odd L. 
 Let $L$ be odd, $Q>0$ divide $4^{2L}-1$, $t≥0$ and $A$ be any integer.
 If either $3ρ+F(1/4)$ or $3ρ-F(1/4)$ is $A/(2^t Q)$, then **$Q$ divides $15A$**.
 Thus a reduced odd denominator of 45 is impossible, since $45$ divides $4^6-1$.
-The same holds for 65 and 91. The factor 15 cannot be discarded by this argument.
+In this example $45∣15A$ means $3∣A$, so any surviving fraction reduces
+to denominator $15·2^t$. The reduced odd denominators 65 and 91 are
+also impossible. The factor 15 cannot be discarded by this argument.
 The only remaining reduced odd denominators are 15 and those whose base-four
 multiplicative order is divisible by four. [General theorem](CrossBaseHalfPeriod.lean) ·
 [Original primes and the 45 example](external/CrossBaseHalfPeriod.lean)
@@ -221,11 +223,17 @@ absolute excess at least $2^{j-1}$. In particular these complete-period
 identities cannot give a uniform logarithmic bound on prefix discrepancy.
 The argument gives no such bound on the prime race.
 
-Lean proves both counting and run transport from the displayed integer
-recurrences. The passage from periodic real tails to those recurrences
-and the induction starting from the two constant words are given above.
-[Carry hypotheses and counting statement](CrossBaseEscapeTargets.lean) ·
-[Run statement](CrossBaseEscapeRunTargets.lean) · [Proofs](CrossBaseEscape.lean)
+Lean checks the [carry counts and run transport](CrossBaseEscape.lean),
+the [real-tail recurrences](CrossBaseEscapeLift.lean), the [comparison
+with both phases](CrossBaseEscapeSign.lean) and the
+[induction from either seed](CrossBaseEscapeOrbit.lean).
+The [orbit statement](CrossBaseEscapeOrbitTargets.lean) allows either
+sign and either phase at each step. For every sequence of branch labels
+$k_j∈\{0,1,2\}$ there is a chain with $3X_0(u)=\{T_0\}+k_j$ at each
+step, where braces denote the fractional part. The [existence and prefix
+theorems](CrossBaseEscapeCheck.lean) also check that some prefix of length
+at most $4·6^j$ has at least $2^{j-1}$ absolute digit excess. The length
+$2·6^j$ is a period, with no claim of minimality.
 
 ### A rational offset can determine the whole word
 
@@ -281,6 +289,8 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
     CrossBaseHalfPeriodTargets CrossBaseSignedPeriod CrossBaseHalfPeriod \
     CrossBaseEscapeTargets CrossBaseEscapeRunTargets CrossBaseEscape \
+    CrossBaseEscapeOrbitTargets CrossBaseEscapeLift CrossBaseEscapeSign CrossBaseEscapeOrbit \
+    CrossBaseEscapeCheckTargets CrossBaseEscapeCheck \
     CrossBaseFifteenths CrossBaseFifteenthsWord CrossBasePrimeWord CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
     CrossBaseSubsumPeriod CrossBaseSubsumExample CrossBaseRunBoundaryTargets \
     CrossBaseSparseValuation CrossBaseRunBoundary CrossBasePowerReadings CrossBaseRationalCluster \

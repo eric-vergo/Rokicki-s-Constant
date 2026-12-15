@@ -17,7 +17,7 @@ private theorem sum_three (f : ℕ → ℤ) (P : ℕ) :
   simp only [sum_add_distrib, show ∀ j, P + j = j + P from Nat.add_comm P,
     show ∀ j, P + P + j = j + P + P by intro; omega]
 
-private theorem sum_pairs (f : ℕ → ℤ) (P : ℕ) :
+theorem sum_even_odd (f : ℕ → ℤ) (P : ℕ) :
     (∑ i ∈ range (2 * P), f i) = ∑ i ∈ range P, (f (2 * i) + f (2 * i + 1)) := by
   induction P with
   | zero => simp
@@ -153,7 +153,7 @@ theorem escapeCounts_proof : escapeCounts := by
     have ht := sum_congr (s₁ := range (3 * P)) rfl (fun i _ ↦ hpair i)
     simp only [← mul_sum, sum_add_distrib, sum_sub_distrib, sum_shift hpK,
       sum_shift hpB, hsK, hsL, sum_repeat hi.borrow_period, sum_repeat hi.delta_period] at ht
-    rw [show 6 * P = 2 * (3 * P) by omega, sum_pairs, sum_add_distrib]
+    rw [show 6 * P = 2 * (3 * P) by omega, sum_even_odd, sum_add_distrib]
     linarith
   · intro e he
     rw [sum_add_distrib, htK e he, show 2 - e = 1 + (1 - e) by omega,
