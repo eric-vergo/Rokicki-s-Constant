@@ -306,6 +306,9 @@ The test fails for $q=193$ and $449$, yielding
 [$Q=15$ or $Q≥9615$](external/CrossBaseOrbitBound.lean).
 For example $2895=3·5·193$ passes the three-layer condition at $L=3$,
 but $R=15$ and $n=2$ exclude it.
+An open test at $q=641$ is to require the same numerator $b$ to pass
+the signed test for every multiple of $n$. The corresponding numerators
+are $b(1+4^n+⋯+4^{(j-1)n})$ modulo $q$, allowing zero.
 
 ### Denominators five and fifteen
 
