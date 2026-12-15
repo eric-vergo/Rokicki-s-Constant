@@ -210,6 +210,11 @@ short notes after verification. Route paper results below to Lean.
   can hold without a third. The [sixteenth-period test](check-cross-base-sixteenth.lean)
   is diagnostic only. The [branch results](CrossBaseEscapeCheck.lean)
   leave occurrence in the prime stream open. Neither sign is known irrational.
+* **Prime class inputs.** [Native progressions and centered leads](verified-program.md#prime-class-inputs)
+  at `c414b85` passed direct Lean 4.33 for every fixed positive modulus.
+  The [binary input target](PrimeClassTargets.lean) also requires a local
+  budget bound. The [projection target](external/PrimeClassMixedTargets.lean)
+  uses primes longer than the physical window. Combined replay pending.
 * **Frequent prime words.** [Shell counts](verified-program.md#frequent-prime-words)
   at `d0fab84` give $k+3$ different complete words for $k≥3$, each with
   at least $T=\exp(c\sqrt{\log n})$ overlapping starts whenever $2^k≤n/T^2$,

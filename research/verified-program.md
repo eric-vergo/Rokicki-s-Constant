@@ -1215,6 +1215,31 @@ shells at $K=1/5+1/(40\max(d,e))$ except $\{d,e\}=\{1,2\}$. Retain the
 power to absorb the integer margin $(2d-e)(2e-d)$ when both factors
 are positive. For $e=2d$ or $d=2e$ use the gcd factor.
 
+### Prime class inputs
+
+On Lean 4.33, [native progression counts](external/PrimeClassRate.lean)
+and the [centered lead](external/PrimeClassLead.lean) at `c414b85` passed
+direct author checks with the three standard axioms. The first omitted
+eligible prime minus one gives the exact
+[inclusive counting endpoint](external/PrimeClassCount.lean).
+For fixed positive $q$, every real weight $w$ summing to zero on the units
+modulo $q$ has prefix sums bounded by $K n \exp(-c\sqrt{\log n})$
+at all ranks through $3n$ for sufficiently large $n$. The
+[progression estimate](external/PrimeClassLeadTargets.lean) uses
+`Erdos696.exists_eventually_piMod_sw_nat` at every fixed positive log power
+and allows all reduced classes of moduli divisible by $q$. The pinned
+[Siegel–Walfisz source](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos696/SiegelWalfisz.lean#L178)
+is accessed through the sealed switch build. Stock replay and independent
+checks of these extensions are pending.
+
+The [binary target](PrimeClassTargets.lean) combines this with a local
+discrepancy budget for arbitrary partitions. The
+[projection target](external/PrimeClassMixedTargets.lean) tests divisibility
+by primes larger than the physical window. A later uniform-$q$ check should
+replace the fixed index shift by a bound of $q$ deleted primes, allow
+$q\ell$ through a larger log power and absorb the $q$ classes into the
+exponential error. The present claims fix $q$.
+
 ### Frequent prime words
 
 At `d0fab84` the [closed 4.33 endpoints](external/PrimeWordSix.lean#L15-L24)
