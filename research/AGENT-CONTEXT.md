@@ -107,7 +107,8 @@ short notes after verification. Route paper results below to Lean.
   proves that $(1-r)|F(rz)|→1/2$ for unit $z$ along a sequence $r→1^-$
   exactly when $|1-z|=o(1-r)$. The signed series has a uniform gap
   below one. These are amplitude bounds using PNT and lag one, independent
-  of normality. Author 4.33.0 stock replay passed on all 22 modules.
+  of normality. Independent 4.33.0 replay passed all 22 modules at
+  launcher `b10259b` with both snapshot guards.
   See [verification](verified-program.md#peak-localization).
   The [wide-arc lower limit](DigitWideArc.lean) is at least one half.
   [Bounded Tauberian recovery](DigitTauber.lean) gives the exact

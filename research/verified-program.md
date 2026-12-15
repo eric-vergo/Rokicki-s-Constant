@@ -1552,7 +1552,12 @@ at `b10259b` for three PNT, ten Fourier and nine peak modules over the
 The 295 snapshot modules, adapter core, Wiener, BoundedGaps and Mathlib
 are inherited. Author session 64067 passed 22 fresh and stock modules,
 16 standard-only reports and both receipt checks without diagnostics.
-Independent replay pending.
+Independent session 52907 exited 0, repeating all 22 strict builds and
+stock replays with 16 standard-only reports and no diagnostics. The
+`f1470b2` guard checked the 299 sources and 295 read-only objects
+before and after. Receipts were byte-identical. The reviewer confirmed the
+proof and alternating control in `a2e7765`. Log in
+`.lake/scratch/digit-peak-review.7fQaVV/replay.log`.
 
 ### Signed angular orders
 
