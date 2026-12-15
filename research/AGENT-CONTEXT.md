@@ -119,8 +119,9 @@ short notes after verification. Route paper results below to Lean.
   See the [audit logs and scope](verified-program.md#approximations-to-the-original-value)
   for the three toolchains.
 * **RH and primitive GRH.** The [source comparison](rh-source.md) at
-  `180c83d` covers headers and literal imports only. The stronger
-  [marker horizon](RHThresholdTargets.lean) and [AP transfer](RootAPTransfer.lean)
+  `180c83d` passed independent review of headers and literal imports.
+  The stronger [marker horizon](RHThresholdTargets.lean) and
+  [AP transfer](RootAPTransfer.lean)
   still need the respective analytic estimates. No upstream kernel replay.
 * **Angular profile.** The [series defining $ρ$](boundary-profile.md) has
   a [uniform boundary profile](DigitBoundary.lean) on the angular scale
@@ -542,8 +543,9 @@ short notes after verification. Route paper results below to Lean.
   identities remains missing. The [quadratic certificate](deletion-order.md#quadratic-kernel-certificate)
   is finite. [Checked scope](verified-program.md#distribution-of-the-individual-prime-limits)
 * **Lean 4.33 adapter.** Use the [private build](verified-program.md#6-external-formalizations)
-  with `--fresh` when other checks need the prepared cache. The author
-  run at `8630127` passed. Independent clean-build review pending.
+  with `--fresh` when other checks need the prepared cache. Author
+  and independent clean builds at `8630127` passed, including separate
+  stock replay of 12 selected modules.
 * **Other routes.** Use the [milestone map](verified-program.md#coverage-of-the-six-program-milestones)
   and [open questions](verified-program.md#7-open-questions). Check
   explicit inputs before using a conditional transfer or a finite experiment.

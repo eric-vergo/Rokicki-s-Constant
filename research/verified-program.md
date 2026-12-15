@@ -13,7 +13,10 @@ the [source comparison](rh-source.md) at `180c83d` matched both RH and
 primitive GRH headers, the trivial-zero definitions and 1,081 OAI files
 in the solution's literal import closure at `0a7d702`. Both local and
 temporary-fetch checks passed with matching receipts. Independent
-source review pending. No upstream comparator or kernel verification.
+source session 64699 exited zero at `180c83d` with notes at `8696f92`.
+It confirmed the headers and trivial-zero definitions, eight release
+files, 1,081 OAI modules, 2,597 local import edges, 437 distinct external
+names and six local transfer files. No upstream comparator or kernel verification.
 The [marker horizon](RHThreshold.lean) and [unbalanced-period estimate](RootGridGrowth.lean)
 retain explicit prime-count inputs. See also the
 [tensor tests](#character-matrices-and-the-transfer-across-places).
@@ -2140,9 +2143,23 @@ Separate stock replay in session 86016 passed for GeneratingSeries,
 CrossBaseErrorCurveTargets, CrossBaseErrorCurve, Shiu, RunDiscrepancy,
 CharacterSeries, CharacterCoordinateRank, CharacterTraceRank,
 CharacterOrbitRank, CharacterSubgroupRank, CommonModulusRelations and
-CommonModulusGenerators. Independent clean-build review pending.
-The [order test](external/test-shiu-order.sh) at `5517dd0` rejects a
-late, missing or duplicate GeneratingSeries input.
+CommonModulusGenerators.
+
+Independent session 80395 exited zero at `8630127` and reproduced all
+323 fresh project elaborations, 176 required reports and 297 warnings
+without errors, `sorryAx` or project object reuse. Of 361 reports, 353
+used the standard three axioms, seven used `propext` and `Quot.sound`,
+and one used only `propext`. Session 79374 passed stock replay of the
+same 12 modules. Session 92215 resolved all 60 probed project imports
+to regular files inside the private build. Session 54280 checked all
+16 Christol sources against `d449384e` and their fresh objects.
+The 326 project inputs and tools matched the pin. Before and after the
+run, 521 prepared cache files, binaries, dependency fingerprints and
+BFT and Wiener object hashes matched. The [order test](external/test-shiu-order.sh)
+at `5517dd0` rejected late, missing and duplicate GeneratingSeries inputs.
+The independent order check covered 529 edges across 323 entries.
+Private outputs were removed. The independent logs are under
+`.lake/scratch/shiu-sol.6xYkpe/`.
 
 * The external Lean 4.33 proof of the Banks–Freiberg–Turnage-Butterbaugh bounded-span theorem implies Shiu’s prime runs. The local adapter checks the closed weighted classification, linear relations, character encodings, quartic independence and the extrema of the original errors. The classification adapter checks nine axiom reports. The discrepancy adapter checks seven more. The nonautomaticity adapter checks six declarations for the digits and the generating series. Three further declarations cover the growth of block complexity. Six declarations check the independence of the class series over rational functions, with both prime-enumeration conventions and the original binary coefficients. Nine more check character independence at actual inverse bases, constant-weight classification over imaginary quadratic fields and formal character-series independence. The [joint input theorem](external/PrimeDigitInputs.lean) checks density one half and arbitrarily long zero runs for the same zero-indexed sequence. It compiles this branch’s density proof against the pinned upstream Wiener module. All of these checks report only the standard three axioms. Redistribution rights for the external implementation are unclear. Verification compiles the pinned upstream code in a separate local checkout. [Upstream theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean) · [Combined theorems](external/Shiu.lean) · [Local commands](../RESEARCH.md)
 
