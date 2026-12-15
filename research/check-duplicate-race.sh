@@ -27,7 +27,9 @@ for m in PrimeTupleSelberg PrimeTupleLocalCounts PrimeTupleKernel PrimeTupleKern
     PrimeMomentSparseTargets PrimeMomentBridge PrimeMomentNormality PrimeRaceTargets \
     PrimeRaceEnergy SmoothedMomentTargets SmoothedMomentTransfer DampedRaceTargets \
     DuplicateRaceTargets DampedRaceWalsh DampedRaceProducts DuplicateRaceSquare \
-    DuplicateRaceTransfer DuplicateRacePhysical AveragedRaceTargets AveragedRaceTail AveragedRace; do
+    DuplicateRaceTransfer DuplicateRacePhysical AveragedRaceTargets AveragedRaceTail AveragedRace \
+    DampedRaceLag DampedRaceTail DampedRace; do
+  echo "Compiling research.$m"
   "$bin/lean" -j1 -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   case "$m" in
     SmoothedMomentTransfer|DampedRace*|DuplicateRace*|AveragedRace*) "$bin/leanchecker" -v "research.$m" ;;
