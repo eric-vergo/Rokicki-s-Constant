@@ -138,7 +138,8 @@ if [[ ${1:-} == --fourth ]]; then
       PrimeLagBandCRT PrimeLagBandTranspose PrimeLagBandSlots PrimeLagBandTail PrimeLagBandExpansion \
       PrimeLagBandSignTargets PrimeLagBandRow PrimeLagBandPair PrimeLagBandDistinct PrimeLagBandSign \
       PrimeLagBandLabelTargets PrimeLagBandPattern PrimeLagBandEvent PrimeLagBandMassTargets \
-      PrimeLagBandHarmonic PrimeLagBandPartition PrimeLagBandSupport external/PrimeLagFourthCheck; do
+      PrimeLagBandHarmonic PrimeLagBandPartition PrimeLagBandSupport PrimeLagBandEuler \
+      PrimeLagBandPositive PrimeLagBandMass external/PrimeLagFourthCheck; do
     check_module "research/$m"
   done
   target=research.external.PrimeLagFourthCheck

@@ -6,7 +6,6 @@ import research.external.PrimeLagAll
 import research.external.PrimeLagFourth
 import research.PrimeLagBandExpansion
 import research.PrimeLagBandEvent
-import research.PrimeLagBandHarmonic
-import research.PrimeLagBandSupport
+import research.PrimeLagBandMass
 
 /-! # Combined verification of the quadratic proof and conditional fourth-moment tests -/
