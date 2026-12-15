@@ -837,7 +837,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 100 modules, 34 axiom checks and
+`bash research/check-gap-intensity.sh` for 105 modules, 37 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -848,7 +848,7 @@ $∑ M_i(a)(M_i(a)-1)$ by $CN(a/\log N)^2$ for all $a≥0$, $L≤N$
 and all large $N$. The [small-tail estimate](GapSmallTail.lean)
 bounds the number of $G_{i+L}≤y$ by $8CN(y/\log N)^2$ uniformly in
 $y≥0$. Author Lean 4.36 elaboration passed with all eighteen standard
-axiom checks. Independent replay of these extensions is pending.
+axiom checks.
 
 For each fixed positive $b$ the [logarithmic-scale equivalence](GapLogEquivalence.lean)
 at `d0e8ce9` identifies positive upper binary-switch frequency of $bS$
@@ -856,7 +856,7 @@ with a successful raw mean test on arbitrarily late shells at
 $A b\log N≤2^L≤2A b\log N$ for some fixed $A>0$ and fixed
 positive excess. The [uniform comparison](GapLogScaleTargets.lean)
 uses the quadratic small-tail estimate. All twenty axiom checks
-passed author elaboration on 4.36. Independent replay is pending.
+passed author elaboration on 4.36.
 [Sharpness for substitutes](gap-mean.md#the-logarithmic-factor-can-be-attained-by-a-sparse-model)
 is on paper. The prime switch frequency remains open.
 
@@ -866,21 +866,19 @@ by $V_3(d)=∑_{e∣d}e^{-3/4}$ for each distinct positive difference $d$.
 [Large divisor factors](PrimeDifferenceCutoff.lean) occur at most
 $O(NH/(R\log N))$ times among prime anchors below $p_{3N}$ followed by
 a prime at some distance $d≤H$ with $V_3(d)>R>0$. Author Lean 4.36
-elaboration passed with 22 standard axiom reports. Independent replay
-of this extension and the generalized support lemma is pending.
+elaboration passed with 22 standard axiom reports.
 
 For each fixed $h>0$ the [packet theorem](GapPacketThin.lean)
 at `712034e` bounds the mass of **any** $o(\log N)$ integer values of
 $∑_{j<h}2^{h-1-j}g_{i+j}$ by $o(N)$ on $N≤i<2N$.
 The [quantifiers](GapThinTargets.lean) allow choosing the set after
 seeing the primes. Author Lean 4.36 elaboration passed all 23 standard
-axiom checks. Independent replay is pending.
+axiom checks.
 
 The [moving-center bound](GapMovingTail.lean) at `ec4ee6c` excludes
 positive shell density in any interval of width $o(\log N)$ for $G_i$.
 A [close pair](GapPacketPairs.lean) restricts an integer packet.
 Author Lean 4.36 elaboration passed all 24 standard axiom checks.
-Independent replay is pending.
 
 The [cover bound](GapMovingCover.lean) at `b4d2b89` is uniform
 in $m$ centers and common radius $r≥0$. For every fixed $k≥1$ and
@@ -889,14 +887,18 @@ at most $εN$ visits for all large $N$. The [dimension bound](GapCoverDimension.
 allows $m≤δ^{-s}$ at $r=δ\log N≥1$ for every $s<1$ and sufficiently
 small $δ$. Neither absolute continuity nor fractional dispersion follows.
 All 26 standard axiom checks passed author 4.36 elaboration.
-Independent replay is pending.
 
 For a uniform index $N≤i<2N$, let $H$ denote [empirical Shannon entropy](GapEntropyTargets.lean)
 in nats. The [entropy theorem](GapEntropy.lean) at `aaedf17` proves
 $H(⌊G_i/w_N⌋)∼\log(\log N/w_N)$ whenever $w_N≥1$ eventually and
 $w_N=o(\log N)$. In particular $H(⌊G_i⌋)∼\log\log N$.
 Author 4.36 elaboration passed all 28 standard axiom checks.
-Independent replay is pending.
+
+Fresh independent Lean 4.36 stock replay passed the `712034e` baseline
+and affected callers through `AveragedRace` (110 modules including
+the 74-module launcher), the 13-module extension at `b4d2b89`, then
+the five entropy modules at `aaedf17`. The combined 28 axiom queries
+reported only the three standard axioms.
 
 Write $Y_i=⌊G_i⌋$. At `6bf9e1b`, $Y_i\bmod2$ is the [binary digit](GapTailParity.lean)
 at one-based position $i≥2$ of $S$. For $i≥1$, $g_i=2Y_i-2⌊Y_{i+1}/2⌋$
@@ -916,6 +918,24 @@ empirical reference sample without assuming independence. The
 [tuple bound](GapWordFiber.lean) controls each word on good starts.
 Author 4.36 elaboration passed all 34 standard axiom checks.
 Independent replay of this extension is pending.
+
+Let $n_{ry}$ count starts with $i≡r\pmod t$ and $Y_i=y$, and $n_r=∑_y n_{ry}$.
+The [conditional collision probability](GapPhaseCollisionTargets.lean)
+is $C_t(N)=N^{-1}∑_{r:n_r>0}∑_y n_{ry}^2/n_r$, with replacement.
+At `370f070`, [the strict gap](GapCollisionGain.lean) gives some $η>0$
+such that rationality implies, for some fixed $t≥1$ and all large $N$,
+$(\log N)C_t(N)≥8/9+η$. Thus $\liminf_N(\log N)C_t(N)≤8/9$
+for every fixed $t≥1$ suffices. This upper estimate is open. A
+[shifted tent](GapCollisionTent.lean) uses the quadratic small-tail bound
+to include equality. All 37 standard axiom checks passed author
+4.36 elaboration. Independent replay is pending.
+[A single moving test](GapMovingPhaseTargets.lean) is staged at `847827d`.
+
+Run `python3 -I -B research/check-gap-entropy.py` for [finite checks](check-gap-entropy.py)
+at `a18d903`. At $N=262144$ and $t=1$, the prime data give
+$(\log N)C_t=0.582798…$ versus $0.899878…$ for the rational control
+with sum $9/2$. The decoder, integer enclosures and entropy samples
+are numerical checks only. No finite comparison settles the liminf.
 
 ### How rare can the prime-gap witnesses be?
 

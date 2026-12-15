@@ -100,6 +100,9 @@ short notes after verification. Route paper results below to Lean.
   The [conditional entropy criterion](GapEntropyPhase.lean) still needs
   an additive lower bound. Two successive integer tails
   [recover each odd-prime gap](GapTailDecode.lean).
+  The [phase collision criterion](GapCollisionGain.lean) leaves
+  $\liminf_N(\log N)C_t(N)≤8/9$ open for every fixed $t≥1$.
+  [One moving period](GapMovingPhaseTargets.lean) is staged.
   At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
   is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)
