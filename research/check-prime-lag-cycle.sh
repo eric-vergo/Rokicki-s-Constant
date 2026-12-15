@@ -45,7 +45,8 @@ for m in PrimeLagLinearTargets PrimeLagHighOffCenterTargets PrimeLagHighTrim Pri
     PrimeLagHighOffCenter external/PrimeLagLinear PrimeLagIntervalTailTargets PrimeLagIntervalPick \
     external/PrimeLagInterval external/PrimeLagIntervalAdapter PrimeLagCycleTargets \
     PrimeLagCycleWeightTargets PrimeLagCyclePath PrimeLagCycle PrimeLagCycleShell \
-    PrimeLagCyclePrefix external/PrimeLagCycle; do
+    PrimeLagCyclePrefix external/PrimeLagCycle PrimeLagCycleSharpTargets \
+    PrimeLagCycleSharp external/PrimeLagCycleSharp; do
   echo "Checking research/$m"
   test ! -e "$out/research/$m.olean"
   "$prefix/bin/lean" -j1 -DautoImplicit=false -R "$root" \
