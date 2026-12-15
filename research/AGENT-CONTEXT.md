@@ -233,9 +233,15 @@ short notes after verification. Route paper results below to Lean.
   prime-valued entries on each late shell. The [typical composite
   count](GapLiftTypical.lean) attains normalized limsup $\log 2$.
   Author strict and stock checks passed with 165 standard-only queries.
-  Independent verification is pending. Next seek a [single critical-rate
-  replacement](GapLiftWheelTargets.lean) preserving every fixed modulus
-  eventually.
+  Independent replay passed with seven fresh and 246 matched modules,
+  165 standard-only reports and four matched CLI trees.
+  At `5ece7f4` [one critical-rate replacement](GapLiftWheelTargets.lean)
+  preserves every fixed modulus eventually. The rational witness has
+  total $q>S$ with $q−S$ not dyadic, identical $ρ$ and any prescribed
+  initial bit coordinates. [Every all-index rational residue weight](GapLiftReadTargets.lean)
+  changes the reading by a rational at any integer base $b≥2$ (`a30c42e`).
+  Author strict checks passed. Stock and independent checks pending.
+  Coprime-filtered readings may require an index shift.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

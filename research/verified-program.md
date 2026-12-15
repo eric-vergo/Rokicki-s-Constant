@@ -1698,8 +1698,53 @@ values as two sparse subsets. That extension remains open.
 
 Author strict elaboration and stock replay passed in Lean 4.36 for
 seven affected modules. All 165 queries used only standard axioms.
-Run `bash research/check-gap-intensity.sh` for all 253 modules and four
-CLIs. Independent verification is pending.
+At `e6178cf` independent Lean 4.36 verification passed with seven
+fresh strict and stock replays, 241 modules matched to `337026f`
+and five to `7343525`. All 165 reports used only standard axioms.
+Seven hashes matched four passing CLI trees. The review confirmed
+the finite control and the distinction between individual rational
+and typical targets.
+
+**One replacement for all fixed moduli.** At `5ece7f4`,
+[one construction](GapLiftWheel.lean) gives a nondegenerate interval
+at prescribed modulus $M≥1$ and prefix length $N$. Each target has a
+single strictly increasing replacement $x$ with $x_i=p_i$ for $i<N$,
+$x_i≡p_i\pmod M$ for all $i$, and $x_i≡p_i\pmod m$ eventually
+for each $m≥1$. The cutoff may depend on $m$. It has
+$0≤x_i−p_i=o(\log i/\log\log i)$ at late indices and the same
+$\limsup E_n\log\log n/n≤\log 2$. Changed prime-valued entries
+number $o(n/\log\log n)$ per shell. The sharper fixed-modulus
+$O(n/\log n)$ bound is not asserted here.
+
+[Stage boundaries](GapLiftSeam.lean) finish an old block at an
+unchanged next baseline. Factorial moduli increase only after the
+next displacement bound holds. [Exact sums](GapLiftStitch.lean)
+agree at every boundary. Across all stages together, full blocks
+remain [separated](GapLiftCharge.lean) and
+[short gaps](GapLiftChargeRate.lean) absorb the exceptional edits.
+For any $M,K,N$ the [rational specialization](GapLiftWheelTargets.lean)
+fixes $p_0$ through $p_N$ and achieves a rational total $q>S$ with
+$q−S$ not dyadic. It preserves the complete original reading $ρ$ and
+the first $K$ bit coordinates. Every coordinate differs by a dyadic
+rational, with infinitely many nonzero differences.
+[Eventual digit agreement](GapCoordinateRecovery.lean) allows finite
+cancellation of equal coordinates. Equality at all high coordinates
+would force eventual equality of entries. Infinitely many replacement
+entries lie strictly between consecutive primes.
+
+At `a30c42e` the [all-index comparison](GapLiftRead.lean) uses a single
+prefix length per modulus for every rational weight function and every
+integer base $b≥2$. Including all entries from index zero gives an
+[explicit rational difference](GapLiftReadTargets.lean), preserving
+irrationality. In particular reading $x_i\bmod m$ is irrational for
+$m≥3$, $b>m$ by the [prime theorem](../RokickiConstant/General/ResidueConstant.lean).
+For a reading that omits nonunits, unequal numbers omitted in the two
+prefixes could also cause a power-of-$b$ factor. The filtered comparison
+remains a separate target.
+
+Author strict elaboration passed in Lean 4.36. Run
+`bash research/check-gap-intensity.sh` for 263 modules, 182 axiom
+queries and four CLIs. Stock and independent checks are pending.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
