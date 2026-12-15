@@ -286,8 +286,14 @@ short notes after verification. Route paper results below to Lean.
   Author and independent strict and stock passed on 15 new modules,
   with 281 matched modules and closures, 228 standard-only reports,
   seven CLI hashes and 867 signed grid checks.
-  Next target is a changing lattice and monotone padding for distinct
-  bases sharing prime factors.
+  At `7716c88`, the [changing lattice](GapLatticeTargets.lean#L45)
+  gives the same product-rate rectangle for **all** $2≤b<c$, including
+  [bases 2 and 4, or 4 and 6](GapLatticeRectangle.lean#L53). The same
+  sequence realizes both coordinates. Author strict and stock passed
+  on 11 new modules, 245 standard-only queries. Independent pending.
+  Next target is one replacement with rational sums on a prescribed
+  set of bases and algebraic independence elsewhere, retaining the
+  congruences with density-zero edits. No uniform rate claimed.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
