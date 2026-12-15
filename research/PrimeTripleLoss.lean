@@ -74,6 +74,12 @@ private theorem triple_square_mean (H : ℕ) :
   refine (mul_le_mul_of_nonneg_left (part_mean H) hn).trans_eq ?_
   ring
 
+/-- A common second-moment constant for the divisor factor at every cutoff. -/
+theorem tripleLoss_second :
+    ∃ C : ℝ, 0 < C ∧ ∀ H : ℕ, ∑ d ∈ Ioc 0 H, tripleLoss d ^ 2 ≤ C * H := by
+  exact ⟨series^2+1, by positivity, fun H ↦ (triple_square_mean H).trans
+    (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (Nat.cast_nonneg _))⟩
+
 theorem tripleLossLaw_proof : tripleLossLaw := by
   refine ⟨series ^ 4 + series ^ 2 + 1, by positivity, fun H ↦ ?_⟩
   have hs (h : ℕ) : ∑ k ∈ Ioc h H, tripleLoss h * tripleLoss k * tripleLoss (k-h) ≤

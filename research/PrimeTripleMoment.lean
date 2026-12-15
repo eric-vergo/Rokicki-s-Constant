@@ -14,7 +14,7 @@ open Finset Filter Real Topology
 namespace RokickiConstant.PrimeTupleSelberg
 open PNT GapCarry
 
-private theorem prime_at_triple :
+theorem prime_at_triple :
     ∀ᶠ N : ℕ in atTop, (allPrime (3*N) : ℝ) ≤ 6*N*log N := by
   have ht : Tendsto (fun n : ℕ ↦ 3*n) atTop atTop :=
     tendsto_atTop_mono (f := id) (fun n ↦ by simp only [id_eq]; omega) tendsto_id
