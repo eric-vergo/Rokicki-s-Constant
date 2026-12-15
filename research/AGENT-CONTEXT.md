@@ -209,8 +209,8 @@ short notes after verification. Route paper results below to Lean.
   author and independent stock replay. On the same
   ranges, the [rational affine proof](external/PrimeSwitchAffine.lean) at
   `75a8f5f` covers every fixed nonzero rational slope and rational shift
-  with an absolute exponent constant. All ten modules passed author stock
-  replay. Independent checks are pending. The stronger
+  with an absolute exponent constant. All ten modules passed author and
+  independent stock replay. The stronger
   [common-mean test](verified-program.md#directed-unequal-pairs) is open.
   For every $ε>0$ one $c_ε>0$ works for all fixed
   real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the

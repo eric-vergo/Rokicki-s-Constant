@@ -1262,7 +1262,15 @@ stock replay with 11 distinct standard-only reports and no warnings. The
 checker compared 280 compiled import paths and checked the `00d99e5` and
 `b233efc` snapshots before and after. The log SHA-256 is
 `6a37fc58f47043c27a6c6debb300cfa16ad397918327d8dfbafa154e7a5ccc03`.
-Independent checks are pending. Run
+Independent session `66451` exited 0 at `75a8f5f` on Lean 4.33.0
+`d8b18978`. All 11 inputs matched. All ten strict elaborations and stock
+replays passed with 11 standard-only reports and no warnings. The 280
+compiled import paths and both snapshot guards passed before cleanup.
+Independent controls tested 102,330 bits, 18,216 floor separations, 1,620
+orbits and 19,440 charges, including 1,296 positive consequences. The
+379-bit prefix of $-ρ$ gave gap-one counts $(117,116)$. The log SHA-256
+is `446d2398470f2914660b674da170e8612a2d87d7428027d508e580f64dd26267`.
+Run
 `bash research/check-prime-switch-affine.sh .lake/moments63/lag433/even-00d99e5 .lake/moments63/lag433/switch-b233efc`.
 
 **Stronger test for common means, open.** If the admissible rational
