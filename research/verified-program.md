@@ -2077,7 +2077,8 @@ force the diagonal. [Controls](GapLatticeRectangle.lean#L53) cover
 $(2,4)$ and $(4,6)$ separately.
 
 Write $b=gu$, $c=gv$ with $g=\gcd(b,c)$ and $D=v-u$.
-Round full lengths **up** to $L≡1\pmod{g!}$ and allow $L=1$ retries.
+Use the **strictly next** length $L≡1\pmod{g!}$ above the starting
+width, even when that width already qualifies. Allow $L=1$ retries.
 The [divided difference](GapLatticeUnit.lean#L79)
 $(v^L-u^L)/D$ is a unit modulo $g$.
 [Backward division](GapLatticePeel.lean#L27) takes scaled integer
@@ -2098,10 +2099,14 @@ distinct proposed endpoints. [One witness](GapLatticeOutput.lean#L40)
 retains strict increase, the fixed prefix and every residue bound.
 This concerns replacements with no requirement that edits be prime.
 
-Author strict Lean 4.36 and serial stock replay passed on 11 new
-modules. All 245 axiom queries used only standard axioms. Independent
-review is pending. Run `bash research/check-gap-intensity.sh` for 307
-modules and four CLIs.
+Author and independent Lean 4.36 strict and serial stock replay passed
+on all 11 new modules at `7716c88`. Independent review matched 296
+prior modules and their import closures plus seven CLI source and helper
+hashes. Launcher syntax, the two exact retry digits and 6,930 signed
+inputs passed. Of 245 axiom reports, 242 use the standard three,
+`retry_controls` uses only `propext`, and `Bases.period_le` and
+`modelValue_inj` omit choice. Run `bash research/check-gap-intensity.sh`
+for 307 modules and four CLIs.
 
 **Next target, open.** Given $M,N$ as above, any set of integer bases
 $A⊆\{2,3,\ldots\}$ and a fixed countable set $T⊆ℝ$, seek **one**

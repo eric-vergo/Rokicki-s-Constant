@@ -295,8 +295,10 @@ short notes after verification. Route paper results below to Lean.
   At `7716c88`, the [changing lattice](GapLatticeTargets.lean#L45)
   gives the same product-rate rectangle for **all** $2≤b<c$, including
   [bases 2 and 4, or 4 and 6](GapLatticeRectangle.lean#L53). The same
-  sequence realizes both coordinates. Author strict and stock passed
-  on 11 new modules, 245 standard-only queries. Independent pending.
+  sequence realizes both coordinates. Author and independent strict
+  and stock passed on 11 new modules, 296 matched prior modules and
+  closures, 245 standard-only queries, seven CLI hashes, two exact
+  retries and 6,930 signed inputs.
   Next target is one replacement with rational sums on a prescribed
   set of bases and algebraic independence elsewhere, retaining the
   congruences with density-zero edits. No uniform rate claimed.
