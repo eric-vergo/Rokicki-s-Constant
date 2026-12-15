@@ -674,8 +674,20 @@ sources at `219e185` and 33 more. All 113 axiom reports list only the
 standard three. The 272 prepared source hashes and compiled import paths
 matched. Stock `--fresh` replay of `research.external.PrimeLagFourthCheck`
 passed against compiled dependencies, with two known style warnings in
-temporary copies. Independent replay is pending. The author log SHA-256 is
+temporary copies. The author log SHA-256 is
 `40115ae87288ef42c44d7f75391e12db82798a8eaadb61989863f11c405f89f9`.
+
+Independent run `74584` exited 0 at `29cec70` on Lean 4.33.0. All 183
+inputs matched before and after, including the first 147 modules at
+`219e185`. The 14 temporary transformations, 272 prepared hashes and
+compiled paths matched. All 180 local modules compiled afresh and the
+113 distinct reports used only standard axioms. Stock `--fresh` replay
+of `research.external.PrimeLagFourthCheck` passed against compiled
+dependencies, with the same two temporary style warnings. Review covered
+empty bands, zero caps, prime 2, overlapping moduli and four equal shifts.
+The independent log SHA-256 is
+`495ef518078d27c9e3d66857da8acf1d76853f2e920ea55cb9ace2991474650f`.
+This replay covers the conditional transfer and finite identities only.
 
 The [joint expansion](PrimeLagBandGlobal.lean) across all bands costs
 $O((\log y)^{4-m})$ for $m$ different shifts times $K/p$ per exceptional
@@ -698,7 +710,11 @@ The product of unscaled tests summed over the $n$ odd prime anchors
 is compared to $n$ times its [complete unit mean](PrimeLagBandAnchor.lean).
 The [collected coefficients](PrimeLagBandCollect.lean) cost one Euler
 product per shift and the [progression estimate](PrimeLagBandError.lean)
-absorbs each fixed divisor power. Stock and independent checks are pending.
+absorbs each fixed divisor power. At `ffcfe59` the [one-sided fourth moment](external/PrimeLagBandSide.lean)
+passed direct checks. At either side of the prime anchor the unscaled
+signed sum, excluding the anchor, has fourth moment summed over the shell
+at most $C n (\log n)^2 (H+\log n)^2$ for every physical $H≤(\log n)^A$.
+Stock and independent checks of these later results are pending.
 The [weighted window and projection](PrimeLagBandWindowTargets.lean)
 remain open, so the $d^{4/3}$ conclusion remains conditional. The test
 sums over the integers in $[Y,Z)$, with primes providing the anchors.

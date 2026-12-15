@@ -117,14 +117,15 @@ short notes after verification. Route paper results below to Lean.
   and [fixed-lag prefix bound](external/PrimeLagQuadraticPrefix.lean)
   passed author and independent Lean 4.33 stock replay at `219e185`,
   including the [prime-weighted second moment](PrimeLagSquareTargets.lean).
-  Author stock replay at `29cec70` covers the conditional
+  Author and independent stock replay at `29cec70` cover the conditional
   [fourth-moment transfer](external/PrimeLagFourth.lean) to loss
   $d^{4/3}$, the [finite band expansion](PrimeLagBandExpansion.lean),
   [offset cancellation](PrimeLagBandEvent.lean) and
-  [prime-value mass](PrimeLagBandMass.lean). Independent replay is pending.
+  [prime-value mass](PrimeLagBandMass.lean).
   The [signed unit average](PrimeLagBandMoment.lean) passed individual
   stock checks at `7fd8112`. The [prime comparison](external/PrimeLagBandRate.lean)
-  for up to four displacements passed direct checks at `a52578b`.
+  for up to four displacements and [one-sided fourth moment](external/PrimeLagBandSide.lean)
+  passed direct checks through `ffcfe59`.
   The [weighted window and projection](PrimeLagBandWindowTargets.lean)
   remain open.
   The [higher-moment proof](external/PrimeLagPower.lean)
