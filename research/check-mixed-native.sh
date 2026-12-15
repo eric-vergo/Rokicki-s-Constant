@@ -32,8 +32,8 @@ case "$(uname -s)-$(uname -m)" in
   *) echo "No pinned release archive for this platform." >&2; exit 1 ;;
 esac
 case "${1-}" in
-  --prepare|"") ;;
-  *) echo "Usage: bash research/check-mixed-native.sh [--prepare]" >&2; exit 1 ;;
+  --prepare|--joint|"") ;;
+  *) echo "Usage: bash research/check-mixed-native.sh [--prepare|--joint]" >&2; exit 1 ;;
 esac
 name="lean-4.37.0-rc2-$platform"
 export LEAN_SYSROOT="$base/$name"
@@ -53,6 +53,10 @@ fi
 bin="$LEAN_SYSROOT/bin"
 "$bin/lean" --version | grep -F 97c12b4b3a30da846df0acb6ea9bedffa21428ea
 python3 -I -B "$root/research/prepare-mixed-native.py" "$@"
+if [[ ${1-} = --joint ]]; then
+  ulimit -s 65520
+  exec python3 -I -B "$root/research/check-joint-native.py"
+fi
 out=$(mktemp -d "$base/tmp/check.XXXXXX")
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out:$base/build:$(cat libpath)"
