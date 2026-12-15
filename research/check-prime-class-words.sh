@@ -75,8 +75,44 @@ for m in "${all[@]}"; do
   "$prefix/bin/lean" "${args[@]}" -R "$origin" -o "$out/$m.olean" "$origin/$m.lean" |
     tee -a "$out/compile.log"
 done
-test "$(grep -c 'depends on axioms:' "$out/compile.log")" = 53
-test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$out/compile.log")" = 53
+# Lean wraps long reports after commas. Parse only the exact ordered axiom
+# triple and emit the declaration names, rejecting malformed continuations.
+parse_reports() {
+  awk '
+    /depends on axioms:/ {
+      if (pending || !match($0, /^\047[A-Za-z0-9_.]+\047 depends on axioms: /)) exit 1
+      name = $0
+      sub(/\047 depends on axioms: .*/, "", name)
+      sub(/^\047/, "", name)
+      list = substr($0, RLENGTH + 1)
+      pending = 1
+    }
+    pending {
+      if ($0 !~ /depends on axioms:/) list = list $0
+      if (list !~ /\]/) next
+      gsub(/,[[:space:]]*/, ",", list)
+      if (list != "[propext,Classical.choice,Quot.sound]") exit 1
+      print name
+      pending = 0
+    }
+    END { if (pending) exit 1 }
+  '
+}
+printf "'A' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n" |
+  parse_reports | grep -Fxq A
+if printf "'A' depends on axioms: [propext,\n Classical.choice,\n Quot.sound, extra]\n" |
+    parse_reports > /dev/null; then
+  echo "Axiom guard accepted a fourth axiom" >&2
+  exit 1
+fi
+for m in "${modules[@]}"; do
+  awk '/^#print axioms /{print $3}' "research/$m.lean"
+done > "$out/declarations"
+test "$(shasum -a 256 "$out/declarations" | cut -d' ' -f1)" = \
+  fb616bf63660d97ea2837aefa932c20542925bcd0d0ce6b6602a767251c9abd3
+parse_reports < "$out/compile.log" > "$out/reports"
+cmp "$out/declarations" "$out/reports"
+echo "Verified 53 ordered standard axiom reports and positive and negative fixtures"
 
 # Verify the combined theorem's actual local imports and the precise subset
 # of BoundedGaps involved in Siegel–Walfisz, using the existing two manifests.
