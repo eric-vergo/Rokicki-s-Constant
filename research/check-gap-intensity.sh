@@ -59,7 +59,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapWheelPosteriorTargets GapWheelPosterior GapWheelBudget \
     GapWordShannonTargets GapPhaseCode GapWordShannon GapShannonMoment \
     GapPredictiveTargets GapPredictive GapUnfoldedTargets GapUnfolded \
-    GapPairRateTargets GapPairLower GapPairScale GapPairRanks GapPairRate \
+    GapPairRateTargets GapPairLower GapPairScale GapPairRanks \
+    GapPairRetainedTargets GapPairRetained GapPairRate \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -186,6 +187,8 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms halfPair_mean
 #print axioms halfPair_rare
 #print axioms pair_rank_gain
+#print axioms pairRetainedLaw_proof
+#print axioms pairOrderLaw_proof
 #print axioms pairEntropySaving_proof
 #print axioms pairRateLaw_proof
 LEAN

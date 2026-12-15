@@ -3,8 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.GapPairLower
-import research.GapPairRanks
-import research.GapPhaseCode
+import research.GapPairRetained
 
 /-! # Entropy of the actual two-gap observations -/
 
@@ -17,44 +16,14 @@ theorem pairEntropySaving_proof : pairEntropySaving := by
   have hl := tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
   filter_upwards [h,eventually_gt_atTop 1,hl.eventually_ge_atTop 1] with N hN hn hx k
   change 1 ≤ log N at hx
-  have hx' := zero_lt_one.trans_le hx
   obtain ⟨f,hf,hc⟩ := hN
-  let I := Ico N (2*N-2*k)
-  let r (i : ℕ) (u : Fin k) := f (halfPair (i+2*u.val))
-  let M := (3/2)*log N
-  have hM : 0 < M := by unfold M; positivity
-  have hd (i) (hi : i ∈ I) (j) (hj : j ∈ I) (_ : i%1=j%1) (he : r i = r j) :
-      pairWord k i = pairWord k j := by
-    have := (mem_Ico.mp hi).1
-    have := (mem_Ico.mp hj).1
-    funext u
-    unfold pairWord
-    rw [← halfPair_exact (by omega), ← halfPair_exact (by omega)]
-    exact congrArg (2 * ·) (hf (congrFun he u))
-  refine (phase_code_bound _ (by decide : 0 < 1) r hM hd).trans ?_
-  rw [Nat.cast_one,log_one,mul_zero,zero_add]
-  have ha (u : Fin k) :
-      ∑ i ∈ I, (log M + ((r i u:ℝ)+1)/M) ≤
-        N*(log (log N)+1+log (3/2)-δ/(3/2)) := by
-    have hs : I.image (fun i ↦ i+2*u.val) ⊆ Ico N (2*N) := by
-      intro j hj
-      obtain ⟨i,hi,rfl⟩ := mem_image.mp hj
-      have := mem_Ico.mp hi
-      exact mem_Ico.mpr (by omega)
-    have hb := (sum_le_sum_of_subset_of_nonneg
-      (f := fun i ↦ (f (halfPair i):ℝ)+1) hs (by intros; positivity)).trans hc
-    rw [sum_image (by intro i _ j _ he; exact Nat.add_right_cancel he)] at hb
-    have hi : (I.card:ℝ) ≤ N := Nat.cast_le.mpr (by unfold I; rw [Nat.card_Ico]; omega)
-    rw [sum_add_distrib,sum_const,nsmul_eq_mul,← sum_div]
-    refine (add_le_add (mul_le_mul_of_nonneg_right hi
-      (log_nonneg (show 1 ≤ M by unfold M; linarith))) (div_le_div_of_nonneg_right hb hM.le)).trans ?_
-    unfold M
-    rw [log_mul (by norm_num) hx'.ne']
-    apply le_of_eq
-    field_simp
-    ring
-  refine (sum_le_sum (fun u _ ↦ ha u)).trans ?_
-  rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,mul_assoc]
+  have hu := pairCode (I := Ico N (2*N-2*k)) (k := k) (Subset.rfl) hn hf hc
+    (by positivity : 0 < (N:ℝ)) (Nat.cast_le.mpr (by rw [Nat.card_Ico]; omega)) le_rfl hx
+  have hp := zero_lt_one.trans_le hx
+  rw [log_div (by positivity) (by positivity),log_mul (by positivity) hp.ne',
+    log_mul (by positivity) (by positivity)] at hu
+  rw [log_div (by norm_num : (3:ℝ) ≠ 0) (by norm_num)]
+  linarith only [hu]
 
 theorem pairRateLaw_proof : pairRateLaw := by
   intro k hk
