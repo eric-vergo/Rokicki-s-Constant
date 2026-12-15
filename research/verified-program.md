@@ -792,7 +792,18 @@ replayed `research.external.PrimeLagBandCheck` against compiled dependencies.
 Two tactic-style warnings came from temporary copies of `PrimeGapDensity`
 and `GapTailScale`. The log SHA-256 is
 `af9b655dd8bdada47a1485d3caedbf4c41bda89dcd921083d89111c1f9bd647f`.
-Independent replay of the new closure is pending.
+
+Independent run `7064` exited 0 at `d7bded9` on the same Lean 4.33 pin.
+The reviewer matched all 246 inputs before and after, the import graph,
+14 temporary copies and 272 prepared hashes and resolved compiled paths.
+All 243 local modules compiled afresh under strict settings. All 150 unique
+reports used only standard axioms. Stock `--fresh` replayed
+`research.external.PrimeLagBandCheck` against the compiled closure with
+the same two temporary style warnings. Review confirmed the statements
+and evidence through `7bffd13`, the common width and real exponents,
+and cases including lag one, odd widths, prime 2 and repeated slots.
+The independent log SHA-256 is
+`c01acd48dfb6f195890e654997b309af578a2be3b23e48f0e93ee4f9e6428e64`.
 
 **Open higher-order test.** Prove [`graphMomentLaw`](PrimeLagTensorTargets.lean)
 with counting measure, then seek $\sum_x M_x T_x^{2r}≪_r Hnd^{2r}$

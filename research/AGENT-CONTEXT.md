@@ -122,11 +122,11 @@ short notes after verification. Route paper results below to Lean.
   at least $cn/d^{4/3}$ for one absolute $c>0$, each fixed real $A≥0$
   and all sufficiently large $n$. The [shell proof](external/PrimeLagFourThirds.lean)
   and [fixed-lag prefix bound](external/PrimeLagFourthPrefix.lean) passed
-  author Lean 4.33 stock replay at `d7bded9`. The [projection](PrimeLagBandProjection.lean)
+  author and independent Lean 4.33 stock replay at `d7bded9`. The [projection](PrimeLagBandProjection.lean)
   and [weighted fourth moment](external/PrimeLagBandWindow.lean) use the same
   [physical width](PrimeLagBandParameterTargets.lean) $⌈140001 d^2\log n⌉$.
   Run `bash research/check-prime-lag.sh --window` for the combined replay.
-  Independent replay of this closure is pending. The [higher-order tensor bounds](PrimeLagTensorTargets.lean)
+  The [higher-order tensor bounds](PrimeLagTensorTargets.lean)
   remain targets.
   Independent stock replay at `29cec70` covers the [conditional transfer](external/PrimeLagFourth.lean)
   and finite band tests. The [quadratic proof](external/PrimeLagQuadratic.lean)
