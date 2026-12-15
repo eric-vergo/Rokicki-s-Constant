@@ -3170,7 +3170,14 @@ periods one through four, shifts from zero through four excluding
 the all-zero word, $n$ in $\{2,3,7,19,128,1024\}$ and $0≤e≤5$.
 Take $A$ as the largest shift divided by $\log n$ and $L$ as the
 least nonnegative integer meeting the strict cutoff.
-Independent replay is pending.
+
+Independent replay on Lean 4.36.0 (`611c117b`) passed launcher syntax,
+eight fresh strict builds and eight serial stock replays in order. The
+363 prior modules and their import closures matched the baseline,
+as did seven CLI and helper hashes. All 357 ordered axiom reports
+matched, with 354 standard triples and the same three subsets as
+at `c4bd889`. The reviewer reproduced all 27,936 cases and checked
+the periodic example with 683 edits and 341 failures separately.
 
 ### How rare can the prime-gap witnesses be?
 
