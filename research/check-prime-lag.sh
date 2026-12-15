@@ -23,6 +23,22 @@ done
 export LEAN_PATH="$lp:$up/.lake/build/lib/lean" LEAN_SYSROOT="$prefix" LEAN_NUM_THREADS=1
 ulimit -s 65520
 "$prefix/bin/lean" --version
+# Match the exact transitive BoundedGaps imports resolved by this Lean to
+# the two manifests. Source hashes do not substitute for kernel replay.
+cat > "$out/LagInputs.lean" <<'LEAN'
+import Lean
+import BoundedGaps.BombieriVinogradov.Proof.MainTheorem
+
+run_cmd do
+  for m in (← Lean.getEnv).header.moduleNames do
+    if Lean.Name.isPrefixOf `BoundedGaps m then
+      IO.println s!"{← Lean.findOLean m}"
+LEAN
+"$prefix/bin/lean" -j1 -R "$out" "$out/LagInputs.lean" > "$out/inputs"
+awk -v base="$pkg/.lake/build/lib/lean/" '{sub(/\.lean$/, ".olean", $2); print base $2}' \
+  research/primitive-mean-sources.sha256 research/prime-lag-sources.sha256 | LC_ALL=C sort > "$out/expected"
+LC_ALL=C sort "$out/inputs" > "$out/resolved"
+diff -u "$out/expected" "$out/resolved"
 # Keep the existing adapter read-only. ErdosTailOrbit is built locally.
 for f in "$v"/adapter/build/RokickiConstant/{,General/}*.olean; do
   case "$f" in */ErdosTailOrbit.olean) continue;; esac
@@ -83,7 +99,7 @@ for m in GapWordNormality external/PrimeLagCompat \
     PrimeTripleUniform PrimeTripleLoss PrimeTripleCount GapIntensity GapSmallTailTargets \
     PrimeTripleMoment PrimeLagTargets PrimeLagShellTargets PrimeLagFinite PrimeLagWindow \
     PrimeLagBalance PrimeLagEnergy PrimeLagScale PrimeLagCost PrimeLagShell PrimeLag \
-    external/PrimeLagBV external/PrimeLag; do
+    external/PrimeLagBV external/PrimeLag PrimeLagRealTargets PrimeLagReal external/PrimeLagReal; do
   check_module "research/$m"
 done
-"$prefix/bin/leanchecker" --fresh -v research.external.PrimeLag
+"$prefix/bin/leanchecker" --fresh -v research.external.PrimeLagReal
