@@ -878,6 +878,44 @@ digests are `d5d3acbc834bd986f405aad8d5c6f2f967078f3efd6f2e4edcba0d6899a2234b`
 and `31cfc31f1e64f620003589cb72611c02c7be8828e79a148144cd42ecd8c056fd`.
 Independent replay remains pending.
 
+**Exact linear lag cost remains conditional.** At `6a301a7` the
+[finite trimming inequality](PrimeLagHighTrim.lean) turns the [signed tail
+hypothesis](PrimeLagLinearTargets.lean) into [shell and prefix bounds](external/PrimeLagLinear.lean)
+with loss $d$. It suffices to prove [offTailLaw](PrimeLagHighOffCenterTargets.lean).
+At $r=2$, $H=⌈225792d^2\log n⌉$ and $y=⌊n^{1/504}⌋$, put
+$U_{p,t}=χ_4(p)T(p+t)-A$ for prime anchors $p$ and $0≤t<H$,
+where $A$ is the scaled test at the prime. For arbitrarily large fixed
+$K$ the missing estimate is
+$\sum_{p,t}(U_{p,t}-\max(-Kd,\min(Kd,U_{p,t})))≤Hn/(16·16128)$
+eventually for all lags up to each fixed logarithmic power.
+[Removing the anchor](PrimeLagHighOffCenter.lean) costs
+$O(Hn/K^4)$ by the [fourth moment](external/PrimeLagOffCenter.lean).
+The sum need not be nonpositive at arbitrary parameters. For $n=47$,
+$[Y,Z)=[227,503)$, $y=83$ and $H=27$, all surviving integers are primes.
+In units of $A$ the computed sums at thresholds $0,1,2,3,4$ times $A$
+are $-458,-119,12,-8,0$. This checks the finite expression only.
+
+The [scalar obstruction](PrimeLagHighBarrier.lean) shows that any fixed
+finite list of even-moment bounds is insufficient by itself. With
+$d=L^{2R+1}$, constant occupancy $2d^2$ and $dL$ cells, put lead and
+charge $2d^2$ and test $dL$ on one cell, zero elsewhere. The mean
+projection is $4d^2-dL$, all orders $2r≤2R$ obey the bounds, and mean
+charge is only $2d/L$. This model imposes no prime interval structure.
+
+Author run `33376` at `6a301a7` exited 0 on the read-only snapshot of
+`00d99e5` with `bash research/check-prime-lag-linear.sh .lake/moments63/lag433/even-00d99e5`.
+The launcher expects the 299-source receipt in bytewise path order.
+For a different ordering preserve the original and validate identical
+full-line multisets before reordering a copy. Under `LC_ALL=C sort` the
+SHA-256 of the complete source lines is
+`71cf9666ff116779eb10721ade8f72a2a64f7b13bdeb98f24e36cea8ce3581ad`.
+The eight fresh modules had eight individual stock replays and eight
+standard-only axiom reports without warnings. Both snapshot receipts
+matched before and after. The nine-input receipt and log SHA-256 are
+`65fc248f546d355f1e4f185c7e9a0b33227788175bef020c358d514bc4d9d781`
+and `232490b6d2ffa87d0ae2c80e55f3aabcbb5ef74b6c60650d16363e71f1750842`.
+Independent review remains pending.
+
 ### Averaged short prime races and a single numerical test
 
 [Binary normality is equivalent](AveragedRace.lean) to a one-sided

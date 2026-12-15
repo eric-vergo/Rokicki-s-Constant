@@ -142,7 +142,10 @@ short notes after verification. Route paper results below to Lean.
   passed direct Lean 4.33 checks at `69b3d72`. The [width](PrimeLagHighWidthTargets.lean)
   is $⌈112896r d^2\log n⌉$ with exponent $2r/(2r-1)$ for each fixed $r≥2$.
   Author stock replay passed at `00d99e5` with `bash research/check-prime-lag-even.sh`.
-  Independent replay remains pending. Exact $1/d$ and limiting frequencies remain open.
+  Independent replay remains pending. The [exact $1/d$ implication](external/PrimeLagOffCenter.lean)
+  passed individual author stock replay at `6a301a7` and still requires
+  [offTailLaw](PrimeLagHighOffCenterTargets.lean). The [scalar obstruction](PrimeLagHighBarrier.lean)
+  applies to finite lists of even moments. Limiting frequencies remain open.
   The independently checked $d^{4/3}$ [shell proof](external/PrimeLagFourThirds.lean)
   and [fixed-lag prefix bound](external/PrimeLagFourthPrefix.lean) passed
   author and independent Lean 4.33 stock replay at `d7bded9`. The [projection](PrimeLagBandProjection.lean)
