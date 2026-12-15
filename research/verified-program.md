@@ -2293,8 +2293,13 @@ uses rational grid avoidance or avoidance of a countable algebraic
 closure. [The theorem](GapChannelPattern.lean#L46) handles finite and
 infinite subsets alike.
 
-Author strict Lean 4.36 and serial stock replay passed on 13 new modules,
-with 270 standard-only axiom reports. Independent review pending. Run
+Author and independent Lean 4.36 strict and serial stock replay passed
+on all 13 new modules at `b8b811f`. Independent review matched the 307
+prior modules and closures and seven CLI hashes. The launcher passed
+syntax checks. Of 270 reports, 267 use the standard three axioms,
+`retry_controls` uses only `propext`, and `Bases.period_le` and
+`modelValue_inj` omit choice. Exact controls covered 11 rows across
+14 bases and four digit choices. Run
 `bash research/check-gap-intensity.sh` for 320 modules and four CLIs.
 
 **Next targets, open.** For simultaneous congruence through a growing

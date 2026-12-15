@@ -329,8 +329,9 @@ short notes after verification. Route paper results below to Lean.
   countable generators $T$. Prefix, $ρ$, fixed congruences, tiny
   displacements and density-zero edits persist. Infinitely many terms
   are composite. No uniform logarithmic rate and no conclusion on the
-  actual sums. Author strict and stock passed, 13 modules and 270
-  standard-only reports. Independent pending. Next test growing
+  actual sums. Author and independent strict and stock passed on 13
+  new modules, 307 prior modules and closures matched, seven CLI hashes,
+  270 standard-only reports and 11 × 14 × 4 exact controls. Next test growing
   moduli, prefix counting and local prime clustering.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
