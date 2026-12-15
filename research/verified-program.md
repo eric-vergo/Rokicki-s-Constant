@@ -1214,7 +1214,15 @@ covered 280 compiled import paths including Wiener and the 272
 BoundedGaps paths, with both `00d99e5` snapshot guards. The author log
 SHA-256 is `50e18b7b5f19f522a5d51b7e03407a2f97bd9b57695e182ace830cccd9c49940`.
 Exact controls checked 363,792 arbitrary binary cases, 4,060 prime cases,
-40,194 dyadic shifts and 3,703,542 subintervals. Independent replay is pending.
+40,194 dyadic shifts and 3,703,542 subintervals.
+
+Independent session `30076` exited 0 at `b233efc` on Lean 4.33.0
+`d8b18978`. All 30 source inputs matched before and after. All 26 fresh
+modules (22 strict and four upstream with their defaults) passed stock
+replay with 17 standard-only reports and no warnings. The reviewer
+verified both base guards and 280 compiled paths, reproduced the finite
+controls and matched every retained module byte for byte. The log SHA-256
+is `e737bb3189dcc7c46f3847083f24a22297e1dd0a0d1cd7695168bd48ae765485`.
 
 **[Rational affine images](PrimeSwitchAffineTargets.lean).** At `75a8f5f`
 the [shell and prefix endpoints](external/PrimeSwitchAffine.lean) passed

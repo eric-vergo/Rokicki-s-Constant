@@ -206,7 +206,7 @@ short notes after verification. Route paper results below to Lean.
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
   $[n,2n)$ or $[0,n)$. Each count is at least $\exp(c\sqrt{\log n})$
   eventually, with one $c>0$ independent of $A$. All 26 modules passed
-  author stock replay. Independent verification is pending. On the same
+  author and independent stock replay. On the same
   ranges, the [rational affine proof](external/PrimeSwitchAffine.lean) at
   `75a8f5f` covers every fixed nonzero rational slope and rational shift
   with an absolute exponent constant. All ten modules passed author stock
