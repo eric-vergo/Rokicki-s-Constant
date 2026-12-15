@@ -37,7 +37,8 @@ short notes after verification. Route paper results below to Lean.
   to arbitrary signed weights in the [base field](PisotField.lean).
   Every embedding other than the selected real one must contract the base.
   [The class relations and golden-ratio case](external/PisotField.lean)
-  give $F(1/φ)∉ℚ(√5)$. This leaves transcendence open.
+  give $F(φ^{-m})∉ℚ(√5)$ [for every $m≥1$](external/PisotPower.lean).
+  This leaves transcendence open.
   [Scope and checks](verified-program.md#a-noninteger-base-with-a-contracting-conjugate)
 * **Cross-base.** For $s=±1$, $3ρ-sF(1/4)$ is rational iff the
   [local correction](CrossBaseLocalTargets.lean) eventually agrees with

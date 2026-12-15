@@ -710,7 +710,9 @@ individual class readings $X_u$ the [only relations](PisotRelationTargets.lean)
 $a+∑_u w_u X_u=0$ have $w_u=t$ for every $u$ and $a=-t/(β-1)$.
 For the actual binary digits starting at prime 3 the reading lies outside
 the field. In particular [the golden-ratio reading](external/PisotField.lean)
-satisfies $F(1/φ)∉ℚ(√5)$, $φ=(1+√5)/2$. This does not prove
+satisfies $F(1/φ)∉ℚ(√5)$, $φ=(1+√5)/2$. The same exclusion holds
+[at each positive reciprocal power](external/PisotPower.lean) using
+the actual [complex digit series](PisotPowerTargets.lean). This does not prove
 transcendence or change the status of $ρ=F(1/2)$.
 
 The [finite-alphabet argument](Pisot.lean) uses prescribed digits without
@@ -722,9 +724,9 @@ A long run of a minimum weight would give too many strictly increasing
 remainders unless the least remainder is a fixed point. All later
 weights then attain that minimum, forcing [constancy](PisotRuns.lean).
 
-Author elaboration through `d88d44a` passed on Lean 4.36.0 for
-the 11 portable modules and Lean 4.33.0 for those modules plus
-the Shiu adapter and both prime applications. All axiom checks
+Author elaboration through `24ef6de` passed on Lean 4.36.0 for
+the 13 portable modules and Lean 4.33.0 for those modules plus
+the Shiu adapter and three prime applications. All axiom checks
 reported only the standard three. Author stock replay is in progress.
 Independent review is pending. Run `bash research/check-pisot.sh 4.36`
 and `bash research/check-pisot.sh 4.33` with the prepared
