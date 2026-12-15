@@ -357,10 +357,11 @@ positive lower density of changes. This gives no unshifted bound or
 limiting frequency. [Signed bound](external/PrimeTemplateSigned.lean) ·
 [Change theorem](external/PrimeTemplateChange.lean) ·
 [Proof and hand control](shift-convergents.md#distance-from-short-rational-templates).
-At `43de518` the nine extra Lean 4.33 modules passed author elaboration
-with standard axioms. Stock and independent checks pending. The combined
-command for all 19 modules checks the sealed `00d99e5` snapshot before
-and after. Run
+At `43de518` author elaboration and stock replay passed on the nine
+additional Lean 4.33 modules. The two groups of ten and nine had 24
+standard-only axiom reports. Both used the sealed `00d99e5` snapshot
+with 299 source and 295 object receipts before and after. Independent
+review of the combined command remains pending. Run
 `bash research/check-prime-template-extensions.sh .lake/moments63/lag433/even-00d99e5`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
