@@ -1358,6 +1358,7 @@ on Lean 4.33.0 (`d8b18978`), Mathlib `db584cd6`. All 16 reports used
 the standard three axioms. An independent check regenerated the
 witnesses at every eligible $k$ for $1≤t≤24$ and enumerated the
 induced graphs at $k=1,2,3,4$, obtaining minima $2,4,6,7$.
+See the [graph equivalence and primary-source comparison](opposite-returns.md).
 
 The [actual prime statements](PrimeWordVisitTargets.lean#L54-L80)
 at `7e5697b` give the following eventual bounds, with $T=\exp(c\sqrt{\log n})$.

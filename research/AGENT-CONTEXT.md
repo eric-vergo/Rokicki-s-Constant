@@ -236,7 +236,8 @@ short notes after verification. Route paper results below to Lean.
   under the two-return hypothesis. Intervening visits are allowed.
   No sharpness is claimed for $ρ$. Author and independent 4.33 strict
   builds and stock replay passed all 14 modules, with the first four
-  minima independently enumerated as 2, 4, 6, 7.
+  minima independently enumerated as 2, 4, 6, 7. See the
+  [graph reduction and related results](opposite-returns.md).
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
