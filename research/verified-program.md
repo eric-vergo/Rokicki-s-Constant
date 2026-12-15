@@ -312,6 +312,26 @@ with identical seven standard-only reports, no warnings and no errors.
 All 50 hashes matched. The reviewer checked both import closures,
 the sharp model and $8/9$. Logs under `.lake/scratch/smooth-review.1FILHL`.
 
+**Metric size.** For fixed finite $S$ and $η>0$, the set of reals with
+unbounded residual hits has Hausdorff dimension at most $2/(2+η)$.
+For quadratic approximations with $U(a)U(D)≥D^η$ the bound is
+$\max(0,1-η/2)$. Both allow $1≤a≤D$ without reduction and leave $ρ$ open.
+[Statements](SmoothMetricTargets.lean) · [Proof](SmoothMetric.lean) ·
+[Lean 4.36 command](shift-convergents.md#how-large-are-the-exceptional-sets).
+Author stock replay passed on all four new modules at `deae243`,
+standard axioms. Independent review pending.
+
+**Shifted sums.** For each $ε>0$, some $c>0$ gives at least $cn/d^{1+ε}$
+of each fractional digit on $[n,2n)$ in every $y$ within $2^{-4n}$ of
+$(2^d+1)ρ$, eventually for all $1≤d≤(\log n)^A$ for each fixed $A≥0$.
+[Quadratic approximants](PrimeLagApproxTargets.lean) ·
+[Prime result](external/PrimeLagCarry.lean) ·
+[Carry argument](shift-convergents.md#binary-digits-of-shifted-approximants).
+At `221ad5e` author stock replay passed on all six Lean 4.33 modules over
+the sealed `00d99e5` snapshot with both receipt checks and standard axioms.
+Independent review pending. Run
+`bash research/check-prime-lag-carry.sh .lake/moments63/lag433/even-00d99e5`.
+
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
 $P\gg(\log D)^{1/6}/(\log\log D)^8$. Taking the least such $P≤q$

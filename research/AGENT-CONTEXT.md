@@ -47,6 +47,11 @@ short notes after verification. Route paper results below to Lean.
   mixed test. Independent review of `45ccde4` passed on 4.36 and
   4.37.0-rc2 including stock replay of all ten modules on each.
   Infinite occurrence remains open.
+  The [dimension bounds](SmoothMetric.lean) at `deae243` concern sets
+  of real inputs. For actual $ρ$, [shifted sums](external/PrimeLagCarry.lean)
+  at `221ad5e` have many of both binary digits even under perturbation.
+  [Approximation tests and stock checks](verified-program.md#approximations-to-the-original-value)
+  cover both results. Independent review pending.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

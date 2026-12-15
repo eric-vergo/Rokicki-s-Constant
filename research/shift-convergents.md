@@ -121,3 +121,59 @@ $3,5,7$ give $5/8≤ρ≤6/8$. At $8/9$ the joint $S=\{2,3\}$ residual is
 $(8-9ρ)/8≤19/64<9^{-1/2}$. Dropping either prime gives a residual
 above one. This distinguishes finite witnesses. The occurrence of
 infinitely many qualifying hits for $ρ$ remains open.
+
+## How large are the exceptional sets?
+
+Fix a finite prime set $S$ and $η>0$. For $1≤a≤D$, even without reduction,
+the sets of reals $x$ with arbitrarily large qualifying $D$ satisfy these
+[Hausdorff dimension bounds](SmoothMetric.lean).
+
+| Test | Dimension at most |
+|---|---|
+| $R_S≤D^{-η}$ | $2/(2+η)$ |
+| $|x-a/D|≤D^{-2}$ and $U(a)U(D)≥D^η$ | $\max(0,1-η/2)$ |
+
+Both sets have Lebesgue measure zero. This leaves membership of $ρ$ open.
+At $S=\{2\}$ the second test includes ordinary convergent hits.
+For a dimension parameter $s$ above the respective bound,
+$|x-a/D|^s≤f(a)f(D)$ with $f(n)=U(n)^κ/n^r$. Use $(κ,r)=(s,s(1+η/2))$
+or $(1,s+η/2)$ respectively. Since $r>\max(κ,1)$, the
+[series](SmoothMetricSeries.lean) converges by removing the selected
+prime powers one by one. The resulting [interval cover](SmoothMetricCover.lean)
+has finite cost.
+
+With the project dependencies built on Lean 4.36, run
+
+```sh
+(
+  set -eu
+  out=$(mktemp -d "$PWD/.lake/metric.XXXXXX")
+  trap 'rm -r -- "$out"' EXIT
+  mkdir "$out/research"
+  export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)" LEAN_NUM_THREADS=1
+  for m in MixedPowerTargets SmoothPackingTargets SmoothMetricTargets \
+      SmoothMetricSeries SmoothMetricCover SmoothMetric; do
+    lean -j1 -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean"
+    case "$m" in SmoothMetric*) "$(lean --print-prefix)/bin/leanchecker" -v "research.$m";; esac
+  done
+)
+```
+
+## Binary digits of shifted approximants
+
+For each $ε>0$ there is $c>0$ such that for every fixed $A≥0$,
+eventually for all $1≤d≤(\log n)^A$, each binary symbol occurs at least
+$cn/d^{1+ε}$ times at zero-based fractional positions $[n,2n)$ of every
+$y$ within $2^{-4n}$ of $(2^d+1)ρ$. This includes
+[$y=(2^d+1)u/D$](external/PrimeLagCarry.lean) for every integer $u$ with
+$|ρ-u/D|≤1/D^2$ and $2^{4n}(2^d+1)≤D^2$. Use terminating digits at dyadics.
+
+The [finite rule](PrimeLagCarryCount.lean) loses at most one from each
+equal-pair count. With the stated precision the [prefix carry](PrimeLagCarryState.lean)
+lies between $-1$ and $2$. Either extreme would propagate forward until
+a later opposite digit. Both digits occur in $[2n,4n)$ by the lag-one
+bound. The remaining carries telescope. For a hand check take $n=4$,
+$d=1$ and $u/D=699/998$. The [24-bit interval](CrossBaseBias.lean)
+gives the error bound. The prime block 0011 has one pair of each kind,
+and $2097/998$ has block 1001. The test concerns ordinary bits. Signed representations may have
+fewer terms.
