@@ -462,6 +462,13 @@ source hashes and resolved compiled paths, and replayed the prefix
 closure with `--fresh`. Two temporary copies gave nonfatal style warnings.
 The independent log SHA-256 is
 `741bbeb9de0e5986f5bd284f6c3a1ca010d2cac03401a6ed5d82eb6cc3e2a069`.
+With the [public finite tuple bound](PrimeMovingTuple.lean) at
+`499d9b5`, author run `51984` of the same command exited 0.
+All 108 inputs matched that pin. Its 105 fresh local modules,
+272 hashes and compiled paths, 65 standard-only reports and full stock
+replay passed, with the same two style warnings. The author log SHA-256 is
+`124ffe608e47ba3992112bccef7ecc5e20978c61d2d4ea96fd513fff4a89d896`.
+Independent replay of this wrapper is pending.
 
 **Quadratic lag target, conditional.** With the same $H$, $Y=p_n$, $Z=p_{2n}$,
 $c=n/(Z-Y)$, use $1≤R≤⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
@@ -481,7 +488,8 @@ The [reduced-residue identity](PrimeLagUnitTargets.lean) for its main term
 application and identity passed author direct Lean 4.33 checks at
 `a4e67b6` and `8f22a87` with standard axioms. The [gcd and divisor sums](PrimeLagMass.lean)
 and [Ramanujan bounds](PrimeLagAtom.lean) passed direct checks at
-`61c8b3d` with standard axioms. Stock and independent
+`61c8b3d` with standard axioms. The [alternating progression estimate](PrimeLagTurn.lean)
+passed direct checking at `f6c4631`. Stock and independent
 checks are pending. Still needed are estimates on weighted progression
 errors and off-diagonal cancellation of $(-1)^{a/2}$ over even offsets $a$.
 

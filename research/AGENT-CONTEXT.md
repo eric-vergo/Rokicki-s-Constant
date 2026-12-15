@@ -93,7 +93,8 @@ short notes after verification. Route paper results below to Lean.
   and all sufficiently large $n$. The [shell bound](external/PrimeLagPower.lean)
   and its [fixed-lag prefix version](external/PrimeLagPowerPrefix.lean)
   passed [author and independent Lean 4.33 stock checks](verified-program.md#short-intervals-and-consecutive-signs)
-  through `065942c`.
+  through `065942c`. The author repeated these checks with the public
+  tuple wrapper at `499d9b5`.
   The [Lean 4.33 application](external/PrimeLag.lean) also gives the
   quarter lower bound for every polylogarithmic physical window width.
   The [quadratic reduction](external/PrimeLagSquare.lean) passed direct
