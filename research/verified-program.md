@@ -443,7 +443,15 @@ At `b9f6e9f` author Lean 4.33 session 97860 freshly elaborated 46
 prerequisites with 33 standard-only reports. Session 1920 passed six
 fresh strict elaborations, six stock replays, seven standard-only
 reports and 98 compiled import paths. Both grid receipts and the
-`00d99e5` guards passed without diagnostics. Independent replay pending.
+`00d99e5` guards passed without diagnostics. Independent session 62798
+exited zero at `b9f6e9f` on Lean 4.33 `d8b18978`, Mathlib `db584cd6`,
+Shiu `8822f7dd` and BoundedGaps `ffbb65c2`. All 46 prerequisites and
+six new modules passed fresh strict elaboration, the six new modules
+passed stock replay and all 40 axiom reports used only standard axioms.
+All 98 import paths matched. The 46-module and 299-source/295-object
+guards passed before and after the checks without diagnostics.
+The audit confirmed the hypotheses and separation at `04eecb2`,
+including order 348 and minimum residual 71 at $b=10937,k=23$ for $J=8$.
 Rebuild the 46 prerequisites privately and replay the six modules with
 `bash research/check-prime-moving-grid.sh .lake/moments63/lag433/even-00d99e5 --fresh`.
 
