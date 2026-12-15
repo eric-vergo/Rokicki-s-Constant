@@ -1165,8 +1165,14 @@ fraction $\arctan(T)/π$, hence one quarter for $T=1$.
 [Proof, normalization and finite controls](boundary-profile.md).
 Author Lean 4.36.0 elaboration and targeted stock replay passed for
 all seven local modules with ten standard-only axiom checks.
-Independent verification pending via `bash research/check-digit-profile.sh`,
-using the existing project, PNT and Mathlib build.
+Independent session 40397 at `efa39b2` passed via
+`bash research/check-digit-profile.sh` on Lean 4.36.0 (`611c117b`),
+using the existing project, PNT and Mathlib build. All seven fresh
+elaborations and seven stock replays passed, with ten standard-only
+reports, no warnings or errors, and 28 matched hashes. The reviewer
+confirmed the prime input, the case $T=0$ and the four-prime control
+1011 with $11/16$ and $69/256$. See
+`.lake/scratch/digit-profile-review.6N369b`.
 
 ## 6. External formalizations
 
