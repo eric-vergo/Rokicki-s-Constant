@@ -23,6 +23,7 @@ for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
     */CrossBaseCoprimeGrid.olean|*/CrossBaseHalfPeriod*.olean|*/CrossBaseSignedPeriod.olean) continue ;;
     */CrossBaseEighth*.olean|*/CrossBaseDescent*.olean|*/CrossBaseOpposite*.olean) continue ;;
     */CrossBaseQuartet*.olean|*/CrossBaseColumn*.olean) continue ;;
+    */CrossBaseLayer*.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
   ln -s "$f" "$out/${f#"$tree/"}"
@@ -48,7 +49,8 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     CrossBaseQuartetGrid external/CrossBaseQuartet \
     CrossBaseColumnTargets CrossBaseColumnGridTargets CrossBaseColumnCollision CrossBaseColumnSplit \
     CrossBaseColumnPeriod CrossBaseColumnTransfer CrossBaseColumnPath CrossBaseColumnStart \
-    CrossBaseColumnGrid external/CrossBaseColumn; do
+    CrossBaseColumnGrid external/CrossBaseColumn external/CrossBaseCoprimeGrid \
+    CrossBaseLayerTargets CrossBaseLayers CrossBaseLayerBound external/CrossBaseLayers; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
     tee "$out/reports"
   expected=1
@@ -73,6 +75,7 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
       fi
       continue ;;
     CrossBaseDescent) expected=3 ;;
+    external/CrossBaseCoprimeGrid) expected=7 ;;
     external/*) expected=2 ;;
   esac
   actual=$(tr -d '\n' < "$out/reports" |
@@ -89,3 +92,4 @@ done
 "$prefix/bin/leanchecker" -v research.external.CrossBaseOpposite
 "$prefix/bin/leanchecker" -v research.external.CrossBaseQuartet
 "$prefix/bin/leanchecker" -v research.external.CrossBaseColumn
+"$prefix/bin/leanchecker" -v research.external.CrossBaseLayers
