@@ -94,6 +94,40 @@ For k ≥ 2 put b = 2ᵏ. If L is positive and gcd(q,2ᴸ−1) = 1, both qρ + F
 
 For q=3 and b=4 the condition holds whenever Q divides 4ᴸ−1 for some odd L. For odd Q>1 this says that the multiplicative order of four modulo Q is odd. For instance 9 divides 4³−1, so neither 3ρ + F(1/4) nor 3ρ − F(1/4) equals A/(9·2ᵗ), for every integer A and t ≥ 0. Irrationality of these two combinations with an arbitrary rational offset remains open. The dyadic coefficient theorem concerns ρ ± 3F(1/4); moving the three to the binary term changes the slope to ±1/3.
 
+### An exact local criterion for rationality
+
+For $s=1$ take the difference $3ρ-sF(1/4)$, and for $s=-1$ the sum.
+Write $h_i=0$ or $3$ if the three digits at $2i$ are 000 or 111,
+respectively. Otherwise set $h_i=1+d_{2i}$. Put
+$$
+H_i=h_{i+1}-4h_i+3(2d_{2i}+d_{2i+1}), \qquad c_i=d_i-sH_i.
+$$
+The [prime value](external/CrossBaseLocal.lean) is rational iff
+$c_i$ [eventually agrees](CrossBaseLocalTargets.lean) with a periodic binary word.
+
+* Forward, assume arbitrarily long runs of both digits. The periodic sparse
+  predecessor and [phase transfer](CrossBaseLocalGrid.lean) give a
+  periodic binary word $w$ with $3X_{2i}-s(Y_i-Y_i(w))$ integral for
+  $2i≥t$ when the value is $A/(2^tQ)$, $Q$ odd. Here $X$ and $Y$
+  are the binary and base-four tails. The integer lies within one third
+  of $3X_{2i}$, so the [three bits](CrossBaseLocalCarry.lean) identify it
+  as $h_i$. Comparing adjacent indices gives $c_i=w_i$.
+* Conversely, $R_i=3X_{2i}-sY_i-h_i$ is bounded and
+  $R_{i+1}=4R_i+s c_i$. If the integer correction repeats with period
+  $L>0$ from $N$, the differences $R_{i+L}-R_i$ quadruple and hence
+  vanish. This gives a [denominator representation](CrossBaseLocalConverse.lean)
+  over $4^N(4^L-1)$, possibly reducible. No run hypothesis is used.
+
+The words 0010010 and 1101101 contain 0010 and 1101 respectively
+at offsets zero and three. One start is even, giving $H_i=-2$ or $2$,
+impossible when $2i≥t$. Thus a start $j$ forces $j<t$.
+If for every $N$ either word starts at some $j≥N$, both values are
+irrational. No positive frequency is needed. Index zero is prime 3.
+The [certified prefix test](CrossBaseLocalPrefix.lean) uses $d_{6141}=1$
+and 00011 at 12282, giving $c_{6141}=2$ for the sum. For the difference
+$d_{6142}=0$ and 0111 at 12284 force $c_{6142}<0$ regardless of the
+unread next bit. Hence $t≥12283$ and $t≥12285$ respectively for all odd $Q$.
+
 ### Base-four periods dividing twice an odd number
 
 Let $L$ be odd, $Q>0$ divide $4^{2L}-1$, $t≥0$ and $A$ be any integer.
@@ -434,7 +468,9 @@ For the finite signed bounds alone, with the 4.36 project built, run
 )
 ```
 
-For a focused check with the prepared Lean 4.33 prime adapter, run
+For the local criterion, run alignment, race and prefix tests with the
+prepared Lean 4.33 prime adapter, run `bash research/check-cross-base-half.sh --local`.
+For the period and denominator tests, run
 `bash research/check-cross-base-half.sh`. This recompiles the period, factor, orbit and run
 arguments and their prime adapters in a fresh output directory, checks the
 axiom reports, and replays the adapters with the stock kernel checker.
@@ -482,7 +518,9 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseFifteenths CrossBaseFifteenthsWord CrossBasePrimeWord CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
     CrossBaseSubsumPeriod CrossBaseSubsumExample CrossBaseRunBoundaryTargets \
     CrossBaseSparseValuation CrossBaseRunBoundary CrossBasePowerReadings CrossBaseRationalCluster \
-    CrossBasePeriodicStarts; do
+    CrossBasePeriodicStarts CrossBaseLocalTargets CrossBaseLocalCarry CrossBaseLocalGrid \
+    CrossBaseLocalConverse CrossBaseLocal CrossBaseLocalWord PolynomialHeightPrefix \
+    PolynomialHeightPrimeInput CrossBaseLocalPrefixTargets CrossBaseLocalPrefix; do
   lean -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean" || exit 1
   "$(lean --print-prefix)/bin/leanchecker" -v "research.$m" || exit 1
 done

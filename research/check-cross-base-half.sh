@@ -24,7 +24,8 @@ for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
     */CrossBaseEighth*.olean|*/CrossBaseDescent*.olean|*/CrossBaseOpposite*.olean) continue ;;
     */CrossBaseQuartet*.olean|*/CrossBaseColumn*.olean) continue ;;
     */CrossBaseLayer*.olean|*/CrossBaseOrbit*.olean|*/CrossBaseSync*.olean) continue ;;
-    */CrossBaseRunContext*.olean|*/CrossBaseRace*.olean) continue ;;
+    */CrossBaseRunContext*.olean|*/CrossBaseRace*.olean|*/CrossBaseLocal*.olean) continue ;;
+    */PolynomialHeightPrefix.olean|*/PolynomialHeightPrimeInput.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
   ln -s "$f" "$out/${f#"$tree/"}"
@@ -36,7 +37,17 @@ done
 export LEAN_SYSROOT="$prefix" LEAN_PATH="$lp"
 ulimit -s 65520
 "$prefix/bin/lean" --version
-for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
+if [[ ${1-} == --local ]]; then
+  modules=(CrossBaseCoprimeGrid external/CrossBaseCoprimeGrid CrossBaseLayerTargets
+    CrossBaseOrbitTargets CrossBaseOrbitPhase CrossBaseOrbitFactor CrossBaseSyncTargets
+    CrossBaseSyncWindow CrossBaseSyncTail CrossBaseSync external/CrossBaseSync
+    CrossBaseRunContextTargets CrossBaseRunContext external/CrossBaseRunContext
+    CrossBaseRaceTargets CrossBaseRace external/CrossBaseRace CrossBaseLocalTargets
+    CrossBaseLocalCarry CrossBaseLocalGrid CrossBaseLocalConverse CrossBaseLocal
+    CrossBaseLocalWord external/CrossBaseLocal PolynomialHeightPrefix PolynomialHeightPrimeInput
+    CrossBaseLocalPrefixTargets CrossBaseLocalPrefix external/CrossBaseLocalPrefix)
+else
+  modules=(CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     CrossBaseHalfPeriod external/CrossBaseHalfPeriod CrossBaseThirdTargets \
     CrossBaseThirdMachine CrossBaseThirdWrap CrossBaseThirdDivision CrossBaseThirdCollision \
     CrossBaseOddDifference CrossBaseQuarterPeriod external/CrossBaseQuarterPeriod \
@@ -56,7 +67,10 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     external/CrossBaseOrbit CrossBaseOrbitBoundTargets CrossBaseOrbitSieve CrossBaseOrbitBound \
     external/CrossBaseOrbitBound CrossBaseSyncTargets CrossBaseSyncWindow CrossBaseSyncTail \
     CrossBaseSync external/CrossBaseSync CrossBaseRunContextTargets CrossBaseRunContext \
-    external/CrossBaseRunContext CrossBaseRaceTargets CrossBaseRace external/CrossBaseRace; do
+    external/CrossBaseRunContext CrossBaseRaceTargets CrossBaseRace external/CrossBaseRace)
+fi
+for m in "${modules[@]}"; do
+  test ! -L "$out/research/$m.olean"
   "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
     tee "$out/reports"
   tr -d '\n' < "$out/reports" > "$out/joined"
@@ -90,7 +104,10 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
       grep -q 'cofactor_period.*depends on axioms: \[propext, *Quot.sound\]' "$out/joined" ||
         exit 1
       expected=0 ;;
-    CrossBaseSyncWindow) expected=0 ;;
+    CrossBaseSyncWindow|PolynomialHeightPrefix) expected=0 ;;
+    CrossBaseLocalCarry|CrossBaseLocalWord|CrossBaseLocalPrefix) expected=2 ;;
+    external/CrossBaseLocal) expected=3 ;;
+    external/CrossBaseLocalPrefix) expected=1 ;;
     CrossBaseSync|CrossBaseRace) expected=2 ;;
     external/CrossBaseRace) expected=1 ;;
     external/CrossBaseOrbitBound|external/CrossBaseSync|external/CrossBaseRunContext) expected=1 ;;
@@ -105,6 +122,12 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     exit 1
   fi
 done
+if [[ ${1-} == --local ]]; then
+  for m in CrossBaseSync CrossBaseRunContext CrossBaseRace CrossBaseLocal CrossBaseLocalPrefix; do
+    "$prefix/bin/leanchecker" -v "research.external.$m"
+  done
+  exit 0
+fi
 "$prefix/bin/leanchecker" -v research.external.CrossBaseHalfPeriod
 "$prefix/bin/leanchecker" -v research.external.CrossBaseQuarterPeriod
 "$prefix/bin/leanchecker" -v research.CrossBaseEighthCertificate

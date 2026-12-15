@@ -31,12 +31,17 @@ short notes after verification. Route paper results below to Lean.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the
   multiplier. [The prime control](carry-blocks.md#prime-control) is finite.
-* **Cross-base.** For either sign the [reduced odd denominator](external/CrossBaseOrbitBound.lean)
+* **Cross-base.** For $s=±1$, $3ρ-sF(1/4)$ is rational iff the
+  [local correction](CrossBaseLocalTargets.lean) eventually agrees with
+  a periodic binary word. [Prime application](external/CrossBaseLocal.lean)
+  Arbitrarily late occurrences of 0010010 or 1101101 would rule out both
+  signs. For $A/(2^tQ)$ with odd $Q$, the [prefix](external/CrossBaseLocalPrefix.lean)
+  forces $t≥12283$ for the sum and $t≥12285$ for the difference.
+  For either sign the [reduced odd denominator](external/CrossBaseOrbitBound.lean)
   is 15 or at least 9615 with three distinct prime factors in different
   [period layers](CrossBaseLayerTargets.lean). The [signed orbit test](external/CrossBaseOrbit.lean)
   rules out 2895, which meets the three-layer condition alone.
-  The [finite prefix](CrossBaseFarey.lean) forces $2^tQ>2^{6140}$,
-  $Q>2^{120}$ for $t≤12032$ and $t≥12281$ for $Q=15$.
+  The [Farey bounds](CrossBaseFarey.lean) also apply without prime-run inputs.
   At 15, long late constant or alternating runs have [aligned starts](external/CrossBaseSync.lean)
   and [common left contexts](external/CrossBaseRunContext.lean) for equal
   initial pairs. The [race residue](external/CrossBaseRace.lean) predicts

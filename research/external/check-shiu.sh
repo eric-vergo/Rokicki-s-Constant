@@ -217,6 +217,12 @@ research/CrossBaseRaceTargets.lean
 research/CrossBaseRace.lean
 research/CrossBaseFifteenths.lean
 research/CrossBaseFifteenthsWord.lean
+research/CrossBaseLocalTargets.lean
+research/CrossBaseLocalCarry.lean
+research/CrossBaseLocalGrid.lean
+research/CrossBaseLocalConverse.lean
+research/CrossBaseLocal.lean
+research/CrossBaseLocalWord.lean
 research/CrossBasePrimeWord.lean
 research/CrossBaseFifteenthsRotation.lean
 research/CrossBaseSubsum.lean
@@ -385,7 +391,7 @@ audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGr
   audit_adapter CrossBaseColumn 2 && audit_adapter CrossBaseLayers 2 &&
   audit_adapter CrossBaseOrbit 2 && audit_adapter CrossBaseOrbitBound 1 &&
   audit_adapter CrossBaseSync 1 && audit_adapter CrossBaseRunContext 1 &&
-  audit_adapter CrossBaseRace 1 || exit 1
+  audit_adapter CrossBaseRace 1 && audit_adapter CrossBaseLocal 3 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"
