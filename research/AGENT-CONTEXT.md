@@ -33,7 +33,8 @@ short notes after verification. Route paper results below to Lean.
   occurrence in the prime stream open. The [eightfold period bound](CrossBaseEighthPeriod.lean)
   has passed the author’s generic Lean 4.36 check. Its prime adapter and
   independent review remain pending. See the [index](verified-program.md#results-for-the-research-program).
-  Neither sign is known irrational.
+  [All-period descent](CrossBaseDescent.lean) gives a common fixed reading.
+  This does not settle the denominator for every period. Neither sign is known irrational.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
   The limit for the actual prime signs remains open. The

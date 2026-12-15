@@ -354,7 +354,7 @@ For a fixed periodic binary template, a genuine start is immediately preceded by
 ## Reproduce the Lean checks locally
 
 For a focused check with the prepared Lean 4.33 prime adapter, run
-`bash research/check-cross-base-half.sh`. This recompiles the two period
+`bash research/check-cross-base-half.sh`. This recompiles all three period
 arguments and their prime adapters in a fresh output directory, checks the
 axiom reports, and replays the adapters with the stock kernel checker.
 The forty-fifths example is
@@ -381,6 +381,11 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseHalfPeriodTargets CrossBaseSignedPeriod CrossBaseHalfPeriod \
     CrossBaseThirdTargets CrossBaseThirdMachine CrossBaseThirdWrap CrossBaseThirdDivision \
     CrossBaseThirdCollision CrossBaseOddDifference CrossBaseQuarterPeriod \
+    CrossBaseDescentTargets CrossBaseDescent \
+    CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
+    CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
+    CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \
+    CrossBaseEighthRotation CrossBaseEighthCollision CrossBaseEighthPeriod \
     CrossBaseEscapeTargets CrossBaseEscapeRunTargets CrossBaseEscape \
     CrossBaseEscapeOrbitTargets CrossBaseEscapeLift CrossBaseEscapeSign CrossBaseEscapeOrbit \
     CrossBaseEscapeCheckTargets CrossBaseEscapeCheck \
