@@ -1267,6 +1267,16 @@ dependencies and the prepared 4.33 adapter, BoundedGaps and Mathlib.
 Its threshold can depend on $ε,A$, while the positive constant depends
 only on $ε$. Independent replay of the addendum is pending.
 
+Before reusing a retained snapshot, run
+`bash research/check-prime-lag-even-receipts.sh .lake/moments63/lag433/even-00d99e5`
+with the corresponding snapshot path. This [standalone guard](check-prime-lag-even-receipts.sh)
+at `f1470b2` checks the complete sorted source mapping and regenerates the
+295 object rows from the pinned paths. It checks consistency and read-only
+modes. Provenance still requires the separate source build and replay.
+Author controls accepted reordered rows and rejected 15 modified fixtures
+in scratch, including invalid paths, duplicate entries, symlinks,
+writable objects and changed bytes. The original launchers remain separate.
+
 [Bounded Tauberian recovery](DigitTauber.lean) at `794a9bd` passed
 author elaboration on 4.36.0 with standard axioms. It uses
 [polynomial tests](DigitTauberPolynomial.lean) and a
