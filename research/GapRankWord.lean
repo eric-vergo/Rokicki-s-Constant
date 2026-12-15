@@ -35,11 +35,11 @@ private theorem packed_mem {A d h i : ℕ} {f : ℕ → ℕ}
   rw [Fin.sum_univ_succ]
   simpa [packedWord] using Nat.sub_add_cancel ha
 
-private theorem packed_decode {N d h A i k : ℕ} {f : ℕ → ℕ}
-    (hf : shortCode N f) (hi : N ≤ i) (hi' : i+d*h < 2*N)
-    (hk : N ≤ k) (hk' : k+d*h < 2*N) (hp : i ≡ k [MOD rankPeriod N])
+private theorem packed_decode {N L t d h A i k : ℕ} {f : ℕ → ℕ}
+    (hf : signatureCode N L t f) (hi : N ≤ i) (hi' : i+d*h < 2*N)
+    (hk : N ≤ k) (hk' : k+d*h < 2*N) (hp : i ≡ k [MOD t])
     (he : packedWord A d h f i = packedWord A d h f k) :
-    signatureWord (rankDepth N) d h i = signatureWord (rankDepth N) d h k := by
+    signatureWord L d h i = signatureWord L d h k := by
   funext j
   have hj := Nat.mul_le_mul_left d (Nat.le_of_lt_succ j.isLt)
   have hv := DFunLike.congr_fun he j.succ
@@ -47,9 +47,11 @@ private theorem packed_decode {N d h A i k : ℕ} {f : ℕ → ℕ}
   exact hf _ (mem_Ico.mpr ⟨by omega,by omega⟩) _ (mem_Ico.mpr ⟨by omega,by omega⟩)
     (hp.add_right _) hv
 
-theorem taggedWordLaw_proof : taggedWordLaw := by
-  intro N d h A hN
-  obtain ⟨f,hf,he⟩ := shortRankSum_attained N
+theorem phase_word_bound {N L t : ℕ} (d h A : ℕ) (hN : d*h ≤ N)
+    (ht : 0 < t) {f : ℕ → ℕ} (hf : signatureCode N L t f) :
+    ∃ I ⊆ Ico N (2*N), (∀ i ∈ I, i+d*h < 2*N) ∧
+      (N-d*h-I.card)*(A+1) ≤ (h+1)*∑ i ∈ Ico N (2*N), f i ∧
+      (I.image fun i ↦ (i%t,signatureWord L d h i)).card ≤ t * (A+h+1).choose (h+1) := by
   let D := Ico N (2*N-d*h)
   let w (i) := ∑ j, scoreWord d h f i j
   let I := D.filter fun i ↦ w i ≤ A
@@ -59,12 +61,12 @@ theorem taggedWordLaw_proof : taggedWordLaw := by
   have hi (i) (hu : i ∈ I) := hh i (mem_filter.mp hu).1
   refine ⟨I,fun i h ↦ mem_Ico.mpr ⟨(hi i h).1,by have := (hi i h).2; omega⟩,
     fun _ h ↦ (hi _ h).2,?_,?_⟩
-  · have hs : ∑ i ∈ D, w i ≤ (h+1)*shortRankSum N := by
+  · have hs : ∑ i ∈ D, w i ≤ (h+1)*∑ i ∈ Ico N (2*N), f i := by
       unfold w
       rw [sum_comm]
-      have hb (j : Fin (h+1)) (_ : j ∈ univ) : ∑ i ∈ D, scoreWord d h f i j ≤ shortRankSum N := by
+      have hb (j : Fin (h+1)) (_ : j ∈ univ) : ∑ i ∈ D, scoreWord d h f i j ≤ ∑ i ∈ Ico N (2*N), f i := by
         unfold scoreWord D
-        rw [sum_Ico_add',← he]
+        rw [sum_Ico_add']
         refine sum_le_sum_of_subset ?_ (f := f)
         have := Nat.mul_le_mul_left d (Nat.le_of_lt_succ j.isLt)
         exact Ico_subset_Ico (by omega) (by omega)
@@ -87,13 +89,19 @@ theorem taggedWordLaw_proof : taggedWordLaw := by
       rw [card_finsuppAntidiag_nat_eq_choose,card_univ,Fintype.card_fin]
       congr 1
       omega
-    rw [← hc,← card_range (n := rankPeriod N),← card_product]
-    refine image_count_by_code I _ (fun i ↦ (i%rankPeriod N,packedWord A d h f i)) ?_ ?_
-    · exact fun i hu ↦ mem_product.mpr ⟨mem_range.mpr (Nat.mod_lt _ (rankPeriod_pos _)),
+    conv_rhs => rw [← hc,← card_range (n := t),← card_product]
+    refine image_count_by_code I _ (fun i ↦ (i%t,packedWord A d h f i)) ?_ ?_
+    · exact fun i hu ↦ mem_product.mpr ⟨mem_range.mpr (Nat.mod_lt _ ht),
         packed_mem (mem_filter.mp hu).2⟩
     · intro i hi' j hj h
       exact Prod.ext (Prod.mk.inj h).1 (packed_decode hf (hi _ hi').1 (hi _ hi').2 (hi _ hj).1 (hi _ hj).2
         (congrArg Prod.fst h) (congrArg Prod.snd h))
+
+theorem taggedWordLaw_proof : taggedWordLaw := by
+  intro N d h A hN
+  obtain ⟨f,hf,he⟩ := shortRankSum_attained N
+  rw [← he]
+  exact phase_word_bound d h A hN (rankPeriod_pos N) hf
 
 theorem rankWordLaw_proof : rankWordLaw := by
   intro N d h A hN
