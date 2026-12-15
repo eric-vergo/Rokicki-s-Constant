@@ -1960,25 +1960,68 @@ Independent Lean 4.36 replay at `e28cfaa` passed all twelve new modules,
 allow increments $(4,0)$ and $(0,8)$ on the first pair, both strictly
 increasing and congruent to the primes modulo four. The first reading
 minus the second is $4(b-2)/b^{283}$, zero at base two.
-Run `bash research/check-gap-intensity.sh` for 281 modules and four CLIs.
 
-**Open target.** Prescribe a rectangle for $(F_2,F_3)$ with edit rate
-$\log 6$. For block lengths $L_j$ try a single endpoint displacement
-$M_jd_j$, $0≤d_j<6^{L_j}$, with $M_j∣M_{j+1}$. Work backwards from
-target numerators divisible by the final modulus. After division by
-$M_j$, match the two residues modulo $2^{L_j},3^{L_j}$ by CRT.
-Subtract $M_jd_j$ and divide by the respective powers. The earlier
-numerators remain multiples of $M_j$. Check uniform endpoint room
-including singleton retries, convergence of the finite grids,
-and coverage by lattice translates before invoking Baire.
-For pairwise coprime bases the candidate constant is $\log B$,
-$B=\prod b_j$. For the lower bound on typical vectors, extend
-the prefix-count argument to boxes of volume
-$O((\log n)^r B^{-n})$ for $r$ bases and logarithmic
-displacement. This would give no lower bound for an individual
-rational target. With shared prime factors the diagonal residue
-has order $\operatorname{lcm}(b_j)^L$, below $B^L$; the single-slot
-CRT argument would miss target residues.
+**Simultaneous prescribed full sums.** At `d8eb709`, for any
+coprime integers $b,c≥2$, $M≥1$ and $N≥0$, [two nondegenerate closed
+intervals](GapBoxTargets.lean#L29) can be chosen so that **every pair**
+in their product occurs as $(F_b(x),F_c(x))$ on one strictly increasing
+replacement $x$ per pair. It agrees with the primes through $i=N$,
+including $p_0=2$. At every index $x_i≥p_i$ and the residues modulo
+$M$ and four agree, hence the reading starting at $x_1$ is $ρ$.
+Congruence modulo each fixed positive integer holds eventually.
+The [output bounds](GapBoxTargets.lean#L20) give
+$x_i-p_i=o(\log i/\log\log i)$ and
+$\limsup E_n\log\log n/n≤\log(bc)$ for the number $E_n$ of edits in
+$[n,2n)$. The changed prime-valued entries have normalized limit zero.
+
+The [rational choice](GapBoxRational.lean#L55) has both totals
+rational and strictly above their prime sums. Neither difference
+becomes integral after multiplication by any nonnegative power of
+the corresponding base. There are infinitely many $p_i<x_i<p_{i+1}$
+with $x_i$ composite. [Bases 2 and 3](GapBoxRational.lean#L69) give
+the rate $\log 6$. This does not decide either true prime sum.
+[Field membership](GapBoxReading.lean#L42) and [equality of generated
+fields](GapBoxReading.lean#L65) for mixed rational residue readings use
+only eventual congruence, with no rate hypothesis.
+
+Each length-$L$ block adds a digit times a modulus at its last index,
+with $0≤d<(bc)^L$. [Backward division](GapBoxGrid.lean#L75) uses CRT
+on the two scaled numerators modulo $b^L,c^L$. Earlier moduli divide
+later ones. [Closed lattice translates](GapBoxLattice.lean#L100) and
+[Baire](GapBoxCoding.lean#L13) give a rectangle. The [prime schedule](GapBoxRoute.lean)
+uses a singleton if the planned last gap is too short. The
+[spacing argument](GapBoxRectangle.lean#L41) charges failures to
+short gaps. For a finite check take bases 2 and 3, lengths 1 and 2,
+moduli 2 and 6, and digits 3 and 23. The increments 6 and 138 at
+indices 0 and 2 give sums $6/2+138/8$ and $6/3+138/27$.
+Adding the lattice offsets $-18,-6$ gives $18/8,30/27$.
+This tests the code alone, without a prime placement claim.
+
+[Sharpness for area](GapBoxVolume.lean#L73) requires no coprimality.
+For arbitrary natural sequences with eventual $|x_i-p_i|≤A\log i$
+and $E_n\log\log n≤r n$ eventually for a fixed $0≤r<\log(bc)$,
+the attainable set of pairs has Lebesgue measure zero. A common
+[prefix count](GapBoxCover.lean) covers both values at once by
+boxes of area $O((n+1)^2/(bc)^n)$. The null bound cannot exclude
+individual rational pairs.
+
+Author strict Lean 4.36 passed on 15 new modules. Stock and independent
+checks pending. Run `bash research/check-gap-intensity.sh` for 296
+modules and four CLIs.
+
+**Open target for distinct bases with common factors.** For $b<c$
+put $g=\gcd(b,c), B=b/g, C=c/g, D=C-B$. Round full lengths $L$
+down to $1\bmod g!$ and allow singleton retries. Test the lattice
+condition that current scaled numerators differ by a multiple of
+$Dg^L$. For previous length $h$, the proposed identity
+$\gcd(c^L-b^L,c^L Dg^h)=Dg^L$ follows on paper by reducing
+$(C^L-B^L)/D$ modulo each prime divisor of $g$. This would allow a
+digit below $(bc)^L g^{h-L}$. Only a retry immediately after a long
+success needs extra space. At index $i$, try padding by the monotone
+quantity $Q_i=M_i(bc)^{L(i)}$ exactly when the preceding gap is small.
+The expensive retry has zero padding, and either the next padding or
+a large gap absorbs it. Check width, seams, grid convergence and rate
+in Lean before using this extension.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.

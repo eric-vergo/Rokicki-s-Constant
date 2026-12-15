@@ -272,8 +272,15 @@ short notes after verification. Route paper results below to Lean.
   stock passed for 12 new modules, 205 standard-only reports.
   Independent 4.36 replay passed all 12 new modules, 269 matched
   modules with import closures, 205 standard-only reports, seven CLI
-  hashes and the finite switch at index 281. Next open target is an
-  exact two-base rectangle via backwards CRT.
+  hashes and the finite switch at index 281.
+  The [coprime rectangle](GapBoxTargets.lean#L29) at `d8eb709` prescribes
+  two full sums at once, with upper edit rate $\log(bc)$ and a matching
+  area-zero bound below that rate for arbitrary bases $b,c≥2$.
+  [Two rational totals](GapBoxRational.lean#L55) preserve $ρ$ and
+  [mixed residue fields](GapBoxReading.lean#L65), without deciding #251.
+  Author strict passed on 15 modules. Stock and independent checks pending.
+  Next target is a changing lattice and monotone padding for distinct
+  bases sharing prime factors.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
