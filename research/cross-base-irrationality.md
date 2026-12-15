@@ -156,7 +156,76 @@ For either signed relation let j be the start of the prime word 0010010. An occu
 
 Write a periodic source in an even number P of binary digits and let J = 4ᴾ − 1. The three lifts of its signed sparse image have numerators N + jJ modulo 3J, with j = 0, 1, 2. Multiplying by 4ᴾ = 1 + J sends the label j to j + N modulo 3 because 3 divides J. Whenever 3 does not divide N, the three lifts are rotations through 2P binary places. This gives a period of 6P for a lifted word. Minimality of that period requires a separate argument. The exact integer congruence and the counts at the thresholds 1/3, 1/2 and 2/3 are in `CrossBaseFifteenthsRotation.lean`.
 
-For the fifteenths phases 1/15 and 4/15, the sparse representation of the phase alternates 0 and 1 in base four. Consequently its numerator on the J-grid is P/2 modulo 3, while the source numerator is its number of one digits modulo 3. Up to sign, their difference N is the imbalance between that count and P/2. The outstanding induction would show that the next 6P-digit word again has imbalance of absolute value one. It needs a count of the borrows in periodic subtraction across the three rotations. For the zero seed at positive phase 1/15, exact finite computations give longest zero/one runs of 5/2, 7/11, 25/15 and 33/51 at displayed lengths 12, 72, 432 and 2592. These observations leave open whether some fixed constant word is absent throughout any forced macroscopic interval in the prime stream.
+**Every full period obtained from either constant seed has one more or one
+fewer one than half its length.** The displayed lengths are $P_j=2·6^j$.
+At the same time, for $j≥1$ each period read cyclically contains a constant
+run of length at least $2^j$ and both alternating words of that length.
+These are statements about periodic branches of a proposed relation. The
+prime digits need not contain any such branch for an entire period.
+
+Here is the calculation. Let $e$ be the alternating word starting with
+either bit. Its base-four value is $1/15$ or $4/15$. Let $w$ have even
+period $P$ and write $E(w)=\sum_{i<P} w_i-P/2$. For a sign $s=±1$ set
+$δ_i=s(w_i-e_i)$ and $T_i=s(Y_i(w)-Y_i(e))$, with $Y_i$ the base-four
+tail starting at $i$. The next word $u$ satisfies $3X_0(u)≡T_0$ modulo
+one, where $X_i$ is the binary tail. Put $B_i=[T_i<0]$.
+If $3$ does not divide $E(w)$, then no $T_i$ is zero. Indeed $JT_i$ is
+integral with residue $sE(w)$ modulo three, since every power of four is
+one modulo three and each length-$P$ block of $e$ has $P/2$ ones.
+
+The fractional part $T_i+B_i$ lies in $(0,1/3]$ or $[2/3,1)$, with leading
+binary digit $B_i$. The next digit is $δ_i+2B_i-B_{i+1}$ by the base-four
+recursion. Since $3X_{2i}(u)≡T_i$ modulo one, dividing this binary expansion
+by three gives the two equations below, with $K_i=⌊3X_{2i}(u)⌋$ and
+$L_i=⌊3X_{2i+1}(u)⌋$ in $\{0,1,2\}$. None of these tails is dyadic because
+the nonzero fractional parts have odd denominators.
+
+$$
+2K_i+B_i=3u_{2i}+L_i,\qquad
+2L_i+δ_i+2B_i-B_{i+1}=3u_{2i+1}+K_{i+1}.
+$$
+
+Modulo three the increment of $K_i+B_i$ is $δ_i$. Thus a shift by $P$
+adds $sE(w)$ to $K$ and $2sE(w)$ to $L$ modulo three. Each triple of
+rotations visits $0,1,2$ exactly once. The two equations show that $6P$
+is a period of $u$. Summing them over $3P$ pairs, the endpoint terms
+cancel and both carry sums are $3P$. The exact result is
+
+$$
+E(u)=sE(w)+2\sum_{i<P}B_i-P.
+$$
+
+For the zero seed $P=2$ the borrows are both one for $s=1$ and both
+zero for $s=-1$, giving $E(u)=s$. The all-one seed gives $E(u)=-s$.
+At every subsequent step there are exactly half as many borrows as
+positions. To check this, comparison with the alternating sparse tail
+agrees with binary comparison, since the first differing digit determines
+both orders. At even positions compare $X_{2i}(u)$ with $(1+e_0)/3$ and
+at odd positions compare $X_{2i+1}(u)$ with $(2-e_0)/3$. Across the three
+rotations the respective counts below these thresholds are $1+e_0$ and
+$2-e_0$. Equality cannot occur. Reversing the sign complements all borrows
+and preserves their count. Thus $|E(u)|=1$ propagates through every
+generation and every branch.
+
+For the runs, consider $m$ consecutive matches to $e$. All $δ_i$ on the
+segment vanish and $B_i$ is constant up to and including the next position.
+Starting at the three rotations gives each possible initial $K_i$.
+For borrow zero the three branches repeat the pairs 00, 01 and 10
+respectively. For borrow one they repeat 01, 10 and 11. Each branch
+keeps its initial $K_i$ throughout. The constant seed has a match of
+length one to either phase. Hence both a match to the next phase and a
+constant run double in length at each step. A constant segment of length
+$2^j$ changes the excess of ones over zeros by $2^j$ in absolute value.
+Taking prefixes through two displayed periods, at least one prefix has
+absolute excess at least $2^{j-1}$. In particular these complete-period
+identities cannot give a uniform logarithmic bound on prefix discrepancy.
+The argument gives no such bound on the prime race.
+
+Lean proves both counting and run transport from the displayed integer
+recurrences. The passage from periodic real tails to those recurrences
+and the induction starting from the two constant words are given above.
+[Carry hypotheses and counting statement](CrossBaseEscapeTargets.lean) ·
+[Run statement](CrossBaseEscapeRunTargets.lean) · [Proofs](CrossBaseEscape.lean)
 
 ### A rational offset can determine the whole word
 
@@ -211,6 +280,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseCycleGrowth CrossBaseSparseDenominator CrossBaseWideCycle CrossBaseOddSlopes \
     CrossBaseMeanShifts CrossBaseSignedDyadic CrossBaseCoprimeTargets CrossBaseCoprimeGrid \
     CrossBaseHalfPeriodTargets CrossBaseSignedPeriod CrossBaseHalfPeriod \
+    CrossBaseEscapeTargets CrossBaseEscapeRunTargets CrossBaseEscape \
     CrossBaseFifteenths CrossBaseFifteenthsWord CrossBasePrimeWord CrossBaseFifteenthsRotation CrossBaseSubsum CrossBaseSubsumUniqueness \
     CrossBaseSubsumPeriod CrossBaseSubsumExample CrossBaseRunBoundaryTargets \
     CrossBaseSparseValuation CrossBaseRunBoundary CrossBasePowerReadings CrossBaseRationalCluster \
