@@ -209,3 +209,56 @@ at most $1/(2M)$ by geometric summation. The remaining terms have
 nonpositive upper limits. The lag-one square now carries an extra
 factor $1/3$, which does not affect its vanishing. Item 1 implies
 item 3 by treating the union of the two disjoint copies as one marking.
+
+## Why boundedly many marked positions do not suffice
+
+The following countermodel is a deduction on paper. For every fixed
+positive integer $r$ there is a strictly increasing sequence of odd
+integers $q_m$ with $p_m≤q_m≤p_m+2$ whose signs **are their actual
+residues modulo four**. They pass even the individual upper tests
+for every $|J|≤r$, at every fixed $B≥1$ and every $D>\max J$.
+Their binary stream is not normal. These are artificial integers,
+with no assertion of primality.
+
+First assign signs at the unmodified prime positions in independent
+blocks of length $s=4r+1$. Choose each block uniformly among the
+sign words of product one. Every proper subset of a block has
+independent fair signs, by counting its completions. For $i≠j$
+the duplicated mask $I=(J+Di)\mathbin{\triangle}(J+Dj)$ is nonempty.
+At each fixed positive lag $d$, the product of the two duplicate
+signs has nonempty offset set $I\mathbin{\triangle}(I+d)$ of size
+at most $4r$. Its expectation is zero. A product of $s$ consecutive
+signs, in contrast, has expectation one at block boundaries and
+zero at the other starts, with mean tending to $1/s$.
+
+Here are details justifying simultaneous empirical limits even with
+the physical weights. For any fixed probe subtract the expectation
+at each start. The resulting bounded variables at indices more than
+a fixed distance $R$ apart depend on disjoint independent blocks.
+One may take $R$ equal to the span of the probe plus $s$. Multiply by
+any deterministic triangular weights in $[0,1]$ for sample size $N$.
+The fourth moment of the sum over the first $N$ starts is $O_R(N^2)$.
+Indeed in a sorted quadruple the first two and the last two indices
+must each be at distance at most $R$, or the isolated endpoint gives
+mean zero. There are at most $24N^2(R+1)^2$ ordered quadruples left.
+For every fixed tolerance the probabilities of exceeding it after
+division by $N$ thus have finite sum. The probability of any failures
+after a cutoff is bounded by the tail of this sum. Taking all positive
+rational tolerances and the countably many fixed probes therefore
+gives a realization with all the stated limits. The nonzero length-$s$
+product mean contradicts normality.
+
+For the residue constraint, leave a prime untouched if either adjacent
+gap is two. At every other prime add two precisely when its sign needs
+to change. The new sequence is strictly increasing. The untouched
+exceptional starts have density zero by the
+[uniform pair bound](PrimePairUniform.lean) at shift two and
+$p_N=O(N\log N)$. Changing signs there affects only $o(N)$ values of
+each fixed probe. Each physical gap changes by at most two, so the
+normalized triangular weights change by at most $2/H$ at every pair.
+At fixed lag this preserves all limits. Lags above $T$ still have
+absolute contribution $O_B(1/T)$ by applying the prime-triple count
+to gaps at most $H+2≤(B+2)(⌊\log_2 N⌋+1)$. Hence the full individual
+off-diagonal sums tend to zero. This shows why the unmarked sieve
+bounds and any fixed cap on the number of offsets cannot by
+themselves give the normality theorem.

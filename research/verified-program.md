@@ -311,6 +311,10 @@ in index lag, [two fixed lower bounds or one cancellation limit](DampedRace.lean
 also characterize normality. The estimates on the marked signs remain
 open. [Proof and finite checks](averaged-race.md) ·
 [Lean 4.36 reproduction](check-duplicate-race.sh).
+For any fixed cap on the number of marked offsets, an
+[artificial sequence of odd integers](averaged-race.md#why-boundedly-many-marked-positions-do-not-suffice)
+passes those tests without normality. Every term differs from the
+corresponding odd prime by at most two.
 
 On paper the tests combine into [one limit of a weighted collision
 score](prime-xor.md) of binary differences, using all pairs of the
@@ -321,6 +325,18 @@ The expectation for independent fair bits at the same prime positions
 is between 0.05683912 and 0.05683961. The
 [numerical check](check-prime-xor.py) includes exact small samples
 and periodic controls. These intervals do not imply convergence.
+
+**High-priority Lean follow-on.** Prove `RokickiConstant.PrimeXor.scoreLaw`
+in [research/PrimeXorTargets.lean](PrimeXorTargets.lean) using the
+[paper proof](prime-xor.md). The finite sign expansion, the passage
+to a growing number of shifts and summing the band bounds remain
+to be formalized for this score. The separate iterated-limit theorem
+in [research/AveragedRace.lean](AveragedRace.lean) is proved.
+From the repository root on the prepared Lean 4.36 pin run
+`bash research/check-duplicate-race.sh` for that theorem,
+`bash research/check-prime-xor.sh` for the score **definitions and
+statement only**, and `python3 -I -B research/check-prime-xor.py`
+for the finite estimates.
 
 **Check levels**
 
