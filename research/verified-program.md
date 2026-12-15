@@ -512,6 +512,25 @@ All five endpoint axiom reports used the standard three. Run
 check plus the quadratic proof, with [both roots](external/PrimeLagAll.lean)
 in one stock replay. Stock and independent checks are pending.
 
+**Comparison with results on runs.** [Maynard, Theorem 3.3, p. 3](https://arxiv.org/pdf/1405.2593#page=3)
+and [Radomskii, Theorem 1.1, p. 1](https://arxiv.org/pdf/2012.12672#page=1)
+require every prime in the run to belong to the chosen class, and bound
+the physical span. With $q=4$, $m=d$ and $y=\log x$, the latter gives
+at least $π(x)/8^{\exp(Cd)}$ starts in $(x/2,x]$ for $d≤c\log\log x$.
+This already gives positive lower density for each fixed $d$.
+The quadratic bound concerns only the two endpoints and allows
+$d≤(\log n)^A$ with polynomial dependence on $d$.
+
+**Next target, unproved.** At `abb0c62` the [fourth-moment test](PrimeLagFourthTargets.lean)
+asks for $\sum M_xT_x^4≪d^4 Hn$ and a projection $≥κHn$
+for the same test, with $(Z+H)d^2≤κHn/2$. Two applications of
+Cauchy–Schwarz would give loss $d^{4/3}$. The
+[prime-band candidate](PrimeLagBandTargets.lean) retains at most $b+j$
+prime factors in the band $y^{2^{-j-1}}<p≤y^{2^{-j}}$, with
+$y=⌊n^{1/(12(2b+2))}⌋$. Check the finite expansion for repeated shifts,
+signed cancellation over distinct offsets, and all prime progression errors.
+These staged statements await elaboration.
+
 ### Averaged short prime races and a single numerical test
 
 [Binary normality is equivalent](AveragedRace.lean) to a one-sided
