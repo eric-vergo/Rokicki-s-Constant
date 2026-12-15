@@ -1219,7 +1219,15 @@ This includes exact coefficients and the wide-arc lower limit, with
 the simultaneous bound conditional on shell pair counts on this pin.
 On Lean 4.33.0, author elaboration 83523 over the prepared
 [prime theorem](external/PrimeLagNearLinear.lean) closes that input
-for the actual series. Snapshot replay and independent review pending.
+for the actual series. Session 9994 exited 0 with
+`bash research/check-digit-fourier.sh .lake/moments63/lag433/even-00d99e5`
+on 4.33.0 (`d8b18978`). Ten fresh author elaborations and ten targeted
+stock replays passed, eight standard-only reports and no warnings or errors.
+This addendum checked the 299-source and 295-object manifests of the
+separately replayed `00d99e5` snapshot and inherited those compiled
+dependencies and the prepared 4.33 adapter, BoundedGaps and Mathlib.
+Its threshold can depend on $ε,A$, while the positive constant depends
+only on $ε$. Independent replay of the addendum is pending.
 
 [Bounded Tauberian recovery](DigitTauber.lean) at `794a9bd` passed
 author elaboration on 4.36.0 with standard axioms. It uses

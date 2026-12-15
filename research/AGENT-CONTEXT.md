@@ -86,7 +86,7 @@ short notes after verification. Route paper results below to Lean.
   passed for all seven modules at `efa39b2`.
   [Angular modes](boundary-profile.md#angular-modes-and-prime-pairs)
   give a simultaneous [prime lower bound](external/DigitModeLower.lean)
-  on Lean 4.33.0 (author elaboration at `8c924f9`).
+  on Lean 4.33.0 (author stock replay at `8c924f9` over `00d99e5`).
   The [wide-arc lower limit](DigitWideArc.lean) is at least one half.
   [Bounded Tauberian recovery](DigitTauber.lean) gives the exact
   [all-lag pair criterion](DigitWeak.lean#L72) for the normalized angular
