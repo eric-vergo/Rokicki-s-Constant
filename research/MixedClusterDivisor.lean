@@ -9,7 +9,7 @@ import research.MixedClusterRatio
 open Filter Real
 namespace RokickiConstant.MixedPower
 
-private theorem exclude_period (h : Stammer.proportionalGridLaw) (C : ℕ) :
+theorem exclude_cell_period (h : Stammer.proportionalGridLaw) (C : ℕ) :
     ∀ᶠ k : ℕ in atTop, ∀ n q : ℕ, n ≤ C*k → 0 < q → ∀ z : ℤ,
     |q*(2:ℝ)^n*rokickiConstant-z| ≤ 1/(2:ℝ)^(5*k) →
     ∀ P : ℕ, 0 < P → 2^P ≡ 1 [MOD q] → k < P^7 := by
@@ -34,7 +34,7 @@ private theorem exclude_period (h : Stammer.proportionalGridLaw) (C : ℕ) :
 
 theorem mixedDivisor_of_grid (h : Stammer.proportionalGridLaw) : mixedDivisorLaw := by
   intro C
-  filter_upwards [exclude_period h C,eventually_gt_atTop 0] with k hk hk' n m d a b r hn h₀ hr ha hab
+  filter_upwards [exclude_cell_period h C,eventually_gt_atTop 0] with k hk hk' n m d a b r hn h₀ hr ha hab
   obtain ⟨q,hq,⟨z,hz⟩,hall⟩ := cell_ratio hk' h₀ ha hab
   have h₂ : q.Coprime 2 := by
     rw [Nat.coprime_comm,Nat.prime_two.coprime_iff_not_dvd]

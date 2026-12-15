@@ -58,7 +58,7 @@ theorem cell_approx {k n m i j d : ℕ} (hk : 0 < k)
     field_simp
     exact hu
 
-private theorem common_ratio {A B : ℕ} {z w : ℤ} {x L r : ℝ}
+theorem shared_den_dvd {A B : ℕ} {z w : ℤ} {x L r : ℝ}
     (ha : 0 < A) (hA : (A:ℝ) ≤ L) (hB : (B:ℝ) ≤ L) (hr : 2*L*r < 1)
     (hz : |A*x-z| ≤ r) (hw : |B*x-w| ≤ r) : (Rat.divInt z A).den ∣ B := by
   by_cases hb : B = 0
@@ -80,7 +80,7 @@ private theorem common_ratio {A B : ℕ} {z w : ℤ} {x L r : ℝ}
   rw [hq]
   exact Int.natCast_dvd_natCast.mp (Rat.den_dvd w B)
 
-private theorem reduce_error {A : ℕ} {z : ℤ} {x r : ℝ} (ha : 0 < A)
+theorem reduced_ratio_error {A : ℕ} {z : ℤ} {x r : ℝ} (ha : 0 < A)
     (hz : |A*x-z| ≤ r) :
     |(Rat.divInt z A).den*x - (Rat.divInt z A).num| ≤ r := by
   let y := Rat.divInt z A
@@ -105,12 +105,12 @@ theorem cell_ratio {k n m d a b : ℕ} (hk : 0 < k)
   rw [mul_assoc] at hz
   have hp := cellMultiplier_pos ha d b
   let y := Rat.divInt z (cellMultiplier d a b)
-  refine ⟨y.den,y.den_pos,⟨y.num, by rw [mul_assoc]; exact reduce_error hp hz⟩,?_⟩
+  refine ⟨y.den,y.den_pos,⟨y.num, by rw [mul_assoc]; exact reduced_ratio_error hp hz⟩,?_⟩
   intro i j hij
   obtain ⟨hB,w,hw⟩ := cell_approx hk h₀ hij
   rw [mul_assoc] at hw
   apply cellMultiplier_congr
-  refine common_ratio hp hA hB ?_ hz hw
+  refine shared_den_dvd hp hA hB ?_ hz hw
   rw [← pow_succ',mul_one_div,div_lt_one (by positivity)]
   exact pow_lt_pow_right₀ (by norm_num) (by omega)
 
