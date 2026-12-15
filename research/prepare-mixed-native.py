@@ -76,7 +76,7 @@ def dependencies():
 
 def closure():
     pending = {THEOREM, "research.external.DyadicRepeat", "research.external.BlockSum",
-               "research.RidoutBoundary"}
+               "research.external.CarryBlock", "research.CarryTile", "research.RidoutBoundary"}
     graph, math = {}, set()
     while pending:
         missing = [module(m) for m in pending if m.startswith("TauCeti.")

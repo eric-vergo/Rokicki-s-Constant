@@ -62,7 +62,7 @@ private theorem signed_approximation (L : ℕ) (t : Finset ℕ) (c : ℕ → ℤ
   congr 1
   ring
 
-private theorem grid_lower (hg : Stammer.proportionalGridLaw) (C : ℕ) :
+theorem grid_lower (hg : Stammer.proportionalGridLaw) (C : ℕ) :
     ∃ K : ℝ, 0 < K ∧ ∀ᶠ m : ℕ in atTop, ∀ s q P : ℕ,
     s ≤ C*m → 0 < q → 0 < P → 2^P ≡ 1 [MOD q] →
     let p := (oddPrime (s+m) : ℝ)

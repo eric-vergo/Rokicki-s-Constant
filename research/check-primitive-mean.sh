@@ -45,7 +45,8 @@ for m in PrimitiveMeanTargets external/PrimitiveMean PrimeTwistTargets PrimeTwis
     ProportionalDensity ProportionalGrid external/ProportionalGrid \
     PowerRateTargets PowerRate external/PowerRate \
     SignedGridTargets SignedGridLoss SignedGridScale SignedGrid external/SignedGrid \
-    MixedPowerTargets BlockSumTargets SignedBlockTargets SignedBlock external/SignedBlock; do
+    MixedPowerTargets BlockSumTargets SignedBlockTargets SignedBlock \
+    CarryBlockTargets CarryResidual CarryOrderTargets CarryOrder external/SignedBlock external/CarryOrder; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$root" -o "$out/research/$m.olean" "research/$m.lean"
 done
 cat > "$out/CheckPower.lean" <<'LEAN'
@@ -53,6 +54,7 @@ import research.external.PowerGrid
 import research.external.PowerRate
 import research.external.SignedGrid
 import research.external.SignedBlock
+import research.external.CarryOrder
 LEAN
 "$prefix/bin/lean" -R "$out" -o "$out/CheckPower.olean" "$out/CheckPower.lean"
 "$prefix/bin/leanchecker" --fresh -v CheckPower
