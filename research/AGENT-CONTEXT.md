@@ -135,8 +135,8 @@ short notes after verification. Route paper results below to Lean.
   The [dyadic independence theorem](verified-program.md#dyadic-dilates-of-the-two-square-count)
   at `275fc16` gives irrationality for every nonconstant digit reading of
   the truncated order of two, including the residue-two digit modulo four.
-  Author 4.36.0 replay passed for all six new modules. Independent review
-  is pending. Possible extension to other prime
+  Independent 4.36.0 verification passed 18 fresh builds and all six
+  new stock replays. Possible extension to other prime
   dilations remains separate, with the scaling rule to be checked for
   primes congruent to three modulo four.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies

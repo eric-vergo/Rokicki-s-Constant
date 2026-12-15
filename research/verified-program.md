@@ -1432,7 +1432,12 @@ Direct Lean 4.36.0 sessions 38930 and 2975 passed, four standard-only reports.
 `bash research/check-two-square-dilation.sh` builds 18 local modules, including
 12 compared with `9664aa6`, and stock replays the six new ones.
 Author session 16320 exited 0 with all 18 fresh builds, six stock replays
-and four standard-only reports without diagnostics. Independent check pending.
+and four standard-only reports without diagnostics. Independent Lean 4.36.0
+(`611c117b`) session 4482 exited 0 with 18 strict fresh builds, six targeted
+stock replays, four standard-only reports and no diagnostics. All 19 hashes
+matched before and after, and the 12 earlier dependencies matched `9664aa6`.
+The reviewer checked the hypotheses and the `2,10,18` example at `764c9bb`.
+Logs in `.lake/scratch/two-square-dilation-review.WoRg9r`.
 
 ## 3. Literature inputs about the digits
 
