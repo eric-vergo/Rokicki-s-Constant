@@ -18,8 +18,11 @@ ulimit -s 65520
 modules=(PrimeWordLoopWindowTargets PrimeWordLoopWalkTargets
   PrimeWordLoopWindow PrimeWordLoopWalk PrimeWordLoopCut PrimeWordLoopExcursion
   PrimeWordLoopBranch PrimeWordLoopBinary PrimeWordSlopeTargets
-  PrimeWordSlopeFloorTargets PrimeWordSlopeFloor PrimeWordSlopeWindow PrimeWordSlopeWalk PrimeWordSlopeExcursion PrimeWordSlopeBranch
-  PrimeWordSlope PrimeWordSlopeControls)
+  PrimeWordSlopeFloorTargets PrimeWordSlopeFloor PrimeWordSlopeWindow PrimeWordSlopeWalk
+  PrimeWordSlopeExcursion PrimeWordSlopeBranch PrimeWordSlope PrimeWordSlopeControls
+  PrimeWordExtremalTargets PrimeWordExtremalBlocks PrimeWordSlopeControlTargets
+  PrimeWordSlopePeakTargets PrimeWordSlopeSplice PrimeWordSlopeBlocks
+  PrimeWordSlopePeak PrimeWordSlopeCapacity PrimeWordSlopeBoundary)
 for m in "${modules[@]}"; do
   echo "Checking $m"
   "$prefix/bin/lean" -j1 -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
