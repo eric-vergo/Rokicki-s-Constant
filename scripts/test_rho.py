@@ -13,7 +13,6 @@ Needs SymPy, as `scripts/rho.py` does.
 import contextlib
 import io
 import pathlib
-import re
 import sys
 import unittest
 from fractions import Fraction
@@ -22,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import rho  # noqa: E402
+from rho_text import REFERENCES, parse_output, references  # noqa: E402
 
 # The number of primes p_2..p_M used for the reference enclosure of rho.
 M = 3000
@@ -93,22 +93,6 @@ def run_main(*args):
     return out.getvalue()
 
 
-def parse_output(text):
-    """The printed lower bound, upper bound, cut-off value (or None if that line is absent), the
-    printed terms a(2..12) and the printed partial sums {k: decimal string}."""
-    lower = re.findall(r"^  rho >= (.*)$", text, re.M)
-    upper = re.findall(r"^  rho <  (.*)$", text, re.M)
-    value = re.findall(r"^  rho =  (.*)\.\.\.$", text, re.M)
-    terms = re.findall(r"^a\(2\.\.12\) = \[(.*)\]$", text, re.M)
-    partial = re.findall(r"^  a\((\d+)\)/2\^(\d+) = (.*)$", text, re.M)
-    assert len(lower) == 1 and len(upper) == 1 and len(value) <= 1 and len(terms) == 1, text
-    sums = {}
-    for k, e, digits in partial:
-        assert int(e) == int(k) - 1, text
-        sums[int(k)] = digits
-    return lower[0], upper[0], value[0] if value else None, terms[0], sums
-
-
 class TestRho(unittest.TestCase):
     def assert_longest_truncation(self, lower, upper, value):
         """`value` is a truncation of rho with as many decimal places as the printed bounds
@@ -155,11 +139,15 @@ class TestRho(unittest.TestCase):
         self.assertEqual(value, lower)
 
     def test_printed_output(self):
-        primes = odd_primes(40)
+        primes = odd_primes(399)
+        binary = "".join("1" if p % 4 == 3 else "0" for p in primes[:59])
         cases = [(), (70, 5), (400, 60), (2, 0), (2, 3), (5, 0), (10, 1), (33, 14), (150, 49)]
         for args in cases:
             with self.subTest(args=args):
-                lower, upper, value, terms, sums = parse_output(run_main(*args))
+                n = args[0] if args else 400
+                lower, upper, value, terms, sums = parse_output(
+                    run_main(*args), n, primes[n - 2], binary
+                )
                 self.assertTrue(is_true_lower(lower), f"rho >= {lower} is false")
                 self.assertTrue(is_true_upper(upper), f"rho < {upper} is false")
                 if value is not None:
@@ -177,21 +165,16 @@ class TestRho(unittest.TestCase):
             self.assertEqual(Fraction(rho.exact_decimal(rho.rho_partial(k))), rho.rho_partial(k))
 
     def test_stated_values_are_truncations(self):
-        files = [
-            "README.md",
-            "RokickiConstant/Defs.lean",
-            "blueprint/RokickiBlueprint/Introduction.lean",
-            "Comparator/RhoIrrational/Challenge.lean",
-            "Comparator/RhoIrrational/Solution.lean",
-        ]
-        found = 0
-        for name in files:
-            text = (ROOT / name).read_text(encoding="utf-8")
-            for value in re.findall(r"0\.7004\d+", text):
-                found += 1
-                with self.subTest(file=name, value=value):
-                    self.assertTrue(is_truncation(value), f"{name}: {value} is not a truncation")
-        self.assertGreaterEqual(found, len(files))
+        bits = "".join("1" if p % 4 == 3 else "0" for p in odd_primes(10))
+        for name, contexts in REFERENCES.items():
+            with self.subTest(file=name):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                for value, binary in references(text, contexts):
+                    with self.subTest(value=value):
+                        if binary:
+                            self.assertEqual(value, "0." + bits)
+                        else:
+                            self.assertTrue(is_truncation(value), f"{name}: false prefix {value}")
 
 
 if __name__ == "__main__":

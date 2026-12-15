@@ -82,7 +82,7 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `Comparator/RhoIrrational/Solution.lean` | the Euler product proof, identifying `rho` with `Real.rokickiConstant` |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
 | `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
-| `scripts/test_rho.py` | checks that every value `scripts/rho.py` prints, and every value of `ρ` stated in this repository, is a true bound |
+| `scripts/test_rho.py` | checks printed prime indices and values, binary digits, terms, partial sums, bounds and the quoted prefixes listed below |
 
 The files of `RokickiConstant/` and `Comparator/RhoIrrational/` are Lean
 [modules](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#module-scopes), as
@@ -151,15 +151,19 @@ digit; it is left out when the bounds determine no decimal place.
 ```bash
 python3 scripts/rho.py            # p_2..p_400, 60 decimal places
 python3 scripts/rho.py 70 5       # p_2..p_70, 5 decimal places
-python3 scripts/test_rho.py       # the checks
+python3 scripts/test_rho.py       # the numerical checks
+python3 scripts/test_rho_text.py  # synthetic text tests only
 ```
 
 `scripts/test_rho.py` encloses `ρ` again with the primes up to `p_3000`, found by its own sieve,
 and checks with exact fractions that every bound the script prints for a range of arguments holds,
 and that the values `0.70040013796579773…` (this README, `RokickiConstant/Defs.lean`, the
-blueprint) and `0.700400137965…` (the Comparator files) are truncations of `ρ`.
+blueprint) and `0.700400137965…` (the RhoIrrational files) are truncations of `ρ`.
+Each quoted prefix has a required context and length. The sieve also supplies the expected
+prime, the binary line and the binary prefix in `RokickiConstant/Defs.lean`.
+The synthetic tests check the output format and rejection of malformed text without SymPy.
 
-Both scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
+The numerical scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
 [mpmath](https://mpmath.org/). They were tested with Python 3.12.0, SymPy 1.14.0 and mpmath 1.3.0.
 To install them in a virtual environment in the repository (ignored by git):
 
