@@ -24,7 +24,7 @@ There is no restriction on the sign of ε − η. -/
 def weightedOccurrence : Prop :=
   ∃ ε η : ℝ, 0 < ε ∧ 0 < η ∧ ∃ᶠ D : ℕ in atTop, ∃ a : ℤ, a ≠ 0 ∧
     |rokickiConstant - (a : ℝ) / D| ≤ 1 / (D : ℝ) ^ (1 + ε) ∧
-    (ordCompl[2] D : ℝ) ≤ 2 ^ (a.natAbs.factorization 2) * (D : ℝ) ^ (ε - η)
+    ((ordCompl[2] D : ℕ) : ℝ) ≤ 2 ^ (a.natAbs.factorization 2) * (D : ℝ) ^ (ε - η)
 
 /-- Unbounded occurrence, with fixed positive savings, suffices. -/
 def weightedTestLaw : Prop := weightedOccurrence → Transcendental ℚ rokickiConstant
