@@ -141,3 +141,71 @@ chosen independently of the asymptotic schedule.
 
 Run `bash research/check-duplicate-race.sh` on the prepared Lean
 4.36.0 pin to compile the dependencies and replay the race modules.
+
+## Unit shifts and a growing number of copies
+
+This paragraph is a deduction on paper. The formal statement chooses
+$D>\max J$. Both directions of the averaged proof work at **fixed
+$D=1$**, including overlapping copies, because the symmetric difference
+of two different translates of a nonempty finite set is always
+nonempty. The [fixed-lag Lean theorem](AveragedRace.lean#L33-L60)
+already only asks $D>0$.
+
+At $D=1$ one may also take $M=M(N)→∞$ with $M/N→0$.
+The forward implication from small $A_{M,N}$ follows from the same
+finite lag-one bound. Conversely fix $d>0$ and write
+$u_m=z_m z_{m+d}$. Split the $M$ shifts into complete groups of
+$K$ consecutive shifts and one remainder. By convexity the square
+of their average is bounded by the weighted average of their group
+mean squares. The remainder contributes at most $K/M$. Averaged over
+$m<N$, each complete group's contribution before weighting differs
+from the group starting at zero by at most $2M/N$, by shifting a
+bounded sequence. The first group has limiting mean square $1/K$
+under normality. Thus the upper limit is at most $1/K$ for every
+fixed $K$. The same uniform triple estimate controls the remaining
+large lags. See the [single-limit criterion](prime-xor.md) for a
+finite statistic combining all the masks and widths.
+
+## Damping by index lag
+
+Here $H=(⌊\log_2 N⌋+1)^2$ and $z$ is a single marked product. Write
+$$
+ R_J(t,N)=\frac1{HN}\sum_{m<n<N}
+  t^{n-m}(H-p_n+p_m)_+z_m z_n .
+$$
+Each of the following is separately equivalent to normality.
+
+1. For every finite nonempty $J$, $R_J(1/3,N)→0$.
+2. For every such $J$, $\liminf_N R_J(t,N)≥0$ at both $t=1/3$ and $t=-1/3$.
+3. For every such $J$ some $D>\max J$ gives $\limsup_N R(t,N)≤0$
+   at $t=1/3$ for the sign sequence $f_{ij}$ in place of $z$, separately
+   for all $i≠j$.
+
+[Targets](DampedRaceTargets.lean) · [Duplicate tests](DuplicateRaceTargets.lean) ·
+[Equivalences](DampedRace.lean)
+
+For any fixed positive lag $d$, the product $z_m z_{m+d}$ is a gap
+sign product. Take the symmetric difference of $J,J+1,\ldots,J+d-1$
+as its gap offsets. Multiplication telescopes and the smallest offset
+survives. Removing the physical weight costs at most
+$32d/(⌊\log_2 N⌋+1)+d/N$ eventually. Thus normality gives zero at
+each fixed lag and the geometric tail gives cancellation at either
+point. The same conclusion holds for each fixed duplicated sign with
+distinct shifts by [multiplication of markings](DampedRaceProducts.lean).
+
+For the converse in item 2, suppose every gap sign product has
+limiting upper absolute mean at most $a$. Initially $a=1$ works.
+The lags after the first contribute at most
+$a\sum_{d≥2}3^{-d}=a/6$ in limiting upper absolute value, by
+first bounding all sufficiently high lags trivially and then
+passing to the limit at the finitely many remaining lags.
+The two inequalities bound both signs of the lag-one mean by
+$3a/6=a/2$ in the limit. Iterate. The
+[tail bound](DampedRaceTail.lean) and [lag reduction](DampedRaceLag.lean)
+use no uniform threshold over the marks.
+
+For item 3 average over both copies. Identical shifts contribute
+at most $1/(2M)$ by geometric summation. The remaining terms have
+nonpositive upper limits. The lag-one square now carries an extra
+factor $1/3$, which does not affect its vanishing. Item 1 implies
+item 3 by treating the union of the two disjoint copies as one marking.
