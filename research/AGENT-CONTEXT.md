@@ -453,7 +453,8 @@ short notes after verification. Route paper results below to Lean.
   with a positive compliant fraction arbitrarily late would prove #251.
   The [matching upper](GapGridPower.lean#L51) for $0<θ<1$ requires
   the unproved uniform span bound at that power.
-  Author strict builds passed, stock and independent review pending.
+  All eight author strict builds and stock replays passed at this pin.
+  Independent replay is pending.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

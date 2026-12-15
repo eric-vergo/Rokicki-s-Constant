@@ -3081,7 +3081,13 @@ multiple of $\log\log i$ does not reach any fixed $θ>0$.
 At `d8b35ae`, `bash research/check-gap-intensity.sh` covers 371
 modules on Lean 4.36, 357 axiom reports and four CLIs. Author strict
 builds passed all eight additions. The 357 reports use only standard
-axioms. Serial stock replay and independent review are pending.
+axioms. Author serial stock replay passed all eight modules in two
+groups. The control above was also tested over 27,936 cases with
+periods one through four, shifts from zero through four excluding
+the all-zero word, $n$ in $\{2,3,7,19,128,1024\}$ and $0≤e≤5$.
+Take $A$ as the largest shift divided by $\log n$ and $L$ as the
+least nonnegative integer meeting the strict cutoff.
+Independent replay is pending.
 
 ### How rare can the prime-gap witnesses be?
 
