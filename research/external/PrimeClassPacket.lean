@@ -4,7 +4,6 @@ Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.external.PrimeClassPacketTargets
 import research.external.PrimeClassRate
-import research.PrimeLagScale
 
 /-! # A packet of H² auxiliary primes selected by native rank -/
 

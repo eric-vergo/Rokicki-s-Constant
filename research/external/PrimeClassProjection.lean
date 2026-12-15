@@ -4,7 +4,6 @@ Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.external.PrimeClassMixed
 import research.external.PrimeClassShell
-import research.PrimeLagScale
 
 /-! # A positive prime projection with no restriction on the partition mean -/
 
@@ -54,7 +53,7 @@ private theorem retain {ℓ i : ℕ} (hi : i < H) (hl : 8*H < ℓ) (hn : ℓ ≤
 
 theorem projectionLaw_proof (q : ℕ) [NeZero q] : projectionLaw q := by
   intro A
-  filter_upwards [shell_accurate q A,MarkedMoments.Lag.log_power_le A]
+  filter_upwards [shell_accurate q A,log_power_le A]
     with n he hn H S hS w hw hu hs
   have hd : H*n*mass S / 2 = ∑ _i ∈ range H, ∑ ℓ ∈ S, (n:ℝ) * (1/ℓ) / 2 := by
     rw [sum_const,card_range,nsmul_eq_mul,← sum_div,← mul_sum,mass]
