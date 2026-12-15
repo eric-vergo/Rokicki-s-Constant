@@ -2499,17 +2499,22 @@ The script [checks hashes](gap-grid-sources.sha256) and assembles
 complete project declarations using two proof-only compatibility
 changes, the former `StrictMono.range_inj` name and `convert!`.
 It imports the external result without redistributing its source,
-whose redistribution terms are unclear. Author strict and stock
-checks passed on both 4.33 modules and all five reports used the
-standard three axioms. This uses prepared imports without a fresh
-kernel replay of those imports.
+whose redistribution terms are unclear. Author and independent
+Lean 4.33 (`d8b18978`) strict and stock checks passed on both modules
+at `6817710`. The independent check matched all 18 source checksums,
+verified the actual BFT import and recovered the endpoints 313 and 419
+and the bound of 153 words. All five reports used the standard three
+axioms. The upstream objects were reused without a fresh kernel replay
+of those imports.
 
-For 4.36 run `bash research/check-gap-intensity.sh` for 345 modules
-and the four existing CLIs. Author strict checks passed for all 25 new
-modules, with stock replay through `GapModLocal` at `9fb4f51`. The
-five-module addendum at `2374e1d` awaits separate 4.36 stock replay.
-The 290 reports through the first pin and nine addendum reports were
-standard-only. Combined independent review is pending.
+For Lean 4.36 (`611c117b`) run `bash research/check-gap-intensity.sh`
+for 345 modules and the four existing CLIs. Author strict checks passed
+for all 25 new modules, with stock replay through `GapModLocal` at
+`9fb4f51`. Independent strict and serial stock replay at `6817710`
+passed all 25 including the five-module addendum at `2374e1d`. The
+320 earlier modules and their import closures matched the verified
+baseline, as did seven CLI and helper hashes. Launcher syntax passed
+and all 299 reports used only standard axioms.
 
 **Open.** For intermediate powers of the logarithm, test the
 uniform span bound or its failure on clusters with an aligned grid.

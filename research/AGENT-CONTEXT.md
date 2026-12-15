@@ -355,10 +355,12 @@ short notes after verification. Route paper results below to Lean.
   replacements with logarithmic displacement, an [aligned dyadic
   modulus](GapModDyadicTargets.lean#L31) at least a constant times
   $\log i$ gives nullity unconditionally in [one 4.33 kernel](external/GapModDyadic.lean#L27).
-  No exclusion of individual rationals. Author 4.36 strict on all 25
-  modules and stock on the first 20, 299 standard-only queries in two
-  groups. Native 4.33 strict and stock passed with five standard-only
-  reports. Combined independent review pending.
+  No exclusion of individual rationals. At `6817710` independent 4.36
+  strict and stock replay passed all 25 new modules, with 320 prior
+  closures and seven CLI hashes matched and 299 standard-only queries.
+  Both 4.33 modules passed author and independent strict and stock
+  replay against prepared imports, with five standard-three reports.
+  The independent finite check confirmed the 153-word bound.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
