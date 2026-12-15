@@ -1281,6 +1281,36 @@ and stock replay matched all 11 modules, 280 imports and 14 reports.
 The 12 source and launcher files matched the pin. Both dependency guards
 passed before and after replay. Trial division reproduced the triple counts.
 
+### Opposite returns
+
+At `0fab3fa` the [prime return proof](external/PrimeWordReturn.lean#L15-L27)
+passed direct 4.33 elaboration. Let $T=\exp(c\sqrt{\log n})$.
+For one $c>0$, for every fixed real $A≥0$, eventually at all
+$1≤k≤(\log n)^A$, a list of at most $2k$ length-$k$ words missing
+fewer than $T$ complete starts has [opposite returns](PrimeWordVisitTargets.lean#L14-L33).
+The same conclusion holds for the list of all words occurring at
+least $T$ times if $2^k≤n/T^2$ and its size is at most $2k$.
+All four endpoints carry the same word. All starts in the two **closed**
+intervals belong to the list and all their words fit in $[n,2n)$.
+The two **half-open** sums of $+1$ for digit 0 and $-1$ for digit 1
+have opposite strict signs. The intervals may touch or overlap.
+For the $n=16$ control above, the word `0110` starts at 16, 19 and 24.
+The signs sum to $-1$ on $[16,19)$ and $+1$ on $[19,24)$.
+
+Mark uncovered starts and [first visits](PrimeWordVisit.lean) to each
+pair of word and signed prefix height in a good run. If there are
+no opposite returns, each word can [inherit](PrimeWordInherit.lean)
+only one distinct unmarked height from before a queried interval.
+Integer steps visit every intervening height. This gives an
+[interval budget](PrimeWordVisitCost.lean) costing at most the number
+of uncovered starts plus the number of runs times $|S|(2⌊E⌋+1)$,
+where $S$ is the list and $E$ bounds absolute signed prefix heights.
+The [boundary count](PrimeWordBoundary.lean) limits the number of runs.
+
+The [conditional transfer](PrimeWordGain.lean) takes the two-loop
+inequality $k≤2t^2+t$ for lists of size at most $k+t$. Its application to
+the binary walk proof and combined stock verification are pending.
+
 ### Directed unequal pairs
 
 At `b233efc` the [shell and prefix proofs](external/PrimeSwitch.lean)
