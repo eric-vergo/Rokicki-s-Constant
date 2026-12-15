@@ -1226,6 +1226,18 @@ standard-only axiom checks, no warnings or errors. The combined
 the 4.36.0 Fourier addendum, with existing project, PNT and Mathlib inputs.
 Independent replay is pending.
 
+The [separate pair counterexample](DigitPairCounterTargets.lean) at
+`84f5537` is a [Lean existence theorem](DigitPairCounter.lean#L35).
+The cyclic parity stream has frequency $1/4$ for every specified pair
+of bits at every fixed lag $d>0$ and fails binary normality.
+`bash research/check-digit-pair-counter.sh .lake/moments63` on 4.36.0
+passed six fresh elaborations, six targeted stock replays and six
+standard-only reports in author session 34848. It reuses 69 prepared
+modules whose sources match `fcee0d5`. Omit the argument to rebuild
+those dependencies. Independent replay pending.
+The separate [hand example](boundary-profile.md#a-nonnormal-stream-with-all-pair-frequencies-uniform)
+with triple 111 frequency $1/12$ is outside this theorem.
+
 ## 6. External formalizations
 
 * The external Lean 4.33 proof of the Banks–Freiberg–Turnage-Butterbaugh bounded-span theorem implies Shiu’s prime runs. The local adapter checks the closed weighted classification, linear relations, character encodings, quartic independence and the extrema of the original errors. The classification adapter checks nine axiom reports. The discrepancy adapter checks seven more. The nonautomaticity adapter checks six declarations for the digits and the generating series. Three further declarations cover the growth of block complexity. Six declarations check the independence of the class series over rational functions, with both prime-enumeration conventions and the original binary coefficients. Nine more check character independence at actual inverse bases, constant-weight classification over imaginary quadratic fields and formal character-series independence. The [joint input theorem](external/PrimeDigitInputs.lean) checks density one half and arbitrarily long zero runs for the same zero-indexed sequence. It compiles this branch’s density proof against the pinned upstream Wiener module. All of these checks report only the standard three axioms. Redistribution rights for the external implementation are unclear. Verification compiles the pinned upstream code in a separate local checkout. [Upstream theorem](https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Util/MaynardTao/BFT/Result.lean) · [Combined theorems](external/Shiu.lean) · [Local commands](../RESEARCH.md)

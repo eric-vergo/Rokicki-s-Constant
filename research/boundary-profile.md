@@ -110,8 +110,19 @@ The transfer uses the actual prime density on Lean 4.36 and requires
 no prime-pair estimate. Whether the equivalent conditions hold remains
 open.
 
-Pair tests do not determine normality. As a hand check in a different
-sequence, encode successive uniform four-letter symbols by
+## A nonnormal stream with all pair frequencies uniform
+
+[Lean proves existence](DigitPairCounter.lean#L35) of a binary stream
+which fails [normality](GapWordNormality.lean#L93) but has frequency
+$1/4$ for each pair of symbols at every fixed positive lag.
+A [fair source](PrimeXorBlockSource.lean#L105) supplies independent
+aligned blocks in the sense of limiting frequencies. Adjacent XOR
+within each cycle of four outputs a [nonnormal stream](PrimeXorParityLimit.lean#L53)
+with vanishing sign products for every set of offsets of size one
+or two. For $σ(0)=1$ and $σ(1)=-1$ the pair indicator is
+$(1+σ(a)σ(x_i))(1+σ(b)σ(x_{i+d}))/4$. Only the constant term survives.
+
+For a separate hand check, encode successive uniform four-letter symbols by
 $000,011,101,110$. If every fixed block of symbols has its uniform
 frequency, every pair of distinct bit positions has uniform joint
 frequencies, both within a triple and across triples. The frequency
@@ -140,8 +151,27 @@ $(1-r^k)r^{k+\sum u_j}\sum_{n≥0} (r^k)^n\prod_j b_{n+u_j}$.
 Test whether convergence to $2^{-k}$ for all such tuples is equivalent
 in Lean to normality by the bounded Tauberian theorem and inclusion–exclusion
 for prescribed zeros. The single-position marginal is already known.
-For arbitrary signed tuples, translating all offsets including zero by
-their minimum should still give coefficients of magnitude at most one.
+For arbitrary signed tuples, subtracting the minimum from
+all offsets including zero should still give coefficients of magnitude at most one.
 This would permit absolutely summable Fourier tests. For $k>2$, convergence
 against all continuous tests would require a separate bound on total variation.
 These higher-order statements are unverified.
+
+A sharper target uses $G(z)=z/(1-z)-2F(z)$, whose coefficients
+are the digit signs. In the same product with $G$ in place of $F$,
+test vanishing of the coefficients at distinct offsets only for
+orders $k≥2$ in a set $S$ containing a positive multiple of every
+positive integer, for example the factorials. The
+[checked sparse sign criterion](SparseWalsh.lean#L106) would then give
+normality directly once the analytic transfer and shift of the minimum
+offset are checked. Restricting to $k≥2$ preserves the hypothesis by
+testing divisibility by $2d$ for each $d≥1$. If all positive multiples
+of some $s≥2$ are absent from $S$, the [cyclic parity code](PrimeXorParityLimit.lean#L53-L72)
+gives a nonnormal counterexample to such sign tests among general streams.
+
+The classification target quantifies over **all binary streams**.
+For arbitrary $x$ use its own signed series. For the prime stream the
+proposed test needs only the displayed $G$, and the multiple condition
+on $S$ is sufficient for the reduction. A counterexample involving
+another stream gives no necessity claim for a specific choice of
+orders applied just to $ρ$.

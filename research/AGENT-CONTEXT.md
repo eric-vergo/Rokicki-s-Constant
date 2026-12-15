@@ -91,7 +91,9 @@ short notes after verification. Route paper results below to Lean.
   [Bounded Tauberian recovery](DigitTauber.lean) gives the exact
   [all-lag pair criterion](DigitWeak.lean#L72) for the normalized angular
   law, half atom at zero and half uniform. Author 4.36.0 stock replay passed
-  at `8fc3784`. Both sides remain open. The [higher products](boundary-profile.md#higher-products-to-test)
+  at `8fc3784`. Both sides remain open. A [checked counterexample](DigitPairCounter.lean#L35)
+  at `84f5537` has every pair frequency uniform without normality.
+  The [higher signed products](boundary-profile.md#higher-products-to-test)
   target full normality separately.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).
