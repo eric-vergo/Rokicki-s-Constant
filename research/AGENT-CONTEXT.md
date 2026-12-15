@@ -31,8 +31,9 @@ short notes after verification. Route paper results below to Lean.
   $D^{-1-ε}$ must have large doubling order under the uniform grid rate.
   [The two-sided residual](WeightedResidualTargets.lean) charges common
   odd factors quadratically. The [native adapter](external/WideOrder.lean)
-  at `154ba3d` proves both tests on 4.37.0-rc2. Author stock replay
-  passed, independent review pending. Infinite occurrence remains open.
+  at `154ba3d` proves both tests on 4.37.0-rc2. Independent review
+  covered 219 fresh modules and stock replay of the adapter.
+  Infinite occurrence remains open.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

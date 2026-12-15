@@ -161,7 +161,13 @@ stock-replayed the adapter. All 73 axiom reports used only the standard
 three. Logs are in `.lake/scratch/wide437/{build,finish}.log`.
 Run `bash research/check-mixed-native.sh --wide` on the same prepared
 sources as `--joint`. The 895 Tau Ceti modules and cached Mathlib
-dependencies are inherited. Independent review is pending.
+dependencies are inherited. Independent session 68377 exited 0 after
+219 fresh elaborations and stock replay of `research.external.WideOrder`.
+All 73 reports used the standard three axioms, with 83 warnings and no errors.
+All 104 live hashes and the 95 BoundedGaps hashes matched. No separate
+Shiu or Erdős project sources were imported. The reviewer checked scaling,
+the unreduced boundary, the $5/7$ example and $ε>1$. See
+`.lake/scratch/wide-native-review.GIrCMv/replay.log`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
