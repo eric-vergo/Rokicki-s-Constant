@@ -1587,6 +1587,31 @@ $ℓ−38\log ℓ$ reaches these lengths but lacks additive precision.
 The elementary constraint
 $H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
 
+**Short observations and sparse edits.** At `0502ece` the
+[interval theorem](GapDenseLift.lean) holds for every fixed modulus
+$M≥1$, fixed initial segment and $c>\log 2$. Every real target in a
+nondegenerate interval is $\sum_i x_i/2^{i+1}$ for strictly increasing
+integers with that prime prefix, $x_i≡p_i\pmod M$, $x_i≥p_i$ and
+eventually $x_i−p_i≤\log i$. On every late shell $[n,2n)$ at most
+$cn/\log\log n$ entries change. The construction can depend on $c$.
+The [offset theorem](GapLiftOffsets.lean) makes all observations at a
+common set of $o(\log\log n)$ offsets in $[0,n]$ identical to those
+of actual primes except at $o(n)$ starts. The offsets may vary with $n$.
+This controls bounded empirical tests, with no claim about the exceptional
+starts or additive entropy errors. The entries need not be prime.
+Taking $4∣M$ preserves the complete reading of the odd primes modulo four.
+
+For a local check, $p_{59},…,p_{62}=281,283,293,307$. With $M=2$ the
+[baseline](GapLiftBase.lean) started at 281 is $281,287,293,307$.
+Take a local displacement bound 4 and width two. Gap 10 fails the
+strict cutoff $4+2·2^2=12$, so take the first bit alone. Gap 14
+succeeds. Bits 111 add $2,0,6$ to the first three baseline entries,
+the same weighted sum as $2,2,2$. This checks the fallback and the
+[compression](GapLiftPlan.lean), not the asymptotic schedule.
+Author strict elaboration passed on Lean 4.36. The expanded
+`bash research/check-gap-intensity.sh` has 233 modules and 142 queries.
+Stock and independent checks are pending.
+
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
 Bounding the mean log of this count by the log of its mean should
