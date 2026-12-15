@@ -1147,7 +1147,24 @@ The missing step is the **critical exponent and constant**. The
 subcritical result holds even at stride one. Author Lean 4.36 strict
 elaboration passed through `cc76cf4` including the generic packing
 change and its callers. Author stock replay at `4fa7b43` passed
-seven modules and three standard axiom checks. Later stock and
+seven modules and three standard axiom checks. The nine-module
+author replay at `d63b42b` passed through `rawStrideCriterion_proof`,
+including callers of the phase packing lemma.
+
+At `5867afb` the [conditional two-gap test](GapInnovationTargets.lean)
+suffices for the [raw moment](GapInnovation.lean).
+At step $j=0,…,h$, group retained starts by their first $j$ labels.
+For the empty prefix only, subdivide once by the label two indices
+before the start. Within a group let $p$ be the empirical distribution
+of $n=2g+g'$ for the two gaps leading to the next label. Let $q$ be
+the reference law from independent even geometric gaps of mean $x$.
+Seek average $∑_n p(n)^2/q(n)≤5/4$, weighting prefixes by squared
+size and the initial subdivisions by visits. Use one common retained
+set at all steps. At $x≥200$ and $(1−2/x)^{2^{L−2}}≤1/16$, $L≥2$,
+[folded reference mass](GapFoldResidue.lean) is at most $0.58/x$
+per residue. [Weighted Cauchy](GapInnovationStep.lean) yields a
+collision factor at most $0.725/x$ per step. The empirical bound is
+**open**. Author Lean 4.36 strict elaboration passed, later stock and
 independent checks are pending. Run `bash research/check-gap-intensity.sh`.
 
 ### How rare can the prime-gap witnesses be?

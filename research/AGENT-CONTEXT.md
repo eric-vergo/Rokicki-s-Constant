@@ -146,8 +146,11 @@ short notes after verification. Route paper results below to Lean.
   $(c\log N)^k$ for every $0<c<e/2$ remains open. At the short depth
   [every power below k](GapRawTrimTargets.lean) works unconditionally
   for each fixed length $k$ and stride. [Stride one fails](GapRankFixed.lean)
-  at critical scale. See the [evidence](verified-program.md#one-weighted-count-of-future-primes)
+  for the untrimmed tagged test at the short depth. See the [evidence](verified-program.md#one-weighted-count-of-future-primes)
   for the order of limits and the review boundary.
+  The [two-gap conditional test](GapInnovationTargets.lean) implies the
+  critical scale by a folded geometric reference bound. Its empirical
+  $5/4$ estimate remains open.
   [Local coprimality](GapRankLocal.lean) suffices to realize every even
   two-step transition but does not give prime frequencies.
   [Formulas and controls](gap-intensity.md#fixed-signature-words).
