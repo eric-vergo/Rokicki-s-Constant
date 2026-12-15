@@ -67,18 +67,25 @@ private theorem delete_extension {x y : ℕ} (hx : x ∈ I) (hy : y ∈ I)
   exact hinj (mem_erase.mpr ⟨fun h ↦ ne (congrArg f h),mem_image_of_mem _ hu⟩)
     (mem_erase.mpr ⟨fun h ↦ ne (eu.trans (congrArg f h)),mem_image_of_mem _ hv⟩) eu
 
-theorem growth (e : A.state 0 = C.state 0) (hp : 0 < A.total) (hq : C.total < 0) :
+theorem sharp_growth (e : A.state 0 = C.state 0) (hp : 0 < A.total) (hq : C.total < 0) :
     count z I j < count z I (j+1) ∧
-      (0 < j → count z I (j+1) ≤ count z I j + 1 → ∀ s : ℕ, count z I j ≤ j+s → j < 2*s^2) := by
+      (0 < j → count z I (j+1) ≤ count z I j + 1 → ∀ s : ℕ, count z I j ≤ j+s → 2*j < s^2) := by
   obtain ⟨i,hi,hne⟩ := split_state e hp hq
   obtain ⟨hl,hu⟩ := delete_extension (A.valid i) (C.valid i) hi hne
   refine ⟨hl,fun hj hc s hs ↦ ?_⟩
   obtain ⟨U,hU,pu⟩ := A.extract i 1 (by simpa using hp)
   obtain ⟨V,hV,pv⟩ := C.extract i (-1) (by simpa using hq)
   rw [← hi] at hV
-  exact excursionLaw_proof z I j s hj hs (A.state i) (hu hc) U V hU hV
+  exact sharpExcursionLaw_proof z I j s hj hs (A.state i) (hu hc) U V hU hV
     (by simpa using pu) (by simpa using pv)
+
+theorem growth (e : A.state 0 = C.state 0) (hp : 0 < A.total) (hq : C.total < 0) :
+    count z I j < count z I (j+1) ∧
+      (0 < j → count z I (j+1) ≤ count z I j + 1 → ∀ s : ℕ, count z I j ≤ j+s → j < 2*s^2) := by
+  obtain ⟨hl,hu⟩ := sharp_growth e hp hq
+  exact ⟨hl,fun hj hc s hs ↦ by have := hu hj hc s hs; omega⟩
 
 end RokickiConstant.MarkedMoments.Lag.Words.Loops
 
 #print axioms RokickiConstant.MarkedMoments.Lag.Words.Loops.growth
+#print axioms RokickiConstant.MarkedMoments.Lag.Words.Loops.sharp_growth

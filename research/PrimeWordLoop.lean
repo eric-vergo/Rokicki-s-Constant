@@ -26,9 +26,9 @@ private theorem sum_eq {x y : ℕ} (h : x < y) :
   unfold Switch.lead
   exact eq_sub_of_add_eq (by rw [add_comm]; exact hs.symm)
 
-theorem loopLaw_proof : loopLaw := by
+theorem sharpLoopLaw_proof : sharpLoopLaw := by
   intro k t hk S hS x y u v hxy huv ex exu eu hx hu hp hq
-  refine Loops.binaryLoopLaw_proof digits k t hk S hS x y u v hxy huv ex exu eu hx hu ?_ ?_
+  refine Loops.sharpBinaryLoopLaw_proof digits k t hk S hS x y u v hxy huv ex exu eu hx hu ?_ ?_
   · have h := sub_pos.mpr hp
     rw [← sum_eq hxy] at h
     exact_mod_cast h
@@ -36,6 +36,12 @@ theorem loopLaw_proof : loopLaw := by
     rw [← sum_eq huv] at h
     exact_mod_cast h
 
+theorem loopLaw_proof : loopLaw := by
+  intro k t hk S hS x y u v hxy huv ex exu eu hx hu hp hq
+  have := sharpLoopLaw_proof k t hk S hS x y u v hxy huv ex exu eu hx hu hp hq
+  omega
+
 end RokickiConstant.MarkedMoments.Lag.Words
 
 #print axioms RokickiConstant.MarkedMoments.Lag.Words.loopLaw_proof
+#print axioms RokickiConstant.MarkedMoments.Lag.Words.sharpLoopLaw_proof

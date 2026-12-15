@@ -71,24 +71,35 @@ private theorem meet {s : ℕ} (h : (I.image (word z j)).card ≤ j+s)
   unfold n at ha'
   exact ⟨a,b,by omega,by omega,by omega,he.symm⟩
 
-theorem excursionLaw_proof : excursionLaw := by
+theorem sharpExcursionLaw_proof : sharpExcursionLaw := by
   intro z I j s hj h B d A C ha hc hp hq
   obtain ⟨a,b,ea,ua,eb,e⟩ := meet h d ha hc
   have hl : j < A.len+C.len := by
     by_contra! hn
-    have h₀ := Walk.compare hp hq (a := 0) (b := 0) (s := 0)
+    have h₀ := Walk.sharp_compare hp hq (a := 0) (b := 0) (s := 0)
       (fun r hr ↦ Walk.value_eq (ha.1.trans hc.1.symm) (by omega))
     have := A.pos
     norm_num at h₀
     omega
-  refine hl.trans_le (Walk.compare hp hq (a := a) (b := b) ?_)
-  intro r hr
-  let m := min r (A.len-a)
-  have em : m ≤ r := min_le_left _ _
-  have h₁ := stay d ha ea e m (by unfold m; omega)
-  have h₂ := Walk.value_eq h₁ (show r-m < j by unfold m;omega)
-  simpa only [Nat.add_assoc,Nat.add_sub_of_le em] using h₂
+  let r := min s (A.len+C.len-j-1)
+  have hb : 2*(A.len+C.len) ≤ (r+1)^2 := by
+    refine Walk.sharp_compare hp hq (a := a) (b := b) ?_
+    intro i hi
+    let m := min i (A.len-a)
+    have em : m ≤ i := min_le_left _ _
+    have h₁ := stay d ha ea e m (by unfold m; omega)
+    have h₂ := Walk.value_eq h₁ (show i-m < j by unfold m r at *; omega)
+    simpa only [Nat.add_assoc,Nat.add_sub_of_le em] using h₂
+  have he : j+r+1 ≤ A.len+C.len := by unfold r;omega
+  have hr : r ≤ s := min_le_left _ _
+  exact lt_of_lt_of_le (by nlinarith only [he,hb] : 2*j < r^2) (Nat.pow_le_pow_left hr _)
+
+theorem excursionLaw_proof : excursionLaw := by
+  intro z I j s hj h B d A C ha hc hp hq
+  have := sharpExcursionLaw_proof z I j s hj h B d A C ha hc hp hq
+  omega
 
 end RokickiConstant.MarkedMoments.Lag.Words.Loops
 
 #print axioms RokickiConstant.MarkedMoments.Lag.Words.Loops.excursionLaw_proof
+#print axioms RokickiConstant.MarkedMoments.Lag.Words.Loops.sharpExcursionLaw_proof

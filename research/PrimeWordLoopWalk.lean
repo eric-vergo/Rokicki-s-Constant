@@ -50,16 +50,21 @@ theorem value_eq {A C : Walk z I j} {a b : ℕ} (e : A.state a = C.state b)
   unfold value weight
   rw [A.read a r hr,C.read b r hr,he]
 
-theorem compare {A C : Walk z I j} (hp : 0 < A.total) (hq : C.total < 0)
+theorem sharp_compare {A C : Walk z I j} (hp : 0 < A.total) (hq : C.total < 0)
     {a b s : ℕ} (he : ∀ r, r+s+1 < A.len+C.len → A.value (a+r) = C.value (b+r)) :
-    A.len+C.len ≤ 2*s^2 := by
-  refine windowLaw_proof (fun i ↦ A.value (a+i)) (fun i ↦ C.value (b+i)) _ _ _
+    2*(A.len+C.len) ≤ (s+1)^2 := by
+  refine sharpWindowLaw_proof (fun i ↦ A.value (a+i)) (fun i ↦ C.value (b+i)) _ _ _
     (fun n ↦ by simpa only [Nat.add_assoc] using A.value_cycle (a+n))
     (fun n ↦ by simpa only [Nat.add_assoc] using C.value_cycle (b+n)) ?_ ?_ ?_ ?_ he
   · rwa [sum_shift A.value_cycle a]
   · rwa [sum_shift C.value_cycle b]
   · intro i; unfold value weight; split <;> decide
   · intro i; unfold value weight; split <;> decide
+
+theorem compare {A C : Walk z I j} (hp : 0 < A.total) (hq : C.total < 0)
+    {a b s : ℕ} (he : ∀ r, r+s+1 < A.len+C.len → A.value (a+r) = C.value (b+r)) :
+    A.len+C.len ≤ 2*s^2 := by
+  exact of_shifted (sharp_compare hp hq he)
 
 end Walk
 
