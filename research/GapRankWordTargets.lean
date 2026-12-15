@@ -14,6 +14,10 @@ namespace RokickiConstant.GapCarry
 /-- h transitions, h+1 observations. The length of each past packet is L. -/
 noncomputable def signatureWord (L d h i : ℕ) (j : Fin (h+1)) := pastLabel L (i+d*j.val)
 
+/-- The phase tag costs just one symbol per word. -/
+noncomputable def taggedWord (N d h i : ℕ) :=
+  (i % rankPeriod N,signatureWord (rankDepth N) d h i)
+
 /-- At stride one a fixed wheel restricts all h forward offsets.
 All but the indicated number of starts have full words inside the shell. -/
 def wheelWordLaw : Prop :=
@@ -30,5 +34,12 @@ def rankWordLaw : Prop :=
     ∃ I ⊆ Ico N (2*N), (∀ i ∈ I, i+d*h < 2*N) ∧
       (N-d*h-I.card)*(A+1) ≤ (h+1)*shortRankSum N ∧
       (I.image (signatureWord (rankDepth N) d h)).card ≤ rankPeriod N * (A+h+1).choose (h+1)
+
+/-- The same count retains the initial phase. -/
+def taggedWordLaw : Prop :=
+  ∀ N d h A : ℕ, d*h ≤ N →
+    ∃ I ⊆ Ico N (2*N), (∀ i ∈ I, i+d*h < 2*N) ∧
+      (N-d*h-I.card)*(A+1) ≤ (h+1)*shortRankSum N ∧
+      (I.image (taggedWord N d h)).card ≤ rankPeriod N * (A+h+1).choose (h+1)
 
 end RokickiConstant.GapCarry

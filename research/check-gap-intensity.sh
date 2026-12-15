@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 -I -B research/check-gap-intensity.py
 python3 -I -B research/check-gap-entropy.py
+python3 -I -B research/check-gap-rank-words.py
 out=$(mktemp -d "$PWD/.lake/gap-intensity.XXXXXX")
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/research"
@@ -47,7 +48,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapSignatureCompare GapRankTargets GapRankScale GapRankCode GapRankPacking GapRankLower \
     GapRankCeilingTargets GapRankCeiling GapRankMinimumTargets GapRankMinimum \
     GapRankWordTargets GapRankWord GapRankWheel GapRankWheelLimitTargets \
-    GapRankWheelScale GapRankWheelLimit GapRankStrideTargets GapRankStride \
+    GapRankWheelScale GapRankStrideTargets GapRankFixedTargets GapRankWheelLimit \
+    GapRankStride GapRankMoment GapRankFixed GapRankLocalTargets GapRankLocal \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -62,8 +64,8 @@ import research.GapBlockEntropy
 import research.GapPacketCollision
 import research.GapSignatureCompare
 import research.GapRankLower
-import research.GapRankWheelLimit
-import research.GapRankStride
+import research.GapRankFixed
+import research.GapRankLocal
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -128,5 +130,11 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms wheelWordLaw_proof
 #print axioms wheelWordLimit_proof
 #print axioms strideCriterion_proof
+#print axioms taggedWordLaw_proof
+#print axioms tagged_mass
+#print axioms strideMomentCriterion_proof
+#print axioms wheelWordUniform_proof
+#print axioms consecutiveMomentLaw_proof
+#print axioms localStrideLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"

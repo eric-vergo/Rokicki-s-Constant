@@ -11,7 +11,7 @@ import research.GapRankWord
 open Filter Finset Real
 namespace RokickiConstant.GapCarry
 
-private theorem strides_support {k A t : ℕ} (hk : 0 < k) {c x : ℝ} (hc : 0 < c)
+theorem strides_support {k A t : ℕ} (hk : 0 < k) {c x : ℝ} (hc : 0 < c)
     (ht : (t:ℝ) ≤ (2*c/exp 1)^k) (ha : (A:ℝ) ≤ k*(x/2-1)) :
     (t:ℝ)*((A+k).choose k : ℝ) ≤ (c*x)^k := by
   refine (mul_le_mul ht (choose_power _ _) (by positivity) (by positivity)).trans ?_
@@ -23,7 +23,7 @@ private theorem strides_support {k A t : ℕ} (hk : 0 < k) {c x : ℝ} (hc : 0 <
     (by positivity : 0 ≤ exp 1/k)) (by positivity : 0 ≤ 2*c/exp 1)).trans_eq
       (by field_simp)
 
-private theorem strides_cost {N h A m : ℕ} (hn : 1 < N) {δ : ℝ}
+theorem strides_cost {N h A m : ℕ} (hn : 1 < N) {δ : ℝ}
     (hd : 2*(h:ℝ) ≤ δ*N) (hm : (m:ℝ) ≤ δ*N)
     (ha : ((h:ℝ)+1)*(log N/2-1) ≤ (A:ℝ)+1)
     (hc : (N-2*h-m)*(A+1) ≤ (h+1)*shortRankSum N) :

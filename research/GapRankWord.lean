@@ -47,7 +47,7 @@ private theorem packed_decode {N d h A i k : ℕ} {f : ℕ → ℕ}
   exact hf _ (mem_Ico.mpr ⟨by omega,by omega⟩) _ (mem_Ico.mpr ⟨by omega,by omega⟩)
     (hp.add_right _) hv
 
-theorem rankWordLaw_proof : rankWordLaw := by
+theorem taggedWordLaw_proof : taggedWordLaw := by
   intro N d h A hN
   obtain ⟨f,hf,he⟩ := shortRankSum_attained N
   let D := Ico N (2*N-d*h)
@@ -92,7 +92,14 @@ theorem rankWordLaw_proof : rankWordLaw := by
     · exact fun i hu ↦ mem_product.mpr ⟨mem_range.mpr (Nat.mod_lt _ (rankPeriod_pos _)),
         packed_mem (mem_filter.mp hu).2⟩
     · intro i hi' j hj h
-      exact packed_decode hf (hi _ hi').1 (hi _ hi').2 (hi _ hj).1 (hi _ hj).2
-        (congrArg Prod.fst h) (congrArg Prod.snd h)
+      exact Prod.ext (Prod.mk.inj h).1 (packed_decode hf (hi _ hi').1 (hi _ hi').2 (hi _ hj).1 (hi _ hj).2
+        (congrArg Prod.fst h) (congrArg Prod.snd h))
+
+theorem rankWordLaw_proof : rankWordLaw := by
+  intro N d h A hN
+  obtain ⟨I,hi,hh,hb,hs⟩ := taggedWordLaw_proof N d h A hN
+  have he := card_image_le (s := I.image (taggedWord N d h)) (f := Prod.snd)
+  rw [image_image] at he
+  exact ⟨I,hi,hh,hb,he.trans hs⟩
 
 end RokickiConstant.GapCarry

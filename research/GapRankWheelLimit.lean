@@ -4,6 +4,7 @@ Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 -/
 import research.GapRankWheel
 import research.GapRankWheelScale
+import research.GapRankFixedTargets
 
 /-! # The consecutive support has vanishing exponential base in units of log N -/
 
@@ -59,32 +60,46 @@ private theorem wheel_loss {N h H M : ℕ} {ε : ℝ} (he : 0 < ε) (hh : 0 < h)
   apply le_of_mul_le_mul_right _ (show 0 < (H:ℝ)+1 by positivity)
   linarith only [hu,hw,mul_le_mul_of_nonneg_right ha (show 0 ≤ (H:ℝ)+1 by positivity)]
 
-theorem wheelWordLimit_proof : wheelWordLimit := by
+theorem wheelWordUniform_proof : wheelWordUniform := by
   intro ε c he hc
   let K := 12/ε
   have hk : 0 < K := by unfold K; positivity
   obtain ⟨P,hp,hu⟩ := small_wheel (by positivity : 0 < c/(4*exp 1*(K+1)))
   have hl := tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
-  filter_upwards [rankDepth_bound,prime_at_triple,eventually_gt_atTop P,hl.eventually_ge_atTop P,
-    hl.eventually_gt_atTop 1,hl.eventually_ge_atTop (P*(4/log 2))] with N hL hb hn hx hx' hz h hh ha hh'
+  have ht := log_pos (by norm_num : (1:ℝ)<2)
+  refine ⟨P*(4/log 2),by positivity,?_⟩
+  filter_upwards [rankDepth_bound,prime_at_triple,eventually_gt_atTop P,hl.eventually_ge_atTop P]
+    with N hL hb hn hx h h₀ hh ha
   change (P:ℝ) ≤ log N at hx
   have hN : 1 < N := by omega
-  have h₀ : 0 < h := Nat.pos_of_ne_zero fun heq ↦ by
-    rw [heq,pow_zero] at hh'
-    exact not_lt.mpr hh' hx'
   let H := ⌊K*h*log N⌋₊
   have hy := log_pos (show 1 < (N:ℝ) by exact_mod_cast hN)
   obtain ⟨I,hi,hi',hd,hs⟩ := wheelWordLaw_proof N (rankDepth N) h P H (by omega) hh hp hn
   refine ⟨I,hi,hi',wheel_loss he h₀ hN ha hb (Nat.lt_floor_add_one _).le hd,?_⟩
   refine (Nat.cast_le.mpr hs).trans ?_
   rw [Nat.cast_mul,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,← mul_assoc]
-  have hw : (P:ℝ)*2^rankDepth N ≤ (4:ℝ)^h := by
-    refine (mul_le_mul_of_nonneg_left (rank_modulus_bound hN) (Nat.cast_nonneg P)).trans ?_
-    rw [← mul_assoc,show (4:ℝ)=2*2 by norm_num,mul_pow]
-    exact mul_le_mul ((show (P:ℝ)*(2*2/log 2) ≤ log N by rw [show (2:ℝ)*2=4 by norm_num]; exact hz).trans hh')
-      hh' hy.le (by positivity)
-  refine (mul_le_mul hw (choice_bound hp h₀ hc hk hx hu (Nat.floor_le (by positivity)))
-    (by positivity) (by positivity)).trans_eq ?_
+  have hw := mul_le_mul_of_nonneg_left (rank_modulus_bound hN) (Nat.cast_nonneg P)
+  rw [← mul_assoc] at hw
+  exact mul_le_mul hw (choice_bound hp h₀ hc hk hx hu (Nat.floor_le (by positivity)))
+    (by positivity) (by positivity)
+
+theorem wheelWordLimit_proof : wheelWordLimit := by
+  intro ε c he hc
+  obtain ⟨C,hC,hu⟩ := wheelWordUniform_proof ε c he hc
+  have hl := tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  filter_upwards [hu,hl.eventually_gt_atTop 1,hl.eventually_ge_atTop C]
+    with N hN hx hz h hh ha hh'
+  change 1 < log N at hx
+  have h₀ : 0 < h := Nat.pos_of_ne_zero fun heq ↦ by
+    rw [heq,pow_zero] at hh'
+    exact not_lt.mpr hh' hx
+  obtain ⟨I,hi,hi',hd,hs⟩ := hN h h₀ hh ha
+  refine ⟨I,hi,hi',hd,hs.trans ?_⟩
+  have hy := zero_lt_one.trans hx
+  have hw : C*log N ≤ (4:ℝ)^h := by
+    rw [show (4:ℝ)=2*2 by norm_num,mul_pow]
+    exact mul_le_mul ((show C ≤ log N from hz).trans hh') hh' hy.le (by positivity)
+  refine (mul_le_mul_of_nonneg_right hw (by positivity : 0 ≤ (c*log N/4)^h)).trans_eq ?_
   rw [← mul_pow]
   congr 1
   ring
