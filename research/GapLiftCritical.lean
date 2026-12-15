@@ -85,9 +85,14 @@ theorem critical_lower {d : ℝ} (hd : log 2 < d) :
       rw [criticalWidth,Nat.cast_add,Nat.cast_one]
       exact mul_le_mul_of_nonneg_left (Nat.lt_floor_add_one _).le hp.le
 
+/-- One plan works throughout the interval of targets, independent of tolerance. -/
+theorem critical_plan (M N : ℕ) (hm : 0 < M) :
+    ∃ P : LiftPlan M N, P.L = criticalWidth :=
+  plan_of_budget M N hm width_mono (fun _ ↦ Nat.succ_pos _) critical_budget
+
 theorem criticalLiftLaw_proof : criticalLiftLaw := by
   intro M N hm
-  obtain ⟨P,he⟩ := plan_of_budget M N hm width_mono (fun _ ↦ Nat.succ_pos _) critical_budget
+  obtain ⟨P,he⟩ := critical_plan M N hm
   obtain ⟨a,b,hab,ht⟩ := P.interval
   refine ⟨a,b,hab,fun y hy ↦ ?_⟩
   obtain ⟨x,⟨w,hw,rfl⟩,hs⟩ := ht y hy
