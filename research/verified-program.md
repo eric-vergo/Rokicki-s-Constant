@@ -1166,16 +1166,38 @@ $X$ follows [on paper](transcendence.md#how-many-mixed-words-can-be-proved-to-oc
 from [Koukoulopoulos, Theorem 1.3, p. 3](https://arxiv.org/pdf/1405.6592#page=3).
 The formal proof here uses no almost-all short-interval theorem.
 Positive lower density for 01 and 10 and their limiting frequencies remain open.
-Stock replay and independent checks are pending. Run
-`bash research/check-prime-switch.sh .lake/moments63/lag433/even-00d99e5`.
 
-**Next Lean target, open.** Transfer the switch bound to $y$ with
-$My=(2^P-1)ρ+u/2^t$ for nonzero integers $M$ and $P≥1$.
-This would include each fixed rational affine transform with nonzero slope
-after allowing a dyadic factor in the multiplier. Test the finite step
-$X=2^{i+1}ρ$, $Y=2^P X-2j$ with $j∈ℤ$. If $|Y-X|<2^{-P}$,
-an integer $k$ separating their floors would force $(2^P-1)k=2j$,
-hence $Y-k=2^P(X-k)$, excluding separation.
+Run `bash research/check-prime-switch.sh .lake/moments63/lag433/even-00d99e5`.
+Author session `36984` exited 0 on Lean 4.33.0 `d8b18978`. All 30 inputs
+matched before and after. The 26 fresh modules (three local PNT, four
+upstream Erdős 696 and 19 research) passed individual stock replay, with
+17 distinct standard-only axiom reports and no warnings. The checks
+covered 280 compiled import paths including Wiener and the 272
+BoundedGaps paths, with both `00d99e5` snapshot guards. The author log
+SHA-256 is `50e18b7b5f19f522a5d51b7e03407a2f97bd9b57695e182ace830cccd9c49940`.
+Exact controls checked 363,792 arbitrary binary cases, 4,060 prime cases,
+40,194 dyadic shifts and 3,703,542 subintervals. Independent replay is pending.
+
+**[Rational affine images](PrimeSwitchAffineTargets.lean), open.**
+For $y=(p/q)ρ+r/m$ with $p≠0$ and $q,m>0$, aim for the same directed
+bounds in the shell at all positive lags $h≤(\log n)^A$.
+Write $p=±2^s B$, $m=2^t D$ with $B,D$ odd.
+Take $K=BDφ(BD)$ and $P=Kh$. The geometric quotient
+$(2^P-1)/(2^h-1)$ should be divisible by $BD$, giving
+$M(2^h-1)y=2^s(2^P-1)ρ+u/2^t$ with integral $M,u$ and $0<|M|≤q2^P$.
+Test whether agreement for $2P+q+1$ consecutive positions forces one
+original pair at gap $P$ to agree.
+
+**Stronger test for common means, open.** If the admissible rational
+templates all have the same digit mean over period $P$, use the absolute
+difference from that mean of the moving sign average in the budget.
+Target $c_ε n/P^{2+ε}$ pairs of each direction. For $y=3ρ-1/3$ at
+lag one the templates at denominator nine have complementary halves.
+For $H≥2$, $λ=2^H-1$, $y=p(ρ-1/λ^2)$ and $p(2^h-1)∣λ$, test
+$P=Hλ$. The possible numerators at denominator $λ^2$ are in one doubling
+orbit since $2^{Hj}≡1+jλ\pmod{λ^2}$. At $H=3$, $p=7$, $h=1$ the
+seven templates for $7ρ-1/7$ each have 10 ones in 21 places. This is
+a finite check. No positive change density at $ρ$ follows.
 
 ### Averaged short prime races and a single numerical test
 

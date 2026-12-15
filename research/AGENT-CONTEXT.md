@@ -192,9 +192,10 @@ short notes after verification. Route paper results below to Lean.
   [01 and 10 separately](external/PrimeSwitch.lean) at all positive rank lags
   $d≤(\log n)^A$ for each fixed real $A≥0$, with both endpoints in
   $[n,2n)$ or $[0,n)$. Each count is at least $\exp(c\sqrt{\log n})$
-  eventually, with one $c>0$ independent of $A$. Stock replay and
-  independent verification are pending. The [next test](verified-program.md#directed-unequal-pairs)
-  concerns rational affine transforms of $ρ$.
+  eventually, with one $c>0$ independent of $A$. All 26 modules passed
+  author stock replay. Independent verification is pending. The
+  [affine target](PrimeSwitchAffineTargets.lean) and the stronger
+  [common-mean test](verified-program.md#directed-unequal-pairs) are open.
   For every $ε>0$ one $c_ε>0$ works for all fixed
   real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each
