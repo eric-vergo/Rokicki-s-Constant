@@ -2,8 +2,8 @@
 # Released under Apache 2.0 license as described in LICENSE.
 # Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 set -euo pipefail
-if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --power ) ]]; then
-  echo "Usage: bash research/check-prime-lag.sh [--power]" >&2
+if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --power && ${1:-} != --square ) ]]; then
+  echo "Usage: bash research/check-prime-lag.sh [--power|--square]" >&2
   exit 2
 fi
 cd "$(dirname "$0")/.."
@@ -107,7 +107,7 @@ for m in GapWordNormality external/PrimeLagCompat \
   check_module "research/$m"
 done
 target=research.external.PrimeLagReal
-if [[ ${1:-} == --power ]]; then
+if [[ ${1:-} == --power || ${1:-} == --square ]]; then
   sed 's/one_le_prod₀/one_le_prod/g' research/PrimeMovingTuple.lean > "$src/PrimeMovingTuple.lean"
   for m in GapThinTargets PrimeMovingTuple PrimeDifferenceCutoff PrimeLagPowerTargets \
       PrimeLagLoss PrimeLagTuples PrimeLagForward PrimeLagWindowPower PrimeLagPowerBridgeTargets \
@@ -116,5 +116,19 @@ if [[ ${1:-} == --power ]]; then
     check_module "research/$m"
   done
   target=research.external.PrimeLagPowerPrefix
+fi
+if [[ ${1:-} == --square ]]; then
+  for m in PrimeLagSquareTargets PrimeLagWeighted PrimeLagSquare PrimeLagProjection \
+      PrimeLagShift PrimeLagSixth external/PrimeLagSquare PrimeLagUnitTargets PrimeLagShared \
+      PrimeLagFactors PrimeLagUnitBlocks PrimeLagUnit PrimeLagMassTargets PrimeLagMainTargets \
+      PrimeLagErrorTargets PrimeLagAnchorTargets PrimeLagSplit PrimeLagPartial PrimeLagMass \
+      PrimeLagTurn PrimeLagDivisors PrimeLagAtom PrimeLagRepeated PrimeLagSideScale PrimeLagCenter \
+      PrimeLagTestTargets PrimeLagAnchor PrimeLagTwoTest PrimeLagOscillation PrimeLagTestError \
+      PrimeLagMajorTargets PrimeLagMajor PrimeLagTerms PrimeLagReindex PrimeLagAssemble \
+      PrimeLagMain PrimeLagSide PrimeLagSideBound external/PrimeLagQuadratic \
+      PrimeLagQuadraticPrefixTargets external/PrimeLagQuadraticPrefix external/PrimeLagAll; do
+    check_module "research/$m"
+  done
+  target=research.external.PrimeLagAll
 fi
 "$prefix/bin/leanchecker" --fresh -v "$target"

@@ -6,7 +6,7 @@ import research.PrimeLagSquare
 import research.PrimeLagSixth
 import research.external.PrimeLag
 
-/-! # Actual prime projection and the remaining weighted estimate -/
+/-! # Actual prime projection and reduction to a weighted estimate -/
 
 namespace RokickiConstant.MarkedMoments.Lag
 
