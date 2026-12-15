@@ -2532,8 +2532,8 @@ and the bound of 153 words. All five reports used the standard three
 axioms. The upstream objects were reused without a fresh kernel replay
 of those imports.
 
-For Lean 4.36 (`611c117b`) run `bash research/check-gap-intensity.sh`
-for 345 modules and the four existing CLIs. Author strict checks passed
+At `6817710`, the Lean 4.36 (`611c117b`) launcher
+`bash research/check-gap-intensity.sh` covers 345 modules and the four existing CLIs. Author strict checks passed
 for all 25 new modules, with stock replay through `GapModLocal` at
 `9fb4f51`. Independent strict and serial stock replay at `6817710`
 passed all 25 including the five-module addendum at `2374e1d`. The
@@ -2595,6 +2595,107 @@ collision and unmodded scores on the same 65532 starts at $N=65536$,
 $L=5$ and three letters. For primes these were
 $(0.024803,−0.155441,−0.004484,−0.279341)$ and for the rational
 control $(−1.548955,−2.310646,−1.649495,−1.548955)$.
+
+### Rational differences on a growing binary grid
+
+Write $S=\sum_{i≥0}p_i/2^{i+1}$ with $p_0=2$. The
+[family](GapGridUnionTargets.lean#L17) consists of all totals
+$u=\sum_{i≥0}x_i/2^{i+1}$ for strictly increasing natural $x$ with
+$|x_i-p_i|≤A\log i$ eventually, where for every sufficiently large
+$i$ one can choose **some** $e_i≥0$ with
+$$\log i≤C2^{e_i},\qquad x_i≡p_i\pmod{2^{e_i}}.$$
+Both positive constants and all divisors may depend on the realization.
+There is no step restriction on the exponents and no edit count bound.
+[Arbitrary moduli](GapGridUnion.lean#L55) with sufficiently large
+power-of-two divisors qualify. Agreement eventually at each fixed modulus leaves this scale
+uncontrolled.
+
+In the [native theorem](external/GapGridFamily.lean#L14) this entire
+union has measure zero and its rational differences are exactly
+$\mathbb Z[1/2]$. For any two totals $u,v$ in the family and every
+$ε>0$, arbitrarily large **common** $\ell$ make both
+$2^\ell(u-S)$ and $2^\ell(v-S)$ less than $ε$ from integers.
+Thus if $u-v$ is rational it is dyadic. In particular this applies to
+$v=S$. The two totals need not themselves be rational. No single
+rational value of $S$ is excluded.
+
+For any integer $J≥C$, the [smaller exponent](GapGridMinorant.lean#L43)
+$\lfloor\log_2\lfloor(\log i)/(J+1)\rfloor\rfloor$ with the natural-number
+convention $\log_2 0=0$ has the required growth and
+increases by at most one. This gives a countable cover and a shared
+grid for each pair. Take the prefix divisor $q=2^e$ from the
+[grid argument](GapModDivisor.lean#L19) at a cutoff $m$.
+On an arbitrarily late cluster of fixed length with span at most $q$,
+the [signed displacements](GapGridFlat.lean#L47) divided by $q$ are
+bounded monotone integers. A downward step would contradict strict
+increase. The two sequences have a [common constant run](GapGridFlat.lean#L14)
+$[j,j+L]$ for any prescribed $L$ if the cluster length is large enough.
+With $A$ bounding both displacement constants, the [tail estimate](GapGridSigned.lean#L49) gives errors at most
+$2AB/2^L$ when $1+\log(j+L)≤Bq$. The exponent
+$\ell=j-e≥m$ follows from $q∣2^{n-m}$ for cluster start $n≤j$.
+This covers arbitrarily fast growth of the original divisors.
+
+[Sharpness](GapGridSharp.lean#L77) holds after every prescribed
+finite prime prefix. Every dyadic occurs as a difference of two
+sequences eventually identical to the primes and disagreeing with
+one another at most once. For $1/2$, take $(2,3,9,12,13,14,17,\ldots)$
+and $(2,3,5,12,13,14,17,\ldots)$, both using $p_i$ from $i=6$
+onward. The sole difference gives $4/2^3$. Their mutual disagreement
+is at one index even though several entries differ from primes.
+
+### A finite obstruction for a rational correction
+
+This part uses no prime-cluster theorem. Let $u$ be the binary total
+of a natural sequence $x$, and suppose that $u-S$ is rational of
+reduced denominator $b$. Fix $n≥1$ and require
+$0≤x_i-p_i≤A\log i$ for every $i≥n$, with infinitely many terms strictly
+above $p_i$. Let $x_i=p_i$ on $[n,n+L)$. If $q∣2^n$ and
+the two [prefix numerators](GapLift.lean#L12)
+$\sum_{i<n}x_i2^{n-1-i}$ and $\sum_{i<n}p_i2^{n-1-i}$ agree modulo $q$, the
+[finite bound](GapGridWindow.lean#L37) is
+$$q\,2^L≤bA\,(1+\log(n+L)).$$
+Indeed, after scaling the remaining difference by $2^n/q$, it is
+strictly positive and has denominator dividing $b$. Eventual equality
+with the primes would break strict positivity.
+
+For a hand check set $M=n+L≥2$, take $x_i=p_i$ before $M$ and
+$x_i=p_i+1$ from $M$ onward. The correction is $2^{-M}$. With
+$q=2^n$ and $A=1/\log M$, the two sides are $2^M$ and
+$2^M(1+1/\log M)$. This makes the leading constant sharp across
+these examples. The unit shift does not meet the growing grid condition.
+
+For a family member with these eventual one-sided bounds and
+infinitely many changes, arbitrarily long unchanged runs arbitrarily
+far out make [the correction irrational](GapGridQuiet.lean#L16).
+Thus a **rational** such total would prove Erdős #251. It suffices to
+have [zero lower shell density](GapGridQuietTargets.lean#L30) of
+changes $E_n=\#\{i∈[n,2n):x_i≠p_i\}$, in particular
+[any bounded shell edit rate](GapGridQuiet.lean#L41)
+on the $n/\log\log n$ scale. No such rational witness has been found.
+The constructions with $o(\log i/\log\log i)$ displacements would
+be eventually unchanged under this divisibility requirement.
+
+**Next target after independent review.** Sum the finite bound over
+unchanged runs. Test whether every rational correction for an infinite
+one-sided edit sequence forces $\liminf_{n→∞}E_n\log\log n/n$ at least $\log 2$
+using $q=1$, and $\log 2/(1-θ)$ when every sufficiently late prefix
+has an aligned divisor $q≥c(\log n)^θ$ for $0<θ<1$. This would concern each rational
+correction individually, beyond the measure estimate above.
+
+At `4d384e8`, run `bash research/check-gap-intensity.sh` on Lean 4.36
+for 358 modules, 338 axiom reports and four CLIs. Author strict and
+serial stock checks passed for all 13 new modules in two groups. The
+reports used only standard axioms. The [uniform theorem](GapGridUnion.lean#L37)
+takes fixed clusters as an input here. The witness criterion does not.
+
+Run `bash research/check-gap-grid.sh` in the prepared Lean 4.33
+environment for the unconditional [common-grid](external/GapGridRigid.lean)
+and [full family](external/GapGridFamily.lean) proofs. The same BFT import
+and license boundary apply. Author strict and stock checks passed for
+all six modules in two groups, the second using the four byte-matched
+predecessor sources and their compiled objects. All 30 checksums passed
+and all 16 reports used the standard three axioms. Independent review
+of the two launchers is pending.
 
 ### How rare can the prime-gap witnesses be?
 

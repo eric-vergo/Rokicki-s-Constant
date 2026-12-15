@@ -364,6 +364,16 @@ short notes after verification. Route paper results below to Lean.
   Both 4.33 modules passed author and independent strict and stock
   replay against prepared imports, with five standard-three reports.
   The independent finite check confirmed the 153-word bound.
+  [Rational differences on moving grids](verified-program.md#rational-differences-on-a-growing-binary-grid)
+  at `4d384e8` allow the exponent to fluctuate independently for
+  every sequence and index. The [whole family](external/GapGridFamily.lean#L14)
+  is null, has simultaneous binary returns relative to $S$, and has
+  exactly the dyadics as rational differences. The [finite window
+  bound](GapGridWindow.lean#L37) and [one-sided sparse criterion](GapGridQuiet.lean#L36)
+  need no BFT input. No suitable rational witness is known.
+  Next prove the lower edit rate for each individual rational
+  correction using the finite bound. Author 4.36 and prepared 4.33
+  strict and stock passed, independent review pending.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
