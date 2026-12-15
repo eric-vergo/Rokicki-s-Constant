@@ -124,7 +124,11 @@ at each endpoint. [The transfer](MixedSharedReturn.lean) takes
 `jointSizeLaw`, supplied by the [native theorem](external/MixedSharedNative.lean).
 Author overlay elaboration passed with standard axioms. Native targeted
 stock replay passed on `external.MixedSharedNative` and `MixedShared`
-in session 51938. See the
+in session 51938. On 4.33 session 62323 passed 11 stock replays
+through `external.MixedShared`, including the two helpers exposed
+in the cluster proofs. Logs in `.lake/scratch/mixed-shared/r{433,437}.log`.
+[The remote-pair bound](MixedFarTargets.lean) is a separate statement
+only, elaborated on 4.33 and outside this replay. See the
 [scope and example](mixed-powers.md#displacements-across-disjoint-ternary-windows).
 Run `bash research/check-mixed-native.sh --shared` for 232 fresh inputs
 and 19 stock replays including all ten `--cluster` modules, reusing

@@ -359,6 +359,19 @@ binary displacement is determined modulo $P$, giving the count.
 Individual points in different windows need not have a common phase.
 Isolated returns remain open.
 
+**Next target, statement only.** [One remote pair](MixedFarTargets.lean)
+of distinct hits with both heights at least $J≥H$ and offsets still
+bounded by $k$ should force $L=⌊δJ/16⌋<2^{28k}$. If any two
+displacements in the strip have determinant $Δ≠0$, the proposed
+stronger bound is $L<|Δ|^7≤(2k^2)^7$. Use the remote pair's
+nonzero multiplier even for a vertical pair, where the powers of 3
+differ. Keep its finer residual $2^{-5L}$ when reducing, and use only
+$2^{-5k}$ for comparison with other edges. If its reduced denominator
+is $2^t q≤2^{4k}$ with $q$ odd, then $n+t≤(C'+4)L$ whenever
+$n≤C'k$. Thus the prime-grid exclusion should apply at scale $L$,
+ruling out $q=1$ by the period 1 test, including a pure power of 2
+before the shift. The residual need not be divided again after shifting.
+
 ## A moving-grid obstruction
 
 The [signed integer case](external/SignedGrid.lean) uses the

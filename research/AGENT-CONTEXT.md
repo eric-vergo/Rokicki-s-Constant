@@ -62,7 +62,8 @@ short notes after verification. Route paper results below to Lean.
   At `f385c10`, [all-window displacement bounds](mixed-powers.md#displacements-across-disjoint-ternary-windows)
   allow arbitrary ternary bases, differing binary starts and either sign.
   [The native proof](external/MixedSharedNative.lean) counts distinct vectors,
-  with independent replay pending. Arbitrarily late isolated returns remain open.
+  with independent replay pending. The [remote-pair bound](MixedFarTargets.lean)
+  is staged only. Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the
