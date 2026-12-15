@@ -100,6 +100,20 @@ Independent incremental stock replay passed all four portable modules
 on 4.36 and all five including the closed prime adapter on 4.33.
 [Quantifiers and two-sided example](prime-modulus-race.md#uniform-separation-and-root-limits)
 
+**Signed block sums.** The [modular lower bound](SignedBlockTargets.lean#L13-L24)
+allows any integer coefficients and shifts. It implies an
+[order restriction](SignedBlockTargets.lean#L26-L35) even for hits
+modulo $2^L$. The cutoff bounds the two-adic valuation of the
+multiplier, allowing arbitrarily large starts when this valuation
+stays small. [Proof, spacing consequences and hand check](block-sums.md#which-spacings-are-possible)
+At `fe56d18` the [4.36 implication](SignedBlock.lean) takes proportional
+grid separation. The [4.33 adapter](external/SignedBlock.lean)
+supplies that input. Author elaboration and incremental stock replay
+passed on both proof modules on 4.33 and the portable proof module
+on 4.36. All axiom checks reported only the standard three.
+Independent mathematical review passed. Independent kernel replay
+of these additions is pending.
+
 The [four closed endpoints](external/PowerDenominator.lean#L13-L24)
 at `db2a76f` passed author elaboration on the prepared 4.33 pin with
 only the standard three axioms. The [4.36 transfer](PowerDenominator.lean#L34-L39)
