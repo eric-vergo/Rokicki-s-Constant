@@ -95,8 +95,8 @@ short notes after verification. Route paper results below to Lean.
   on every stream iff the weight is integrable and $S$ meets the
   [multiples condition](SparseWalshTargets.lean#L14-L15).
   [Exact statement](PrimeXorDivergenceTargets.lean#L43-L45) and
-  [parity comparison](PrimeXorNoFourTargets.lean). Direct Lean and
-  author stock replay passed. Independent replay is in progress.
+  [parity comparison](PrimeXorNoFourTargets.lean). Direct Lean checks
+  and both author and independent stock replays passed through `c84a94b`.
   [Verification and finite controls](verified-program.md#averaged-short-prime-races-and-a-single-numerical-test)
 * **Erdős #251.** [Forecasts](verified-program.md#one-future-gap-and-matching-packets)
   and the [weighted count criterion](PrimePairBand.lean) leave irrationality

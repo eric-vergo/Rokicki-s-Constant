@@ -400,10 +400,10 @@ set $S$ and stream separately. The [definitions](PrimeXorKernelTargets.lean)
 use the actual odd primes and the unrounded distance in units of the
 bit length of $N$. At `4db15b4`, `kernelTransferLaw_proof` and
 `kernelOrderLaw_proof` passed direct Lean 4.36 checks with only the
-three standard axioms. At `fcee0d5` author stock replay passed 95 fresh
-elaborations, six kernel checks and all 83 standard-only axiom queries.
+three standard axioms. At `fcee0d5` author and independent runs each passed
+95 fresh elaborations, six stock replays and 83 standard-only axiom queries.
 The two updated dependencies are `PrimeTripleSupport` and `PrimeTripleLoss`.
-Independent replay of the six kernel modules is pending.
+The six kernel sources matched `4db15b4`.
 Run `bash research/check-prime-xor-kernel.sh`.
 For a [nonintegrable weight](PrimeXorDivergenceTargets.lean) with the
 same positivity and monotonicity, `divergenceLaw_proof` at `8c23d61`
@@ -421,9 +421,12 @@ exactly when the weight is integrable and $S$ contains a positive multiple
 of each positive integer. This leaves [actual prime cancellation](prime-xor.md)
 open. All 15 additions passed direct Lean 4.36 checks with only standard
 axioms. Author stock replay passed the ten through `68f8bd5` and the
-five through `c84a94b`. Together with the 95-module kernel run this covers
-110 modules, 21 stock replays and 101 standard-only axiom queries.
-Independent replay is in progress.
+five through `c84a94b`. Independent verification passed all 15 fresh
+elaborations, 15 stock replays and 18 axiom queries. Across both parts
+the reviewer matched all 110 modules and 76 tracked inputs to `c84a94b`
+and their review pins, with Mathlib `fc4f59e` and the joint verifier's
+module order. All 21 stock replays passed and all 101 axiom reports
+listed exactly `propext`, `Classical.choice` and `Quot.sound`.
 Run `bash research/check-prime-xor-joint.sh` on Lean 4.36. [Proof outline](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
 
 With the original exponential weight, the
