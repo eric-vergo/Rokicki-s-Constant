@@ -1,6 +1,6 @@
 # Released under Apache 2.0 license as described in LICENSE.
 # Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
-"""Compile the joint spacing proof against a prepared Tau Ceti cache, in isolation.
+"""Compile a combined prime and approximation proof against a prepared Tau Ceti cache, in isolation.
 
 The checked 4.33 inputs are from frenzymath/FormalPantheon (Apache 2.0).
 Apply compatibility edits only in the private build and retain the source notices.
@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +25,8 @@ SOURCES = {"BoundedGaps": GAPS, "Mathlib": MATH, "Batteries": BATT,
            "PrimeNumberTheoremAnd": ROOT / "vendor"}
 LOCAL = {"RokickiConstant", "RokickiConstantPNT", "research"}
 IMPORT = re.compile(r"^(?:(?:public|meta|private|all) )*import (?:all )?([.\w]+)", re.M)
-END = "research.external.MixedJointNative"
+END = ("research.external.WideOrder" if sys.argv[1:] == ["--wide"]
+       else "research.external.MixedJointNative")
 PATCHES = {
     "GranvilleRamarePrefix": ("| h X ih =>", "| ind X ih =>", 1),
     "SquarefreeReciprocalCoefficient": ("Finset.prod_le_prod ", "Finset.prod_le_prod₀ ", 1),
@@ -146,7 +148,7 @@ def check(work):
 
 if __name__ == "__main__":
     if Path.cwd() != BASE or Path(os.environ["HOME"]) != BASE / "home":
-        raise SystemExit("Run bash research/check-mixed-native.sh --joint")
+        raise SystemExit("Run bash research/check-mixed-native.sh --joint or --wide")
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=GAPS, text=True)
     if rev.strip() != "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1":
         raise ValueError("Unexpected BoundedGaps pin")
