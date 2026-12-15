@@ -74,6 +74,7 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapGroupTargets GapGroup GapLift GapOutputTargets GapCodeSum GapLiftPlan GapInterval \
     GapLiftInterval GapLiftCount GapLiftScale GapLiftSieve GapDenseLift GapLiftOffsets \
     GapLiftConverseTargets GapLiftAlphabet GapLiftShell GapLiftCover GapLiftConverse \
+    GapLiftCriticalTargets GapLiftCritical GapLiftSharpTargets GapModelDigits GapLiftSharp \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -101,6 +102,7 @@ import research.GapPairGrowing
 import research.GapPairExtended
 import research.GapLiftOffsets
 import research.GapLiftConverse
+import research.GapLiftSharp
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -118,6 +120,13 @@ open RokickiConstant.GapModel
 #print axioms LiftCount.prefixes
 #print axioms LiftCount.volume_zero
 #print axioms liftConverseLaw_proof
+#print axioms plan_of_budget
+#print axioms LiftPlan.rate_of_budget
+#print axioms critical_budget
+#print axioms critical_lower
+#print axioms criticalLiftLaw_proof
+#print axioms typicalLowerLaw_proof
+#print axioms criticalRationalLaw_proof
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof

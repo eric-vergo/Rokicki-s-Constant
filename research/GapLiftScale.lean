@@ -61,17 +61,23 @@ theorem lift_scale (B M : ℕ) {d : ℝ} (hd : log 2 < d) {δ : ℝ} (hδ : 0 < 
       rw [hz]
       exact mul_le_mul_of_nonneg_right hn.le hx.le
 
-theorem lift_plan (M N : ℕ) (hm : 0 < M) {d : ℝ} (hd : log 2 < d) :
-    ∃ P : LiftPlan M N, P.L = liftWidth d := by
-  obtain ⟨a,B,ha,hM,_,z,_,hp,hr,hs⟩ := liftBaseLaw_proof M N hm
-  obtain ⟨A,hA⟩ := eventually_atTop.mp ((lift_scale B M hd one_pos).and
+/-- Scales whose worst permitted displacement is little-o of log n / log log n. -/
+def liftBudget (L : ℕ → ℕ) : Prop :=
+  ∀ B M : ℕ, ∀ δ : ℝ, 0 < δ → ∀ᶠ n : ℕ in atTop,
+    ((B + M*2^(L n) : ℕ):ℝ)*log (log n) ≤ δ*log n
+
+theorem plan_of_budget (M N : ℕ) (hm : 0 < M) {L : ℕ → ℕ}
+    (hl : Monotone L) (hw : ∀ i, 0 < L i) (hs : liftBudget L) :
+    ∃ P : LiftPlan M N, P.L = L := by
+  obtain ⟨a,B,ha,hM,_,z,_,hp,hr,hz⟩ := liftBaseLaw_proof M N hm
+  obtain ⟨A,hA⟩ := eventually_atTop.mp ((hs B M 1 one_pos).and
     (loglog_grows.eventually_ge_atTop 1))
   let K := max a A
   let w := fun i ↦ if i ≤ K then primes i else z i
   -- Keep the original baseline through the new cutoff by rebuilding its prefix.
   have hle (i) : w i ≤ z i := by unfold w; split; exact (hp i).1; exact le_rfl
   refine ⟨⟨hm,K,B,ha.trans (le_max_left ..),hM.trans (le_max_left ..),w,?_,?_,?_,?_,
-    liftWidth d,liftWidth_mono ((log_pos (by norm_num)).trans hd),fun _ ↦ Nat.succ_pos _,?_⟩,rfl⟩
+    L,hl,hw,?_⟩,rfl⟩
   · intro i hi; exact ite_eq_left hi
   · intro i; unfold w; split
     · exact ⟨le_rfl,Nat.le_add_right ..,.refl _⟩
@@ -84,10 +90,15 @@ theorem lift_plan (M N : ℕ) (hm : 0 < M) {d : ℝ} (hd : log 2 < d) :
     unfold w at hi
     split at hi
     · contradiction
-    exact hs i hi
+    exact hz i hi
   · intro i hi
     obtain ⟨h₁,h₂⟩ := hA i ((le_max_right ..).trans hi)
     rw [one_mul] at h₁
     exact (le_mul_of_one_le_right (by positivity) h₂).trans h₁
+
+theorem lift_plan (M N : ℕ) (hm : 0 < M) {d : ℝ} (hd : log 2 < d) :
+    ∃ P : LiftPlan M N, P.L = liftWidth d := by
+  exact plan_of_budget M N hm (liftWidth_mono ((log_pos (by norm_num)).trans hd))
+    (fun _ ↦ Nat.succ_pos _) (fun B M _ ↦ lift_scale B M hd)
 
 end RokickiConstant.GapModel

@@ -10,34 +10,33 @@ import research.GapLiftSieve
 open Filter Real
 namespace RokickiConstant.GapModel
 
-private theorem double_scale {M N : ℕ} (P : LiftPlan M N) {d : ℝ} (hd : log 2 < d)
-    (he : P.L = liftWidth d) {δ : ℝ} (hδ : 0 < δ) :
+private theorem double_scale {M N : ℕ} (P : LiftPlan M N)
+    (hs : liftBudget P.L) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ n : ℕ in atTop, (P.cap (2*n):ℝ)*log (log n) ≤ 2*δ*log n := by
   have ht : Tendsto (fun n : ℕ ↦ 2*n) atTop atTop :=
     tendsto_atTop_mono (f := id) (fun n ↦ by simp only [id_eq]; omega) tendsto_id
-  filter_upwards [ht.eventually (lift_scale P.B M hd hδ),eventually_gt_atTop 1] with n h hn
+  filter_upwards [ht.eventually (hs P.B M δ hδ),eventually_gt_atTop 1] with n h hn
   have hx : (2:ℝ) ≤ n := by exact_mod_cast hn
   have hp : 0 < log n := log_pos (by linarith)
   have hh := log_le_log (by norm_num) hx
   have hl := log_le_log hp (log_le_log (by positivity)
     (Nat.cast_le.mpr (show n ≤ 2*n by omega)))
   unfold LiftPlan.cap
-  rw [he]
   refine (mul_le_mul_of_nonneg_left hl (by positivity)).trans (h.trans ?_)
   rw [Nat.cast_mul,Nat.cast_ofNat,log_mul (by norm_num) (by positivity)]
   nlinarith
 
-private theorem rate {M N : ℕ} (P : LiftPlan M N) {d c : ℝ} (hd : log 2 < d)
-    (hc : d < c) (he : P.L = liftWidth d) (w : ℕ → ℕ) :
+theorem LiftPlan.rate_of_budget {M N : ℕ} (P : LiftPlan M N) {d c : ℝ}
+    (hc : d < c) (hs : liftBudget P.L)
+    (hw : ∀ᶠ n : ℕ in atTop, log (log n) ≤ d*P.L n) (w : ℕ → ℕ) :
     ∀ᶠ n : ℕ in atTop, edits (P.output w) primes n * log (log n) ≤ c*n := by
   obtain ⟨C,hC,hr⟩ := retries
   let δ := min (1/2:ℝ) ((c-d)/(2+4*C))
-  have hd' : 0 < d := (log_pos (by norm_num)).trans hd
   have hδ : 0 < δ := by unfold δ; have := sub_pos.mpr hc; positivity
   have hl : δ ≤ 1/2 := min_le_left ..
   have hu : δ*(2+4*C) ≤ c-d := (le_div_iff₀ (by positivity)).mp (min_le_right ..)
-  filter_upwards [double_scale P hd he hδ,hr,loglog_grows.eventually_ge_atTop 1,
-    eventually_gt_atTop 1] with n h h₁ h₂ hn
+  filter_upwards [double_scale P hs hδ,hr,loglog_grows.eventually_ge_atTop 1,
+    eventually_gt_atTop 1,hw] with n h h₁ h₂ hn hw
   let b := P.cap (2*n)
   have hb : P.L (2*n) ≤ b := by
     refine (Nat.lt_two_pow_self (n := P.L (2*n))).le.trans ?_
@@ -66,9 +65,6 @@ private theorem rate {M N : ℕ} (P : LiftPlan M N) {d c : ℝ} (hd : log 2 < d)
   let E := edits (P.output w) primes n
   have hec : (E:ℝ)*P.L n ≤ n + (P.L n:ℝ) + 2*shortCount b (3*n)*P.L n := by
     exact_mod_cast P.edit_count w (by omega : 0 < n) hl'
-  have hw : log (log n) ≤ d*P.L n := by
-    rw [mul_comm,← div_le_iff₀ hd',he,liftWidth,Nat.cast_add,Nat.cast_one]
-    exact (Nat.lt_floor_add_one _).le
   apply le_of_mul_le_mul_right _ (show 0 < (P.L n:ℝ) by exact_mod_cast P.width n)
   calc
     _ = (E:ℝ)*P.L n * log (log n) := by ring
@@ -80,6 +76,17 @@ private theorem rate {M N : ℕ} (P : LiftPlan M N) {d c : ℝ} (hd : log 2 < d)
         (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
     _ ≤ c*n*P.L n := by
       linarith only [mul_le_mul_of_nonneg_right hu (by positivity : 0 ≤ (n:ℝ)*P.L n)]
+
+private theorem rate {M N : ℕ} (P : LiftPlan M N) {d c : ℝ} (hd : log 2 < d)
+    (hc : d < c) (he : P.L = liftWidth d) (w : ℕ → ℕ) :
+    ∀ᶠ n : ℕ in atTop, edits (P.output w) primes n * log (log n) ≤ c*n := by
+  apply P.rate_of_budget hc _ _ w
+  · rw [he]
+    exact fun B M _ ↦ lift_scale B M hd
+  · filter_upwards with n
+    have hd' : 0 < d := (log_pos (by norm_num)).trans hd
+    rw [mul_comm,← div_le_iff₀ hd',he,liftWidth,Nat.cast_add,Nat.cast_one]
+    exact (Nat.lt_floor_add_one _).le
 
 theorem fastLiftLaw_proof : fastLiftLaw := by
   intro M N hm c hc
