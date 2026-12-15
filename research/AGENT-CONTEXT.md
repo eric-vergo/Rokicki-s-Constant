@@ -215,8 +215,8 @@ short notes after verification. Route paper results below to Lean.
   simultaneously in every late shell $[n,2n)$. Each list of size $k+2$
   misses many starts up through any fixed power of $\log n$. The basic
   $k+1$ result at `b6989d0` passed 11 independent 4.33 stock replays.
-  At `d0fab84` all 19 modules passed fresh 4.33 checks and author stock
-  replay. Independent review pending.
+  At `d0fab84` all 19 modules passed author and independent fresh 4.33
+  checks and stock replay, including the cyclic control.
   **Open model test.** Concatenate $W_m=(110)^m(11000)^m$ for $m=1,2,\ldots$.
   Verify the seven-word length-four bound and all three inputs, including
   the common-mean budget using phase means $-1/3$ and $1/5$. Only the

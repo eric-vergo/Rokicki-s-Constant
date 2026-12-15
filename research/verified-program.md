@@ -1269,8 +1269,10 @@ The two guarded inputs supply 295 and 26 compiled dependencies.
 At `d0fab84` author 4.33.0 (`d8b18978`) fresh elaboration and stock
 replay passed for all 19 modules including all 11 from the basic proof,
 with 280 compiled imports checked, 31 standard-three reports and no
-diagnostics. All 20 source and launcher files matched the pin after replay.
-Independent verification pending.
+diagnostics. Independent fresh elaboration and stock replay matched
+all 19 modules, 31 reports and 280 imports. All 20 files matched the pin.
+The 299-source and 295-object guard and the 26-object switch guard passed
+before and after both runs. The cyclic control was reproduced independently.
 
 At `b6989d0` author 4.33.0 (`d8b18978`) fresh elaboration and stock replay passed
 for all 11 modules including `PrimeBlocks`, with 280 import paths checked,
