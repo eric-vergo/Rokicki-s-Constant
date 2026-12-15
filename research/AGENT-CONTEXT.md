@@ -95,6 +95,8 @@ short notes after verification. Route paper results below to Lean.
   of radius $δ\log N$ capture only $o(N)$ starts for fixed $s<1$
   by the [cover theorem](GapCoverDimension.lean). The
   [entropy rate](GapEntropy.lean) gives $H(⌊G_i⌋)∼\log\log N$.
+  For each [fixed block of $k$ integer tails](GapBlockEntropy.lean)
+  the limit after division by $\log\log N$ is $k$.
   The [conditional entropy criterion](GapEntropyPhase.lean) still needs
   an additive lower bound. Two successive integer tails
   [recover each odd-prime gap](GapTailDecode.lean).

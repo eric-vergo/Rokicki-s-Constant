@@ -837,7 +837,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 94 modules, 32 axiom checks and
+`bash research/check-gap-intensity.sh` for 100 modules, 34 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -907,6 +907,15 @@ The [criterion](GapEntropyPhase.lean) asks for every $t≥1$ to beat this
 bound by a fixed positive margin depending on $t$ on arbitrarily late
 shells. This additive lower estimate is open. All 32 standard axiom
 checks passed author 4.36 elaboration. Independent replay is pending.
+
+For every fixed $k≥1$, form $Y_i,…,Y_{i+k-1}$ with $N≤i<2N$
+and no wraparound. The [block entropy theorem](GapBlockEntropy.lean)
+at `8465977` gives $H(Y_i,…,Y_{i+k-1})/\log\log N→k$.
+The [finite product comparison](GapProductCost.lean) uses a common
+empirical reference sample without assuming independence. The
+[tuple bound](GapWordFiber.lean) controls each word on good starts.
+Author 4.36 elaboration passed all 34 standard axiom checks.
+Independent replay of this extension is pending.
 
 ### How rare can the prime-gap witnesses be?
 
