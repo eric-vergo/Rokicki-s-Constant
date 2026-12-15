@@ -114,8 +114,21 @@ at `26f4d09` exited 0 with 223 fresh modules, all ten stock replays,
 70 standard-only axiom reports, 83 warnings and no errors. All 110
 hashes matched. The reviewer checked the horizontal exception and
 the determinant sums 483 and 484. See `.lake/scratch/cluster-review.QW2g7v`.
-[A shared denominator across ternary windows](MixedSharedTargets.lean)
-is staged separately as a statement only on 4.33.
+
+**Across windows.** At `f385c10`, [the fixed-precision proof](external/MixedShared.lean)
+on 4.33 and 4.37.0-rc2 covers the anchored denominator, arbitrary
+[displacements and the forbidden pair](MixedDisplacementTargets.lean).
+[The actual-tolerance target](MixedSharedReturnTargets.lean) allows
+$n≤CH$ with a separate ternary base for each pair and lower height $H$
+at each endpoint. [The transfer](MixedSharedReturn.lean) takes
+`jointSizeLaw`, supplied by the [native theorem](external/MixedSharedNative.lean).
+Author overlay elaboration passed with standard axioms. Native targeted
+stock replay passed on `external.MixedSharedNative` and `MixedShared`
+in session 51938. See the
+[scope and example](mixed-powers.md#displacements-across-disjoint-ternary-windows).
+Run `bash research/check-mixed-native.sh --shared` for 232 fresh inputs
+and 19 stock replays including all ten `--cluster` modules, reusing
+the pinned Tau Ceti and Mathlib cache. Independent replay pending.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary

@@ -59,8 +59,10 @@ short notes after verification. Route paper results below to Lean.
   in a proportional square. [Native proof](external/MixedBoxNative.lean)
   Independent replay at `26f4d09` passed on all ten new modules
   after fresh elaboration of 223 inputs.
-  [Shared denominators across windows](MixedSharedTargets.lean) are
-  a separate staged target. Arbitrarily late isolated returns remain open.
+  At `f385c10`, [all-window displacement bounds](mixed-powers.md#displacements-across-disjoint-ternary-windows)
+  allow arbitrary ternary bases, differing binary starts and either sign.
+  [The native proof](external/MixedSharedNative.lean) counts distinct vectors,
+  with independent replay pending. Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

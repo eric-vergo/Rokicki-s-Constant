@@ -318,18 +318,46 @@ the right side and the factor $3^{d(j_1+j_2+j_3)}$ on the left.
 of $2$ congruent modulo $P$. Their difference is the signed doubled
 area. This restricts simultaneous hits while leaving isolated ones open.
 
-**Next target, statement only.** [Disjoint ternary windows](MixedSharedTargets.lean)
-share the same binary base $n$ and precision $2^{-8k}$. Assume one
-pair has binary offsets $0,a$ with $a>0$. Its odd anchored multiplier
-should force an odd common denominator $q$. For any other pair
-$(i,j),(i',j')$ with its own ternary base, eliminate that base before
-comparing the rational approximations to $2^nρ$. The target is
-$q∣2^i3^{j'}-2^{i'}3^j$ across all such pairs. When $j≠j'$, first
-normalize their ternary minimum to zero to force $3$ coprime to $q$.
-If all pairs are horizontal there is no such unit requirement.
-The proposed order divides the determinant of any two within-window
-displacements, even across windows. The phases of unrelated individual
-points need not agree. Existence of the anchored pair is a hypothesis.
+## Displacements across disjoint ternary windows
+
+Fix $δ>0$ and $C∈ℕ$. For all sufficiently large $H$, take any
+$n≤CH$ and $k=⌊δH/16⌋$. An edge joins two hits as above in a box
+$[n,n+k]×[m,m+k]$ with both endpoint heights at least $H$. Here
+height is the larger exponent. Different edges may use arbitrary
+$m$, even in disjoint ternary windows, and different binary starts
+within the strip. The [native theorem](external/MixedSharedNative.lean)
+gives **one** $P$ with $P^7>k$ dividing every determinant of two such
+displacements. The [bound on distinct signed vectors](MixedSharedReturnTargets.lean)
+is $(2k+1)(1+⌊2k/P⌋)=O(k^{13/7})$. Translating a vector to another
+window does not increase this count. It gives no bound on the number
+of occurrences of the same vector.
+
+For example, take $δ=C=1$, $n=H$, $r=k-2$ and $k≥3$. In the window
+at $m=0$ take offsets $(0,0),(r,r+1)$. In the window at $m=3H$
+take $(1,0),(r+2,r+2)$. The displacement determinant is
+$r(r+2)-(r+1)^2=-1$. At $r=10$ this is $120-121$.
+The four hits cannot coexist in the eventual range, since then
+$P∣1$. This checks the offsets only. It neither supplies hits nor
+asserts that $k=12$ is beyond the threshold. Taking $r$ growing
+keeps both displacements proportional to $H$.
+
+At [fixed precision](external/MixedShared.lean) $2^{-8k}$ with
+$n≤Ck$, eliminate each edge's ternary base to approximate $2^nρ$.
+The absolute multiplier $|2^i3^{j'}-2^{i'}3^j|$ is at most $2^{4k}$
+and the residual is at most $2^{-5k}$. Thus [one reduced denominator](MixedEdgeRatio.lean)
+divides every multiplier, since $2·2^{4k}·2^{-5k}<1$ for $k≥2$.
+A pair with binary offsets $0,a$ and $a>0$ gives the
+[odd denominator](MixedSharedTargets.lean) directly, with $1<q≤2^{3k}$.
+For the [unanchored result](MixedShared.lean) use any pair with
+different binary offsets and absorb the denominator's power $2^t$
+into $n+t≤(C+4)k$. The prime grid obstruction applies to the odd
+part. When all edges are vertical, every binary displacement is zero.
+If any edge changes ternary exponent, [normalizing its ternary minimum](MixedEdgeSystem.lean)
+forces 3 to be a unit modulo the odd part. For horizontal edges alone
+this extra condition is unnecessary. At fixed ternary displacement the
+binary displacement is determined modulo $P$, giving the count.
+Individual points in different windows need not have a common phase.
+Isolated returns remain open.
 
 ## A moving-grid obstruction
 
