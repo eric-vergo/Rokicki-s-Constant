@@ -9,7 +9,8 @@ import research.CrossBaseThirdCollision
 
 namespace RokickiConstant.CrossBase.CoprimeGrid
 
-private theorem transfer {x y c : ℝ} {s : ℤ} {u v : ℕ → ℕ} {L : ℕ}
+/-- Subtract two edges to move a binary grid difference to a sparse grid difference. -/
+theorem transfer {x y c : ℝ} {s : ℤ} {u v : ℕ → ℕ} {L : ℕ}
     (hs : s = 1 ∨ s = -1) (hg : GridAt L (x - y))
     (hu : IntCongr (3 * x) (c + s * expansionTail 4 u 0))
     (hv : IntCongr (3 * y) (c + s * expansionTail 4 v 0)) :
@@ -22,7 +23,8 @@ private theorem transfer {x y c : ℝ} {s : ℤ} {u v : ℕ → ℕ} {L : ℕ}
     linarith [congrArg (fun z : ℝ ↦ (2 ^ L - 1) * z) ha,
       congrArg (fun z : ℝ ↦ (2 ^ L - 1) * z) hb]
 
-private theorem compress {u v : ℕ → ℕ} {L : ℕ} (hu : ∀ i, u i ≤ 1) (hv : ∀ i, v i ≤ 1)
+/-- Reading a sparse difference in binary halves its grid parameter. -/
+theorem compress {u v : ℕ → ℕ} {L : ℕ} (hu : ∀ i, u i ≤ 1) (hv : ∀ i, v i ≤ 1)
     (hg : GridAt (2 * L) (expansionTail 4 u 0 - expansionTail 4 v 0)) :
     GridAt L (binaryTail u 0 - binaryTail v 0) := by
   obtain ⟨a, ha⟩ := hg
