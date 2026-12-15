@@ -99,9 +99,10 @@ For q=3 and b=4 the condition holds whenever Q divides 4ᴸ−1 for some odd L. 
 Let $L$ be odd, $Q>0$ divide $4^{2L}-1$, $t≥0$ and $A$ be any integer.
 If either $3ρ+F(1/4)$ or $3ρ-F(1/4)$ is $A/(2^t Q)$, then **$Q$ divides $15A$**.
 Thus a reduced odd denominator of 45 is impossible, since $45$ divides $4^6-1$.
-In this example $45∣15A$ means $3∣A$, so any surviving fraction reduces
-to denominator $15·2^t$. The reduced odd denominators 65 and 91 are
-also impossible. The factor 15 cannot be discarded by this argument.
+In this example $45∣15A$ means $3∣A$, so any surviving fraction can be
+written over $15·2^t$. An even numerator permits further cancellation
+of powers of two. The reduced odd denominators 65 and 91 are also
+impossible. The factor 15 cannot be discarded by this argument.
 [General theorem](CrossBaseHalfPeriod.lean) ·
 [Original primes and the 45 example](external/CrossBaseHalfPeriod.lean)
 
