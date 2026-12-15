@@ -209,12 +209,14 @@ short notes after verification. Route paper results below to Lean.
   Independent Lean 4.36 replay passed at `12a7334` with 12 fresh
   and 197 matched modules, 133 standard-only reports and four matched
   CLI trees. The additive threshold for #251 remains open.
-  At `0502ece` the [quantitative substitutions](GapDenseLiftTargets.lean)
-  realize every target in a nondegenerate interval at fixed modulus
-  with $≤cn/\log\log n$ edits per late shell for each $c>\log 2$.
-  The [offset agreement](GapLiftOffsets.lean) holds for any common
-  $o(\log\log n)$ offsets in $[0,n]$ outside $o(n)$ starts. Author
-  strict elaboration passed. Stock and independent checks are pending.
+  At `337026f` the [fixed-modulus replacements](GapLiftCriticalTargets.lean)
+  realize an interval of targets at edit rate $\limsup E_n\log\log n/n≤\log 2$.
+  [Offset agreement](GapLiftOffsets.lean) holds for any common
+  $o(\log\log n)$ offsets in $[0,n]$ outside $o(n)$ starts. The
+  [lower rate](GapLiftSharpTargets.lean) holds for almost every target
+  under two-sided logarithmic displacements. Individual rational targets
+  have only the upper result. Author strict elaboration passed on 4.36.
+  Final stock checks and independent review are pending.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

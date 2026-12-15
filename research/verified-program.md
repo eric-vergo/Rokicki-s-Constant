@@ -1592,19 +1592,36 @@ $ℓ−38\log ℓ$ reaches these lengths but lacks additive precision.
 The elementary constraint
 $H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
 
-**Short observations and sparse edits.** At `0502ece` the
-[interval theorem](GapDenseLift.lean) holds for every fixed modulus
-$M≥1$, fixed initial segment and $c>\log 2$. Every real target in a
-nondegenerate interval is $\sum_i x_i/2^{i+1}$ for strictly increasing
-integers with that prime prefix, $x_i≡p_i\pmod M$, $x_i≥p_i$ and
-eventually $x_i−p_i≤\log i$. On every late shell $[n,2n)$ at most
-$cn/\log\log n$ entries change. The construction can depend on $c$.
-The [offset theorem](GapLiftOffsets.lean) makes all observations at a
-common set of $o(\log\log n)$ offsets in $[0,n]$ identical to those
-of actual primes except at $o(n)$ starts. The offsets may vary with $n$.
-This controls bounded empirical tests, with no claim about the exceptional
-starts or additive entropy errors. The entries need not be prime.
-Taking $4∣M$ preserves the complete reading of the odd primes modulo four.
+**Sharp edit rate for intervals of targets.** At `337026f`, for every
+fixed $M≥1$ and prefix length $N$, the [interval theorem](GapLiftCritical.lean)
+gives $a<b$ such that each $y∈[a,b]$ is $\sum_{i≥0} x_i/2^{i+1}$
+for strictly increasing natural numbers with $x_i=p_i$ for $i<N$,
+$x_i≡p_i\pmod M$, $x_i≥p_i$ and eventually $x_i−p_i≤\log i$.
+For $E_n=\#\{n≤i<2n:x_i≠p_i\}$ the [same sequence](GapLiftCriticalTargets.lean)
+satisfies $E_n\log\log n≤cn$ eventually for every $c>\log 2$.
+This gives a limsup bound and leaves the eventual cap at equality open.
+With modulus $4M$, prefix length at least one and a rational target
+in the interval, the [rational replacement](GapLiftSharp.lean)
+has $x_0=2$ and preserves every bit of the
+[original reading](GapModelDigits.lean). Its entries need not be prime.
+
+For a common finite offset set $D_n⊆[0,n]$, at most
+$|D_n|(E_n+E_{2n})$ shell starts have even one differing observation.
+Thus [offset agreement](GapLiftOffsets.lean) holds outside $o(n)$ starts
+for $|D_n|=o(\log\log n)$. This controls bounded empirical tests with
+arbitrary such offsets varying by shell. It leaves exceptional starts
+and additive entropy errors uncontrolled.
+
+The [converse](GapLiftConverse.lean) covers every natural-valued
+sequence with eventual $|x_i−p_i|≤A\log i$ for some $A>0$.
+No monotonicity or congruence assumption is needed.
+The [shell count](GapLiftShell.lean) for rate $c$ is at most
+$\exp((c+o(1))n)$, while the [tail error](GapLiftCover.lean)
+relative to the prime sum is at most $A(n+1)2^{-n}$. Thus a single
+Lebesgue-null exceptional set suffices for the [lower bound](GapLiftSharpTargets.lean).
+Outside it, every realization has $\limsup E_n\log\log n/n≥\log 2$.
+The bound is sharp for almost every target in the constructed interval.
+It supplies no lower bound for a prescribed rational target.
 
 For a local check, $p_{59},…,p_{62}=281,283,293,307$. With $M=2$ the
 [baseline](GapLiftBase.lean) started at 281 is $281,287,293,307$.
@@ -1612,10 +1629,11 @@ Take a local displacement bound 4 and width two. Gap 10 fails the
 strict cutoff $4+2·2^2=12$, so take the first bit alone. Gap 14
 succeeds. Bits 111 add $2,0,6$ to the first three baseline entries,
 the same weighted sum as $2,2,2$. This checks the fallback and the
-[compression](GapLiftPlan.lean), not the asymptotic schedule.
+[compression](GapLiftPlan.lean) on a finite segment.
 Author strict elaboration passed on Lean 4.36. The expanded
-`bash research/check-gap-intensity.sh` has 233 modules and 142 queries.
-Stock and independent checks are pending.
+`bash research/check-gap-intensity.sh` has 243 modules and 155 queries.
+Stock passed through the converse at `0d02052`. Final stock checks and
+independent review are pending.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
