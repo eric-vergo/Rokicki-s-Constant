@@ -632,10 +632,20 @@ For any one finite prime band of bounded reciprocal sum, the
 and every repeated shift pattern. It combines [unit residues](PrimeLagBandSlots.lean),
 [single-prime coefficients](PrimeLagBandLocal.lean) with cost $O(1/p)$
 per exceptional prime, and [generic truncation error](PrimeLagCapSlots.lean)
-$O(2^{-L})$. Author direct Lean 4.33 checks passed through `f55c803`
-with standard axioms. Stock and independent checks are pending.
-Still needed are [signed cancellation over offsets](PrimeLagBandSignTargets.lean),
-products across bands, the projection and all prime progression errors.
+$O(2^{-L})$. Individual stock Lean 4.33 checks passed for 17 modules
+through `f55c803` in run `88248`.
+
+[Signed collision sums](PrimeLagBandEvent.lean) over distinct positive
+offsets through $H$ cost at most $136H^2$ for four offsets and $8H^2$
+for three with one doubled. Each [band reciprocal sum](PrimeLagBandHarmonic.lean)
+is at most 4. At $b=20$ the [supported moduli](PrimeLagBandSupport.lean)
+are at most $y^{42}$ and the [test at 1](PrimeLagBandMass.lean) retains
+at least half the full Euler product, hence at least $(\log y)/2$.
+Direct author checks passed through `29cec70` with standard axioms.
+Use `bash research/check-prime-lag.sh --fourth` for the combined
+closure. Full and independent replay are pending. Products of signed
+expansions across bands, the projection and prime progression errors
+remain open, so the $d^{4/3}$ conclusion remains conditional.
 
 ### Averaged short prime races and a single numerical test
 
