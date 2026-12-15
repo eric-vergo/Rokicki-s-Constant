@@ -66,6 +66,9 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapPairOrdered GapPairSieveRange GapPairSmallSets \
     GapInformationLayers GapPairAdditive \
     GapPairGrowingTargets GapPairPolynomial GapPairGrowing \
+    GapPairLongTargets PrimeFactorialMass PrimeShortTupleTargets PrimeDifferenceMass \
+    PrimeShortDenominator PrimeShortTuple GapPairExtendedTargets GapShortBudget \
+    GapShortShell GapShortAtoms GapPairFinite GapPairExtended \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -90,6 +93,7 @@ import research.GapShannonMoment
 import research.GapUnfolded
 import research.GapPairRate
 import research.GapPairGrowing
+import research.GapPairExtended
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -210,5 +214,19 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms pairUniformLoss_proof
 #print axioms pairGrowingLaw_proof
 #print axioms pairSequenceLaw_proof
+#print axioms factorialMassLaw_proof
+#print axioms differenceMassLaw_proof
+#print axioms short_denominator
+#print axioms shortTupleLaw_proof
+#print axioms short_budget
+#print axioms short_shell
+#print axioms short_atom
+#print axioms span_loss
+#print axioms pairFiniteLaw_proof
+#print axioms pairExtendedLaw_proof
+#print axioms pairLongLaw_proof
+#print axioms pair_half_upper
+#print axioms pairPowerLaw_proof
+#print axioms pairSubpowerLaw_proof
 LEAN
 "$bin/lean" "$out/Check.lean"
