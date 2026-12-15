@@ -109,4 +109,14 @@ theorem movingTupleLaw_proof : movingTupleLaw := by
     div_le_iff₀ (zero_lt_one.trans_le (weight_one T))] at ht
   exact ht
 
+/-- The finite bound before fixing the dimension or choosing the sieve level. -/
+theorem variable_tuple_bound (X N : ℕ) (hN : 0 < N) {r : ℕ} (hr : 0 < r)
+    (T : Finset ℕ) (hc : T.card = r) :
+    let M := Nat.factorial (2*r^2+r^4)
+    ∃ G : ℝ, 1 ≤ G ∧ (log ((N:ℝ)+1) / M)^r / 2 ≤ G ∧
+      (primeCount (fun n ↦ ∀ a ∈ T, (n+a).Prime) X : ℝ) /
+        (∏ d ∈ differences T, tripleLoss d) ≤
+      (((M*N)^r:ℕ):ℝ)+1 + X/G + ((((M*N)^r:ℕ):ℝ)+1)^4 :=
+  moving_finite X N hN hr T hc
+
 end RokickiConstant.PrimeTupleSelberg
