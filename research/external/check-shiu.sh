@@ -199,6 +199,13 @@ research/CrossBaseColumnGrid.lean
 research/CrossBaseLayerTargets.lean
 research/CrossBaseLayers.lean
 research/CrossBaseLayerBound.lean
+research/CrossBaseOrbitTargets.lean
+research/CrossBaseOrbitExample.lean
+research/CrossBaseOrbitPhase.lean
+research/CrossBaseOrbitFactor.lean
+research/CrossBaseOrbitBoundTargets.lean
+research/CrossBaseOrbitSieve.lean
+research/CrossBaseOrbitBound.lean
 research/CrossBaseFifteenths.lean
 research/CrossBaseFifteenthsWord.lean
 research/CrossBasePrimeWord.lean
@@ -367,7 +374,8 @@ audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGr
   audit_adapter CrossBaseCoprimeGrid 7 && audit_adapter CrossBaseHalfPeriod 2 &&
   audit_adapter CrossBaseQuarterPeriod 2 && audit_adapter CrossBaseEighthPeriod 2 &&
   audit_adapter CrossBaseOpposite 2 && audit_adapter CrossBaseQuartet 2 &&
-  audit_adapter CrossBaseColumn 2 && audit_adapter CrossBaseLayers 2 || exit 1
+  audit_adapter CrossBaseColumn 2 && audit_adapter CrossBaseLayers 2 &&
+  audit_adapter CrossBaseOrbit 2 && audit_adapter CrossBaseOrbitBound 1 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"

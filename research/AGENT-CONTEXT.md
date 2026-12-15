@@ -27,9 +27,10 @@ short notes after verification. Route paper results below to Lean.
   [signed grid obstruction](SignedGridTargets.lean) charges the product
   of the coefficient magnitudes with bounded term count and small
   doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
-* **Cross-base.** For either sign the [reduced denominator](external/CrossBaseLayers.lean)
-  is 15 or has three distinct primes in different
-  [period layers](CrossBaseLayerTargets.lean), one at least 193.
+* **Cross-base.** For either sign the [reduced odd denominator](external/CrossBaseOrbitBound.lean)
+  is 15 or at least 9615 with three distinct prime factors in different
+  [period layers](CrossBaseLayerTargets.lean). The [signed orbit test](external/CrossBaseOrbit.lean)
+  rules out 2895, which meets the three-layer condition alone.
   The [eighth-period prime adapter](external/CrossBaseEighthPeriod.lean)
   gives $Q∣15A$ if $Q∣4^{8L}-1$, $L$ odd, $Q>0$, and
   $3ρ±F(1/4)=A/(2^tQ)$. The [negating rotation adapter](external/CrossBaseOpposite.lean)

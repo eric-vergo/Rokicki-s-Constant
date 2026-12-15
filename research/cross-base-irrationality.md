@@ -234,6 +234,25 @@ equations alone are insufficient. At $P=16$ the binary numerators
 $43946,39834,26470$ over $65535$ satisfy the first two equations with
 $s=1$, but [no third predecessor](CrossBaseDescentExample.lean) is possible.
 
+### Prime factors of a reduced denominator
+
+Write $3ρ±F(1/4)=A/(2^tQ)$ with $Q$ odd and coprime to $A$.
+For odd $L$ split $4^{2^aL}-1$ into $D_0=4^L-1$ and
+$D_{i+1}=4^{2^iL}+1$ for $i<a$. Two positive layers are excluded by
+the [quartet argument](external/CrossBaseQuartet.lean). One positive
+layer with $D_0$ forces fifteenths by [mixed columns](external/CrossBaseColumn.lean).
+Outside $Q=15$, [three distinct layers](external/CrossBaseLayers.lean)
+therefore contribute prime factors of $Q$, with at least one prime $≥193$.
+
+The [first sparse predecessor](CrossBaseOrbitPhase.lean) retains denominator $Q$.
+For $Q=qR$ and $R∣4^n-1$, subtracting the sparse rotation by $n$ gives
+a signed difference on the $q$-grid. If $Q∤4^n-1$ this difference is nonzero.
+[All its rotations](external/CrossBaseOrbit.lean) must avoid the open middle third.
+The test fails for $q=193$ and $449$, yielding
+[$Q=15$ or $Q≥9615$](external/CrossBaseOrbitBound.lean).
+For example $2895=3·5·193$ passes the three-layer condition at $L=3$,
+but $R=15$ and $n=2$ exclude it.
+
 ### Denominators five and fifteen
 
 For Q=5, four has order two modulo five. The coprime-grid argument does not apply, but the sparse-coefficient orbit obstruction excludes every A/(5·2ᵗ), with arbitrary t ≥ 0, for both 3ρ + F(1/4) and 3ρ − F(1/4). On clearing denominators, the sparse coefficient has odd part five. [Denominator-five corollary](external/CrossBaseCoprimeGrid.lean)
@@ -398,7 +417,9 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseQuartetGrid CrossBaseColumnTargets CrossBaseColumnGridTargets CrossBaseColumnCollision \
     CrossBaseColumnSplit CrossBaseColumnPeriod CrossBaseColumnTransfer CrossBaseColumnPath \
     CrossBaseColumnStart CrossBaseColumnGrid CrossBaseLayerTargets CrossBaseLayers \
-    CrossBaseLayerBound CrossBaseOrbitTargets CrossBaseOrbitExample CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
+    CrossBaseLayerBound CrossBaseOrbitTargets CrossBaseOrbitExample CrossBaseOrbitPhase \
+    CrossBaseOrbitFactor CrossBaseOrbitBoundTargets CrossBaseOrbitSieve CrossBaseOrbitBound \
+    CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
     CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
     CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \
     CrossBaseEighthRotation CrossBaseEighthCollision CrossBaseEighthPeriod \
