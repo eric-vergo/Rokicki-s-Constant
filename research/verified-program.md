@@ -179,10 +179,17 @@ for the six new modules including the [finite bracket bound](ShiftBand.lean).
 All five additional reports used only the standard three axioms.
 Run `bash research/check-mixed-native.sh --shifts` for the 225-module
 closure with the same inherited dependencies as `--wide`.
-Independent replay is pending. The [exact search and controls](shift-convergents.md#checking-finite-heights)
+Independent session 32530 on `ea40ffe` exited 0 with 225 fresh modules,
+stock replay of `research.external.ShiftConvergent`, 78 standard-only
+axiom reports, 83 warnings and no errors. All 114 live hashes matched.
+The [exact search and controls](shift-convergents.md#checking-finite-heights)
 at `baff97c` cover all reduced denominators through $2^{64}$
 at $η=1/4,1/100$ using interval arithmetic in Python. The respective
 counts are 25 and 930. At $1/100$ a convergents-only search misses 108.
+Independent checks certified every witness and flag using both 320-bit
+sieve endpoints. All five tests, the direct checks through 321 and
+the explicit low-precision failures passed. Logs are under
+`.lake/scratch/shifts-review.RjMu4i`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,

@@ -35,8 +35,10 @@ short notes after verification. Route paper results below to Lean.
   covered 219 fresh modules and stock replay of the adapter.
   The [signed-shift test](shift-convergents.md) at `04061d3` converts
   unbounded residual hits into an equivalent reduced convergent criterion.
-  Author stock replay passed for the six added modules. The [finite CLI](check-shift-convergents.py)
-  at `baff97c` also covers nonconvergents through the strict cutoff.
+  Independent verification of `ea40ffe` passed for 225 fresh native
+  modules and stock replay of the adapter. The [finite CLI](check-shift-convergents.py)
+  includes nonconvergents. Independent checks covered all reported hits
+  through $2^{64}$ for $η=1/4$ and $1/100$ and both low-precision failures.
   Infinite occurrence remains open.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
