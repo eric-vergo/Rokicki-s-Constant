@@ -25,10 +25,16 @@ SOURCES = {"BoundedGaps": GAPS, "Mathlib": MATH, "Batteries": BATT,
            "PrimeNumberTheoremAnd": ROOT / "vendor"}
 LOCAL = {"RokickiConstant", "RokickiConstantPNT", "research"}
 IMPORT = re.compile(r"^(?:(?:public|meta|private|all) )*import (?:all )?([.\w]+)", re.M)
+SMOOTH = sys.argv[1:] == ["--smooth"]
 END = {
     "--shifts": "research.external.ShiftConvergent",
     "--wide": "research.external.WideOrder",
 }.get(sys.argv[1] if len(sys.argv) > 1 else "", "research.external.MixedJointNative")
+SMOOTH_MODULES = (
+    "SmoothPackingTargets", "SmoothBins", "SmoothPacking", "SmoothCount",
+    "SmoothModelTargets", "SmoothModel", "SmoothBridgeTargets", "SmoothBridge",
+    "SmoothExampleTargets", "SmoothExample",
+)
 PATCHES = {
     "GranvilleRamarePrefix": ("| h X ih =>", "| ind X ih =>", 1),
     "SquarefreeReciprocalCoefficient": ("Finset.prod_le_prod ", "Finset.prod_le_prod₀ ", 1),
@@ -69,14 +75,15 @@ def proof_edits(name, text):
 
 def order(src):
     """Postorder traversal. Read no Shiu or Erdos project sources."""
-    hashes = dict(reversed(s.split()) for s in
+    hashes = {} if SMOOTH else dict(reversed(s.split()) for s in
                   (ROOT / "research/primitive-mean-sources.sha256").read_text().splitlines())
     modules = {}
     shutil.copyfile(ROOT / "LICENSE", src / "LICENSE")
     for package, lic in [("BoundedGaps", GAPS.parent / "LICENSE"),
                          ("PrimeNumberTheoremAnd", ROOT / "vendor/LICENSE.PrimeNumberTheoremAnd"),
                          ("Mathlib", MATH / "LICENSE"), ("Batteries", BATT / "LICENSE")]:
-        shutil.copyfile(lic, src / ("LICENSE." + package))
+        if not SMOOTH or package in {"Mathlib", "Batteries"}:
+            shutil.copyfile(lic, src / ("LICENSE." + package))
 
     def visit(name):
         if name in modules:
@@ -84,6 +91,8 @@ def order(src):
         if not re.fullmatch(r"\w+(?:\.\w+)*", name):
             raise ValueError(name)
         pkg = name.split(".")[0]
+        if SMOOTH and pkg not in LOCAL | {"Mathlib", "Batteries", "Lean"}:
+            raise ValueError(f"Unexpected smooth count dependency: {name}")
         if pkg in {"TauCeti", "Lean"}:
             return
         if pkg not in SOURCES and pkg not in LOCAL:
@@ -106,7 +115,11 @@ def order(src):
         (src / path).write_text(text)
         modules[name] = path
 
-    visit(END)
+    if SMOOTH:
+        for name in SMOOTH_MODULES:
+            visit("research." + name)
+    else:
+        visit(END)
     if hashes:
         raise ValueError("Unexpected BoundedGaps closure")
     return modules
@@ -132,8 +145,9 @@ def check(work):
     for package in ("Mathlib", "Batteries"):
         if Path(package) in parents:
             mirror(SOURCES[package] / ".lake/build/lib/lean", build, Path(package), parents)
+    extra = "" if SMOOTH else f"{BASE}/build:"
     env = dict(os.environ, LEAN_NUM_THREADS="1",
-               LEAN_PATH=f"{build}:{BASE}/build:" + (BASE / "libpath").read_text().strip())
+               LEAN_PATH=f"{build}:{extra}" + (BASE / "libpath").read_text().strip())
     for i, (name, path) in enumerate(modules.items(), 1):
         obj = build / path.with_suffix(".olean")
         obj.parent.mkdir(exist_ok=True, parents=True)
@@ -145,14 +159,17 @@ def check(work):
         print(f"{i}/{len(modules)} {name}", flush=True)
         subprocess.run([BIN / "lean", *options, "-R", src, "-o", obj, src / path],
                        cwd=src, env=env, check=True)
-    subprocess.run([BIN / "leanchecker", "-v", END], cwd=src, env=env, check=True)
+    replay = ["research." + m for m in SMOOTH_MODULES] if SMOOTH else [END]
+    for name in replay:
+        subprocess.run([BIN / "leanchecker", "-v", name], cwd=src, env=env, check=True)
 
 
 if __name__ == "__main__":
     if Path.cwd() != BASE or Path(os.environ["HOME"]) != BASE / "home":
-        raise SystemExit("Run bash research/check-mixed-native.sh --joint, --wide or --shifts")
-    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=GAPS, text=True)
-    if rev.strip() != "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1":
-        raise ValueError("Unexpected BoundedGaps pin")
+        raise SystemExit("Run bash research/check-mixed-native.sh --joint, --wide, --shifts or --smooth")
+    if not SMOOTH:
+        rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=GAPS, text=True)
+        if rev.strip() != "ffbb65c21afc8a36ace67720f1b0df1c63d26bd1":
+            raise ValueError("Unexpected BoundedGaps pin")
     with tempfile.TemporaryDirectory(dir=BASE / "tmp") as temp:
         check(Path(temp))
