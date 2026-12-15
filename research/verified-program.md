@@ -328,9 +328,11 @@ and periodic controls. These intervals do not imply convergence.
 
 **High-priority Lean follow-on.** Prove `RokickiConstant.PrimeXor.scoreLaw`
 in [research/PrimeXorTargets.lean](PrimeXorTargets.lean) using the
-[paper proof](prime-xor.md). The finite sign expansion, the passage
-to a growing number of shifts and summing the band bounds remain
-to be formalized for this score. The separate iterated-limit theorem
+[paper proof](prime-xor.md). The [finite sign expansion](PrimeXorExpansion.lean)
+and [weighted rank bound](PrimeXorRank.lean) have passed direct Lean
+4.36 checks with standard axioms. The passage to a growing number of
+shifts and the final two implications remain to be formalized.
+The separate iterated-limit theorem
 in [research/AveragedRace.lean](AveragedRace.lean) is proved.
 From the repository root on the prepared Lean 4.36 pin run
 `bash research/check-duplicate-race.sh` for that theorem,
