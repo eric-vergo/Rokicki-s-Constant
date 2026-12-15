@@ -178,14 +178,49 @@ by the [parity counterexample](PrimeXorParityLimit.lean#L53-L72).
 This gives no necessity claim on $S$ for an individual stream.
 The required limits at the prime digits are open.
 
-For the uncentered series $F$, the [staged test](DigitRawTargets.lean)
-asks for limits $2^{-k}$ at an arbitrary unbounded set of orders.
-The [scalar inequality](DigitMomentScalar.lean) for $x≥0$ and $1≤m<l$,
+### Uncentered products at sparse orders
+
+For the original $F$, [normality of $ρ$](DigitPrimeRaw.lean) is equivalent
+to the same coefficients tending to $2^{-k}$ for every such $J$ with
+$k∈S$, $k≥2$, for **any unbounded set** $S$. The [powers of two](DigitRawWeak.lean)
+already work. They miss multiples of three, so they fail as a universal
+signed test. For raw products, [unboundedness is necessary](DigitRaw.lean)
+when the test must work for every binary stream. A parity construction
+with block size above all tested orders has every tested moment correct
+and fails normality. Neither universal necessity result restricts which
+sets might suffice for the single stream of $ρ$.
+
+Here is the key [descent](DigitMomentDescent.lean). Let $0≤a_n≤2$ and
+suppose that every product at distinct offsets of order $m$ or $l$
+has limiting mean one, $1≤m<l$. For binary input take $a_n=2b_n$.
+Fix $j≤l$ offsets, write $A_n$ for their product, and choose $R$ beyond
+them. Let $x_n$ be the average of $a_{n+R},…,a_{n+R+M-1}$. The averages
+over $0≤n<N$ of $x_n^m$, $x_n^l$ and $A_n x_n^{l-j}$ approach one
+[first in $N$, then in $M$](DigitMomentMixed.lean). Indeed, each expansion
+of a power $h$ samples $h$ positions with replacement. The fraction with
+repetitions is $1-M^{\underline h}/M^h$, where the numerator of the ratio
+is the falling factorial. It tends to zero and all products are bounded
+by $2^l$. Thus for every tolerance, all large $M$ work for all sufficiently
+large $N$ depending on $M$, without requiring convergence of repeated terms.
+
+The [scalar inequality](DigitMomentScalar.lean) for every $x≥0$,
 
 $$
 (x-1)^2≤m(x^l-1)-l(x^m-1),
 $$
 
-suggests recovering all lower moments from any two orders by taking $x$
-to be twice the local proportion of ones. Use $m=1$ when density is known.
-The averaging over extra distinct offsets and full classification remain to check.
+forces the mean square deviation of $x_n$ from one to vanish in this
+order of limits. [Cauchy–Schwarz](DigitMomentVariance.lean) now permits
+removing $x_n^{l-j}$, since $|x^h-1|≤2^h|x-1|$ on $[0,2]$. The mean
+of $A_n$ is independent of $M$, giving the usual limit as $N$ grows.
+[Expanding the products](DigitRawBridge.lean) recovers all signed biases.
+For $ρ$ the prime number theorem already supplies order one. Thus a single
+raw order $l≥2$ implies every positive order up to $l$, including the
+[pair criterion for weak angular convergence](DigitRawWeak.lean).
+The required higher-order limits remain open.
+
+As a finite check, truncate both series after the four bits 1011. At
+$r=1/2$ and offsets $0,2,3$, only the first start contributes, giving
+$(1-1/8)2^{-8}=7/2048$ for $F$ and its negative for $G$. At offsets
+$0,1,2$, the two raw products vanish and both sign products are positive,
+giving zero for $F$ and $(1-1/8)2^{-6}(1+1/8)=63/4096$ for $G$.

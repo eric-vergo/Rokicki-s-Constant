@@ -99,9 +99,11 @@ short notes after verification. Route paper results below to Lean.
   modules on 4.36.0 and ten modules over the sealed 4.33.0 snapshot.
   The [signed orders](verified-program.md#signed-angular-orders)
   at `ba99696` characterize normality for sets meeting every family
-  of positive multiples (author 4.36.0 elaboration). The limits at
-  the actual digits are open. See [uncentered orders](DigitRawTargets.lean)
-  for the unbounded-set target.
+  of positive multiples. For [raw products](verified-program.md#uncentered-angular-orders)
+  at `87bb2f6`, any unbounded set works, even powers of two. One fixed
+  higher order and the proved digit density imply all lower orders
+  and the weak angular law for $ρ$. Both 4.36.0 author elaborations
+  passed. The actual higher-order limits are open.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies
   to arbitrary signed weights in the [base field](PisotField.lean).
   Every embedding other than the selected real one must contract the base.

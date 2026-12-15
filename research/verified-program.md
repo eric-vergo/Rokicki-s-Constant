@@ -1405,10 +1405,23 @@ with standard-only reports. Full launcher and independent replay pending.
 `bash research/check-digit-signed.sh .lake/moments63` uses the same
 69 inherited modules as the pair control. Omit the argument to build them too.
 
-For raw $F$, the [unbounded-order target](DigitRawTargets.lean) and
-[descent from two moments](DigitMomentTargets.lean) are staged.
-Author 4.36.0 accepted the [scalar variance inequality](DigitMomentScalar.lean)
-at `f1a7d39`.
+### Uncentered angular orders
+
+[Formula, proof and 1011 hand check](boundary-profile.md#uncentered-products-at-sparse-orders).
+At `87bb2f6` the [raw test](DigitRawTargets.lean) for $F$ at every fixed set
+of distinct offsets including zero, of order $k≥2$ in an unbounded set $S$,
+[characterizes normality of $ρ$](DigitPrimeRaw.lean). The target limit
+is $2^{-k}$, still open. Unboundedness is [necessary and sufficient for
+a test valid on every binary stream](DigitRaw.lean). The [powers of two](DigitRawWeak.lean)
+work here and fail for the universal signed test. For weights in $[0,2]$
+the [two-order descent](DigitMomentDescent.lean) recovers every lower
+product mean from any two distinct positive orders with all such means
+one. For doubled prime bits, PNT supplies the first. Thus any one
+higher raw order implies the [weak angular law](DigitRawWeak.lean).
+Author 4.36.0 elaboration passed through sessions 81771 and 89306, standard-only.
+`bash research/check-digit-raw.sh .lake/moments63` reuses the same 69 modules,
+builds 36 earlier dependencies and 13 raw modules, and stock replays those 13.
+Omit the argument to compile all 118. Full launcher and independent replay pending.
 
 ## 6. External formalizations
 
