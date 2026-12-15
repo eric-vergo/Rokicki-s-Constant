@@ -83,6 +83,9 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapLiftSwitchTargets GapLiftDirection GapLiftScales GapLiftPairSwitchTargets \
     GapLiftAmplitude GapLiftResponse GapLiftSlots GapLiftPlace GapLiftReserve \
     GapLiftIndependent GapLiftSourceTargets GapLiftSource \
+    GapBoxTargets GapBoxGrid GapBoxLattice GapBoxCoding GapBoxWidth GapBoxRate \
+    GapBoxRoute GapBoxPlace GapBoxRectangle GapBoxCover GapBoxVolume \
+    GapBoxReadingTargets GapBoxReading GapBoxFraction GapBoxRational \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -117,6 +120,8 @@ import research.GapLiftRead
 import research.GapLiftShift
 import research.GapLiftField
 import research.GapLiftSource
+import research.GapBoxVolume
+import research.GapBoxRational
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 open RokickiConstant.GapModel
 #print axioms liftBaseLaw_proof
@@ -191,6 +196,29 @@ open RokickiConstant.GapModel
 #print axioms residueSources_countable
 #print axioms sourceFieldLaw_proof
 #print axioms separatedLaw_proof
+#print axioms RokickiConstant.GapModel.Box.peel
+#print axioms RokickiConstant.GapModel.Box.Plan.grid
+#print axioms RokickiConstant.GapModel.Box.Plan.full_union
+#print axioms RokickiConstant.GapModel.Box.codingLaw_proof
+#print axioms RokickiConstant.GapModel.Box.width_lower
+#print axioms RokickiConstant.GapModel.Box.rate
+#print axioms RokickiConstant.GapModel.Box.Route.capacity
+#print axioms RokickiConstant.GapModel.Box.Route.strict
+#print axioms RokickiConstant.GapModel.Box.Route.realize
+#print axioms RokickiConstant.GapModel.Box.Route.properties
+#print axioms RokickiConstant.GapModel.Box.rectangleLaw_proof
+#print axioms RokickiConstant.GapModel.Box.Cover.tail
+#print axioms RokickiConstant.GapModel.Box.Cover.prefixes
+#print axioms RokickiConstant.GapModel.Box.Cover.null
+#print axioms RokickiConstant.GapModel.Box.volumeLaw_proof
+#print axioms RokickiConstant.GapModel.Box.membershipLaw_proof
+#print axioms RokickiConstant.GapModel.Box.familyLaw_proof
+#print axioms RokickiConstant.GapModel.Box.contains_of_stable
+#print axioms RokickiConstant.GapModel.Box.rat_choice
+#print axioms RokickiConstant.GapModel.Box.changes
+#print axioms RokickiConstant.GapModel.Box.composite
+#print axioms RokickiConstant.GapModel.Box.rationalLaw_proof
+#print axioms RokickiConstant.GapModel.Box.two_three
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
 #print axioms intensityLaw_proof
