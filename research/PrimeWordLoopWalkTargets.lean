@@ -60,4 +60,20 @@ def excursionLaw : Prop :=
     ∀ A C : Walk z I j, A.firstReturn B → C.firstReturn B →
       0 < A.total → C.total < 0 → j < 2*s^2
 
+/-- Sharp integer bound for opposite signed returns in an arbitrary binary stream. -/
+def sharpBinaryLoopLaw : Prop :=
+  ∀ (z : ℕ → Fin 2) (k t : ℕ), 0 < k → ∀ S : Finset (Block k), S.card ≤ k+t →
+    ∀ x y u v : ℕ, x < y → u < v →
+      word z k x = word z k y → word z k x = word z k u → word z k u = word z k v →
+      (∀ i ∈ Icc x y, word z k i ∈ S) → (∀ i ∈ Icc u v, word z k i ∈ S) →
+      0 < ∑ i ∈ range (y-x), weight z (x+i) →
+      (∑ i ∈ range (v-u), weight z (u+i)) < 0 → 2*k ≤ t^2+1
+
+/-- The two excursions use at most the available excess s. -/
+def sharpExcursionLaw : Prop :=
+  ∀ (z : ℕ → Fin 2) (I : Finset ℕ) (j s : ℕ), 0 < j → (I.image (word z j)).card ≤ j+s →
+    ∀ B : Block j, uniqueAway z I j B →
+    ∀ A C : Walk z I j, A.firstReturn B → C.firstReturn B →
+      0 < A.total → C.total < 0 → 2*j < s^2
+
 end RokickiConstant.MarkedMoments.Lag.Words.Loops

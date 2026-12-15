@@ -23,4 +23,15 @@ def loopLaw : Prop :=
       Switch.lead x < Switch.lead y → Switch.lead v < Switch.lead u →
       k ≤ 2*t^2+t
 
+/-- The quadratic bound on the actual prime intervals. -/
+def sharpLoopLaw : Prop :=
+  ∀ k t : ℕ, 0 < k → ∀ S : Finset (Fin k → Fin 2), S.card ≤ k+t →
+    ∀ x y u v : ℕ, x < y → u < v →
+      primeBlock k x = primeBlock k y → primeBlock k x = primeBlock k u →
+      primeBlock k u = primeBlock k v →
+      (∀ i ∈ Icc x y, primeBlock k i ∈ S) →
+      (∀ i ∈ Icc u v, primeBlock k i ∈ S) →
+      Switch.lead x < Switch.lead y → Switch.lead v < Switch.lead u →
+      2*k ≤ t^2+1
+
 end RokickiConstant.MarkedMoments.Lag.Words

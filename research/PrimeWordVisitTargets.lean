@@ -51,4 +51,32 @@ def rootAbundanceLaw : Prop :=
       k + sqrt (k/3:ℝ) ≤
         (#{w : Fin k → Fin 2 | exp (c * sqrt (log n)) ≤ (copies n k w : ℝ)} : ℝ)
 
+/-- Omitted complete starts under the sharp two-return threshold. -/
+def sharpLoopEscapeLaw : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ A : ℝ, 0 ≤ A → ∀ᶠ n : ℕ in atTop,
+    ∀ k t : ℕ, t^2+1 < 2*k → (k:ℝ) ≤ (log n)^A →
+      ∀ S : Finset (Fin k → Fin 2), S.card ≤ k+t →
+        exp (c * sqrt (log n)) ≤ (misses n k S : ℝ)
+
+/-- The sharp excess test near the logarithmic length. -/
+def sharpLoopLimitLaw : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+    ∀ k t : ℕ, t^2+1 < 2*k → (2:ℝ)^k ≤ n * exp (-(2*c) * sqrt (log n)) →
+      k+t+1 ≤ #{w : Fin k → Fin 2 | exp (c * sqrt (log n)) ≤ (copies n k w : ℝ)}
+
+/-- The least integral excess permitted by the loop bound. -/
+noncomputable def gain (k : ℕ) := ⌈sqrt (2*k-1:ℝ)⌉₊
+
+/-- The integral gain up to the square-root logarithmic margin. -/
+def sharpRootLimitLaw : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop,
+    ∀ k : ℕ, 0 < k → (2:ℝ)^k ≤ n * exp (-(2*c) * sqrt (log n)) →
+      k + gain k ≤ #{w : Fin k → Fin 2 | exp (c * sqrt (log n)) ≤ (copies n k w : ℝ)}
+
+/-- A single positive exponent works for all fixed logarithmic fractions. -/
+def sharpRootAbundanceLaw : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ γ : ℝ, 0 < γ → γ < 1 → ∀ᶠ n : ℕ in atTop,
+    ∀ k : ℕ, 0 < k → (2:ℝ)^k ≤ (n:ℝ)^γ →
+      k + gain k ≤ #{w : Fin k → Fin 2 | exp (c * sqrt (log n)) ≤ (copies n k w : ℝ)}
+
 end RokickiConstant.MarkedMoments.Lag.Words
