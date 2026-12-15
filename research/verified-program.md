@@ -1226,8 +1226,8 @@ innovation law has cost at most $5/4$. This verifies a single
 conditional distribution, with no assumption that real prime
 residues follow the model. See [the distinction and exact samples](gap-intensity.md#the-empirical-two-gap-test)
 and run `python3 -I -B research/check-gap-innovation.py` at `f69c589`.
-The launcher `bash research/check-gap-intensity.sh` includes 168 modules
-and 90 queries. Author strict elaboration and stock replay passed
+At `644a657` the launcher `bash research/check-gap-intensity.sh` covers
+168 modules and 90 queries. Author strict elaboration and stock replay passed
 all seven benchmark modules at `644a657`. Of the nine new queries,
 `modelValue_inj` used only `propext` and `Quot.sound`. The other eight
 used those plus `Classical.choice`.
@@ -1265,14 +1265,36 @@ the test charges $k+1$ letters and uses starts in $[N,2N−2k)$.
 each pair value exactly. The entropy lower bounds required for
 irrationality are open.
 
+For the full $N−2k$ starts write $H_k$ for the [pair-word entropy](GapPairRateTargets.lean)
+in nats and $ℓ=\log\log N$. At `5510a76` [both bounds](GapPairRate.lean)
+hold for actual primes. For each fixed $k>0$, $H_k/ℓ→k$. The
+[lower bound](GapPairLower.lean) uses the subcritical moment theorem
+and pays for one initial label to decode the entire signature word.
+Uniformly for all late $N$ and all $k$ with $2k<N$,
+$(N−2k)H_k≤kN(ℓ+1+\log(3/2)−η)$ for some $η>0$.
+The [mean of the half-values](GapPairScale.lean) is asymptotic to
+$(3/2)\log N$. The sieve bounds the fraction below $c\log N$ by
+$O(c^2)$, allowing a [rank permutation](GapPairRanks.lean)
+that strictly improves the geometric upper bound.
+
+For full retention the sufficient lower target is
+$H_k≥(k+1)(ℓ+1−\log 2+\log(N/(N−2k))−ε)$ for each $ε>0$
+and arbitrarily large $k$ on arbitrarily late shells. The difference
+between the upper and target additive constants per letter is
+$\log 3−η$ before charging the extra letter. The fixed-length
+limit supplies no additive lower constant. Taking $ℓ=o(k)$
+would make the extra cost per pair vanish. The elementary constraint
+$H_k≤\log(N−2k)$ limits candidate lengths to $O(\log N/ℓ)$.
+
 Run `python3 -I -B research/check-gap-word-shannon.py`. At
 $N=65536$, $L=5$, three letters and $65532$ starts, the raw Shannon
 excess per letter is $0.024803$ and the collision entropy excess is
 $−0.004484$. The same rational control gives $−1.548955$ and
 $−1.649495$. Exact interval floors, with the identical retention
 penalty, distinguish the finite tests only. The two unmodded values
-per word give excess $−0.279341$ on actual primes. Author strict Lean
-4.36 elaboration passed, stock and independent checks pending.
+per word give excess $−0.279341$ on actual primes. At $N=262144$,
+$L=6$ and four letters the three unmodded pairs give $−0.088813$
+against $−1.857796$ in the control.
 
 ### How rare can the prime-gap witnesses be?
 
