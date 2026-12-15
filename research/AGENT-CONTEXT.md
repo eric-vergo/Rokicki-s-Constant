@@ -70,7 +70,8 @@ short notes after verification. Route paper results below to Lean.
   [Counting by determinant layers](mixed-powers.md#counting-by-determinant-layers)
   at `74363e2` bounds distinct vectors across windows and actual positions
   within one anchored cluster. [Native proof](external/MixedLayersNative.lean),
-  independent replay pending. Arbitrarily late isolated returns remain open.
+  independently replayed at `d67c8c3` on all 16 modules after 237 fresh
+  elaborations. Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the

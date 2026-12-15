@@ -164,10 +164,14 @@ Session 79799 passed 4.33 stock replay on `MixedLayerAxis`, `MixedLayers`,
 `MixedLayerSpacing` and `MixedLayerReturn`. Session 70309 passed native
 stock replay on `external.MixedLayersNative`. Logs are in
 `.lake/scratch/mixed-shared/layer-r{433,437}.log`. Independent verification
-pending via `bash research/check-mixed-native.sh --layers` for 237 fresh
-inputs and 16 stock replays, including all eight `--far` modules after
-factoring the modulus and scale estimates. The launcher inherits the
-pinned Tau Ceti and Mathlib caches.
+via `bash research/check-mixed-native.sh --layers` passed at `d67c8c3`
+in session 57680 with 237 fresh inputs, 16 stock replays (all eight
+`--far` signatures intact), 78 standard-only reports, 83 warnings and
+no errors. The reviewer matched all 123 live hashes and checked lines
+through the origin, anchored clusters, the zero logarithm convention,
+the determinant 100 modulo 125 and both bounds at $k=4096$, $L=k^{10}$
+(2782 and 1171). The launcher inherits the pinned Tau Ceti and Mathlib
+caches. See `.lake/scratch/layers-review.1fb8p1`.
 
 **Native proof.** On Lean 4.37.0-rc2 the [application](external/MixedSubspace.lean#L16-L50)
 at `98dd802` proves the single-form theorem, Ridout at two and ordinary
