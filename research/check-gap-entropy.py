@@ -7,7 +7,7 @@ Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 from collections import Counter
 from fractions import Fraction
 from functools import cache
-from itertools import islice
+from itertools import islice, permutations
 from math import factorial
 from pathlib import Path
 from runpy import run_path
@@ -133,6 +133,12 @@ def past_scores(stream, n, length, period):
             continue
         collision += Fraction(sum(j*j for j in a), sum(a)*n)
         cost = sum(r*j for r, j in enumerate(a))
+        # The cheapest code uses one rank per observed label in each phase.
+        code = {label: j for j, (label, _) in enumerate(counts.most_common())}
+        assert set(code.values()) == set(range(len(a)))
+        assert sum(code[label]*v for label, v in counts.items()) == cost
+        if len(a) <= 7:
+            assert cost == min(sum(r*j for r, j in enumerate(p)) for p in permutations(a))
         assert 2*cost+sum(a) == sum(min(x, y) for x in a for y in a)
         rank += cost
     return collision, rank
@@ -155,6 +161,7 @@ def main():
     print("stream N k t T_N H_nats H/loglogN H-loglogN logN*collision")
     print("packets stream N T_N depth changed logN*packetCollision")
     print("past stream N T_N depth logN*pastCollision meanRank/logN")
+    print("short stream N U_N depth logN*collision meanRank/logN")
     for n in (8, 32, 256, 4096, 65536, 262144):
         x, z = log_bounds(n)
         moving = factorial((n.bit_length()-1).bit_length()-1)
@@ -182,6 +189,16 @@ def main():
                     assert 2*r <= sum(y[n:2*n])
                 print("past", name, n, moving, length, fixed(c*x, c*z),
                       fixed(Fraction(r*D**2, n*z), Fraction(r*D**2, n*x)))
+            slow = factorial((m-1).bit_length()-1)
+            assert moving % slow == 0
+            c, r = past_scores(stream, n, m+1, slow)
+            fast_c, fast_r = past_scores(stream, n, m+1, moving)
+            assert c <= fast_c and r >= fast_r
+            assert 2*r <= n*((1 << m)-1)  # Even residues only.
+            if name == "rational":
+                assert 2*r <= sum(y[n:2*n])
+            print("short", name, n, slow, m+1, fixed(c*x, c*z),
+                  fixed(Fraction(r*D**2, n*z), Fraction(r*D**2, n*x)))
             rounded, depth = rounded_packets(stream, n)
             changed = sum(rounded[i] != y[i] for i in range(n, 2*n))
             col = entropy(rounded, n, 1, moving)[2]

@@ -43,6 +43,8 @@ for m in GapCarryTargets GapCarry GapCarryMeanTargets GapCarryMean \
     GapCollisionPeriod GapMovingPhase \
     GapPacketCollisionTargets GapCollisionEdit GapPacketRound GapPacketScale \
     GapPacketCollision \
+    GapSignatureTargets GapSignaturePhase GapSignatureCollision GapSignatureRank \
+    GapSignatureCompare GapRankTargets GapRankScale GapRankCode GapRankPacking GapRankLower \
     PrimeTupleCleanup PrimeGapBrun LeastNonresidueSmallSieve LeastNonresidueProgression; do
   "$bin/lean" -DautoImplicit=false -o "$out/research/$m.olean" "research/$m.lean"
   "$bin/leanchecker" -v "research.$m"
@@ -55,6 +57,8 @@ import research.GapMovingTail
 import research.GapEntropyPhase
 import research.GapBlockEntropy
 import research.GapPacketCollision
+import research.GapSignatureCompare
+import research.GapRankLower
 open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms spreadLaw_proof
 #print axioms variationLaw_proof
@@ -102,5 +106,13 @@ open RokickiConstant.GapCarry RokickiConstant.PrimeTupleSelberg
 #print axioms packet_disagreements
 #print axioms packetTransferLaw_proof
 #print axioms packetCollisionCriterion_proof
+#print axioms pastLabelLaw_proof
+#print axioms pastCollisionCriterion_proof
+#print axioms pastRankGap_proof
+#print axioms pastRankCriterion_proof
+#print axioms past_collision_rank
+#print axioms pastRank_of_collision
+#print axioms shortRankCriterion_proof
+#print axioms shortRankLower_proof
 LEAN
 "$bin/lean" "$out/Check.lean"

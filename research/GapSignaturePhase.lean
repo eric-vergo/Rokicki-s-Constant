@@ -30,11 +30,12 @@ theorem label_congr {n m : ℕ} (hn : 1 ≤ n) (hm : 1 ≤ m)
     rw [label_step hn,label_step hm,pow_succ',add_assoc n L,add_assoc m L,hp]
     exact (ih.mul_left' 2).add_right _
 
-theorem pastLabelLaw_proof : pastLabelLaw := by
+theorem pastLabelLawAt_of_divisibility {T : ℕ → ℕ}
+    (hT : ∀ t : ℕ, 0 < t → ∀ᶠ N in atTop, t ∣ T N) : pastLabelLawAt T := by
   intro hq
   obtain ⟨t,ht,hp⟩ := rational_phase hq
   obtain ⟨a,ha⟩ := eventually_atTop.1 hp
-  filter_upwards [collisionPeriodLaw_proof.2.2 _ ht,eventually_ge_atTop (2*a+2)]
+  filter_upwards [hT _ ht,eventually_ge_atTop (2*a+2)]
     with N hd ha' L hL i hi j hj he hf
   have hu : i ≡ j [MOD t] := Nat.ModEq.of_dvd hd he
   have hv := ha a le_rfl i (by omega) j (by omega) hu
@@ -45,5 +46,8 @@ theorem pastLabelLaw_proof : pastLabelLaw := by
   have hh := label_congr (by omega : 1 ≤ i-L) (by omega : 1 ≤ j-L) hs L
   rw [Nat.sub_add_cancel (by omega : L ≤ i),Nat.sub_add_cancel (by omega : L ≤ j),hw] at hh
   exact Nat.ModEq.add_right_cancel' _ hh
+
+theorem pastLabelLaw_proof : pastLabelLaw :=
+  pastLabelLawAt_of_divisibility collisionPeriodLaw_proof.2.2
 
 end RokickiConstant.GapCarry

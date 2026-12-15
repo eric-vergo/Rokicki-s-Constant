@@ -66,7 +66,7 @@ private theorem rank_gain {n x c C a H B U : ℝ} (hn : 0 < n) (hx : 0 < x)
   linarith only [ht,hq,mul_le_mul_of_nonneg_left (show 7*(c*x)/8 ≤ a by linarith) hn.le,
     show 0 ≤ c*x*n by positivity]
 
-theorem pastRankGap_proof : pastRankGap := by
+theorem pastRankGapAt_of_label {T : ℕ → ℕ} (hT : pastLabelLawAt T) : pastRankGapAt T := by
   classical
   obtain ⟨C,hC,hs⟩ := smallTailLaw_proof
   let c := 1/(128*C+1)
@@ -80,7 +80,7 @@ theorem pastRankGap_proof : pastRankGap := by
   intro hq
   have hm := shellTailLaw_proof (fun _ ↦ 0) (by simp)
   have hl := tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
-  filter_upwards [hs,pastLabelLaw_proof hq,hm.eventually_le_const (show 1 < 1+c/8 by linarith),
+  filter_upwards [hs,hT hq,hm.eventually_le_const (show 1 < 1+c/8 by linarith),
     (hl.const_mul_atTop hc).eventually_ge_atTop 8,hl.eventually_ge_atTop 2,eventually_gt_atTop 1]
     with N hs' hp hu h₀ hx' hn L hL
   have hx := log_pos (show 1 < (N:ℝ) by exact_mod_cast hn)
@@ -112,6 +112,8 @@ theorem pastRankGap_proof : pastRankGap := by
   · rw [show ∑ i ∈ Ico N (2*N), gapTail i = primeTail (2*N) - primeTail N by
       simpa using sum_terminal N 0]
     simpa using (div_le_iff₀ (show 0 < (N:ℝ)*log N by positivity)).mp hu
+
+theorem pastRankGap_proof : pastRankGap := pastRankGapAt_of_label pastLabelLaw_proof
 
 theorem pastRankCriterion_proof : pastRankCriterion := by
   intro h
