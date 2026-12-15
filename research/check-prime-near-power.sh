@@ -117,17 +117,18 @@ fi
 verify_switch
 newmods=()
 for m in PrimeNearPowerTargets PrimeNearPowerCharge PrimeNearPowerRecover PrimeNearPowerWindow \
-    external/PrimeNearPower PrimeNearPowerValuationTargets PrimeNearPowerTrailing PrimeNearPowerProduct; do
+    external/PrimeNearPower PrimeNearPowerValuationTargets PrimeNearPowerTrailing PrimeNearPowerProduct \
+    PrimeMultipleTargets PrimeMultipleHeight PrimeMultipleValuation PrimeMultipleDivisor; do
   newmods+=("research/$m")
   compile "research/$m"
 done
 
 # Inspect the combined endpoint itself. Compare every resolved BoundedGaps
-# path to the checked manifests and verify the fresh SW and PNT modules.
+# path to the checked manifests and verify the SW and PNT modules.
 cat > "$out/CheckImports.lean" <<'LEAN'
 import Lean
 import research.external.PrimeNearPower
-import research.PrimeNearPowerProduct
+import research.PrimeMultipleDivisor
 
 run_cmd do
   for m in (← Lean.getEnv).header.moduleNames do
