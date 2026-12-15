@@ -1533,8 +1533,10 @@ two signs. At $m=k+1$ the [unit-excess witness](PrimeWordSlopeControlTargets.lea
 returns to $0^k$ with scores $+1,-k$ and exactly $k+1$ distinct words.
 
 Run `bash research/check-prime-word-slope.sh` at `0438fe6` on prepared
-Lean 4.33.0 (`d8b18978`), Mathlib `db584cd6`. All endpoints passed
-author elaboration. Combined stock and independent checks are pending.
+Lean 4.33.0 (`d8b18978`), Mathlib `db584cd6`. The author checked all 26 strict builds and serial
+stock replays in order, with 25 distinct standard-three axiom reports.
+The eight balanced modules match `7e5697b` and both imported extremal
+modules match `41a8b9e`. Independent replay is pending.
 The weaker square bound at `92f537e` passed 15 strict builds and stock replays.
 
 **Next Lean target, unproved.** [Compare numerators at denominator seven](PrimeWordSlopeSeventhsTargets.lean)

@@ -275,8 +275,8 @@ short notes after verification. Route paper results below to Lean.
   [two returns](PrimeWordSlopeFloorTargets.lean) force
   $k+t≤m⌊(t+1)^2/4⌋$. This is [exact](PrimeWordSlopeCapacity.lean#L64)
   in arbitrary binary streams for $a=1,m-1$. At `0438fe6` the author
-  checked the declarations on 4.33. Combined stock and independent
-  checks are pending. See the [finite scope](verified-program.md#rational-return-slopes).
+  checked 26 fresh builds and serial stock replays on 4.33, with 25
+  standard-three reports. Independent replay is pending. See the [finite scope](verified-program.md#rational-return-slopes).
   Next [compare](PrimeWordSlopeSeventhsTargets.lean) $1/7$ with $2/7$
   at $k=25$. The predicted minima 28 and 29 await the second lower bound.
 * **Actual prime pairs.** At `b233efc` direct Lean 4.33 checks prove
