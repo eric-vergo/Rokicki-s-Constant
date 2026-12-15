@@ -2,7 +2,8 @@
 
 Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra).
 
-These are deductions on paper from the [single-limit criterion](prime-xor.md).
+The [Lean classification](PrimeXorParity.lean) extends the
+[single-limit criterion](prime-xor.md).
 All estimates use the actual odd primes as anchor positions. A sign is
 $σ_j=(-1)^{x_j}$ with $x_j=\mathbf1_{p_j≡3\bmod4}$.
 The algebra also works with arbitrary signs. Throughout, **order** counts
@@ -26,12 +27,11 @@ Let $S_N(S)$ retain precisely the summands whose orders belong to $S$.
 
 **Classification.** For a fixed $S$, the equivalence between
 normality and $S_N(S)→0$ holds for every binary stream if and only
-if $S$ contains a positive multiple of every positive integer. One can replace convergence to zero by
-$\limsup_N S_N(S)≤0$. The [Lean proof of sufficiency](PrimeXorOrderForward.lean)
-covers convergence to zero under the multiples condition.
-Run `bash research/check-prime-xor-orders.sh`. The
-[full classification](PrimeXorOrderTargets.lean) and the upper-limit
-variant still require further formalization.
+if $S$ contains a positive multiple of every positive integer.
+Run `bash research/check-prime-xor-orders.sh` for the
+[precise statement](PrimeXorOrderTargets.lean), proof and
+[examples](PrimeXorOrderExamples.lean).
+Replacing convergence to zero by $\limsup_N S_N(S)≤0$ is a paper result.
 
 For example every tail $S=\{R+1,R+2,\ldots\}$ works with $R$ fixed.
 Even the factorials alone work. The powers of two fail, as tested
@@ -87,6 +87,12 @@ an [exact count of repeated tuples](SparseWalshMoment.lean).
 Run `bash research/check-sparse-walsh.sh`.
 
 ### Why missing a family of multiples fails
+
+Lean constructs a [fair block source](PrimeXorBlockSource.lean)
+using orthogonality of distinct translates, summable second moments
+at square sample sizes and interpolation. The [cyclic code](PrimeXorParityTargets.lean)
+takes adjacent XOR within each block. Its [limits](PrimeXorParityLimit.lean)
+give the counterexample. Here is another construction.
 
 Suppose $S$ contains no positive multiple of $t$. Choose $s≥2$ a
 multiple of $t$. Use a normal sequence on the alphabet of all

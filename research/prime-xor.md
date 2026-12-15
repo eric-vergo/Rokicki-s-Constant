@@ -213,9 +213,9 @@ An arithmetic estimate to try next is a power saving in $L$ for
 $S_N$ itself. The independent fair prediction has size $O(1/L)$
 by the unmarked mass bound. The equivalence requires only $o(1)$.
 A power saving would be stronger, and disagreement with that rate
-would not refute normality. Two companion results on paper classify
-[which sign orders suffice](prime-xor-orders.md) and
-[which physical weights suffice](prime-xor-weights.md) to detect
-normality of all binary streams at the odd-prime positions.
+would not refute normality.
+The [Lean classification of sign orders](prime-xor-orders.md) and
+[paper classification of physical weights](prime-xor-weights.md)
+concern all binary streams at the odd-prime positions.
 The first separates all two-sign terms from the other correlations.
 The second gives a sharp obstruction for reciprocal distance weights.

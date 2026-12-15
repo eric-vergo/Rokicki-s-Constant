@@ -359,16 +359,20 @@ together.
 With the original exponential weight, the
 [precise order filter](PrimeXorOrderTargets.lean) uses the number
 of distinct surviving signs after canceling repetitions.
-[Order sufficiency](PrimeXorOrderForward.lean) at `1a8cb7c` proves
-the equivalence for every binary stream on the actual odd-prime
-positions when the fixed set $S$ meets the multiples condition.
-Direct Lean 4.36 checks passed with only the three standard axioms.
-The [sparse sign tests](SparseWalsh.lean) at `6707e43` also passed
-author stock replay. Independent stock checks remain pending.
-Run `bash research/check-prime-xor-orders.sh` for both results or
-`bash research/check-sparse-walsh.sh` for the sparse sign tests alone.
-The [cyclic parity code](PrimeXorParityTargets.lean) stages the
-counterexample needed for necessity.
+The [Lean classification](PrimeXorParity.lean) at `94af6af` proves
+`orderLaw_proof`. For a **fixed** set $S$ of retained sizes,
+normality is equivalent to convergence of the filtered score to zero
+for **every** binary stream at the actual odd-prime positions iff
+$S$ contains a positive multiple of each positive integer.
+[Source existence](PrimeXorBlockSource.lean) and a cyclic parity
+code give the counterexample. The [examples](PrimeXorOrderExamples.lean)
+at `aae9947` cover factorial orders for $ρ$, deletion of any fixed
+bounded orders and failure of powers of two. Direct Lean 4.36 checks
+passed with only the three standard axioms. Author and independent
+stock checks of the full classification are pending.
+Run `bash research/check-prime-xor-orders.sh` or
+`bash research/check-sparse-walsh.sh` for the
+[sparse sign tests](SparseWalsh.lean) alone (author stock at `6707e43`).
 
 On the prepared Lean 4.36 checkout run
 `bash research/check-duplicate-race.sh` for the iterated limits,
