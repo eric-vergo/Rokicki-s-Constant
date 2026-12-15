@@ -27,14 +27,13 @@ short notes after verification. Route paper results below to Lean.
   [signed grid obstruction](SignedGridTargets.lean) charges the product
   of the coefficient magnitudes with bounded term count and small
   doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
-* **Cross-base.** At [the odd quarter-period theorem](external/CrossBaseQuarterPeriod.lean),
-  $Q∣4^{4L}-1$ with odd $L$, $Q>0$, and $3ρ±F(1/4)=A/(2^tQ)$ imply
-  $Q∣15A$. The [branch results](CrossBaseEscapeCheck.lean) leave
-  occurrence in the prime stream open. The [eightfold period bound](CrossBaseEighthPeriod.lean)
-  has passed the author’s generic Lean 4.36 check. Its prime adapter and
-  independent review remain pending. See the [index](verified-program.md#results-for-the-research-program).
-  [All-period descent](CrossBaseDescent.lean) gives a common fixed reading.
-  This does not settle the denominator for every period. Neither sign is known irrational.
+* **Cross-base.** The [eighth-period prime adapter](external/CrossBaseEighthPeriod.lean)
+  gives $Q∣15A$ if $Q∣4^{8L}-1$, $L$ odd, $Q>0$, and
+  $3ρ±F(1/4)=A/(2^tQ)$. See the [index](verified-program.md#results-for-the-research-program)
+  for replay and independent review. [All-period descent](CrossBaseDescent.lean)
+  gives a common fixed reading. [Two equations](CrossBaseDescentExample.lean)
+  can hold without a third. The [branch results](CrossBaseEscapeCheck.lean)
+  leave occurrence in the prime stream open. Neither sign is known irrational.
 * **Normality.** The [single score](PrimeXorTargets.lean) tends to zero
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
   The limit for the actual prime signs remains open. The

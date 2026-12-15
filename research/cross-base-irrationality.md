@@ -138,10 +138,8 @@ to the resulting integer.
 
 **The same conclusion $Q∣15A$ holds for $Q∣4^{4L}-1$ and odd $L$.**
 For example $4^4-1=255=15·17$, so $A/(255·2^t)$ requires $17∣A$.
-Together with the grid exclusions at 1, 3 and 5, this leaves 15 and
-denominators for which the multiplicative order of four is divisible by eight.
-The order condition is a necessary test and does not assert that all such
-denominators are possible. [General theorem](CrossBaseQuarterPeriod.lean) ·
+The [eightfold period test](#base-four-periods-dividing-eight-times-an-odd-number)
+strengthens this restriction. [General theorem](CrossBaseQuarterPeriod.lean) ·
 [Original primes](external/CrossBaseQuarterPeriod.lean)
 
 Fix the phase as before and take four successive interior predecessors
@@ -220,8 +218,21 @@ take the repeated words $v=1010$, $u=0101$, $w=1001$ in the roles
 of $x_a,x_{a-1},x_{a-2}$. Then $X(v)-X(u)=1/3$ and
 $3(X(v)-X(w))=1/5=Y(v)-Y(u)$. But $3X(v)=2$ while
 $Y(v)-Y(w)=3/255$, so the relation with $x_1=w$ fails.
+
+### Base-four periods dividing eight times an odd number
+
 For $a=3$ the [coupled division proof](cross-base-eighth.md) enforces
-both relations simultaneously for arbitrary streams with both long-run hypotheses.
+both relations simultaneously. For either sign the [prime theorem](external/CrossBaseEighthPeriod.lean)
+gives $Q∣15A$ when $Q∣4^{8L}-1$ and $L$ is odd. At $Q=65535=15·4369$
+this forces $4369∣A$. Together with the grid exclusions at 1, 3 and 5,
+a reduced odd denominator must be 15 or have the multiplicative order
+of four divisible by sixteen.
+
+For any $P=2^a L$ with $L$ odd, [all paths](CrossBaseDescent.lean)
+on the same phase reach a common fixed reading by depth $a$. Two fixed-reading
+equations alone are insufficient. At $P=16$ the binary numerators
+$43946,39834,26470$ over $65535$ satisfy the first two equations with
+$s=1$, but [no third predecessor](CrossBaseDescentExample.lean) is possible.
 
 ### Denominators five and fifteen
 
@@ -381,7 +392,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseHalfPeriodTargets CrossBaseSignedPeriod CrossBaseHalfPeriod \
     CrossBaseThirdTargets CrossBaseThirdMachine CrossBaseThirdWrap CrossBaseThirdDivision \
     CrossBaseThirdCollision CrossBaseOddDifference CrossBaseQuarterPeriod \
-    CrossBaseDescentTargets CrossBaseDescent \
+    CrossBaseDescentTargets CrossBaseDescent CrossBaseDescentExampleTargets CrossBaseDescentExample \
     CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
     CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
     CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \
