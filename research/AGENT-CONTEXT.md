@@ -125,10 +125,15 @@ short notes after verification. Route paper results below to Lean.
   can hold without a third. The [sixteenth-period test](check-cross-base-sixteenth.lean)
   is diagnostic only. The [branch results](CrossBaseEscapeCheck.lean)
   leave occurrence in the prime stream open. Neither sign is known irrational.
-* **Actual prime pairs.** At each rank lag $1≤d≤(\log n)^A$ the
+* **Actual prime pairs.** For every $ε>0$ one $c_ε>0$ works for all fixed
+  real $A≥0$. Eventually, uniformly in rank lag $1≤d≤(\log n)^A$, the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each
-  at least $cn/d^{4/3}$ for one absolute $c>0$, each fixed real $A≥0$
-  and all sufficiently large $n$. The [shell proof](external/PrimeLagFourThirds.lean)
+  at least $c_ε n/d^{1+ε}$. The [shell and fixed-lag prefix proofs](external/PrimeLagNearLinear.lean)
+  passed direct Lean 4.33 checks at `69b3d72`. The [width](PrimeLagHighWidthTargets.lean)
+  is $⌈112896r d^2\log n⌉$ with exponent $2r/(2r-1)$ for each fixed $r≥2$.
+  Run `bash research/check-prime-lag-even.sh` for the combined check. Author stock and independent replay
+  remain pending. Exact $1/d$ and limiting frequencies remain open.
+  The independently checked $d^{4/3}$ [shell proof](external/PrimeLagFourThirds.lean)
   and [fixed-lag prefix bound](external/PrimeLagFourthPrefix.lean) passed
   author and independent Lean 4.33 stock replay at `d7bded9`. The [projection](PrimeLagBandProjection.lean)
   and [weighted fourth moment](external/PrimeLagBandWindow.lean) use the same
@@ -138,8 +143,8 @@ short notes after verification. Route paper results below to Lean.
   [signed sums at distinct shifts](PrimeLagTensorEvent.lean) passed individual
   stock checks at `7c72161`. The [complete unit moment](PrimeLagHighMoment.lean)
   and [even transfer](PrimeLagEvenTransfer.lean) passed direct checks through
-  `07c02c0`. The [near-linear bounds](PrimeLagEvenTargets.lean) still require
-  [prime window estimates](PrimeLagHighPrimeTargets.lean).
+  `07c02c0`. See the [near-linear statements](PrimeLagEvenTargets.lean),
+  [weighted moment](PrimeLagHighWindow.lean) and [projection](PrimeLagHighProjection.lean).
   Independent stock replay at `29cec70` covers the [conditional transfer](external/PrimeLagFourth.lean)
   and finite band tests. The [quadratic proof](external/PrimeLagQuadratic.lean)
   and [prefix bound](external/PrimeLagQuadraticPrefix.lean) passed author

@@ -837,10 +837,32 @@ loss $d^{1+ε}$ to [`evenInput`](PrimeLagEvenTargets.lean) for every
 fixed $r≥2$. Direct author checks through `07c02c0` passed on Lean 4.33
 with standard axioms. Combined and independent replay remain pending.
 
-**Open prime estimates.** Prove the [weighted bound and projection](PrimeLagHighPrimeTargets.lean)
-for the same clipped test at $y=⌊n^{1/(252r)}⌋$ and
-$H=⌈B_r d^2\log n⌉$. The complete unit moment leaves one spare
-$\log y$ for absorbing the height loss when $H$ is polylogarithmic.
+**Near-linear lag loss on Lean 4.33.** At `69b3d72` the [unconditional theorems](external/PrimeLagNearLinear.lean)
+give the [shell and prefix bounds](PrimeLagEvenTargets.lean). For every $ε>0$
+there is one $c_ε>0$ such that for every fixed real $A≥0$, eventually
+in $n$, for every $1≤d≤(\log n)^A$ and both $a=0,1$, at least
+$c_ε n/d^{1+ε}$ starts $n≤i<2n-d$ have $b_i=b_{i+d}=a$. The prefix
+count of $0≤i<N-d$ is at least $c_ε N/(3d^{1+ε})$ eventually for each
+fixed $d≥1$. These are lower bounds. The constants can depend on $ε$.
+
+For each fixed $r≥2$ the [level](PrimeLagHighDepth.lean) $y=⌊n^{1/(252r)}⌋$
+satisfies $(y^{42})^{2r}≤⌊n^{1/3}⌋$. The [progression estimate](PrimeLagHighRate.lean)
+at genuine odd primes and [signed sides](PrimeLagHighSide.lean) give a
+[weighted window moment](PrimeLagHighWindow.lean) at most
+$C_r Hn(H+\log n)^r/(\log n)^r$. The same clipped integer test at cap 20
+has [projection](PrimeLagHighProjection.lean) at least $κHn$ for $κ=1/(8064r)$.
+The [width proof](PrimeLagHighWidth.lean) takes $B=112896r$,
+$H=⌈Bd^2\log n⌉$. The [finite transfer](PrimeLagEvenTransferTargets.lean)
+requires the non-strict margin $(p_{2n}+H)d^2≤κHn/2$, so $Bκ=14$ suffices.
+It gives the real exponent $2r/(2r-1)$.
+
+Direct checks `73629` and `63100` passed with standard axioms. The [controls](external/PrimeLagEvenControls.lean)
+include $r=2,3,51$, $32^{6/5}=64$ and the exact margin. Scratch check
+`37657` covered 800 weighted windows and 1,680 lag charges per order
+$r=2,3,4$ plus the prefix endpoints for $2≤N≤200$, $1≤d≤N+1$.
+At $n=2,d=1$ the digits 1011 give shell and prefix ($N=4$) counts 0 and 1.
+Run `bash research/check-prime-lag-even.sh` at `00d99e5` on the prepared dependencies.
+Author stock and independent replay remain pending.
 
 ### Averaged short prime races and a single numerical test
 
