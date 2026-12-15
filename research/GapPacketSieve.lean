@@ -75,6 +75,35 @@ private theorem controlled_weight {i h H : ℕ} {R : ℝ} (hR : 1 ≤ R)
     omega]
   exact Nat.prime_nth_prime _
 
+theorem controlled_tuple_count (h : ℕ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ H : ℕ, ∀ R : ℝ, 1 ≤ R →
+      ∀ I : Finset ℕ, I ⊆ Ico N (2*N) →
+      (∀ i ∈ I, primeOffset i h ≤ H) →
+      (∀ i ∈ I, controlled h H R i) →
+      (I.card : ℝ) * log N^h ≤
+        ((I.image (packetTuple h)).card : ℝ) * (C*N*R^((h+1)^2)) := by
+  classical
+  obtain ⟨C,hC,hp⟩ := shell_tuple_bound h
+  refine ⟨C,hC,?_⟩
+  filter_upwards [hp,eventually_gt_atTop 1] with N hN hn H R hR I hi hb hc
+  have hx := log_pos (show 1 < (N:ℝ) by exact_mod_cast hn)
+  have hr := zero_lt_one.trans_le hR
+  let J := I.image (packetTuple h)
+  let Q (T : Finset ℕ) (p : ℕ) := ∀ a ∈ T, (p+a).Prime
+  let X := allPrime (3*N)
+  have hu : I.card ≤ ∑ T ∈ J, primeCount (Q T) X := by
+    refine le_trans ?_ (primeCount_exists_le J Q X)
+    refine prime_injection (Nat.zero_le N) hi _ fun i hi' ↦ ?_
+    exact ⟨_,mem_image_of_mem (packetTuple h) hi',packetTuple_prime i h⟩
+  refine (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hu) (pow_nonneg hx.le h)).trans ?_
+  rw [Nat.cast_sum, sum_mul]
+  have ht (T) (hT : T ∈ J) : (primeCount (Q T) X : ℝ) * log N^h ≤ C*N*R^((h+1)^2) := by
+    obtain ⟨i,hi',rfl⟩ := mem_image.mp hT
+    exact (hN _ (packetTuple_card _ _)).trans (mul_le_mul_of_nonneg_left
+      (controlled_weight hR (hb i hi') (hc i hi')) (by positivity))
+  refine (sum_le_sum ht).trans_eq ?_
+  rw [sum_const, nsmul_eq_mul]
+
 theorem controlled_count (t : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ H : ℕ, ∀ R : ℝ, 1 ≤ R →
       ∀ S I : Finset ℕ, I ⊆ Ico N (2*N) →
@@ -83,27 +112,11 @@ theorem controlled_count (t : ℕ) :
       (∀ i ∈ I, blockNumerator i (t+1) ∈ S) →
       (I.card : ℝ) * log N^(t+1) ≤
         ((H:ℝ)+1)^t * S.card * (C*N*R^((t+1+1)^2)) := by
-  classical
-  obtain ⟨C,hC,hp⟩ := shell_tuple_bound (t+1)
+  obtain ⟨C,hC,hp⟩ := controlled_tuple_count (t+1)
   refine ⟨C,hC,?_⟩
-  filter_upwards [hp,eventually_gt_atTop 1] with N hN hn H R hR S I hi hb hc hs
-  have hx := log_pos (show 1 < (N:ℝ) by exact_mod_cast hn)
+  filter_upwards [hp] with N hN H R hR S I hi hb hc hs
   have hr := zero_lt_one.trans_le hR
-  let J := I.image (packetTuple (t+1))
-  let Q (T : Finset ℕ) (p : ℕ) := ∀ a ∈ T, (p+a).Prime
-  let X := allPrime (3*N)
-  have hu : I.card ≤ ∑ T ∈ J, primeCount (Q T) X := by
-    refine le_trans ?_ (primeCount_exists_le J Q X)
-    refine prime_injection (Nat.zero_le N) hi _ fun i hi' ↦ ?_
-    exact ⟨_,mem_image_of_mem (packetTuple (t+1)) hi',packetTuple_prime i (t+1)⟩
-  refine (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hu) (pow_nonneg hx.le (t+1))).trans ?_
-  rw [Nat.cast_sum, sum_mul]
-  have ht (T) (hT : T ∈ J) : (primeCount (Q T) X : ℝ) * log N^(t+1) ≤ C*N*R^((t+1+1)^2) := by
-    obtain ⟨i,hi',rfl⟩ := mem_image.mp hT
-    exact (hN _ (packetTuple_card _ _)).trans (mul_le_mul_of_nonneg_left
-      (controlled_weight hR (hb i hi') (hc i hi')) (by positivity))
-  refine (sum_le_sum ht).trans ?_
-  rw [sum_const, nsmul_eq_mul]
+  refine (hN H R hR I hi hb hc).trans ?_
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast packetTuple_count t H S I hb hs)
     (by positivity)
 

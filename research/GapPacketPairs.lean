@@ -11,7 +11,7 @@ open Filter Finset Real
 namespace RokickiConstant.GapCarry
 open ErdosTailOrbit
 
-private theorem card_of_close {S : Finset ℕ} {x : ℝ} (hx : 0 ≤ x)
+theorem card_of_close {S : Finset ℕ} {x : ℝ} (hx : 0 ≤ x)
     (h : ∀ a ∈ S, ∀ b ∈ S, (a:ℝ) - b ≤ x) : (S.card:ℝ) ≤ x + 1 := by
   rcases S.eq_empty_or_nonempty with rfl | hs
   · simp; linarith

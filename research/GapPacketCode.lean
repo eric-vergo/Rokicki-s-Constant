@@ -34,7 +34,7 @@ theorem packetTuple_prime (n h : ℕ) (a : ℕ) (ha : a ∈ packetTuple h n) :
   rw [offset_add]
   exact Nat.prime_nth_prime _
 
-private theorem offset_rec (n t : ℕ) :
+theorem offset_rec (n t : ℕ) :
     blockNumerator n (t+1) = 2*blockNumerator n t + (primeOffset n (t+1) - primeOffset n t) := by
   rw [blockNumerator]
   change 2 * blockNumerator n t + (allPrime (n+t+1)-allPrime (n+t)) = _
@@ -43,7 +43,7 @@ private theorem offset_rec (n t : ℕ) :
   rw [← Nat.add_assoc] at hs
   omega
 
-private theorem offset_congr {n m t : ℕ}
+theorem offset_congr {n m t : ℕ}
     (he : ∀ j ≤ t, primeOffset n j = primeOffset m j) :
     blockNumerator n t = blockNumerator m t := by
   induction t with
