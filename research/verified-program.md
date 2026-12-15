@@ -1352,9 +1352,12 @@ by $k+t$ on these same returns. Choose the least eligible $t$.
 The [kernel controls](PrimeWordExtremalControls.lean#L17) use blocks
 $0,1$ and $100,1$ at $t=1,2$, giving counts two and four at $k=1,2$.
 Run `bash research/check-prime-word-extremal.sh` on prepared Lean 4.33.
-At `41a8b9e` all eight generic inputs matched `7e5697b`. Author strict
-builds and stock replay passed all 14 modules with 16 standard-only
-axiom reports. Independent replay is pending.
+At `41a8b9e` all eight generic inputs matched `7e5697b`. Author and
+independent strict builds and stock replay passed all 14 modules
+on Lean 4.33.0 (`d8b18978`), Mathlib `db584cd6`. All 16 reports used
+the standard three axioms. An independent check regenerated the
+witnesses at every eligible $k$ for $1≤t≤24$ and enumerated the
+induced graphs at $k=1,2,3,4$, obtaining minima $2,4,6,7$.
 
 The [actual prime statements](PrimeWordVisitTargets.lean#L54-L80)
 at `7e5697b` give the following eventual bounds, with $T=\exp(c\sqrt{\log n})$.
