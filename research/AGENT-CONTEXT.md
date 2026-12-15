@@ -51,7 +51,12 @@ short notes after verification. Route paper results below to Lean.
   of real inputs. For actual $ρ$, [shifted sums](external/PrimeLagCarry.lean)
   at `221ad5e` have many of both binary digits even under perturbation.
   [Approximation tests and stock checks](verified-program.md#approximations-to-the-original-value)
-  cover both results. Independent review pending.
+  cover both results, independently verified at `ca23f01`.
+  On $[n,2n)$ the [prime digits](external/PrimeTemplate.lean) differ
+  from each rank-periodic template in at least $c_ε n/P^{1+ε}$
+  places for all $1≤P≤(\log n)^A$ eventually for each fixed $A≥0$.
+  The [uniform budget](PrimeTemplateTargets.lean) allows any model
+  mean. Direct 4.33 check at `2f0a152`.
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
   close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
   at `0ed0cd8` matched the five interface definitions across three pins.

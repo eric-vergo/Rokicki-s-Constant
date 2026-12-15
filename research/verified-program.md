@@ -318,8 +318,9 @@ For quadratic approximations with $U(a)U(D)≥D^η$ the bound is
 $\max(0,1-η/2)$. Both allow $1≤a≤D$ without reduction and leave $ρ$ open.
 [Statements](SmoothMetricTargets.lean) · [Proof](SmoothMetric.lean) ·
 [Lean 4.36 command](shift-convergents.md#how-large-are-the-exceptional-sets).
-Author stock replay passed on all four new modules at `deae243`,
-standard axioms. Independent review pending.
+At `deae243` author and independent stock replay passed on all four
+new modules. The independent 4.36 run at `ca23f01` elaborated six
+inputs including both prerequisites. Standard axioms only.
 
 **Shifted sums.** For each $ε>0$, some $c>0$ gives at least $cn/d^{1+ε}$
 of each fractional digit on $[n,2n)$ in every $y$ within $2^{-4n}$ of
@@ -327,10 +328,23 @@ $(2^d+1)ρ$, eventually for all $1≤d≤(\log n)^A$ for each fixed $A≥0$.
 [Quadratic approximants](PrimeLagApproxTargets.lean) ·
 [Prime result](external/PrimeLagCarry.lean) ·
 [Carry argument](shift-convergents.md#binary-digits-of-shifted-approximants).
-At `221ad5e` author stock replay passed on all six Lean 4.33 modules over
-the sealed `00d99e5` snapshot with both receipt checks and standard axioms.
-Independent review pending. Run
+Author and independent stock replay passed on all six Lean 4.33 modules
+at `221ad5e` over the sealed `00d99e5` snapshot with both receipt checks
+and standard axioms. The independent `ca23f01` run also checked $699/998$,
+including the carries $0,1,1,0,0$. Run
 `bash research/check-prime-lag-carry.sh .lake/moments63/lag433/even-00d99e5`.
+
+**Uniform distance from templates.** For each $ε>0$ some $c>0$
+works for each fixed $A≥0$. Eventually for all $1≤P≤(\log n)^A$,
+at least $cn/P^{1+ε}$ prime digits on $[n,2n)$ disagree with any
+binary word periodic with period $P$ from $n$. This includes the binary
+expansion of any $u/(2^t q)$, $u$ integral, $t≤n$, $q>0$ dividing
+$2^P-1$, without reduction. The
+[discrepancy budget](PrimeTemplateTargets.lean) allows the model mean
+to vary with the shell. [Prime theorem](external/PrimeTemplate.lean)
+passed direct 4.33 elaboration at `2f0a152`, standard axioms.
+Stock and independent checks pending. Run
+`bash research/check-prime-template.sh .lake/moments63/lag433/even-00d99e5`.
 
 **Lower bounds.** For all sufficiently large reduced quadratic-quality
 denominators $D$, the odd part satisfies $q>1$. For every positive $P$ with $q∣2^P-1$,
