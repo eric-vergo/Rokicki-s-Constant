@@ -3002,10 +3002,6 @@ prime have negligible normalized count. Infinitely many replacements
 are composite and strictly between their original prime and the next one.
 This example does not give growing dyadic divisibility at scale $\log i$.
 
-**Open.** Test the lower constant $\log 2/(1-θ)$ when every
-sufficiently late prefix has an aligned divisor $q≥c(\log n)^θ$
-for $0<θ<1$, $c>0$.
-
 At `c4bd889`, `bash research/check-gap-intensity.sh` covers 363
 modules on Lean 4.36, 345 axiom reports and four CLIs. Author
 strict builds and serial stock replay passed all five additions in
@@ -3016,6 +3012,73 @@ baseline, as did seven CLI source and helper hashes. Of 345 reports,
 342 used the three standard axioms, two omitted choice and
 `retry_controls` used only `propext`. The periodic check independently
 confirmed correction 1, 683 edits and the displayed shell bound.
+
+### Individual costs on growing dyadic grids
+
+Keep the hypotheses on an individual rational correction $u-S$ above.
+No monotonicity of $x$ is needed. The following bounds use natural
+logarithms. For $0<θ<1$, write $Y_n=\log\log n$ and
+$e_n=\lfloor θY_n/\log 2\rfloor$ for large $n$.
+
+**Prefix bound.** Suppose that for every sufficiently large $j$, some
+$q_j∣2^j$ satisfies $q_j≥c(\log j)^θ$ for a fixed $c>0$ and the two
+prefix numerators agree modulo $q_j$. The $q_j$ can vary independently.
+The [individual lower rate](GapGridAligned.lean#L30) becomes
+$\liminf E_nY_n/n≥\log 2/(1-θ)$.
+
+**Entrywise bound.** Let $B_n(e)$ count positions $i∈[n,2n)$ with
+$x_i\not\equiv p_i\bmod 2^e$. The same exponent tests every position
+in that shell. The [finite estimate](GapGridCharge.lean#L36) for
+$n≥1$ with the one-sided bounds in force from $n$ says
+$$2^{e+L}>bA(1+\log(2n))\quad\Longrightarrow\quad
+n≤(E_n+1)L+(B_n(e)+1)e.$$
+A length-$L$ unchanged window cannot follow $e$ compliant positions.
+They would make the two prefix numerators agree modulo $2^e$ at
+the window start. Each edit can interrupt at most $L$ windows and
+each failure can spoil at most $e$ preceding-position tests.
+
+For example, repeat shifts $0,2,3$ from index zero. The correction
+is $(2/4+3/8)/(1-1/8)=1$. For $n=1024$, $A=3/\log n$ and $e=L=1$,
+the cutoff is about $3.733<4$. The 683 edits include 341 odd shifts.
+Thus $1024≤684+342=1026$. Dropping the failures would give the false
+bound $1024≤685$.
+
+The [tradeoff](GapGridAligned.lean#L13) holds without an alignment premise.
+$$\liminf_{n\to\infty}\frac{Y_n}{n}
+\bigl((1-θ)E_n+θB_n(e_n)\bigr)≥\log 2.$$
+In particular if $\limsup E_nY_n/n≤\log 2$, then
+[$B_n(e)/E_n\to1$](GapGridFailure.lean#L25) for any integer schedule
+$e=e(n)≥e_n$ eventually. This ratio statement holds for every fixed $θ>0$.
+Agreement eventually modulo every **fixed** integer is compatible with
+this conclusion. For each prescribed prime prefix and fixed modulus,
+[the same increasing examples](GapGridShare.lean#L38) with corrections
+at non-dyadic rational points of a positive interval have both properties.
+
+**Erdős #251.** For a [sufficient witness](GapGridShare.lean#L13)
+take any natural sequence of **rational total** $u$ with infinitely
+many positive edits, $0≤x_i-p_i≤A\log i$ eventually and
+$\limsup E_nY_n/n≤\log 2$. It would suffice to find fixed $θ,δ>0$
+such that $B_n(e_n)≤(1-δ)E_n$ for arbitrarily large $n$. No such
+witness is known. The examples just described prescribe a rational
+difference, leaving the arithmetic of $u$ open.
+
+**Conditional attainment.** Set $Q_i=4·2^{e_i}$ with negative exponents
+clamped to zero and Lean's $\log 0=0$. The [remaining span hypothesis](GapModTargets.lean#L21)
+asks for $H_i=o(\log i/\log\log i)$ such that eventually, for all $j≤i$,
+$$4Q_i(i-j)≤p_i-p_j+H_i.$$
+For $0<θ<1$ this yields [exact attainment](GapGridPower.lean#L51)
+for all non-dyadic rational corrections in a positive interval. For each
+requested finite prime prefix, one interval works for all those
+corrections. Each has an increasing realization preserving the prefix,
+$ρ$ and every entry modulo its own $Q_i$, with
+$E_nY_n/n\to\log 2/(1-θ)$. The span hypothesis at these powers
+remains open. The unconditional construction for moduli up to a small
+multiple of $\log\log i$ does not reach any fixed $θ>0$.
+
+At `d8b35ae`, `bash research/check-gap-intensity.sh` covers 371
+modules on Lean 4.36, 357 axiom reports and four CLIs. Author strict
+builds passed all eight additions. The 357 reports use only standard
+axioms. Serial stock replay and independent review are pending.
 
 ### How rare can the prime-gap witnesses be?
 

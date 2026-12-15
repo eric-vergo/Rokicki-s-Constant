@@ -444,7 +444,16 @@ short notes after verification. Route paper results below to Lean.
   #251 open. At `c4bd889` author and independent Lean 4.36 strict
   builds and stock replay passed all five additions. The independent
   check confirmed the periodic control and all 345 axiom reports.
-  Next test the dependence on a growing aligned prefix divisor.
+  [Growing dyadic tests](verified-program.md#individual-costs-on-growing-dyadic-grids)
+  at `d8b35ae` give the aligned-prefix lower constant $\log 2/(1-θ)$.
+  At rate $\log 2$, a rational correction forces almost all edits to fail
+  congruence modulo $2^{\lfloor θ\log_2\log n\rfloor}$ for every fixed $θ>0$.
+  The [increasing examples](GapGridShare.lean#L38) exhibit this alongside
+  eventual agreement at each fixed modulus. A rational total at that rate
+  with a positive compliant fraction arbitrarily late would prove #251.
+  The [matching upper](GapGridPower.lean#L51) for $0<θ<1$ requires
+  the unproved uniform span bound at that power.
+  Author strict builds passed, stock and independent review pending.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
