@@ -95,6 +95,8 @@ short notes after verification. Route paper results below to Lean.
   law, half atom at zero and half uniform. Author 4.36.0 stock replay passed
   at `8fc3784`. Both sides remain open. A [checked counterexample](DigitPairCounter.lean#L35)
   at `84f5537` has every pair frequency uniform without normality.
+  At `84ad310` independent replay passed all 23 angular and six parity
+  modules on 4.36.0 and ten modules over the sealed 4.33.0 snapshot.
   The [higher signed products](boundary-profile.md#higher-products-to-test)
   target full normality separately.
 * **Pisot bases.** The [prime classification](external/Pisot.lean) applies

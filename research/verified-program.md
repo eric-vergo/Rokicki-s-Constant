@@ -1285,7 +1285,11 @@ This addendum checked the 299-source and 295-object manifests of the
 separately replayed `00d99e5` snapshot and inherited those compiled
 dependencies and the prepared 4.33 adapter, BoundedGaps and Mathlib.
 Its threshold can depend on $ε,A$, while the positive constant depends
-only on $ε$. Independent replay of the addendum is pending.
+only on $ε$. At `84ad310` independent run 47536 passed the ten fresh
+4.33.0 elaborations and ten stock replays, with eight standard-only reports.
+The independent 299-source and 295-object receipts were unchanged
+before and after. Reordered receipts passed and four duplicate or malformed
+fixtures failed.
 
 Before reusing a retained snapshot, run
 `bash research/check-prime-lag-even-receipts.sh .lake/moments63/lag433/even-00d99e5`
@@ -1314,7 +1318,9 @@ eleven further modules (stock sessions 5611, 33862 and 26854), four
 standard-only axiom checks, no warnings or errors. The combined
 `bash research/check-digit-weak.sh` checks all 23 modules including
 the 4.36.0 Fourier addendum, with existing project, PNT and Mathlib inputs.
-Independent replay is pending.
+At `84ad310` independent run 20560 passed all 23 fresh elaborations
+and targeted stock replays with 18 standard-only reports. For the four
+digits 1011 the coefficients multiplied by 256 at $r=1/2$ were 69, 2, 16, 8.
 
 The [separate pair counterexample](DigitPairCounterTargets.lean) at
 `84f5537` is a [Lean existence theorem](DigitPairCounter.lean#L35).
@@ -1324,7 +1330,10 @@ of bits at every fixed lag $d>0$ and fails binary normality.
 passed six fresh elaborations, six targeted stock replays and six
 standard-only reports in author session 34848. It reuses 69 prepared
 modules whose sources match `fcee0d5`. Omit the argument to rebuild
-those dependencies. Independent replay pending.
+those dependencies. At `84ad310` independent run 57598 matched the
+69 inputs and passed all six fresh elaborations and targeted stock replays
+with six standard-only reports. All three independent angular runs exited
+0 with no warnings or errors. Logs in `.lake/scratch/digit-weak-review.mCfs6W`.
 The separate [hand example](boundary-profile.md#a-nonnormal-stream-with-all-pair-frequencies-uniform)
 with triple 111 frequency $1/12$ is outside this theorem.
 
