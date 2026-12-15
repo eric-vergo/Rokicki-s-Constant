@@ -226,9 +226,13 @@ short notes after verification. Route paper results below to Lean.
   4.36 for 18 additions, all 155 queries standard-only. Independent
   verification passed on 18 fresh and 225 matched modules, the 155
   queries, all four CLI hash checks and the finite control.
-  Next prove infinitely many composite entries by
-  [avoiding dyadic differences](GapNondyadic.lean) and bound changed
-  prime-valued entries via [small gaps](GapLiftSieve.lean).
+  At `e6178cf` the [rational construction](GapLiftComposite.lean)
+  has infinitely many composite entries and $O(n/\log n)$ changed
+  prime-valued entries on each late shell. The [typical composite
+  count](GapLiftTypical.lean) attains normalized limsup $\log 2$.
+  Author strict elaboration passed. Stock and independent checks pending.
+  Next seek one critical-rate replacement preserving every fixed
+  modulus eventually.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)

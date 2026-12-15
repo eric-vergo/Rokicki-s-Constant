@@ -1675,14 +1675,26 @@ reports use only standard axioms, with `modelValue_inj` omitting choice.
 Seven source and helper hashes matched all four previously passing CLI
 trees. The independent check reproduced the local output 283,287,299,307.
 
-**Next Lean target.** Choose $q$ with $q−S$ [non-dyadic](GapNondyadic.lean)
-to force infinitely many edits. Each finite run of edits ends at a
-composite because the last changed entry lies strictly between two
-consecutive primes. For [the constructed width](GapLiftCritical.lean)
-a changed prime value needs a following gap at most the displacement
-cap. Apply [the short-gap bound](GapLiftSieve.lean) to show the number
-of changed prime-valued entries is $o(n/\log\log n)$ on each shell.
-These corollaries remain to be formalized.
+**How often are replacements composite?** At `e6178cf` the
+[critical rational construction](GapLiftComposite.lean) chooses a
+rational $q>S$ with $q−S$ non-dyadic and preserves the full reading
+modulo four. It gives infinitely many $p_i<x_i<p_{i+1}$, since a last
+edit before agreement [falls inside the prime gap](GapLiftBetween.lean).
+A successful block can compress only at the terminal index, where
+$x_i<p_{i+1}$. Baseline and retry displacements are bounded by a fixed
+constant $B$. Hence a changed prime value needs $p_{i+1}≤x_i≤p_i+B$.
+The [pair sieve](GapLiftSieve.lean) bounds their number by $Cn/\log n$.
+For [the constructed interval](GapLiftTypicalTargets.lean), every
+output realizing a typical target has normalized composite count
+[of limsup $\log 2$](GapLiftTypical.lean). This lower bound leaves
+individual rational targets open. A lower bound on composite counts
+for arbitrary increasing replacements with sublinear edits might
+follow by encoding the changed prime positions and their increasing
+values as two sparse subsets. That extension remains open.
+
+Author strict elaboration passed in Lean 4.36. Run
+`bash research/check-gap-intensity.sh` for all 253 modules and 165
+axiom queries. Stock and independent checks are pending.
 
 **Where the loss occurs (paper analysis).** Each observed value
 $w=2g+g'$ leaves at most $w/4$ choices for the first even gap.
