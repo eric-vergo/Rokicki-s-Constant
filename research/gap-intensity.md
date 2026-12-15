@@ -469,3 +469,10 @@ at most $12x$ leaves $256800$ of $262140$ starts. The three costs
 rounded down to six decimals are $1.296892$, $1.297386$, $2.171364$.
 The rational control gives $74.302558$, $37.650516$, $36.658877$.
 Neither passes the budget. Here $x<200$.
+
+A possible sharpening on paper is to let $D/x$ grow. Completing
+the square in [the folded tail](GapFoldPeak.lean) bounds $x$ times
+its mass by $(1+a)/(2r(1-a))$ with $a=r^{D/4}$. This approaches
+$1/2$, suggesting any fixed cost below $4/e$ might suffice in
+that regime. The larger modulus also refines the history groups,
+so an empirical estimate would need to hold at the new depth.
