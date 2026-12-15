@@ -27,9 +27,11 @@ Let $S_N(S)$ retain precisely the summands whose orders belong to $S$.
 **Classification.** For a fixed $S$, the equivalence between
 normality and $S_N(S)→0$ holds for every binary stream if and only
 if $S$ contains a positive multiple of every positive integer. One can replace convergence to zero by
-$\limsup_N S_N(S)≤0$. This is a paper result. The
-[staged Lean statement](PrimeXorOrderTargets.lean) gives the version
-with convergence to zero.
+$\limsup_N S_N(S)≤0$. The [Lean proof of sufficiency](PrimeXorOrderForward.lean)
+covers convergence to zero under the multiples condition.
+Run `bash research/check-prime-xor-orders.sh`. The
+[full classification](PrimeXorOrderTargets.lean) and the upper-limit
+variant still require further formalization.
 
 For example every tail $S=\{R+1,R+2,\ldots\}$ works with $R$ fixed.
 Even the factorials alone work. The powers of two fail, as tested

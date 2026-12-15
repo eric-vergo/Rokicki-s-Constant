@@ -354,15 +354,21 @@ for every binary stream at the odd-prime positions is a reviewed
 paper result. A finite positive nonincreasing physical weight must be
 integrable, and the retained sign orders must contain a positive
 multiple of every positive integer. These two conditions suffice
-together. [Order selection](PrimeXorOrderTargets.lean) at `864050e`
-passed Lean elaboration and kernel replay as a statement only.
-The [sparse sign tests](SparseWalsh.lean) at `6707e43` passed direct
-Lean checks with the three standard axioms. For any set containing a positive
-multiple of every positive integer, vanishing sign means at its orders
-characterize normality. Testing even mask sizes whose doubles belong
-to the set also suffices. Run `bash research/check-sparse-walsh.sh`.
-The [remaining bridge](PrimeXorOrderBridgeTargets.lean) concerns
-the passage from the filtered score to whole squares.
+together.
+
+With the original exponential weight, the
+[precise order filter](PrimeXorOrderTargets.lean) uses the number
+of distinct surviving signs after canceling repetitions.
+[Order sufficiency](PrimeXorOrderForward.lean) at `1a8cb7c` proves
+the equivalence for every binary stream on the actual odd-prime
+positions when the fixed set $S$ meets the multiples condition.
+Direct Lean 4.36 checks passed with only the three standard axioms.
+The [sparse sign tests](SparseWalsh.lean) at `6707e43` also passed
+author stock replay. Independent stock checks remain pending.
+Run `bash research/check-prime-xor-orders.sh` for both results or
+`bash research/check-sparse-walsh.sh` for the sparse sign tests alone.
+The [cyclic parity code](PrimeXorParityTargets.lean) stages the
+counterexample needed for necessity.
 
 On the prepared Lean 4.36 checkout run
 `bash research/check-duplicate-race.sh` for the iterated limits,

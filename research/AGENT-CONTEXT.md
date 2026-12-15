@@ -38,10 +38,15 @@ short notes after verification. Route paper results below to Lean.
   exactly under binary normality by the [Lean proof](PrimeXor.lean).
   The limit for the actual prime signs remains open. The
   [reciprocal floor](ReciprocalXor.lean) rules out that kernel.
+  For **any binary stream on the actual odd-prime positions**, fix a set
+  $S$ of [retained support sizes](PrimeXorOrderTargets.lean). If $S$
+  contains a positive multiple of each positive integer, the filtered
+  exponential score tends to zero exactly for normal streams by
+  [order sufficiency](PrimeXorOrderForward.lean). See the index for
+  review status. [Necessity](PrimeXorParityTargets.lean) is staged.
   [Joint classification](prime-xor-weights.md#choosing-the-weight-and-the-retained-sign-orders-together)
-  is a paper result. [Filtered orders](PrimeXorOrderTargets.lean)
-  are staged. [Sparse sign tests](SparseWalsh.lean) give the
-  underlying implication in Lean. [Verification and finite controls](verified-program.md#averaged-short-prime-races-and-a-single-numerical-test)
+  for general physical weights is a paper result.
+  [Verification and finite controls](verified-program.md#averaged-short-prime-races-and-a-single-numerical-test)
 * **Erdős #251.** [Forecasts](verified-program.md#one-future-gap-and-matching-packets)
   and the [weighted count criterion](PrimePairBand.lean) leave irrationality
   open. The [triple moment](PrimeTripleMoment.lean) supplies $F^2≤CNW$.
