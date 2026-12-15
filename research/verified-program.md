@@ -870,7 +870,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 127 modules, 56 axiom checks and
+`bash research/check-gap-intensity.sh` for 129 modules, 59 axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -1022,6 +1022,14 @@ $\limsup R_N/\log N≥1/2$, is open. Author Lean 4.36 elaboration passed
 all 56 standard axiom checks at `a3536a6`. Independent replay is pending.
 Run `python3 -I -B research/check-gap-entropy.py` for the
 [short rank sample and controls](gap-intensity.md#past-signature-rank).
+
+At `ae5a8b8`, the [minimum is attained](GapRankMinimum.lean) and
+the exact [statements](GapRankMinimumTargets.lean) give
+$\log R_N/\log\log N→1$ unconditionally and the implication from
+$\limsup R_N/\log N≥1/2$. The author stock replay at `185bd42`
+covered twenty modules with 54 axiom checks, followed by four modules
+and 59 checks at `ae5a8b8`. All reported only the standard three axioms.
+Independent replay is pending.
 
 ### How rare can the prime-gap witnesses be?
 
