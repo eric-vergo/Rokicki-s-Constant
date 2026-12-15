@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Released under Apache 2.0 license as described in LICENSE.
+# Authors: Eric Vergo, OpenAI Codex
+#
+# Focused check using the prepared Lean 4.33 prime adapter and its dependencies.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+v="$PWD/.lake/shiu-check"
+up="$v/source/src/latest"
+tree="$v/adapter/build"
+prefix="$v/elan/toolchains/leanprover--lean4---v4.33.0"
+if [[ $(git -C "$v/source" rev-parse HEAD 2>/dev/null) != 8822f7ddef30fadbd92e1c6ab4ed897af356af5e ||
+      ! -f "$tree/research/external/CrossBaseRelations.olean" ||
+      ! -f "$tree/research/CrossBaseCoprimeTargets.olean" ]]; then
+  echo 'Requires the prepared local Lean 4.33 checkout and prime adapter. See research/external/check-shiu.sh.' >&2
+  exit 2
+fi
+out=$(mktemp -d "$PWD/.lake/cross-base-half.XXXXXX")
+trap 'rm -rf "$out"' EXIT
+mkdir -p "$out/research/external"
+for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
+  case "$f" in
+    */CrossBaseCoprimeGrid.olean|*/CrossBaseHalfPeriod*.olean|*/CrossBaseSignedPeriod.olean) continue ;;
+  esac
+  ln -s "$f" "$out/${f#"$tree/"}"
+done
+lp="$out:$tree:$up/.lake/build/lib/lean"
+for d in "$up"/.lake/packages/*/.lake/build/lib/lean "$up"/.lake/packages/*/*/.lake/build/lib/lean; do
+  if [[ -d "$d" ]]; then lp="$lp:$d"; fi
+done
+export LEAN_SYSROOT="$prefix" LEAN_PATH="$lp"
+ulimit -s 65520
+"$prefix/bin/lean" --version
+for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
+    CrossBaseHalfPeriod external/CrossBaseHalfPeriod; do
+  "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
+    tee "$out/reports"
+  expected=1
+  case "$m" in
+    *Targets) expected=0 ;;
+    external/*) expected=2 ;;
+  esac
+  actual=$(tr -d '\n' < "$out/reports" |
+    grep -o 'depends on axioms: \[propext, *Classical.choice, *Quot.sound\]' | wc -l || true)
+  if [[ $actual -ne $expected ]] || grep -q 'sorry' "$out/reports"; then
+    echo "Unexpected axiom report for $m" >&2
+    exit 1
+  fi
+done
+"$prefix/bin/leanchecker" -v research.external.CrossBaseHalfPeriod

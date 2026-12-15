@@ -269,6 +269,13 @@ For a fixed periodic binary template, a genuine start is immediately preceded by
 
 ## Reproduce the Lean checks locally
 
+For a focused check with the prepared Lean 4.33 prime adapter, run
+`bash research/check-cross-base-half.sh`. This recompiles the half-period
+argument and the prime adapter in a fresh output directory, checks the
+axiom reports, and replays the adapter with the stock kernel checker.
+The forty-fifths example is
+`External.three_mul_add_sub_digitSeries_fourth_ne_forty_fifths`.
+
 From the repository root, build the 4.36 project and then compile and kernel-replay the research modules in dependency order.
 
 ```sh
