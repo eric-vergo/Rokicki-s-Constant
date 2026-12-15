@@ -61,8 +61,12 @@ The [4.37.0-rc2 size theorem](external/MixedShiftSize.lean) discharges
 the growth premise of the 4.33 implication for the actual multiplier
 tolerance. The two proofs have separate pins. Author elaboration passed
 there and on the portable 4.36 modules, with only the standard axioms.
-Author incremental stock replay passed on four native modules,
-nine on 4.33 and nine on 4.36. Independent review is pending.
+Author and independent fresh elaboration and stock replay covered
+four native modules, nine on 4.33 and nine on 4.36. Independent checks
+reported only the standard three axioms at 4, 8 and 6 endpoints respectively.
+All five printed definitions matched byte for byte on the three pins.
+This verifies the interface for mathematical composition across kernels.
+Independent trial division reproduced the finite control.
 The full commands are `bash research/check-mixed-native.sh`,
 `bash research/check-primitive-mean.sh` and
 `bash research/check-prime-modulus-race.sh`, respectively.
@@ -790,7 +794,11 @@ Author elaboration through `24ef6de` passed on Lean 4.36.0 for
 the 13 portable modules and Lean 4.33.0 for those modules plus
 the Shiu adapter and three prime applications. All axiom checks
 reported only the standard three. Author incremental stock replay passed
-on all 13 and 17 modules respectively. Independent review is pending.
+on all 13 and 17 modules respectively. Independent fresh elaboration
+and stock replay passed on the same modules, with only the standard
+three axioms in 7 and 23 checks respectively. The logs for this review
+and the mixed spacing checks are in
+`.lake/scratch/pisot-spacing-review.FTXXSo` (session 86364 exited 0).
 Run `bash research/check-pisot.sh 4.36`
 and `bash research/check-pisot.sh 4.33` with the prepared
 [Shiu dependencies](external/check-shiu.sh).

@@ -28,8 +28,9 @@ short notes after verification. Route paper results below to Lean.
   of the coefficient magnitudes with bounded term count and small
   doubling order. Use the [closed 4.33 adapter](external/SignedGrid.lean).
   The [binary–ternary spacing test](MixedJointTargets.lean) excludes
-  close pairs across both exponent axes. [Separate verification pins](verified-program.md#approximations-to-the-original-value)
-  leave arbitrarily late isolated returns open.
+  close pairs across both exponent axes. [Independent replay](verified-program.md#approximations-to-the-original-value)
+  at `0ed0cd8` matched the five interface definitions across three pins.
+  Arbitrarily late isolated returns remain open.
   The [weighted test](CarryBlockTargets.lean) at base two applies directly.
   At base four the conclusion for $ρ$ needs a rational affine relation.
   [Clearing a slope](CarryOrderTargets.lean) constrains the order of the
@@ -41,8 +42,9 @@ short notes after verification. Route paper results below to Lean.
   Every embedding other than the selected real one must contract the base.
   [The class relations and golden-ratio case](external/PisotField.lean)
   give $F(φ^{-m})∉ℚ(√5)$ [for every $m≥1$](external/PisotPower.lean).
-  This leaves transcendence open.
-  [Scope and checks](verified-program.md#a-noninteger-base-with-a-contracting-conjugate)
+  [Independent replay](verified-program.md#a-noninteger-base-with-a-contracting-conjugate)
+  at `24ef6de` covers 4.36 and the closed 4.33 application. This leaves
+  transcendence open.
 * **Cross-base.** For $s=±1$, $3ρ-sF(1/4)$ is rational iff the
   [local correction](CrossBaseLocalTargets.lean) eventually agrees with
   a periodic binary word. [Prime application](external/CrossBaseLocal.lean)
