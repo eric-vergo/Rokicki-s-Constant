@@ -43,10 +43,4 @@ theorem card_marked (B : Finset ℕ) (L : ℕ) :
   simpa using sum_le_card_nsmul (boundary B) (fun i ↦ (Icc (i-L) (i+L)).card)
     (2*L+1) (fun i _ ↦ by rw [Nat.card_Icc]; omega)
 
-theorem cost_le (B : Finset ℕ) (L : ℕ) :
-    (marked B L).card ≤ B.card * (2*L+1) := by
-  refine card_biUnion_le.trans ?_
-  simpa using sum_le_card_nsmul B (fun i ↦ (Icc (i-L) (i+L)).card)
-    (2*L+1) (fun i _ ↦ by rw [Nat.card_Icc]; omega)
-
 end RokickiConstant.MarkedMoments.Lag.Words
