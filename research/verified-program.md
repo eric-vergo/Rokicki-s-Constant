@@ -348,7 +348,12 @@ uses PNT and Bombieri–Vinogradov for the half bound. Run
 $p_0=3$, both equal-digit pairs 00 and 11 occur at least $cn/d^4$ times
 each among $n≤i<i+d<2n$. The [statement](PrimeLagTargets.lean)
 has a single $c>0$ and permits every $1≤d≤(\log n)^A$ for each fixed
-natural $A$ and all sufficiently large $n$ depending on $A$.
+$A≥0$ and all sufficiently large $n$ depending on $A$.
+The [real-exponent and prefix statements](PrimeLagRealTargets.lean)
+follow by [rounding $A$ up and taking $n=⌊N/2⌋$](PrimeLagReal.lean).
+For each fixed $d≥1$ the [prefix bound](external/PrimeLagReal.lean)
+counts starts with $i+d<N$. At $n=4$ the sampled primes 13, 17, 19,
+23 give 0011, with one pair of each type at lag one and neither at lag two.
 [The closed proof](external/PrimeLag.lean) also gives
 $E≥Hn/4$ for [every integer width](PrimeLagShellTargets.lean)
 $1≤H≤(\log n)^A$. The [progression adapter](external/PrimeLagBV.lean)
@@ -359,16 +364,28 @@ and the [uniform triple estimate](PrimeTripleMoment.lean). The same
 discrepancy sum includes modulus four and [separates the signs](PrimeLagBalance.lean).
 Positive lower density of mixed pairs and limiting frequencies remain open.
 
-Direct elaboration through `876bda2` passed with the three standard
-axioms. Author stock replay and independent review are pending.
+At `876bda2` the author checked 87 local modules and stock replayed the
+whole environment of `research.external.PrimeLag` with `--fresh`.
+At `24f6e73` the three additional modules passed direct elaboration and
+individual stock replay. All five closed endpoints and the sample report
+only the standard three axioms. Independent review is pending.
 Run `bash research/check-prime-lag.sh` with the prepared 4.33 adapter.
 The [primitive-mean manifest](primitive-mean-sources.sha256) and
 [additional source hashes](prime-lag-sources.sha256) pin 272 FormalPantheon sources for the imported
 [Apache-2.0 theorem](https://github.com/frenzymath/FormalPantheon/blob/ffbb65c21afc8a36ace67720f1b0df1c63d26bd1/BoundedGaps/BoundedGaps/BombieriVinogradov/Proof/MainTheorem.lean).
 The prepared build has compatibility edits in 32 of these files.
-The statement and proof export match `ffbb65c`. The checker uses
-compiled dependencies and builds the local proofs with temporary
+The statement and proof export match `ffbb65c`. The checker matches
+the manifests to the actual module paths loaded by the BV import. It
+uses compiled dependencies and builds the local proofs with temporary
 4.33 compatibility substitutions, leaving tracked sources untouched.
+
+**Next Lean target.** Replace $d^4$ by $d^{2+ε}$ for every fixed $ε>0$.
+Seek $\sum_x M_x^r≪_r Hn d^{2(r-1)}$ for the window prime counts at
+the same width and fixed $r>2$. The [moving tuple bound](PrimeDifferenceCutoff.lean)
+needs higher mean powers of $F=\texttt{tripleLoss}$. Try induction by
+expanding one divisor sum and using $F(uv)≤F(u)F(v)$. A dyadic sum of
+$F(u)^k/u^{7/4}$ would then use only the previous moment. The intended
+truncation threshold has order $d^{2+2/(r-2)}$. This remains unproved.
 
 ### Averaged short prime races and a single numerical test
 
