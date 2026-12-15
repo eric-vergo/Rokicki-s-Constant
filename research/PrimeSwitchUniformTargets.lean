@@ -44,10 +44,10 @@ def negatingWeightLaw : Prop :=
 def orbitSwitchLaw : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∀ A : ℝ, 0 ≤ A → ∀ᶠ n : ℕ in atTop,
     ∀ H p h : ℕ, 2 ≤ H → 0 < p → 0 < h →
-      let λ₀ := 2^H-1
-      let P := H*λ₀
-      (P:ℝ) ≤ (log n)^A → p*(2^h-1) ∣ λ₀ → ∀ a : ℕ, a ≤ 1 →
-        c*n ≤ (P:ℝ)^(2+ε) * count (p*(rokickiConstant - 1/(λ₀:ℝ)^2)) n n h a
+      let q := 2^H-1
+      let P := H*q
+      (P:ℝ) ≤ (log n)^A → p*(2^h-1) ∣ q → ∀ a : ℕ, a ≤ 1 →
+        c*n ≤ (P:ℝ)^(2+ε) * count (p*(rokickiConstant - 1/(q:ℝ)^2)) n n h a
 
 def denseAt (y : ℝ) (h : ℕ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ a : ℕ, a ≤ 1 →
