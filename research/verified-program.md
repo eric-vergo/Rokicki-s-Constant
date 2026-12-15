@@ -404,13 +404,34 @@ the manifests to the actual module paths loaded by the BV import. It
 uses compiled dependencies and builds the local proofs with temporary
 4.33 compatibility substitutions, leaving tracked sources untouched.
 
-**Next Lean target.** Replace $d^4$ by $d^{2+ε}$ for every fixed $ε>0$.
-Seek $\sum_x M_x^r≪_r Hn d^{2(r-1)}$ for the window prime counts at
-the same width and fixed $r>2$. The [moving tuple bound](PrimeDifferenceCutoff.lean)
-needs higher mean powers of $F=\texttt{tripleLoss}$. Try induction by
-expanding one divisor sum and using $F(uv)≤F(u)F(v)$. A dyadic sum of
-$F(u)^k/u^{7/4}$ would then use only the previous moment. The intended
-truncation threshold has order $d^{2+2/(r-2)}$. This remains unproved.
+**Near-quadratic improvement on Lean 4.33.** For every fixed $ε>0$,
+one $c_ε>0$ gives at least $c_ε n/d^{2+ε}$ pairs of **each** type
+in the same shell, eventually for all $1≤d≤(\log n)^A$ for each
+fixed real $A≥0$. The [statement](PrimeLagPowerTargets.lean) and
+[closed proof](external/PrimeLagPower.lean) passed direct checking at
+`947797e` with the standard three axioms. The
+[bounded moments of the divisor loss](PrimeLagLoss.lean) use
+$F(uv)≤F(u)F(v)$ and a simultaneous bound for $\sum F(u)^k/u^{7/4}$.
+[Averaging the moving tuple estimate](PrimeLagTuples.lean) yields
+[forward factorial moments](PrimeLagForward.lean) at every physical
+width. For $H=⌈256d^2\log n⌉$ the [window counts](PrimeLagWindowPower.lean)
+satisfy $\sum_x M_x^{k+2}≪_k Hn d^{2(k+1)}$.
+[Truncating](PrimeLagCap.lean) at $(1+16C_k)d^{2+ε}$ with $k>2/ε$
+gives the [energy transfer](PrimeLagPowerEnergy.lean).
+[Balancing the two signs](PrimeLagPower.lean) costs a smaller error.
+
+**Next Lean target, open.** With the same $H$, $Y=p_n$, $Z=p_{2n}$,
+$c=n/(Z-Y)$, try $R=⌊n^{1/6}⌋$ and the [divisor test](ShellShiftTargets.lean)
+$L=\texttt{divisorTest}\ R\ 1\ Y\ Z\ c$. Put
+$T_x=\texttt{testWindow}\ Z\ H\ \texttt{turnIm}\ L\ x$.
+Seek $\sum_{0≤x<Z+H} M_x T_x^2 ≪ d^2 H n$ uniformly in the same lag range.
+Weighted Cauchy with [charge](PrimeLagFinite.lean) $0≤F_x≤M_x$ gives
+$(\sum F_x|T_x|)^2≤H\cdot\texttt{lagMatches}\ n\ d\cdot\sum M_x T_x^2$.
+For the exact $d^2$ result also instantiate the mixed and square projections
+at this smaller cutoff. The prime progression bound covers moduli
+$\operatorname{lcm}(q,r)≤R^2≤⌊n^{1/3}⌋$. The new mixed second moment
+still needs control of the weighted discrepancies and off-diagonal
+cancellation of $(-1)^{a/2}$ over even offsets $a$ from an odd prime.
 
 ### Averaged short prime races and a single numerical test
 

@@ -81,8 +81,10 @@ short notes after verification. Route paper results below to Lean.
   leave occurrence in the prime stream open. Neither sign is known irrational.
 * **Actual prime pairs.** At each rank lag $1≤d≤(\log n)^A$ the
   [counts](PrimeLagTargets.lean) of 00 and 11 within $[n,2n)$ are each
-  at least $cn/d^4$ for every fixed real $A≥0$ and all sufficiently large $n$.
-  The [prefix theorem](external/PrimeLagReal.lean) gives positive lower
+  at least $c_ε n/d^{2+ε}$ for every fixed $ε>0$, fixed real $A≥0$
+  and all sufficiently large $n$. The [stronger bound](external/PrimeLagPower.lean)
+  passed direct Lean 4.33 checking at `947797e`. The $d^4$
+  [prefix theorem](external/PrimeLagReal.lean) gives positive lower
   density for each fixed lag.
   The [Lean 4.33 application](external/PrimeLag.lean) also gives the
   quarter lower bound for every polylogarithmic physical window width.
