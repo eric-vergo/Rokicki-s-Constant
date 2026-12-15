@@ -241,8 +241,8 @@ The [proof](PrimeNumerator.lean) bounds the error of
 $x+(a-k)/2^{r+L}$ by $(2+|ρ-x|)2^{-L}$. Fold the terms above position
 $r+L$ into an integer added to $x$, preserving $q∤|u|$. Reverse the
 remaining exponents by $v=r+L-j$ and apply the signed bound at
-$n=⌊L/3⌋$. This leaves the complexity of $a$ itself and the existence
-of infinitely many quadratic-quality approximations of this form open.
+$n=⌊L/3⌋$. Infinitely many quadratic-quality approximations of this
+form remain unproved.
 
 **Finite checks.** The [24-bit enclosure](CrossBaseBias.lean) gives
 $|ρ-353/504|≤3539/1056964608<1/504^2$. Here $r=3,L=6$, and
@@ -250,13 +250,46 @@ $353-504/3=185$ has ones at positions 4 and 5 in $[4,7)$.
 The eventual qualifier matters. For $r=0,L=12$ the same enclosure gives
 $⌊4095ρ⌋-4095/5=2868-819=2049$, with no ones in $[3,9)$.
 
-**Next test.** Allow $|D-2^J|≤2^{J-L}$ with $J≥L$ and include
-dyadic $x$ and zero at the weaker scale $\exp(c\sqrt{\log L})$.
-A change at digit $i$ puts the scaled value at distance at least $1/4$
-from an integer. Test this against empty signed supports in $(i,i+3]$
-using the [dyadic target](PrimeSwitchDyadicTargets.lean) or
-[constant runs](StammerDiscrepancyTargets.lean) with period one.
-Unrestricted $D$ fails at this precision for $x=0$. Take $a=2^J$
+## Denominators near powers of two
+
+Let $J≥L$, $D>0$, $|D-2^J|≤2^{J-L}$ and $n=⌊L/3⌋$.
+Take any integer $a$ with $|ρ-a/D|≤1/D$, including $⌊Dρ⌋$.
+The [prime application](external/PrimeNearPower.lean) applies to $B=a$
+and to $B=a-k$ for $|x|≤1$, $x=u/2^t$, $t≤n$, $|x-k/D|≤1/D$.
+For all sufficiently large $L$, uniformly in these parameters,
+the bits of $|B|$ at exponents $J-1-i$ for $n≤i<2n$ equal the
+prime digits at $i$, complemented when $B<0$. If $w$ counts these
+ones then $|2w-n|≤Cn\exp(-c\sqrt{\log n})$. Thus the fraction of
+ones tends to $1/2$. Every expansion of $B$ in distinct signed powers
+of two needs at least $\exp(d\sqrt{\log n})/2$ terms in
+$[J-2n,J-n)$, for positive constants $C,c,d$.
+
+The error of $x+B/2^J$ is at most $4/2^L$. A
+[later change](PrimeNearPowerWindow.lean) at $2n≤j≤L-5$ keeps the
+scaled value at least $1/4$ away from each integer, protecting the
+[earlier floors](PrimeNearPowerRecover.lean) against a rounding carry.
+Each [signed term](PrimeNearPowerCharge.lean) can then cover at most
+two changes in the recovered interval.
+
+**Binary factors.** If $2^{J-m}∣a$ with $0≤m≤L$, the
+[trailing bound](PrimeNearPowerTrailing.lean) gives
+$L-m≤5+CL\exp(-c\sqrt{\log L})$. If $D≠2^J$, its binary factor
+divides $D-2^J$ and is at most $2^{J-L}$. Quadratic accuracy excludes
+$D=2^J$ eventually by the same constant-run argument at precision $2J$.
+For every fixed $ε>0$, eventually in $J$ with
+$J-L≤\min(1/2,ε/8)J$, every $|ρ-a/D|≤1/D^2$ therefore forces
+$a≠0$ and $2^{v_2(|a|D)}<D^ε$, with no reduction hypothesis.
+The [product and sequence theorems](PrimeNearPowerProduct.lean) include
+all $J_i→∞$ with $(J_i-L_i)/J_i→0$. This excludes the large binary
+factor test there. The existence of hits elsewhere remains open.
+
+**Checks.** With $L=J=12$ take $D=4097$. The
+[24-bit enclosure](CrossBaseBias.lean) gives $a=⌊Dρ⌋=2869$ and
+$k=⌊3D/4⌋=3072$. Exponents 7 down to 4 give 0011 for $a$ and 1100
+for $|a-k|=203$. It also gives $|ρ-180/257|≤47725/4311744512<1/257^2$,
+an actual finite quadratic hit with binary factor four.
+
+The signed bound fails for unrestricted $D$ at precision $1/D$ and $x=0$. Take $a=2^J$
 and $D=⌊a/ρ⌋$, giving $|Dρ-a|<ρ<1$ with only one term.
 The [arbitrary-denominator order test](WideOrderTargets.lean)
 requires error at most $D^{-1-ε}$.
