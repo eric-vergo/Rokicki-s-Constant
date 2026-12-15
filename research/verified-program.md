@@ -831,7 +831,7 @@ depth $L≤N$ and all large $N$. This proves the desired count upper
 bound on subsequences with $W=o(N)$. Whether such subsequences
 exist for every required multiplier and power is open. Author Lean
 4.36 elaboration passed with the same three axioms. Run
-`bash research/check-gap-intensity.sh` for 58 modules, eighteen axiom checks and
+`bash research/check-gap-intensity.sh` for 67 modules, twenty axiom checks and
 `python3 -I -B research/check-gap-intensity.py` for the finite
 checks alone. At `63f15ad` six additional triple modules passed
 fresh independent stock replay. All four additional axiom checks
@@ -843,6 +843,16 @@ and all large $N$. The [small-tail estimate](GapSmallTail.lean)
 bounds the number of $G_{i+L}≤y$ by $8CN(y/\log N)^2$ uniformly in
 $y≥0$. Author Lean 4.36 elaboration passed with all eighteen standard
 axiom checks. Independent replay of these extensions is pending.
+
+For each fixed positive $b$ the [logarithmic-scale equivalence](GapLogEquivalence.lean)
+at `d0e8ce9` identifies positive upper binary-switch frequency of $bS$
+with a successful raw mean test on arbitrarily late shells at
+$A b\log N≤2^L≤2A b\log N$ for some fixed $A>0$ and fixed
+positive excess. The [uniform comparison](GapLogScaleTargets.lean)
+uses the quadratic small-tail estimate. All twenty axiom checks
+passed author elaboration on 4.36. Independent replay is pending.
+[Sharpness for substitutes](gap-mean.md#the-logarithmic-factor-can-be-attained-by-a-sparse-model)
+is on paper. The prime switch frequency remains open.
 
 ### How rare can the prime-gap witnesses be?
 

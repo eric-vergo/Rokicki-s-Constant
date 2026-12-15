@@ -108,7 +108,9 @@ short-depth problem.
 
 ## What the fixed logarithmic scale tests
 
-This comparison for the actual primes is on paper. Fix $b≥1$. Put
+The [Lean comparison](GapLogScale.lean) and [equivalence](GapLogEquivalence.lean)
+use the prime triple sieve. The elementary pair-sieve variant below
+is on paper. Fix $b≥1$. Put
 $$
  B=\frac D{b\log N},\qquad Q=\frac{\sum R_b(n,L)}{bN\log N},\qquad
  T=\frac{T_{2N+L}-T_{N+L}}{N\log N}.
@@ -122,6 +124,10 @@ $$
 Here $W$ counts switches of $bS$ on the shell, and $C,A$ are the
 [uniform prime-pair constants](gap-intensity.md#why-the-weights-cannot-disappear-under-rationality).
 The lower bound follows from the centered comparison above.
+In the Lean version replace $24CA B\,2^{-j}$ in the parentheses
+by $C'(B\,2^{-j})^2$ using the [quadratic tail bound](GapSmallTail.lean).
+This permits $j=⌈(3/2)\log_2 B⌉+O_δ(1)$ for large $B$ in the
+quantitative transition below.
 
 For the upper bound write $η=2^{-j}$. At most $jW+j$ starts have a
 switch among the next $j$ comparisons, including the current one.
@@ -150,7 +156,9 @@ Consequently the following conditions are equivalent for a fixed $b$.
 * For some fixed $a>0$ and $δ>0$, at arbitrarily large $N$ the choice
   $L=⌈\log_2(a b\log N)⌉$ gives $Q>1+δ$.
 
-Indeed $a≤B<2a$ and $T→1$. If $W/N≥ζ>0$ on a subsequence take
+The formal statement permits any $L$ with $a≤B≤2a$ instead
+of prescribing rounding. Indeed for the displayed choice
+$a≤B<2a$ and $T→1$. If $W/N≥ζ>0$ on a subsequence take
 $a>8/ζ$ in the lower bound. Conversely if $W=o(N)$ take the upper
 limit with $j$ fixed, then send $j$ to infinity. This direction
 works for any bounded $B$. The threshold for $a$ bounds the scale

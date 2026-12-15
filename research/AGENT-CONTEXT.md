@@ -72,6 +72,8 @@ short notes after verification. Route paper results below to Lean.
   open. The [triple moment](PrimeTripleMoment.lean) supplies $F^2≤CNW$.
   The [uniform factorial moment](GapSmallTailTargets.lean) gives a quadratic
   [small-tail bound](GapSmallTail.lean) at every nonnegative threshold.
+  At fixed logarithmic scale the [raw mean test](GapLogEquivalence.lean)
+  is equivalent to positive upper switch frequency for that multiplier.
   The [input](verified-program.md#one-weighted-count-of-future-primes)
   still needs the weighted upper bound or suitable small-mass subsequences.
 * **Deletions.** The [actual-reading criterion](DeletionActualTargets.lean)
