@@ -222,6 +222,13 @@ short notes after verification. Route paper results below to Lean.
   and full prime streams are covered, including imprimitive quadratic
   readings. The [final application](external/PrimeClassWords.lean)
   awaits the combined check of [inputLaw](PrimeClassTargets.lean).
+  **Next multiplicity target, open.** For every fixed $A≥0$, try
+  $\min\{\exp(c\sqrt{\log n}), n/(2^k(\log n)^B)\}$ for every
+  $1≤k≤(\log n)^A$, allowing $B$ to depend on $A$. Keep omitted
+  starts additive in [the visit count](PrimeBinaryVisits.lean#L45-L59)
+  while charging exits separately. When the threshold drops below one
+  this would give only a support bound. For unbalanced partitions a
+  separate argument would have to center the signed weights.
 * **Frequent prime words.** [Shell counts](verified-program.md#frequent-prime-words)
   at `d0fab84` give $k+3$ different complete words for $k≥3$, each with
   at least $T=\exp(c\sqrt{\log n})$ overlapping starts whenever $2^k≤n/T^2$,
