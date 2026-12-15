@@ -39,7 +39,9 @@ short notes after verification. Route paper results below to Lean.
   $Q>2^{120}$ for $t≤12032$ and $t≥12281$ for $Q=15$.
   At 15, long late constant or alternating runs have [aligned starts](external/CrossBaseSync.lean)
   and [common left contexts](external/CrossBaseRunContext.lean) for equal
-  initial pairs. Violations at arbitrarily late starts remain open.
+  initial pairs. The [race residue](external/CrossBaseRace.lean) predicts
+  every late constant triple at doubled indices. Violations arbitrarily
+  far out remain open.
   The [eighth-period prime adapter](external/CrossBaseEighthPeriod.lean)
   gives $Q∣15A$ if $Q∣4^{8L}-1$, $L$ odd, $Q>0$, and
   $3ρ±F(1/4)=A/(2^tQ)$. The [negating rotation adapter](external/CrossBaseOpposite.lean)

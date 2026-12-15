@@ -23,7 +23,8 @@ for f in "$tree"/research/*.olean "$tree"/research/external/*.olean; do
     */CrossBaseCoprimeGrid.olean|*/CrossBaseHalfPeriod*.olean|*/CrossBaseSignedPeriod.olean) continue ;;
     */CrossBaseEighth*.olean|*/CrossBaseDescent*.olean|*/CrossBaseOpposite*.olean) continue ;;
     */CrossBaseQuartet*.olean|*/CrossBaseColumn*.olean) continue ;;
-    */CrossBaseLayer*.olean|*/CrossBaseOrbit*.olean|*/CrossBaseSync*.olean|*/CrossBaseRunContext*.olean) continue ;;
+    */CrossBaseLayer*.olean|*/CrossBaseOrbit*.olean|*/CrossBaseSync*.olean) continue ;;
+    */CrossBaseRunContext*.olean|*/CrossBaseRace*.olean) continue ;;
     */CrossBaseThird*.olean|*/CrossBaseQuarterPeriod.olean|*/CrossBaseOddDifference.olean) continue ;;
   esac
   ln -s "$f" "$out/${f#"$tree/"}"
@@ -55,7 +56,7 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
     external/CrossBaseOrbit CrossBaseOrbitBoundTargets CrossBaseOrbitSieve CrossBaseOrbitBound \
     external/CrossBaseOrbitBound CrossBaseSyncTargets CrossBaseSyncWindow CrossBaseSyncTail \
     CrossBaseSync external/CrossBaseSync CrossBaseRunContextTargets CrossBaseRunContext \
-    external/CrossBaseRunContext; do
+    external/CrossBaseRunContext CrossBaseRaceTargets CrossBaseRace external/CrossBaseRace; do
   "$prefix/bin/lean" -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean" |
     tee "$out/reports"
   tr -d '\n' < "$out/reports" > "$out/joined"
@@ -90,7 +91,8 @@ for m in CrossBaseCoprimeGrid CrossBaseHalfPeriodTargets CrossBaseSignedPeriod \
         exit 1
       expected=0 ;;
     CrossBaseSyncWindow) expected=0 ;;
-    CrossBaseSync) expected=2 ;;
+    CrossBaseSync|CrossBaseRace) expected=2 ;;
+    external/CrossBaseRace) expected=1 ;;
     external/CrossBaseOrbitBound|external/CrossBaseSync|external/CrossBaseRunContext) expected=1 ;;
     CrossBaseDescent) expected=3 ;;
     external/CrossBaseCoprimeGrid) expected=7 ;;
@@ -115,3 +117,4 @@ done
 "$prefix/bin/leanchecker" -v research.external.CrossBaseOrbitBound
 "$prefix/bin/leanchecker" -v research.external.CrossBaseSync
 "$prefix/bin/leanchecker" -v research.external.CrossBaseRunContext
+"$prefix/bin/leanchecker" -v research.external.CrossBaseRace

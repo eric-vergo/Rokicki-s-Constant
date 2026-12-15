@@ -270,6 +270,9 @@ The five-digit [window test](CrossBaseSyncWindow.lean) pulls a long run
 back to an alternating run at half the starting index. For a fixed
 source bit and phase, three output bits determine the preceding pair.
 The known existence of long prime runs gives no violation of these tests.
+The [prime-race lead](external/CrossBaseRace.lean) modulo three after $i$
+odd primes also detects exactly when the triple at $2i≥t$ is constant.
+The detecting residues for even and odd $i$ must differ.
 
 Consider the sum phase c=1/15 at an even predecessor index n. All three targets 0, 1/3 and 2/3 have the same value of 3x modulo one. The alternating source 1/3 therefore has an arithmetic edge to each of them. At odd n the phase is 4/15 and the source is 2/3. The target index 2n is always even. Both side choices survive: the sum reverses the side and the difference at the negative phase preserves it. At zero the below-side real representative is one. These arithmetic edges describe admissible periodic limits, not a single digit stream realizing every edge. The alternating word itself gives 16/15 for the sum and 14/15 for the difference, but contains no two consecutive zeros.
 
@@ -468,7 +471,7 @@ for m in CrossBaseRelations CrossBaseIrrationalityTargets CrossBaseGridPeriod \
     CrossBaseLayerBound CrossBaseOrbitTargets CrossBaseOrbitExample CrossBaseOrbitPhase \
     CrossBaseOrbitFactor CrossBaseOrbitBoundTargets CrossBaseOrbitSieve CrossBaseOrbitBound \
     CrossBaseSyncTargets CrossBaseSyncWindow CrossBaseSyncTail CrossBaseSync \
-    CrossBaseRunContextTargets CrossBaseRunContext \
+    CrossBaseRunContextTargets CrossBaseRunContext CrossBaseRaceTargets CrossBaseRace \
     CrossBaseEighthTargets CrossBaseEighthMachine CrossBaseEighthCertificate \
     CrossBaseEighthCoverage CrossBaseEighthExclusion CrossBaseEighthDivision \
     CrossBaseEighthSource CrossBaseEighthFraction CrossBaseEighthCoupling \

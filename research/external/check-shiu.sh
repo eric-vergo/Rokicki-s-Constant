@@ -196,6 +196,7 @@ research/CrossBaseColumnTransfer.lean
 research/CrossBaseColumnPath.lean
 research/CrossBaseColumnStart.lean
 research/CrossBaseColumnGrid.lean
+RokickiConstant/General/GeneratingSeries.lean
 research/CrossBaseLayerTargets.lean
 research/CrossBaseLayers.lean
 research/CrossBaseLayerBound.lean
@@ -212,6 +213,8 @@ research/CrossBaseSyncTail.lean
 research/CrossBaseSync.lean
 research/CrossBaseRunContextTargets.lean
 research/CrossBaseRunContext.lean
+research/CrossBaseRaceTargets.lean
+research/CrossBaseRace.lean
 research/CrossBaseFifteenths.lean
 research/CrossBaseFifteenthsWord.lean
 research/CrossBasePrimeWord.lean
@@ -220,7 +223,6 @@ research/CrossBaseSubsum.lean
 research/CrossBaseSubsumUniqueness.lean
 research/CrossBaseSubsumPeriod.lean
 research/CrossBaseSubsumExample.lean
-RokickiConstant/General/GeneratingSeries.lean
 research/CrossBaseRunBoundaryTargets.lean
 research/CrossBaseSparseValuation.lean
 research/CrossBaseRunBoundary.lean
@@ -382,7 +384,8 @@ audit_adapter Shiu 9 && audit_adapter DyadicPrimeRuns 2 && audit_adapter FixedGr
   audit_adapter CrossBaseOpposite 2 && audit_adapter CrossBaseQuartet 2 &&
   audit_adapter CrossBaseColumn 2 && audit_adapter CrossBaseLayers 2 &&
   audit_adapter CrossBaseOrbit 2 && audit_adapter CrossBaseOrbitBound 1 &&
-  audit_adapter CrossBaseSync 1 && audit_adapter CrossBaseRunContext 1 || exit 1
+  audit_adapter CrossBaseSync 1 && audit_adapter CrossBaseRunContext 1 &&
+  audit_adapter CrossBaseRace 1 || exit 1
 
 if [ "${1-}" = "--with-christol" ]; then
   LEAN_PATH="$PROOF_VERIFY_ROOT/christol/build:$LEAN_PATH"
