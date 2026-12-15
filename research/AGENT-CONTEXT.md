@@ -35,6 +35,8 @@ short notes after verification. Route paper results below to Lean.
   is 15 or at least 9615 with three distinct prime factors in different
   [period layers](CrossBaseLayerTargets.lean). The [signed orbit test](external/CrossBaseOrbit.lean)
   rules out 2895, which meets the three-layer condition alone.
+  The [finite prefix](CrossBaseFarey.lean) forces $2^tQ>2^{6140}$,
+  $Q>2^{120}$ for $t≤12032$ and $t≥12281$ for $Q=15$.
   At 15, long late constant or alternating runs have [aligned starts](external/CrossBaseSync.lean)
   and [common left contexts](external/CrossBaseRunContext.lean) for equal
   initial pairs. Violations at arbitrarily late starts remain open.

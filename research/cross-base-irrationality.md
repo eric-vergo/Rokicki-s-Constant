@@ -275,6 +275,23 @@ Consider the sum phase c=1/15 at an even predecessor index n. All three targets 
 
 No cycle through zero follows from this graph. Its forward images at the sum's even phase, starting from the all-zero word, are exactly 1/45, 16/45 and 31/45, all outside the compressed grid. The local prime-run theorem can exclude a forced macroscopic block with a fixed forbidden word; the finite graph does not place the forward trajectory in such a family. [Exact edges, zero images and periodic example](CrossBaseFifteenths.lean)
 
+### Farey bounds from the prime prefix
+
+For either $3ρ±F(1/4)=A/(2^tQ)$ with $Q>0$, [Lean](CrossBaseFarey.lean)
+proves $2^tQ>2^{6140}$, $Q>2^{120}$ when $t≤12032$, and $t≥12281$
+when $Q=15$. No parity or reduction is needed.
+Read the [12,288 bits](PolynomialHeightPrimeInput.lean) as $P$ in base two
+and the first 6144 of them as $Y$ in base four. With $C=3P±Y$, the
+[scaled value](CrossBaseFareyInput.lean) $3·2^{12288}(3ρ±F(1/4))$
+lies in $[3C-1,3C+10]$. After a shift by $e≥t$, the shifted value
+$2^e(3ρ±F(1/4))$ still admits denominator $Q$.
+The [certificates](CrossBaseFareyCertificate.lean) enclose this interval
+divided by $3·2^{12288-e}$ strictly between neighboring fractions for
+$e=0,12032$, testing the full denominator at zero. At $e=12280$ the
+endpoint residues of $15[3C-1,3C+10]$ modulo 768 are 306 and 471
+for the sum, 402 and 567 for the difference. Neither interval crosses
+a multiple of 768.
+
 ### A finite prime certificate at denominator fifteen
 
 For either signed relation let j be the start of the prime word 0010010. An occurrence forces the dyadic exponent t in A/(15·2ᵗ) to exceed j. One of the overlapping copies of 0010 starts at an even index i, either j or j+3. Its binary tail Xᵢ is between 1/8 and 3/16. If i ≥ t, clearing the dyadic denominator leaves the signed phase 1/15 or 4/15, and the sparse tail lies in [0,1/3]. The resulting signed adjustment puts 3Xᵢ strictly between two integers while the aligned relation requires it to be an integer after adjustment. At zero-based odd-prime index 134 the seven primes are 769, 773, 787, 797, 809, 811 and 821. Thus both original combinations exclude every A/(15·2ᵗ) with t ≤ 134. Recurrence of this particular word would exclude the entire family for both signs. There is also a shorter parity-sensitive test. If 0111 or 1000 begins at even index i, the fractional part of 3Xᵢ lies between 5/16 and 11/16, strictly within the forbidden interval (4/15,11/15). A single such occurrence gives t > i. Infinitely many odd-indexed starts of an actual constant run of length at least three would therefore exclude every fifteenths offset. It remains an open prime-pattern input. For the unique word at 43/30 the same calculation with t = 1 excludes every positive start, certifying non-normality. The proofs and the finite certificate are in `CrossBaseFifteenthsWord.lean` and `CrossBasePrimeWord.lean`. The actual-prime adapter is `External.three_mul_add_sub_digitSeries_fourth_ne_small_fifteenths`.
@@ -394,6 +411,25 @@ Repeating each bit of any word exactly k times shows how restrictive the extra p
 For a fixed periodic binary template, a genuine start is immediately preceded by the opposite of its terminal period digit. Assume arbitrarily late, arbitrarily long initial segments of that same template occur at starts m in class s modulo k. The binary limit one position before m has reduced denominator with exactly one factor of two. Indeed the template reading has numerator with the parity of the last template digit over the odd denominator 2ᴾ−1. Prepending the opposite bit makes the new numerator odd. The rational-cluster law then forces s+v₂(C) ≡ v₂(B) modulo k. Two such classes, even for different templates, exclude all mixed affine relations. An occurrence of one finite word, or a long copy without the preceding mismatch, does not establish that recurrence premise. In particular the available prime input has not established a second genuine start class. The explicit prime consequence is in `CrossBasePeriodicStarts.lean`.
 
 ## Reproduce the Lean checks locally
+
+For the finite signed bounds alone, with the 4.36 project built, run
+
+```sh
+(
+  set -eu
+  ulimit -s 65520
+  out=$(mktemp -d "$PWD/.lake/cross-farey.XXXXXX")
+  trap 'rm -r -- "$out"' EXIT
+  mkdir -p "$out/research"
+  export LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
+  for m in PolynomialHeightPrefix PolynomialHeightPrimeInput CrossBaseRelations \
+      CrossBaseFareyTargets CrossBaseFareyTest CrossBaseFareyInput \
+      CrossBaseFareyCertificate CrossBaseFarey; do
+    lean -j1 -DautoImplicit=false -R "$PWD" -o "$out/research/$m.olean" "research/$m.lean"
+    "$(lean --print-prefix)/bin/leanchecker" -v "research.$m"
+  done
+)
+```
 
 For a focused check with the prepared Lean 4.33 prime adapter, run
 `bash research/check-cross-base-half.sh`. This recompiles the period, factor, orbit and run
