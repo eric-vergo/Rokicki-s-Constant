@@ -46,21 +46,56 @@ The constants in Lean are those of the displayed quarter-length test.
 
 ## Which spacings are possible?
 
-A consequence on paper of the [uniform grid bound](external/PowerRate.lean)
-restricts the starts in this test for the actual prime sequence.
-Factor the positive integer
+The [signed-block theorem](SignedBlockTargets.lean#L12-L25) uses
+the [prime-grid estimate](external/ProportionalGrid.lean) directly.
+Fix a nonnegative integer $C$. For all sufficiently large $m$ take any
+integer coefficients $c_i$ and starts $u_i$ on a finite set, where
 $$
- Δ=2^w+2^z-2^u-2^v=2^s q,\qquad q\text{ odd},\quad n=s+m.
+ \sum_i c_i2^{u_i}=q2^s>0,\qquad s≤Cm,\quad q\text{ odd}.
 $$
-Then $D=q2^n$ and $|ρ-a/D|≤D^{-1-1/(7C+2)}$. We have
-$m≤n≤m+z+1≤(7C+2)m$. Apply [the grid theorem](PowerRateTargets.lean#L15-L23)
-at exponent $1/(7C+2)$. Uniformly for all sufficiently large $L$
-and every positive $P$ such that $q∣2^P-1$,
+Put $n=s+m$ and let $p_n$ be the odd prime of index $n$ starting
+with $p_0=3$. There exists $K=K(C)>0$ such that if some positive
+$P$ satisfies $q∣2^P-1$ and $K(\log p_n)^8P<p_n^{1/6}$, then for
+every length $L$ and integer $h$,
+$$
+ \left|\sum_i c_i B_L(u_i)-h2^L\right|
+  +\frac{\sum_i|c_i|+|\sum_i c_i|}{2}>2^{L-2m}.
+$$
+There is no bound on the largest start or number of terms. The cutoff
+in $m$ precedes all these choices. For example taking $m=⌊L/10⌋$ gives
+a lower bound of $2^{4L/5}$ on the displayed left side under the
+same order and valuation hypotheses.
+
+Indeed $⌊n/(C+2)⌋<m$. Apply the prime-grid estimate at $n$ with
+numerator $2^m a$ to obtain $|q2^sρ-a|>2^{-2m}$ for every integer $a$.
+Use $a=h+\sum_i c_i P_{u_i}$ and bound each remainder $T_{u_i+L}$
+after subtracting $1/2$. [Proof](SignedBlock.lean)
+
+For the four starts let
+$$
+ Δ=2^w+2^z-2^u-2^v=2^s q>0,\qquad m=⌊L/4⌋.
+$$
+Any quarter-tolerance hit, even modulo $2^L$, gives a left side at
+most $2^m+2≤2^{2m}≤2^{L-2m}$ for $L≥4$. Thus assuming only $s≤CL$
+and using $s≤7Cm$, every positive $P$ with $q∣2^P-1$ satisfies
 $$
  P\gg_C \frac{p_n^{1/6}}{(\log p_n)^8}
- \asymp_C \frac{L^{1/6}}{(\log L)^{47/6}},
+ \asymp_C \frac{L^{1/6}}{(\log L)^{47/6}}.
 $$
-where $p_0=3$ and the last comparison uses the prime number theorem.
+The [Lean conclusion](external/SignedBlock.lean) is the first bound.
+For a small check of the modular convention, take $L=8$ and
+$(u,v,w,z)=(4,5,2,6)$. These four prime words have values
+$52,105,205,211$. The ordinary test fails since
+$205+211-52-105=259>4$. The modular test passes with $h=1$
+since $|259-256|=3≤4$.
+Here $Δ=20=2^2·5$ and the least positive period is four.
+This illustrates the predicate, with no claim that length eight
+exceeds the asymptotic cutoff.
+
+The last comparison and subsequent deductions here are on paper.
+Use $n\asymp_C L$ and the prime number theorem. The original
+constraint $z≤CL$ implies $s≤CL$ since $Δ<2^{z+1}$. For four distinct
+starts, $s=\min(u,w)$ by parity after removing the least power of two.
 This excludes $q=1$ by taking $P=1$. Otherwise one can take
 $P≤q≤2^{z+1-\min(u,w)}$ by Euler's theorem and divisibility of
 $Δ$ by $2^{\min(u,w)}$. Thus for every fixed $η>0$, eventually
