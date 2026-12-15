@@ -372,7 +372,15 @@ At `876bda2` the author checked 87 local modules and stock replayed the
 whole environment of `research.external.PrimeLag` with `--fresh`.
 At `24f6e73` the three additional modules passed direct elaboration and
 individual stock replay. All five closed endpoints and the sample report
-only the standard three axioms. Independent review is pending.
+only the standard three axioms. Independent run `73127` at `24f6e73`
+exited 0 on Lean 4.33.0 `d8b18978`. It built 90 local modules, matched
+272 prepared source hashes and compiled import paths, verified 56
+standard-only axiom reports and replayed the full compiled closure of
+`research.external.PrimeLagReal` with `--fresh`. The finite example
+and before/after pins passed. Two tactic-style warnings in temporary
+adapter copies were nonfatal. The upstream sources were not rebuilt.
+The independent log SHA-256 is
+`29897d6e3ee4ca12eeb70903fe495cd80e277538e2528d0c7c8e157b1c5669c9`.
 Run `bash research/check-prime-lag.sh` with the prepared 4.33 adapter.
 The [primitive-mean manifest](primitive-mean-sources.sha256) and
 [additional source hashes](prime-lag-sources.sha256) pin 272 FormalPantheon sources for the imported
