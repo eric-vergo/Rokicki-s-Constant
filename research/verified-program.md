@@ -1834,7 +1834,11 @@ retained letter and modulus $23$ gains one, giving factors $b$ and
 $1/b$ respectively. Neither congruence holds at index eight.
 Author strict elaboration and serial stock replay passed for six new
 modules on Lean 4.36. All 189 queries used only standard axioms.
-Independent replay is pending.
+Independent Lean 4.36 review at `09a4883` passed six fresh strict and
+stock checks. The remaining 263 modules and import closures plus seven
+CLI source and helper hashes matched `a30c42e`. Launcher syntax and all
+189 standard-only queries passed, with `modelValue_inj` omitting choice.
+The cutoff-nine example was checked at base five for moduli 1, 3 and 23.
 Run `bash research/check-gap-intensity.sh` for 269 modules and four CLIs.
 
 **Where the loss occurs (paper analysis).** Each observed value

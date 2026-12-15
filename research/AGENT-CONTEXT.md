@@ -256,7 +256,9 @@ short notes after verification. Route paper results below to Lean.
   the prime retained count minus the replacement retained count before
   alignment. [Both signs occur](GapLiftShift.lean#L32). [Mixed families](GapLiftFieldTargets.lean)
   generate identical fields over $ℚ$. Author strict and stock passed on six
-  new modules, 189 standard-only reports. Independent review pending.
+  new modules, 189 standard-only reports. Independent review passed six
+  fresh and 263 matched modules, all 189 reports, seven CLI hashes and
+  the base-five shift controls for moduli 1, 3 and 23.
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
   critical scale by a folded geometric reference bound. Its empirical
   $5/4$ estimate remains open. The [finite wheel model](GapWheelBudget.lean)
