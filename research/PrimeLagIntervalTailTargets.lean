@@ -17,13 +17,13 @@ def averagedOffTailLaw : Prop :=
   ∃ C : ℕ, 1 ≤ C ∧ ∀ K₀ : ℝ, ∃ K : ℝ, K₀ ≤ K ∧ ∀ A : ℕ, ∀ᶠ n : ℕ in atTop,
     ∀ D : ℕ, 1 ≤ D → (D:ℝ) ≤ (log n)^A →
       ∑ m ∈ Icc D (C*D), offTail n (sampleWidth n m) (K*m) ≤
-        ∑ m ∈ Icc D (C*D), (1/16128) * sampleWidth n m * n / 16
+        ∑ m ∈ Icc D (C*D), ((1:ℝ)/16128) * sampleWidth n m * n / 16
 
 /-- Only one test is required, chosen after the shell and the rank lag. -/
 def someOffTailLaw : Prop :=
   ∃ C : ℕ, 1 ≤ C ∧ ∀ K₀ : ℝ, ∃ K : ℝ, K₀ ≤ K ∧ ∀ A : ℕ, ∀ᶠ n : ℕ in atTop,
     ∀ d : ℕ, 1 ≤ d → (d:ℝ) ≤ (log n)^A → ∃ m ∈ Icc d (C*d),
-      offTail n (sampleWidth n m) (K*m) ≤ (1/16128) * sampleWidth n m * n / 16
+      offTail n (sampleWidth n m) (K*m) ≤ ((1:ℝ)/16128) * sampleWidth n m * n / 16
 
 def intervalTransferLaw : Prop :=
   (averagedOffTailLaw → someOffTailLaw) ∧ (someOffTailLaw → primeLagLinearLaw)
