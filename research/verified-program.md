@@ -1663,7 +1663,12 @@ on Lean 4.36 for all 18 additions. All 155 axiom queries reported
 only standard axioms. The remaining 209 modules from `12a7334` and
 16 from `7343525` matched exactly. Run
 `bash research/check-gap-intensity.sh` for 243 modules and four CLIs.
-Independent review is pending.
+Independent Lean 4.36 verification at `337026f` passed on all 18 fresh
+modules through `GapLiftSharp` with strict elaboration and stock replay,
+plus 225 unchanged modules matched to their verified baselines. The 155
+reports use only standard axioms, with `modelValue_inj` omitting choice.
+Seven source and helper hashes matched all four previously passing CLI
+trees. The independent check reproduced the local output 283,287,299,307.
 
 **Next Lean target.** Choose $q$ with $q−S$ [non-dyadic](GapNondyadic.lean)
 to force infinitely many edits. Each finite run of edits ends at a

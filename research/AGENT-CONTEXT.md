@@ -223,7 +223,9 @@ short notes after verification. Route paper results below to Lean.
   under two-sided logarithmic displacements. Individual rational targets
   have only the upper result. Author strict and stock checks passed on
   4.36 for 18 additions, all 155 queries standard-only. Independent
-  review is pending. Next prove infinitely many composite entries by
+  verification passed on 18 fresh and 225 matched modules, the 155
+  queries, all four CLI hash checks and the finite control.
+  Next prove infinitely many composite entries by
   [avoiding dyadic differences](GapNondyadic.lean) and bound changed
   prime-valued entries via [small gaps](GapLiftSieve.lean).
   The [two-gap conditional test](GapInnovationTargets.lean) implies the
