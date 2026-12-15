@@ -1235,7 +1235,10 @@ Run `b=.lake/moments63/lag433; bash research/check-prime-word-shell.sh "$b/even-
 The two guarded inputs supply 295 and 26 compiled dependencies.
 Author 4.33.0 (`d8b18978`) fresh elaboration and stock replay passed
 for all 11 modules including `PrimeBlocks`, with 280 import paths checked,
-14 standard-three reports and no diagnostics. Independent review pending.
+14 standard-three reports and no diagnostics. Independent fresh checks
+and stock replay matched all 11 modules, 280 imports and 14 reports.
+The 12 source and launcher files matched the pin. Both dependency guards
+passed before and after replay. Trial division reproduced the triple counts.
 
 ### Directed unequal pairs
 
