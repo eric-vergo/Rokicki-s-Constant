@@ -2,8 +2,8 @@
 # Released under Apache 2.0 license as described in LICENSE.
 # Authors: Eric Vergo, OpenAI Codex (GPT-6.3 Astra)
 set -euo pipefail
-if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --power && ${1:-} != --square ) ]]; then
-  echo "Usage: bash research/check-prime-lag.sh [--power|--square]" >&2
+if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --power && ${1:-} != --square && ${1:-} != --fourth ) ]]; then
+  echo "Usage: bash research/check-prime-lag.sh [--power|--square|--fourth]" >&2
   exit 2
 fi
 cd "$(dirname "$0")/.."
@@ -107,7 +107,7 @@ for m in GapWordNormality external/PrimeLagCompat \
   check_module "research/$m"
 done
 target=research.external.PrimeLagReal
-if [[ ${1:-} == --power || ${1:-} == --square ]]; then
+if [[ ${1:-} == --power || ${1:-} == --square || ${1:-} == --fourth ]]; then
   sed 's/one_le_prod₀/one_le_prod/g' research/PrimeMovingTuple.lean > "$src/PrimeMovingTuple.lean"
   for m in GapThinTargets PrimeMovingTuple PrimeDifferenceCutoff PrimeLagPowerTargets \
       PrimeLagLoss PrimeLagTuples PrimeLagForward PrimeLagWindowPower PrimeLagPowerBridgeTargets \
@@ -117,7 +117,7 @@ if [[ ${1:-} == --power || ${1:-} == --square ]]; then
   done
   target=research.external.PrimeLagPowerPrefix
 fi
-if [[ ${1:-} == --square ]]; then
+if [[ ${1:-} == --square || ${1:-} == --fourth ]]; then
   for m in PrimeLagSquareTargets PrimeLagWeighted PrimeLagSquare PrimeLagProjection \
       PrimeLagShift PrimeLagSixth external/PrimeLagSquare PrimeLagUnitTargets PrimeLagShared \
       PrimeLagFactors PrimeLagUnitBlocks PrimeLagUnit PrimeLagMassTargets PrimeLagMainTargets \
@@ -130,5 +130,17 @@ if [[ ${1:-} == --square ]]; then
     check_module "research/$m"
   done
   target=research.external.PrimeLagAll
+fi
+if [[ ${1:-} == --fourth ]]; then
+  for m in PrimeLagFourthTargets PrimeLagFourth PrimeLagBandTargets PrimeLagCapSlotsTargets \
+      PrimeLagCapSlots external/PrimeLagFourth PrimeLagBandLocalTargets PrimeLagBandCount \
+      PrimeLagBandGeneric PrimeLagBandCoeff PrimeLagBandLocal PrimeLagBandSlotsTargets \
+      PrimeLagBandCRT PrimeLagBandTranspose PrimeLagBandSlots PrimeLagBandTail PrimeLagBandExpansion \
+      PrimeLagBandSignTargets PrimeLagBandRow PrimeLagBandPair PrimeLagBandDistinct PrimeLagBandSign \
+      PrimeLagBandLabelTargets PrimeLagBandPattern PrimeLagBandEvent PrimeLagBandMassTargets \
+      PrimeLagBandHarmonic PrimeLagBandPartition PrimeLagBandSupport external/PrimeLagFourthCheck; do
+    check_module "research/$m"
+  done
+  target=research.external.PrimeLagFourthCheck
 fi
 "$prefix/bin/leanchecker" --fresh -v "$target"
