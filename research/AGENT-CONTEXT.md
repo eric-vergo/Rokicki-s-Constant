@@ -174,7 +174,9 @@ short notes after verification. Route paper results below to Lean.
   both counts at least $(1/6-η)n$ at one of $d,2d$. Two bad lags in
   $[D,2D]$ with fixed $0≤K<1/5$ must have the same power of two dividing
   them exactly. Author stock checks passed at `36a608d` and `bef1951`.
-  Independent replay is pending. The [conditional transfer](external/PrimeLagIntervalAdapter.lean) at
+  Independent replay passed at `bef1951`. Next test the endpoint
+  $K=1/5$ away from $\{1,2\}$ using the quantitative progression error.
+  The [conditional transfer](external/PrimeLagIntervalAdapter.lean) at
   `7641cba` gives $c/d$ throughout the logarithmic shell range and for
   fixed lags in prefixes from one good width per lag.
   The [signed average](PrimeLagIntervalTailTargets.lean) over $D≤m≤CD$

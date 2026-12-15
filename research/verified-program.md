@@ -1061,7 +1061,25 @@ and `e084df0952729313302a6c9fd0417bab8f0c2946b3429a9e3ce5b72014b8566a`.
 The combined input receipt has SHA-256
 `4b1dcc250d8c10ffb2c191e63f832f8511241b57327987a12e8f5578c865093c`.
 Use `bash research/check-prime-lag-cycle.sh .lake/moments63/lag433/even-00d99e5`
-for the [combined replay](check-prime-lag-cycle.sh). Independent checks are pending.
+for the [combined replay](check-prime-lag-cycle.sh).
+
+Independent run `64352` exited 0 at `bef1951` on Lean 4.33.0 `d8b18978`.
+All 22 inputs matched the manifest and pinned bytes before and after,
+as did the snapshot guards and overlay checks. All 20 modules compiled
+afresh under strict settings and passed individual stock replays with
+28 distinct standard-only axiom reports and no warnings. Review of
+`abccdae` confirmed the quantifiers, the conditional bridge and both
+periodic controls. The reviewer also ran 17,280 prime endpoint checks.
+SHA-256 digests for replay, finite controls and threshold controls are
+`2766c0d98a54fac3241113d9be527fa633df2c74e8627704d65a2b5d478536cc`,
+`6144c339723f2e38fc8860a16f921b5a51aa0471f048cdeea6993a9e5bfd1b59`
+and `6e33a4b8f26208ae7c238950c3f422224e694be2411b963e729a6317568a7a08`.
+
+**Next Lean target, open.** Test the same exclusion for the actual prime
+shells at $K=1/5+1/(40\max(d,e))$ except $\{d,e\}=\{1,2\}$. Retain the
+[progression error](PrimeLagCycleShell.lean) at a higher logarithmic
+power to absorb the integer margin $(2d-e)(2e-d)$ when both factors
+are positive. For $e=2d$ or $d=2e$ use the gcd factor.
 
 ### Averaged short prime races and a single numerical test
 
