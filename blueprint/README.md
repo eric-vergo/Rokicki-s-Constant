@@ -3,14 +3,11 @@
 The blueprint of this project is written with
 [Verso Blueprint](https://github.com/leanprover/verso-blueprint), the Verso-based successor of
 `leanblueprint`, in the version of the fork
-[eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) (branch `v4.36.0`,
-for Lean `v4.36.0`). The fork adds the side-by-side layout (each statement beside the Lean source
+[eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) (for Lean `v4.36.0`). The fork adds the side-by-side layout (each statement beside the Lean source
 of its declarations, with the prose proof and the Lean proof opened by one toggle), formulas
 typeset when the site is built, a Project Stats page and headline cards for the Comparator
-challenges. `lakefile.toml` pins it to commit
-`cc82fb88974659b6890997a1975d21f7cd4d280c`, together with the fork of Verso at
-`94cea086b880f61f5b3847d30151b8e5f80e1259` and the fork of SubVerso at
-`27c7e30ea5c25f3bbb7fad1badafd7a3d3eeb19f`; the published site is built with these commits.
+challenges. See `lakefile.toml` for the exact revisions of Verso Blueprint, Verso, SubVerso,
+PILean and its Verso adapter.
 The dependency graph is laid out and drawn while the site is built, by the Lean library
 [PILean](https://github.com/eric-vergo/PILean) (which the fork requires, at the revision recorded in
 `lake-manifest.json`), so the page ships no graph-layout program.

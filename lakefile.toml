@@ -13,28 +13,32 @@ weak.linter.style.longLine = true
 doc.verso = true
 weak.doc.verso.suggestions = false
 
-# The blueprint tool chain, from the eric-vergo forks of Verso Blueprint, Verso and SubVerso
-# (all for Lean v4.36.0). The fork of Verso Blueprint adds the side-by-side layout, build-time
-# math, the Project Stats page and the Comparator headline; it is pinned to a commit of its
-# `v4.36.0` branch. Verso and SubVerso are required here, before Verso Blueprint, so that the
-# workspace uses these revisions: Verso's `release/v4.36.0` branch and the SubVerso commit of its
-# `release/verso-v4.36.0` branch.
-# Only used by the `RokickiBlueprint` library and the `BlueprintMain.lean` generator; see
-# `blueprint/README.md`.
+# Pin the blueprint toolchain and the PILean adapter for Lean v4.36.0.
 [[require]]
 name = "subverso"
 git = "https://github.com/eric-vergo/subverso"
-rev = "27c7e30ea5c25f3bbb7fad1badafd7a3d3eeb19f"
+rev = "81e03c895050c0db85c1931d5b783c08bc612ae7"
 
 [[require]]
 name = "verso"
 git = "https://github.com/eric-vergo/verso"
-rev = "94cea086b880f61f5b3847d30151b8e5f80e1259"
+rev = "4bcda3e76c851d9035cf4c59f62fff3e32834695"
 
 [[require]]
 name = "VersoBlueprint"
 git = "https://github.com/eric-vergo/verso-blueprint"
-rev = "cc82fb88974659b6890997a1975d21f7cd4d280c"
+rev = "c59d78cf6066ccf69aa16ae2b41ab90b7cd68d92"
+
+[[require]]
+name = "pilean"
+git = "https://github.com/eric-vergo/PILean"
+rev = "85e1f0da95885574e6c6c178327ac5b917e2ecb6"
+
+[[require]]
+name = "pilean-verso"
+git = "https://github.com/eric-vergo/PILean"
+rev = "bae2a4ff5eeaddb413e3b4bf51938640a252f701"
+subDir = "verso"
 
 # Mathlib is required last so that its pins of shared dependencies (ProofWidgets, Plausible)
 # take precedence over VersoBlueprint's when Lake resolves the workspace.
