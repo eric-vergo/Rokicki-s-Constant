@@ -96,8 +96,16 @@ def main(args, fault):
     if args[0] == "build" or args == ["exe", "vbp", "comparator-check"]:
         return
     if args[:3] == ["exe", "vbp", "check"]:
-        assert args[3:] == ["--site", Path("generated").read_text()]
-        destination = Path("_out/site/html-multi")
+        assert args[3] == "--site" and len(args) == 5
+        site = Path(args[4])
+        destination = Path.cwd() / "_out/site/html-multi"
+        assert site.parent.parent == destination.parent
+        assert (site / "index.html").is_file()
+        if fault == "stageChange":
+            write(site / "replay-evidence.json", b"{}")
+        if fault == "redirectCheck":
+            destination.parent.rename("_out/saved")
+            destination.parent.symlink_to(Path.cwd().parent / f"{fault}-sibling")
         assert not destination.exists()
         if fault == "preview":
             write(destination / "index.html", b"preview")
@@ -128,7 +136,9 @@ def main(args, fault):
     out = Path(args[4])
     assert out.is_absolute() and not list(out.iterdir())
     site = out / "html-multi"
-    Path("generated").write_text(str(site))
+    assert out.resolve() == out and Path.cwd() not in out.parents
+    if fault == "redirectBuild":
+        Path("_out").symlink_to(Path.cwd().parent / f"{fault}-sibling")
     write(site / "index.html", b"")
     for name in ("manifest", "html-cache"):
         write(site / "-verso-data" / f"blueprint-{name}.json", b"{}")

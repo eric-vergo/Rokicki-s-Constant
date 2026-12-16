@@ -32,6 +32,22 @@ publish() {
     mkdir -p _out/site/html-multi
     printf preview > _out/site/html-multi/index.html
   fi
+  case $1 in
+    outerLink|innerLink|redirectBuild|redirectCheck)
+      mkdir "$work/$1-sibling"
+      if [[ $1 == outerLink ]]; then ln -s "$work/$1-sibling" _out; fi
+      if [[ $1 == innerLink ]]; then
+        mkdir _out
+        ln -s "$work/$1-sibling" _out/site
+      fi
+      ;;
+    localTemp)
+      mkdir local
+      ln -s "$PWD/local" "$work/linked-temp"
+      TMPDIR=$work/linked-temp CASE=$1 "$root/scripts/ci-pages.sh" > log 2>&1
+      return
+      ;;
+  esac
   CASE=$1 "$root/scripts/ci-pages.sh" > log 2>&1
 }
 
@@ -63,6 +79,12 @@ reject() {
   fi
 }
 
+reject localTemp 'Publication requires TMPDIR outside the project'
+for fault in outerLink innerLink redirectBuild redirectCheck; do
+  reject "$fault" 'Publication requires real directories'
+  test -z "$(ls -A "$work/$fault-sibling")"
+done
+reject stageChange 'Replay evidence rejected'
 reject noVerifier 'Publication requires a Verso Blueprint revision'
 for fault in absent duplicate conflicting malformed; do
   reject "$fault" 'Expected one replay evidence digest'

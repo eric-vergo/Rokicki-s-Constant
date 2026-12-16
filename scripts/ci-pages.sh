@@ -7,6 +7,29 @@
 
 set -euo pipefail
 
+# Check both components before creating, staging or promoting output.
+check_parents() {
+  if [[ -L _out || -L _out/site ]]; then
+    echo "Publication requires real directories at _out and _out/site" >&2
+    exit 1
+  fi
+}
+
+check_parents
+# Refuse to mix a publication with files from an existing preview.
+destination=_out/site/html-multi
+if [[ -e $destination || -L $destination ]]; then
+  echo "Publication requires a fresh checkout without $destination" >&2
+  exit 1
+fi
+
+# Keep the generator output outside the physical source tree.
+project=$(pwd -P)
+temporary=$(CDPATH= cd -- "${TMPDIR:-/tmp}" && pwd -P)
+case "$temporary/" in
+  "$project/"*) echo "Publication requires TMPDIR outside the project" >&2; exit 1 ;;
+esac
+
 # Use the same installation selected by the workflow, independently of the site.
 version=4.36.0
 test "$(cat lean-toolchain)" = "leanprover/lean4:v$version"
@@ -21,13 +44,6 @@ checker_digest() {
 }
 leche=$(checker_digest con-leche)
 ron=$(checker_digest con-ron)
-
-# Refuse to mix a publication with files from an existing preview.
-destination=_out/site/html-multi
-if [[ -e $destination || -L $destination ]]; then
-  echo "Publication requires a fresh checkout without $destination" >&2
-  exit 1
-fi
 
 # The development, both solutions and both challenges.
 "$lake" build
@@ -44,11 +60,17 @@ fi
 
 # Ask both checkers to replay the eligible named declarations and their dependencies.
 # Keep the expected build identity and the trusted process log outside the site.
-# Stage on the destination filesystem so promotion is a single rename.
-mkdir -p _out/site
-work=$(mktemp -d "_out/site/.publication.XXXXXXXX")
-work=$(cd "$work" && pwd -P)
-trap 'rm -rf "$work"' EXIT
+work=$(mktemp -d "$temporary/publication.XXXXXXXX")
+stage=
+
+# Remove only private directories, without following a redirected output parent.
+cleanup() {
+  rm -rf "$work"
+  if [[ -n $stage && ! -L _out && ! -L _out/site ]]; then
+    rm -rf "$stage"
+  fi
+}
+trap cleanup EXIT
 mkdir "$work/site"
 build=$(python3 -I -B -c 'import secrets; print(secrets.token_hex(32))')
 echo "Publication build $build for Lean $version (con-leche $leche, con-ron $ron)"
@@ -64,9 +86,15 @@ END { if (count != 1) exit 1 }' "$work/generator.log") && \
     exit 1
   }
 
-site=$work/site/html-multi
-test -d "$site"
-test ! -L "$site"
+# Transfer across filesystems, if necessary, before checking the exact tree for upload.
+generated=$work/site/html-multi
+test -d "$generated"
+test ! -L "$generated"
+check_parents
+mkdir -p _out/site
+stage=$(mktemp -d "$project/_out/site/.publication.XXXXXXXX")
+site=$stage/html-multi
+mv "$generated" "$site"
 
 # Require both a successful process and one unambiguous JSON report.
 "$lake" exe vbp check --site "$site" | tee "$work/check.json"
@@ -98,6 +126,7 @@ if not isinstance(report, dict) or report.get("ok") is not True or report.get("e
     sys.exit("vbp check reported problems")
 PYTHON
 
+check_parents
 test -f "$site"/index.html
 test -f "$site"/-verso-data/blueprint-manifest.json
 test -f "$site"/-verso-data/blueprint-html-cache.json
@@ -114,6 +143,7 @@ python3 -I -B "$verifier" "$site" --project "$PWD" --build "$build" --sha256 "$d
     RokickiConstant.PNT.irrational_prime_series
 
 # Never nest the generated directory inside a preview that appeared during the build.
+check_parents
 python3 -I -B - "$site" "$destination" <<'PYTHON'
 import os
 import sys
