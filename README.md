@@ -206,10 +206,13 @@ by elan and no existing `_out/site/html-multi`. Publication requires a generator
 if the pinned package lacks this support.
 
 The script disables acceptance record reuse, sets a fresh build identifier and requires
-exactly one SHA-256 digest from the successful generator process. It checks the receipt in
-the upload directory against that digest, the build identifier and the two checker programs
-in the installed Lean toolchain. This relies on the trusted build process, toolchain and
-dependencies. A copy of the receipt alone cannot establish those facts.
+exactly one SHA-256 digest from the successful generator process. It runs `vbp check` on
+the staged site and requires a successful exit and a single JSON report with top-level
+`"ok": true` and an empty `errors` array. It checks the receipt against that digest, the
+build identifier and the two checker programs in the installed Lean toolchain. Only after
+all checks pass does it rename the staged site to `_out/site/html-multi`. This relies on
+the trusted build process, toolchain and dependencies. A copy of the receipt alone
+cannot establish those facts.
 
 The verifier requires both `RhoIrrational` (`rho_irrational`) and `PrimeSeries`
 (`RokickiConstant.PNT.irrational_prime_series`) to have matching statements, the three

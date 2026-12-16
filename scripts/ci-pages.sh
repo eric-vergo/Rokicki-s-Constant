@@ -23,9 +23,9 @@ leche=$(checker_digest con-leche)
 ron=$(checker_digest con-ron)
 
 # Refuse to mix a publication with files from an existing preview.
-site=_out/site/html-multi
-if [[ -e $site || -L $site ]]; then
-  echo "Publication requires a fresh checkout without $site" >&2
+destination=_out/site/html-multi
+if [[ -e $destination || -L $destination ]]; then
+  echo "Publication requires a fresh checkout without $destination" >&2
   exit 1
 fi
 
@@ -44,7 +44,9 @@ fi
 
 # Ask both checkers to replay the eligible named declarations and their dependencies.
 # Keep the expected build identity and the trusted process log outside the site.
-work=$(mktemp -d "${TMPDIR:-/tmp}/publication.XXXXXXXX")
+# Stage on the destination filesystem so promotion is a single rename.
+mkdir -p _out/site
+work=$(mktemp -d "_out/site/.publication.XXXXXXXX")
 work=$(cd "$work" && pwd -P)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/site"
@@ -62,24 +64,47 @@ END { if (count != 1) exit 1 }' "$work/generator.log") && \
     exit 1
   }
 
-mkdir -p _out/site
-mv "$work/site/html-multi" "$site"
+site=$work/site/html-multi
+test -d "$site"
+test ! -L "$site"
 
-# The consistency check of the generated site prints a JSON report with "ok": true or false.
-report=$("$lake" exe vbp check | tail -n 1)
-echo "$report"
-case "$report" in
-  *'"ok":true'*) ;;
-  *) echo "vbp check reported problems" >&2; exit 1 ;;
-esac
+# Require both a successful process and one unambiguous JSON report.
+"$lake" exe vbp check --site "$site" | tee "$work/check.json"
+python3 -I -B - "$work/check.json" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
 
-test -f _out/site/html-multi/index.html
-test -f _out/site/html-multi/-verso-data/blueprint-manifest.json
-test -f _out/site/html-multi/-verso-data/blueprint-html-cache.json
+
+def unique_fields(pairs):
+    """Require each key in a report object to have one value."""
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate report field")
+    return fields
+
+
+def invalid_number(token):
+    """Reject nonfinite tokens outside JSON's number syntax."""
+    raise ValueError(f"invalid number {token}")
+
+
+try:
+    text = Path(sys.argv[1]).read_text(encoding="utf-8")
+    report = json.loads(text, object_pairs_hook=unique_fields, parse_constant=invalid_number)
+except ValueError as err:
+    sys.exit(f"Invalid vbp check report: {err}")
+if not isinstance(report, dict) or report.get("ok") is not True or report.get("errors") != []:
+    sys.exit("vbp check reported problems")
+PYTHON
+
+test -f "$site"/index.html
+test -f "$site"/-verso-data/blueprint-manifest.json
+test -f "$site"/-verso-data/blueprint-html-cache.json
 
 # Keep the visible badge checks alongside verification of the exact published comparisons.
-grep -Eq 'class="[^"]*bp_stats_verdict_proved' _out/site/html-multi/Project-Stats/index.html
-grep -Eq 'class="[^"]*bp_stats_replay_accepted' _out/site/html-multi/Project-Stats/index.html
+grep -Eq 'class="[^"]*bp_stats_verdict_proved' "$site"/Project-Stats/index.html
+grep -Eq 'class="[^"]*bp_stats_replay_accepted' "$site"/Project-Stats/index.html
 
 python3 -I -B "$verifier" "$site" --project "$PWD" --build "$build" --sha256 "$digest" \
   --lean-version "$version" --con-leche "$leche" --con-ron "$ron" \
@@ -87,3 +112,14 @@ python3 -I -B "$verifier" "$site" --project "$PWD" --build "$build" --sha256 "$d
     rho_irrational \
   --expect PrimeSeries Comparator.PrimeSeries.Challenge Comparator.PrimeSeries.Solution \
     RokickiConstant.PNT.irrational_prime_series
+
+# Never nest the generated directory inside a preview that appeared during the build.
+python3 -I -B - "$site" "$destination" <<'PYTHON'
+import os
+import sys
+
+source, destination = sys.argv[1:]
+if os.path.lexists(destination):
+    sys.exit(f"Publication destination already exists: {destination}")
+os.rename(source, destination)
+PYTHON

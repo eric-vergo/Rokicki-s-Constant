@@ -28,6 +28,10 @@ publish() {
   if [[ $1 != noVerifier ]]; then
     ln -s "$verifier" .lake/packages/VersoBlueprint/scripts/
   fi
+  if [[ $1 == existing ]]; then
+    mkdir -p _out/site/html-multi
+    printf preview > _out/site/html-multi/index.html
+  fi
   CASE=$1 "$root/scripts/ci-pages.sh" > log 2>&1
 }
 
@@ -49,6 +53,14 @@ reject() {
     echo "Expected rejection of $1 ($2)" >&2
     exit 1
   fi
+  local destination=_out/site/html-multi
+  if [[ $1 == existing || $1 == preview ]]; then
+    test "$(cat "$destination/index.html")" = preview
+    test ! -e "$destination/html-multi"
+  elif [[ -e $destination || -L $destination ]]; then
+    echo "Rejected site left in $destination for $1" >&2
+    exit 1
+  fi
 }
 
 reject noVerifier 'Publication requires a Verso Blueprint revision'
@@ -59,5 +71,14 @@ for fault in stale reused leche ron program version swapped unrelated missingRho
              duplicateRho duplicatePrime unproved axiom link index page source digest noReceipt; do
   reject "$fault" 'Replay evidence rejected'
 done
-reject badCheck 'vbp check reported problems'
+reject layoutError 'Comparator layout: missing challenge'
+for fault in badCheck nested nonBoolean contradiction; do
+  reject "$fault" 'vbp check reported problems'
+done
+for fault in duplicateKey multiple truncated nonfinite; do
+  reject "$fault" 'Invalid vbp check report'
+done
+reject checkFailure 'fixture check failure'
+reject existing 'Publication requires a fresh checkout'
+reject preview 'Publication destination already exists'
 reject buildFailure 'fixture build failure'

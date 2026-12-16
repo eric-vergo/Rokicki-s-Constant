@@ -95,8 +95,29 @@ def main(args, fault):
     """Emulate the publication commands and print the generator's digest on stderr."""
     if args[0] == "build" or args == ["exe", "vbp", "comparator-check"]:
         return
-    if args == ["exe", "vbp", "check"]:
-        print(json.dumps({"ok": fault != "badCheck"}, separators=(",", ":")))
+    if args[:3] == ["exe", "vbp", "check"]:
+        assert args[3:] == ["--site", Path("generated").read_text()]
+        destination = Path("_out/site/html-multi")
+        assert not destination.exists()
+        if fault == "preview":
+            write(destination / "index.html", b"preview")
+        if fault == "layoutError":
+            print('{"ok":false,"errors":["Comparator layout: missing challenge"]}')
+            sys.exit(1)
+        # Simulate inconsistent process status or malformed output separately.
+        reports = {
+            "nonfinite": '{"ok":true,"errors":[],"manifestEntries":NaN}',
+            "badCheck": '{"ok":false,"errors":["layout"]}',
+            "nested": '{"ok":false,"errors":[],"detail":{"ok":true}}',
+            "duplicateKey": '{"ok":false,"ok":true,"errors":[]}',
+            "nonBoolean": '{"ok":1,"errors":[]}',
+            "contradiction": '{"ok":true,"errors":["layout"]}',
+            "multiple": '{"ok":false}\n{"ok":true,"errors":[]}',
+            "truncated": '{"ok":true',
+        }
+        print(reports.get(fault, '{"apiStability":"unstable","ok":true,"errors":[]}'))
+        if fault == "checkFailure":
+            sys.exit("fixture check failure")
         return
     assert args[:3] == ["exe", "vbp", "build"]
     assert os.environ["VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD"] == ""
@@ -107,6 +128,7 @@ def main(args, fault):
     out = Path(args[4])
     assert out.is_absolute() and not list(out.iterdir())
     site = out / "html-multi"
+    Path("generated").write_text(str(site))
     write(site / "index.html", b"")
     for name in ("manifest", "html-cache"):
         write(site / "-verso-data" / f"blueprint-{name}.json", b"{}")
