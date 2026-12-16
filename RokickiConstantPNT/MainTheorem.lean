@@ -1,10 +1,10 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import Comparator.RhoIrrational.Solution
-import RokickiConstantPNT.CharacterSums
+import RokickiConstantPNT.Irrational
 
 /-!
 # Rokicki's constant is irrational: a second proof, by the prime number theorem
@@ -35,18 +35,7 @@ namespace RokickiConstant.PNT
 /-- Rokicki's constant is irrational. This is `rho_irrational`, with the case of linearly growing
 character sums handled by the prime number theorem in arithmetic progressions. -/
 theorem rho_irrational : Irrational rho := by
-  have h : rho = ∑' k : ℕ, (Real.rokickiDigit k : ℝ) / 2 ^ (k + 1) := by
-    unfold rho Real.rokickiDigit
-    congr 1
-    funext k
-    split_ifs <;> simp
-  rw [h]
-  refine irrational_tsum_div_two_pow Real.rokickiDigit_le_one fun p hp hd ↦ ?_
-  have ha : Function.EventuallyPeriodic (fun k ↦ ZMod.χ₄ (oddPrime k)) p :=
-    hd.mono fun n hn ↦ by simp only [χ₄_oddPrime, hn]
-  obtain ⟨c, C, hC⟩ := ha.exists_abs_sum_sub_mul_le hp
-  by_cases hc : (c : ℝ) = 0
-  · exact RokickiConstant.not_exists_abs_sum_chi4_le ⟨C, fun n ↦ by simpa [hc] using hC n⟩
-  · exact not_exists_abs_sum_chi4_sub_mul_le ⟨c, hc, C, hC⟩
+  rw [rho_eq_rokickiConstant]
+  exact irrational_rokickiConstant
 
 end RokickiConstant.PNT

@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import RokickiBlueprint.Illustration
 import RokickiConstant.BinaryExpansion
 
 open Verso.Genre
@@ -22,12 +23,15 @@ $`x = \sum_{k \geq 0} d_k / 2^{k+1} \in [0, 1]`. We prove that if $`x` is ration
 eventually periodic. The usual proof divides by the denominator and watches remainders, but has
 to deal with the non-uniqueness of binary expansions ($`0.0111\ldots = 0.1000\ldots`). We avoid
 that discussion by working with the tails of the series and a short argument showing that two
-equal tails must begin with the same digit.
+equal tails *of the same sequence* must begin with the same digit.
 
 :::definition "eventually_periodic" (lean := "Function.EventuallyPeriodic")
 A function $`f : \mathbb{N} \to \alpha` is *eventually periodic* with period $`p` if
 $`f(n + p) = f(n)` for all sufficiently large $`n`.
 :::
+
+Every sequence satisfies this definition for $`p = 0`. The rationality argument must
+produce a positive period.
 
 :::lemma_ "eventually_periodic_exists" (lean := "Function.EventuallyPeriodic.exists_forall_le") (uses := "eventually_periodic")
 If $`f` is eventually periodic with period $`p`, there is $`N` with $`f(n + p) = f(n)` for all
@@ -101,11 +105,24 @@ If $`x = \sum_k d_k / 2^{k+1}` is rational, then $`d` is eventually periodic wit
 $`p > 0`.
 :::
 
-:::proof "eventually_periodic_of_rational" (uses := "finite_range_tail, binary_tail_eq")
-By the pigeonhole principle there are $`i < j` with $`T_d(i) = T_d(j)`. By induction on $`k`, using
-the previous lemma at each step, $`T_d(i+k) = T_d(j+k)` and $`d_{i+k} = d_{j+k}` for all $`k`.
+::::proof "eventually_periodic_of_rational" (uses := "finite_range_tail, binary_tail_eq")
+By {bpref "finite_range_tail"}[] and the pigeonhole principle there are $`i < j` with
+$`T_d(i) = T_d(j)`. The diagram illustrates one application of {bpref "binary_tail_eq"}[].
+Write $`T_n = T_d(n)`.
+
+:::RokickiBlueprint.illustration
+$$`\begin{array}{ccc}
+T_i = T_j & \Longrightarrow & d_i = d_j \\
+ & \Downarrow & \\
+T_{i+1} & = & T_{j+1}
+\end{array}`
+
+The downward step uses both equalities in $`T_{n+1}=2T_n-d_n`. Start again with the
+bottom row. By induction, $`T_{i+k} = T_{j+k}` and
+$`d_{i+k} = d_{j+k}` for all $`k`.
 So $`d` has period $`p = j - i` from index $`i` on.
 :::
+::::
 
 :::theorem "irrational_of_not_periodic" (lean := "irrational_tsum_div_two_pow") (uses := "eventually_periodic")
 If $`d` is not eventually periodic for any period $`p > 0`, then $`\sum_k d_k / 2^{k+1}` is

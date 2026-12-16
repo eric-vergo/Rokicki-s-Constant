@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Comparator.PrimeSeries.Challenge",
+  "solution_module": "Comparator.PrimeSeries.Solution",
+  "theorem_names": ["RokickiConstant.PNT.irrational_prime_series"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

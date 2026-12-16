@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import RokickiBlueprint.Illustration
 import RokickiConstantPNT.MainTheorem
 
 open Verso.Genre
@@ -47,13 +48,14 @@ $`\operatorname{Re} s = 1`.
 # From prime powers to primes
 
 :::definition "theta_ap" (lean := "RokickiConstant.PNT.thetaAP")
-For natural numbers $`q`, $`a` and $`N`, the Chebyshev function of the progression is
+For natural numbers $`q \ge 1`, $`0 \le a < q` and $`N`, the Chebyshev function of the progression is
 $$`\vartheta(N; q, a) = \sum_{\substack{p < N \\ p \equiv a \ (\mathrm{mod}\ q)}} \log p,`
-the sum running over primes $`p`.
+the sum running over primes $`p`. Lean tests equality of the remainder to $`a`.
+The restriction $`a < q` makes this equivalent to congruence.
 :::
 
 :::lemma_ "prime_powers_negligible" (lean := "RokickiConstant.PNT.sum_vonMangoldt_sub_thetaAP_mem_Icc, RokickiConstant.PNT.tendsto_psi_sub_theta_div") (uses := "theta_ap")
-Let $`\psi` and $`\theta` be the Chebyshev functions. For all $`q`, $`a` and $`N`,
+Let $`\psi` and $`\theta` be the Chebyshev functions. For these same moduli, residues and cutoffs,
 $$`0 \leq \sum_{\substack{n < N \\ n \equiv a \ (\mathrm{mod}\ q)}} \Lambda(n) - \vartheta(N; q, a) \leq \psi(N) - \theta(N),`
 and $`(\psi(N) - \theta(N)) / N \to 0`.
 :::
@@ -131,6 +133,21 @@ $`\vartheta(q_m; 4, 1) / q_m` and $`\vartheta(q_m; 4, 3) / q_m` tend to $`1/2`. 
 $`B(m) / q_m \to (1 - c)/2 - (1 + c)/2 = -c`, and $`c = 0`.
 :::
 
+*Illustration of {bpref "not_linear_pnt"}[].* The cutoff $`q_m` makes the two limits
+comparable. Here $`B(m)=\sum_{k<m}(\chi(q_k)-c)\log q_k`.
+The strict inequality in $`\vartheta` includes exactly the odd primes with
+index below $`m` in the two classes together.
+
+:::RokickiBlueprint.illustration
+$$`\begin{array}{ccc}
+ |B(m)|\le 2C\log q_m & \Longrightarrow & B(m)/q_m \to 0 \\
+ \vartheta(q_m;4,a)/q_m \to 1/2 \ (a=1,3) & \Longrightarrow & B(m)/q_m \to -c
+\end{array}`
+
+The first row uses {bpref "by_parts_monotone"}[]. The second uses
+{bpref "theta_ap_pnt"}[] and {bpref "theta_ap_odd_prime"}[]. When $`c=0` the limits agree.
+:::
+
 # The main theorem again
 
 :::theorem "main_pnt" (lean := "RokickiConstant.PNT.rho_irrational") (uses := "rho")
@@ -144,16 +161,29 @@ place of {bpref "not_linear"}[].
 
 # What the prime number theorem does not give
 
-The bounded case $`c = 0` is still handled by {bpref "not_bounded"}[], and we do not know how to
-replace that step by the prime number theorem. The prime number theorem in arithmetic
+*Question about the method.* Can a prime number theorem argument also replace
+{bpref "not_bounded"}[]? This proof leaves that question open. Both proofs use the same
+bounded-sums contradiction.
+
+*Informal explanation.* The prime number theorem in arithmetic
 progressions says that $`\pi(x; 4, 1) - \pi(x; 4, 3) = o(\pi(x))`, which is what a bounded $`S`
-predicts, so it cannot contradict boundedness. Under the hypothesis that $`S` is bounded,
-summation by parts gives $`\sum_{p \leq x} \chi(p) \log p = O(\log x)`, and then
-$$`\sum_{n \leq x} \chi(n) \Lambda(n) = \sum_{p \leq \sqrt{x}} \log p + O(x^{1/3}) \sim \sqrt{x},`
-because $`\chi(p^2) = 1` for every odd prime. The contradiction has to come from this secondary
-term of size $`\sqrt{x}`, which the prime squares produce. Seeing that it is incompatible with
-the analytic properties of $`L(s, \chi)` needs information about $`L(s, \chi)` at $`s = 1/2`,
-inside the critical strip. The prime number theorem is a statement about the line
-$`\operatorname{Re} s = 1` and an error term $`o(x)`, and carries no such information. The
-argument of {ref "chapter-character-sums"}[Chapter 6], which continues the Euler product to
-$`\operatorname{Re} s > 1/2` and lets $`\sigma \to 1/2^+`, is the direct way to use it.
+predicts. To see what this estimate misses, suppose $`S` is bounded and group the terms
+of $`\sum_{n \leq x} \chi(n) \Lambda(n)` by exponent. Only prime powers contribute,
+with $`\Lambda(p^m) = \log p` for $`m \geq 1`.
+
+For the primes themselves, summation by parts gives
+$`\sum_{p \leq x} \chi(p) \log p = O(\log x)`. For the squares,
+$`\chi(p^2) = 1` for every odd prime and $`\chi(4) = 0`. Their contribution
+for $`x \geq 4` is $`\theta(\sqrt{x}) - \log 2`, where
+$`\theta(y) = \sum_{p \leq y} \log p`. The ordinary prime number theorem gives
+$`\theta(y) \sim y`.
+
+The cubes contribute at most $`\theta(x^{1/3}) = O(x^{1/3})` in absolute value.
+For each $`m \geq 4` we bound the absolute contribution by
+$`\theta(x^{1/m}) \leq \theta(x^{1/4})`. Since $`2^m \leq p^m \leq x`, there are at most
+$`\log_2 x` such exponents. Together they contribute $`O(x^{1/4} \log x) = o(x^{1/3})`. Thus
+$$`\sum_{n \le x} \chi(n)\Lambda(n) = \sum_{2 < p \le \sqrt{x}} \log p + O(x^{1/3}) \sim \sqrt{x}.`
+The term of size $`\sqrt{x}` fits within an error of size $`o(x)`.
+In {ref "chapter-character-sums"}[Chapter 6] the prime squares instead contribute
+to the exponent in the continued identity. Their sum diverges as $`\sigma \to 1/2^+`,
+where the Abel series has a finite limit. That is where boundedness leads to a contradiction.

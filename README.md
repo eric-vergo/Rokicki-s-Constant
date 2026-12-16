@@ -11,7 +11,19 @@ computation outside it (see [Numerical value](#numerical-value)).
 
 `ρ` is the limit of `A362583(n) / 2^(n-1)`, where [OEIS A362583](https://oeis.org/A362583) is the
 integer whose binary digits record, prime by prime, whether `p_k ≡ 3 (mod 4)`. Tom Rokicki
-observed that this normalized sequence converges.
+observed that this normalized sequence converges. The OEIS index starts at `n = 2`.
+Lean counts digits instead. For a prefix of length `m ≥ 1` the index is `n = m + 1`,
+so `Real.oeisA362583 m / 2^m` represents the same fraction. The empty prefix has value zero.
+
+```text
+prime          p₂      p₃    …   pₘ₊₁
+odd prime      q₀      q₁    …   qₘ₋₁
+binary digit   d₀      d₁    …   dₘ₋₁
+weight         2⁻¹     2⁻²   …   2⁻ᵐ
+```
+
+Dividing the prefix by `2^m` changes each place value `2^(m-1-k)` into `1/2^(k+1)`.
+Thus the normalized prefixes are exactly the partial sums of the defining series.
 
 The blueprint, with the statements beside their Lean code and a dependency graph, is at
 <https://eric-vergo.github.io/Rokicki-s-Constant/>.
@@ -63,16 +75,18 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `RokickiConstant/EulerProduct.lean` | Euler product of `L(s, χ₄)` as `exp (primePart + primePowerPart)`; analytic properties of the prime-power part |
 | `RokickiConstant/CharacterSums.lean` | the partial sums of `χ₄` over the odd primes are neither bounded nor linear |
 | `RokickiConstantPNT/CharacterSums.lean` | second proof that the partial sums of `χ₄` over the odd primes are not linear, by the prime number theorem in arithmetic progressions |
+| `RokickiConstantPNT/Irrational.lean` | the progression argument for `Real.rokickiConstant`, sharing the Euler product proof for bounded sums |
 | `RokickiConstantPNT/MainTheorem.lean` | `RokickiConstant.PNT.rho_irrational`, the second proof of the main theorem |
 | `vendor/PrimeNumberTheoremAnd/` | vendored part of PrimeNumberTheoremAnd proving `WeakPNT_AP`; generated, do not edit |
 | `scripts/vendor-pnt.py` | regenerates `vendor/PrimeNumberTheoremAnd/` from the pinned upstream commit |
 | `Comparator/RhoIrrational/Challenge.lean` | the comparator as a challenge: `rho` defined directly from the specification and `theorem rho_irrational : Irrational rho := by sorry` |
-| `Comparator/RhoIrrational/Solution.lean` | the same file with the proof filled in, by identifying `rho` with `Real.rokickiConstant` |
+| `Comparator/RhoIrrational/Solution.lean` | the Euler product proof, identifying `rho` with `Real.rokickiConstant` |
+| `Comparator/PrimeSeries/` | the direct series challenge and its solution via the prime number theorem in arithmetic progressions |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
 | `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
-| `scripts/test_rho.py` | checks that every value `scripts/rho.py` prints, and every value of `ρ` stated in this repository, is a true bound |
+| `scripts/test_rho.py` | checks printed prime indices and values, binary digits, terms, partial sums, bounds and the quoted prefixes listed below |
 
-The files of `RokickiConstant/` and `Comparator/` are Lean
+The files of `RokickiConstant/` and `Comparator/RhoIrrational/` are Lean
 [modules](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#module-scopes), as
 in Mathlib: `module`, `public import` for what the statements need (`import` for what only the
 proofs need), and `@[expose] public section` in the files with definitions, so that their bodies
@@ -82,19 +96,31 @@ unfold in downstream proofs. The blueprint chapters are not modules; see `bluepr
 
 `Comparator/RhoIrrational/Challenge.lean` states the problem in the most direct terms, with no
 reference to the development: `rho` as the specified series over `Nat.nth Nat.Prime`, and
-`Irrational rho` left as `sorry`. `Comparator/RhoIrrational/Solution.lean` is the same file with
-the proof filled in. The two files differ only in imports, docstring prose and the proof body, so
-`diff` on them is the audit. `Comparator/RhoIrrational/comparator.json` names the judged theorem
-`rho_irrational` and the permitted axioms, `propext`, `Quot.sound` and `Classical.choice`, in the
-form `lake comparator --config Comparator/RhoIrrational/comparator.json` reads. The second proof
-below proves the same statement about the same `rho`; it is a second proof, not a second
-challenge.
+`Irrational rho` left as `sorry`. `Comparator/RhoIrrational/Solution.lean` proves this statement.
+The equality `rho_eq_rokickiConstant` identifies the two definitions, so the result also
+gives `Real.irrational_rokickiConstant`.
+
+The second challenge, `Comparator/PrimeSeries/Challenge.lean`, writes the series directly
+in the statement of `RokickiConstant.PNT.irrational_prime_series`. Its solution uses
+`Real.primeSeries_eq_rokickiConstant` and `RokickiConstant.PNT.irrational_rokickiConstant`.
+This argument shares the bounded-sums contradiction with the first proof. It imports
+neither the first solution nor the wrapper `RokickiConstant.PNT.rho_irrational`, which
+uses the first solution's definition of `rho`.
+
+On Linux with the sandbox available, check each challenge with the same permitted axioms
+(`propext`, `Quot.sound` and `Classical.choice`).
+
+```sh
+lake comparator --config Comparator/RhoIrrational/comparator.json
+lake comparator --config Comparator/PrimeSeries/comparator.json
+```
 
 ## Status
 
-Complete: `lake build` (the development and the comparator solution) succeeds with no `sorry` and
-no warnings, and `#print axioms rho_irrational` reports only `propext`, `Classical.choice` and `Quot.sound`. `lake build ComparatorChallenge`
-elaborates the challenge alone and reports its one intentional `sorry`.
+Complete: `lake build` (the development and the RhoIrrational solution) succeeds with no `sorry` and
+no warnings, and `#print axioms rho_irrational` reports only `propext`, `Classical.choice` and `Quot.sound`.
+`lake build ComparatorChallenge PrimeSeriesChallenge` elaborates both challenges and reports one
+intentional `sorry` in each. `lake build PrimeSeriesSolution` checks the second solution.
 
 The second proof is the library `RokickiConstantPNT`, which is not a default target:
 `lake build RokickiConstantPNT` builds it, together with the vendored part of
@@ -128,15 +154,19 @@ digit; it is left out when the bounds determine no decimal place.
 ```bash
 python3 scripts/rho.py            # p_2..p_400, 60 decimal places
 python3 scripts/rho.py 70 5       # p_2..p_70, 5 decimal places
-python3 scripts/test_rho.py       # the checks
+python3 scripts/test_rho.py       # the numerical checks
+python3 scripts/test_rho_text.py  # synthetic text tests only
 ```
 
 `scripts/test_rho.py` encloses `ρ` again with the primes up to `p_3000`, found by its own sieve,
 and checks with exact fractions that every bound the script prints for a range of arguments holds,
 and that the values `0.70040013796579773…` (this README, `RokickiConstant/Defs.lean`, the
-blueprint) and `0.700400137965…` (the Comparator files) are truncations of `ρ`.
+blueprint) and `0.700400137965…` (the RhoIrrational files) are truncations of `ρ`.
+Each quoted prefix has a required context and length. The sieve also supplies the expected
+prime, the binary line and the binary prefix in `RokickiConstant/Defs.lean`.
+The synthetic tests check the output format and rejection of malformed text without SymPy.
 
-Both scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
+The numerical scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
 [mpmath](https://mpmath.org/). They were tested with Python 3.12.0, SymPy 1.14.0 and mpmath 1.3.0.
 To install them in a virtual environment in the repository (ignored by git):
 
@@ -154,49 +184,52 @@ The blueprint is published at **<https://eric-vergo.github.io/Rokicki-s-Constant
 It is a [Verso blueprint](blueprint/README.md): an introduction, one chapter per file of the
 development, a chapter for the second proof, a dependency graph covering both proofs whose nodes
 are linked to the Lean declarations and coloured by the status of their Lean code, and a Project
-Stats page. Each statement is shown beside the Lean source of its declarations. The site is built
-with the fork [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) at commit
-`cc82fb88974659b6890997a1975d21f7cd4d280c` (pinned in `lakefile.toml`).
+Stats page. Each statement is shown beside the Lean source of its declarations. The generator is the fork
+[eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint). See the
+`VersoBlueprint` entry in `lakefile.toml` for the exact revision.
 
 ### What the kernel replay covers
 
-While the site is built, Verso Blueprint runs a kernel replay, and the headline and the green marks
-and counts appear only where it accepted; the Project Stats page reports it. The fork's README at
-commit `9d8708dc` of its `v4.36.0` branch
-([README](https://github.com/eric-vergo/verso-blueprint/blob/9d8708dc7222002d79b6d6e8db881a7e95518bec/README.md))
-states what the replay covers:
+The generator selects the Lean declarations linked by blueprint nodes and their Lean code
+blocks, and the theorems judged in the Comparator headlines. It exports eligible declarations
+and their dependencies, including those from other packages and Lean itself. Both kernel
+checkers, `con-leche` and `con-ron`, must accept the export. A declaration that is unsafe, is
+in the wrong module, or depends on an axiom outside `propext`, `Classical.choice` and
+`Quot.sound` (including `sorryAx`) is ineligible. Replay makes no claim about unrelated
+declarations. Local previews can reuse an earlier acceptance of the same export.
 
-> When a site is generated, the kernel replay checks each Lean declaration that a node of the site
-> refers to (the declarations it links to and those of its Lean code blocks) and each theorem that
-> a Comparator headline judges, together with every constant it depends on, in the project, in its
-> dependencies and in Lean's own library. The two kernel checkers that ship with the Lean toolchain
-> (Lean 4.35 and later), `con-leche` and `con-ron`, each check the whole export of these
-> declarations, and the replay accepts only when both accept. A declaration that rests on an axiom
-> outside Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`; `sorryAx` among
-> them), that is unsafe, or that is not in the module where the site places it, is not checked, and
-> its node is not shown as proved. Constants that none of these declarations depends on are not
-> checked, and the project is not rebuilt from its sources in a sandbox.
+### Checking a publication
 
-The commit this repository pins, `cc82fb88`, is older. It replays the same declarations, with the
-same two checkers and the same exclusions; the later commits change it in other respects, among them
-the record of earlier acceptances. At `cc82fb88`, an export both checkers accepted is recorded
-outside the project (in the user's cache directory, or in the file that
-`VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` names; empty for no record) under the SHA-256 of the export
-and its count of declarations and, for each checker, its name, the SHA-256 of its program file and
-its Lean version. A later build with the same key reuses that acceptance without running the
-checkers, and its Project Stats page says that an identical export was accepted in an earlier run.
-Among their changes, the later commits refuse to reuse or record an acceptance when a checker's
-program file cannot be read, compute the export's key again from the file the checkers read, give
-each checker a read-only copy of the export, and hash the checker programs again after they ran;
-`cc82fb88` does not do these. The GitHub Actions workflow keeps no such record between runs (it
-caches only `.lake`), so the published site's replay ran both checkers.
-The details are in the fork's manual at the pinned commit
-([Kernel replay](https://github.com/eric-vergo/verso-blueprint/blob/cc82fb88974659b6890997a1975d21f7cd4d280c/doc/MANUAL.md#kernel-replay)).
+Run `./scripts/ci-pages.sh` from a clean checkout with the project's Lean toolchain installed
+by elan and no existing `_out/site/html-multi`. Publication requires a generator revision with
+`scripts/check_replay_evidence.py`, `scripts/promote_site.py` and evidence for the Comparator
+index. The script fails if the pinned package lacks this support.
 
-The headline's comparison with the Comparator challenge is made in the environment of the compiled
-modules that the replay loads. `scripts/ci-pages.sh` does not run `lake comparator`, which rebuilds
-the challenge and the solution in a sandbox; `comparator.json` is in the form it reads, and running
-it is a separate step.
+The script disables acceptance record reuse, sets a fresh build identifier and requires
+exactly one SHA-256 digest from the successful generator process. Generation uses a fresh
+directory outside the checkout under `TMPDIR` (default `/tmp`). The script transfers the
+result to private staging under `_out/site`. Neither `_out` nor `_out/site` may be a symbolic
+link. Keep those directories stable during publication. The script runs `vbp check` on
+the staged site and requires a successful exit and a single JSON report with top-level
+`"ok": true` and an empty `errors` array. It checks the receipt against that digest, the
+build identifier and the two checker programs in the installed Lean toolchain. Only after
+all checks pass does it confirm that the staging and output directories retain their
+identities and rename the site to `_out/site/html-multi`. This requires exclusive rename
+support on macOS or Linux. Even an empty preview created during verification prevents
+promotion. These checks rely on the trusted build process, toolchain and dependencies.
+A copy of the receipt alone cannot establish those facts.
+
+The verifier requires both `RhoIrrational` (`rho_irrational`) and `PrimeSeries`
+(`RokickiConstant.PNT.irrational_prime_series`) to have matching statements, the three
+permitted axioms, proved verdicts and coverage by the same freshly accepted export. It checks
+the challenge, solution and configuration files and the bytes of Project Stats, the Comparator
+index and both challenge pages. Run `bash scripts/test-ci-pages.sh` to exercise the verifier
+and publication script with synthetic inputs and a stand-in for Lake.
+
+The site compares both solutions with their challenges in the compiled environment.
+The publication script does not run `lake comparator`, which rebuilds
+each challenge and its solution in a sandbox. Run each comparison separately with the commands
+in the [Comparator section](#comparator).
 
 ### What the marks say
 
@@ -208,7 +241,7 @@ To build and serve it locally, from the repository root:
 
 ```bash
 lake exe cache get            # Mathlib's prebuilt files
-lake build                    # the development and the comparator solution
+lake build                    # the development and the RhoIrrational solution
 lake exe vbp build --serve    # the site, served at http://localhost:8000
 ```
 
@@ -232,9 +265,10 @@ With [elan](https://github.com/leanprover/elan) installed:
 
 ```bash
 lake exe cache get              # Mathlib's prebuilt files
-lake build                      # the development and the comparator solution
+lake build                      # the development and the RhoIrrational solution
 lake build RokickiConstantPNT   # the second proof, with the vendored PrimeNumberTheoremAnd files
-lake build ComparatorChallenge  # the challenge alone; reports its one intentional `sorry`
+lake build ComparatorChallenge PrimeSeriesChallenge  # one intentional `sorry` per challenge
+lake build PrimeSeriesSolution  # the direct series statement via the second proof
 ```
 
 ## Licence

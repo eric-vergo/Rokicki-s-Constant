@@ -3,14 +3,11 @@
 The blueprint of this project is written with
 [Verso Blueprint](https://github.com/leanprover/verso-blueprint), the Verso-based successor of
 `leanblueprint`, in the version of the fork
-[eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) (branch `v4.36.0`,
-for Lean `v4.36.0`). The fork adds the side-by-side layout (each statement beside the Lean source
+[eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) (for Lean `v4.36.0`). The fork adds the side-by-side layout (each statement beside the Lean source
 of its declarations, with the prose proof and the Lean proof opened by one toggle), formulas
-typeset when the site is built, a Project Stats page and a headline card for the Comparator
-challenge, with a page for the challenge. `lakefile.toml` pins it to commit
-`cc82fb88974659b6890997a1975d21f7cd4d280c`, together with the fork of Verso at
-`94cea086b880f61f5b3847d30151b8e5f80e1259` and the fork of SubVerso at
-`27c7e30ea5c25f3bbb7fad1badafd7a3d3eeb19f`; the published site is built with these commits.
+typeset when the site is built, a Project Stats page and headline cards for the Comparator
+challenges. See `lakefile.toml` for the exact revisions of Verso Blueprint, Verso, SubVerso,
+PILean and its Verso adapter.
 The dependency graph is laid out and drawn while the site is built, by the Lean library
 [PILean](https://github.com/eric-vergo/PILean) (which the fork requires, at the revision recorded in
 `lake-manifest.json`), so the page ships no graph-layout program.
@@ -74,8 +71,8 @@ did not change.
 `.github/workflows/blueprint.yml` builds the project and the site on every push to `main` (and
 when started by hand from the Actions tab) and publishes the site with GitHub Pages at
 <https://eric-vergo.github.io/Rokicki-s-Constant/>. It runs `scripts/ci-pages.sh`, which builds the
-default targets, `ComparatorChallenge` and `RokickiConstantPNT`, checks the layout of the
-Comparator challenge (`lake exe vbp comparator-check`), then builds the site, and fails when a
+default targets, `RokickiConstantPNT`, `ComparatorChallenge`, `PrimeSeriesChallenge` and
+`PrimeSeriesSolution`, checks the layout of the Comparator challenges (`lake exe vbp comparator-check`), then builds the site, and fails when a
 build fails, `lake exe vbp check` reports a problem with the generated site, or the Project Stats
 page does not show the judged theorem as proved with both kernel checkers accepting the replay.
 

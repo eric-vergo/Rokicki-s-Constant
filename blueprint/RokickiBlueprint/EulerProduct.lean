@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import RokickiBlueprint.Illustration
 import RokickiConstant.Chi4
 import RokickiConstant.EulerProduct
 
@@ -92,8 +93,8 @@ $`|{-\log(1-z)} - z - z^2/2| \leq 2|z|^3`.
 :::
 
 :::proof "log_tail_bounds"
-Mathlib bounds the remainder of the Taylor series of $`\log(1-z)^{-1}`:
-$`\big| \log(1-z)^{-1} - \sum_{j \leq n} z^j/j \big| \leq |z|^{n+1} (1-|z|)^{-1} / (n+1)`, and
+Mathlib bounds the remainder of the Taylor series of $`\log((1-z)^{-1})`:
+$`\big| \log((1-z)^{-1}) - \sum_{1 \leq j \leq n} z^j/j \big| \leq |z|^{n+1} (1-|z|)^{-1} / (n+1)`, and
 $`(1 - |z|)^{-1} \leq 4`.
 :::
 
@@ -156,6 +157,21 @@ There is a constant $`M` with $`|H(s)| \leq M` for all $`s` with $`\operatorname
 
 :::proof "prime_power_part_bounded" (uses := "prime_power_part_term, prime_sums")
 Take $`M = 2 \sum_k q_k^{-2}`.
+:::
+
+*Illustration.* Why does the boundary occur at $`1/2`? For one odd prime $`p`,
+put $`t=p^{-\sigma}` with real $`\sigma>1/2`. The two possible logarithms begin
+
+:::RokickiBlueprint.illustration
+$$`\begin{array}{rl}
+-\log(1-t) &= t + t^2/2 + O(t^3), \\
+-\log(1+t) &= -t + t^2/2 + O(t^3).
+\end{array}`
+
+Removing the linear term leaves the same positive square for either sign.
+As $`\sigma` decreases to $`1/2`, that square term approaches $`1/(2p)`.
+We need a uniform error bound to sum over all odd primes. The next lemma uses
+{bpref "log_tail_bounds"}[] to supply it.
 :::
 
 :::lemma_ "prime_power_part_lower" (lean := "RokickiConstant.le_re_primePowerPart") (uses := "prime_power_part")
