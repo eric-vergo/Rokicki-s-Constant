@@ -184,54 +184,41 @@ The blueprint is published at **<https://eric-vergo.github.io/Rokicki-s-Constant
 It is a [Verso blueprint](blueprint/README.md): an introduction, one chapter per file of the
 development, a chapter for the second proof, a dependency graph covering both proofs whose nodes
 are linked to the Lean declarations and coloured by the status of their Lean code, and a Project
-Stats page. Each statement is shown beside the Lean source of its declarations. The site is built
-with the fork [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint) at commit
-`cc82fb88974659b6890997a1975d21f7cd4d280c` (pinned in `lakefile.toml`).
+Stats page. Each statement is shown beside the Lean source of its declarations. The generator is the fork
+[eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint). See the
+`VersoBlueprint` entry in `lakefile.toml` for the exact revision.
 
 ### What the kernel replay covers
 
-While the site is built, Verso Blueprint runs a kernel replay, and the headlines and the green marks
-and counts appear only where it accepted; the Project Stats page reports it. The fork's README at
-commit `9d8708dc` of its `v4.36.0` branch
-([README](https://github.com/eric-vergo/verso-blueprint/blob/9d8708dc7222002d79b6d6e8db881a7e95518bec/README.md))
-states what the replay covers:
+The generator selects the Lean declarations linked by blueprint nodes and their Lean code
+blocks, and the theorems judged in the Comparator headlines. It exports eligible declarations
+and their dependencies, including those from other packages and Lean itself. Both kernel
+checkers, `con-leche` and `con-ron`, must accept the export. A declaration that is unsafe, is
+in the wrong module, or depends on an axiom outside `propext`, `Classical.choice` and
+`Quot.sound` (including `sorryAx`) is ineligible. Replay makes no claim about unrelated
+declarations. Local previews can reuse an earlier acceptance of the same export.
 
-> When a site is generated, the kernel replay checks each Lean declaration that a node of the site
-> refers to (the declarations it links to and those of its Lean code blocks) and each theorem that
-> a Comparator headline judges, together with every constant it depends on, in the project, in its
-> dependencies and in Lean's own library. The two kernel checkers that ship with the Lean toolchain
-> (Lean 4.35 and later), `con-leche` and `con-ron`, each check the whole export of these
-> declarations, and the replay accepts only when both accept. A declaration that rests on an axiom
-> outside Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`; `sorryAx` among
-> them), that is unsafe, or that is not in the module where the site places it, is not checked, and
-> its node is not shown as proved. Constants that none of these declarations depends on are not
-> checked, and the project is not rebuilt from its sources in a sandbox.
+### Checking a publication
 
-The commit this repository pins, `cc82fb88`, is older. It replays the same declarations, with the
-same two checkers and the same exclusions; the later commits change it in other respects, among them
-the record of earlier acceptances. At `cc82fb88`, an export both checkers accepted is recorded
-outside the project (in the user's cache directory, or in the file that
-`VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` names; empty for no record) under the SHA-256 of the export
-and its count of declarations and, for each checker, its name, the SHA-256 of its program file and
-its Lean version. A later build with the same key reuses that acceptance without running the
-checkers, and its Project Stats page says that an identical export was accepted in an earlier run.
-Among their changes, the later commits refuse to reuse or record an acceptance when a checker's
-program file cannot be read, compute the export's key again from the file the checkers read, give
-each checker a read-only copy of the export, and hash the checker programs again after they ran;
-`cc82fb88` does not do these. For the publication build, `scripts/ci-pages.sh` sets
-`VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` to the empty string. This disables reading and writing
-the acceptance record for that command. Local previews keep the generator's default behavior
-unless you set the variable yourself.
-The details are in the fork's manual at the pinned commit
-([Kernel replay](https://github.com/eric-vergo/verso-blueprint/blob/cc82fb88974659b6890997a1975d21f7cd4d280c/doc/MANUAL.md#kernel-replay)).
+Run `./scripts/ci-pages.sh` from a clean checkout with the project's Lean toolchain installed
+by elan and no existing `_out/site/html-multi`. Publication requires a generator revision with
+`scripts/check_replay_evidence.py` and evidence for the Comparator index. The script fails
+if the pinned package lacks this support.
 
-The site compares both solutions with their challenges in the environment of the compiled
-modules that the replay loads. The publication script checks that the Project Stats page
-contains at least one proved verdict and an accepted replay badge. These checks cannot show
-that both named theorems received proved verdicts or that both checkers ran for a particular
-published site. Run `bash scripts/test-ci-pages.sh` to test the record setting with a stand-in
-for Lake.
+The script disables acceptance record reuse, sets a fresh build identifier and requires
+exactly one SHA-256 digest from the successful generator process. It checks the receipt in
+the upload directory against that digest, the build identifier and the two checker programs
+in the installed Lean toolchain. This relies on the trusted build process, toolchain and
+dependencies. A copy of the receipt alone cannot establish those facts.
 
+The verifier requires both `RhoIrrational` (`rho_irrational`) and `PrimeSeries`
+(`RokickiConstant.PNT.irrational_prime_series`) to have matching statements, the three
+permitted axioms, proved verdicts and coverage by the same freshly accepted export. It checks
+the challenge, solution and configuration files and the bytes of Project Stats, the Comparator
+index and both challenge pages. Run `bash scripts/test-ci-pages.sh` to exercise the verifier
+and publication script with synthetic inputs and a stand-in for Lake.
+
+The site compares both solutions with their challenges in the compiled environment.
 The publication script does not run `lake comparator`, which rebuilds
 each challenge and its solution in a sandbox. Run each comparison separately with the commands
 in the [Comparator section](#comparator).

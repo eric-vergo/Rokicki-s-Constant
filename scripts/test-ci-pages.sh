@@ -1,44 +1,63 @@
 #!/usr/bin/env bash
 # Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
-# Exercise the publication script with a stand-in for Lake and a synthetic site.
+# Run the publication command with a synthetic toolchain and the dependency's real verifier.
 set -euo pipefail
 
-script=$(cd "$(dirname "$0")" && pwd)/ci-pages.sh
-work=$(mktemp -d)
-work=$(cd "$work" && pwd)
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+verifier=$root/.lake/packages/VersoBlueprint/scripts/check_replay_evidence.py
+test -f "$verifier"
+work=$(mktemp -d "${TMPDIR:-/tmp}/publication.XXXXXXXX")
+work=$(cd "$work" && pwd -P)
 trap 'rm -rf "$work"' EXIT
-cd "$work"
-export PATH="$PWD:$PATH"
+export ELAN_HOME=$work/elan
+bin=$ELAN_HOME/toolchains/leanprover--lean4---v4.36.0/bin
+mkdir -p "$bin"
+export PATH="$bin:$PATH"
+printf 'first checker' > "$bin/con-leche"
+printf 'second checker' > "$bin/con-ron"
+printf '#!/bin/sh\necho "Lean (version 4.36.0, test)"\n' > "$bin/lean"
+cp "$root/scripts/site_fixture.py" "$bin/lake"
+chmod +x "$bin/"*
 
-cat > lake <<'LAKE'
-#!/usr/bin/env bash
-set -euo pipefail
-case "$*" in
-  "exe vbp build")
-    # An unset variable selects the default record. Only an empty value disables it.
-    if [[ ${VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD-unset} != "" ]]; then
-      echo "Publication build allows replay record reuse" >&2
-      exit 1
-    fi
-    site=_out/site/html-multi
-    mkdir -p "$site/-verso-data" "$site/Project-Stats"
-    touch "$site/index.html" "$site/-verso-data/blueprint-"{manifest,html-cache}.json
-    printf '%s\n' '<span class="bp_stats_verdict_proved"></span>' \
-      '<span class="bp_stats_replay_accepted"></span>' > "$site/Project-Stats/index.html"
-    ;;
-  "exe vbp check") echo '{"ok":true}' ;;
-  build*|"exe vbp comparator-check") ;;
-  *) exit 1 ;;
-esac
-LAKE
-chmod +x lake
+# A new project per invocation keeps the publication destination empty.
+publish() {
+  mkdir -p "$work/$1/.lake/packages/VersoBlueprint/scripts"
+  cd "$work/$1"
+  cp "$root/lean-toolchain" .
+  if [[ $1 != noVerifier ]]; then
+    ln -s "$verifier" .lake/packages/VersoBlueprint/scripts/
+  fi
+  CASE=$1 "$root/scripts/ci-pages.sh" > log 2>&1
+}
 
-# Exercise both the generator default and a record inherited from the caller.
 unset VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD
-bash "$script"
-test -f _out/site/html-multi/Project-Stats/index.html
-mkdir inherited
-cd inherited
-VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD=local.json bash "$script"
-test -f _out/site/html-multi/Project-Stats/index.html
+publish default || { cat log; exit 1; }
+test -f _out/site/html-multi/replay-evidence.json
+export VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD=local.json
+publish inherited || { cat log; exit 1; }
+test -f _out/site/html-multi/replay-evidence.json
+if cmp -s "$work/default/id" "$work/inherited/id"; then
+  echo "Repeated publication identifier" >&2
+  exit 1
+fi
+
+# Check the diagnostic as well as the exit status so a fixture error cannot count as rejection.
+reject() {
+  if publish "$1" || ! grep -Fq "$2" log; then
+    cat log >&2
+    echo "Expected rejection of $1 ($2)" >&2
+    exit 1
+  fi
+}
+
+reject noVerifier 'Publication requires a Verso Blueprint revision'
+for fault in absent duplicate conflicting malformed; do
+  reject "$fault" 'Expected one replay evidence digest'
+done
+for fault in stale reused leche ron program version swapped unrelated missingRho missingPrime \
+             duplicateRho duplicatePrime unproved axiom link index page source digest noReceipt; do
+  reject "$fault" 'Replay evidence rejected'
+done
+reject badCheck 'vbp check reported problems'
+reject buildFailure 'fixture build failure'
