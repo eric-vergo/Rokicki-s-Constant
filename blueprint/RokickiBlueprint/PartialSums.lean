@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
@@ -43,6 +43,17 @@ Let $`S(n) = \sum_{k<n} a_k` and choose $`N` with $`a_{n+p} = a_n` for $`n \geq 
 $`c = (S(N+p) - S(N)) / p`. For $`n \geq N` we have $`S(n+p) - S(n) = S(N+p) - S(N) = c\,p`, so
 $`n \mapsto S(n) - c\,n` is itself eventually periodic with period $`p`, hence bounded.
 :::
+
+*Illustration of {bpref "periodic_partial_sums"}[].* Suppose a block $`u,v` repeats after
+a prefix of length $`N`. The block mean is $`c=(u+v)/2`. Write $`S(n)=\sum_{k<n}a_k`,
+$`R(n)=S(n)-cn` and $`r=R(N)`.
+$$`\begin{array}{c|ccc}
+ n & N & N+1 & N+2 \\
+ S(n) & S(N) & S(N)+u & S(N)+u+v \\
+ R(n) & r & r+u-c & r
+\end{array}`
+Each complete block adds $`u+v-2c=0` to the remainder. A bound need only cover the
+two values in the last row and the finitely many earlier values.
 
 # Summation by parts
 

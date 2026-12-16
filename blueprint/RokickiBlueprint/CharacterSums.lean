@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
@@ -83,6 +83,15 @@ If $`S` is bounded, then $`\exp\big( A(s) + H(s) \big) = L(s, \chi)` for all $`\
 :::
 
 :::proof "continuation" (uses := "abel_chi4_holomorphic, abel_series_eq, euler_product, prime_power_part_holomorphic, chi4_basic")
+*Illustration.* Under the boundedness hypothesis, read the domains from left to right.
+Each inclusion narrows the region.
+$$`\{\operatorname{Re}s>0\} \supset
+\{\operatorname{Re}s>1/2\} \supset \{\operatorname{Re}s>1\}.`
+The Abel series $`A` is holomorphic on the largest region by
+{bpref "abel_chi4_holomorphic"}[]. The middle region also admits $`H` by
+{bpref "prime_power_part_holomorphic"}[]. Only the smallest region is needed to
+establish the initial equality.
+
 Both sides are holomorphic on the connected open half-plane $`\operatorname{Re} s > 1/2`, the right
 side because $`L(\cdot, \chi)` is entire. They agree on $`\operatorname{Re} s > 1`, where $`A = G` and
 the Euler product applies. The identity theorem gives equality on the whole half-plane.

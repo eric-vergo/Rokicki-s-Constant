@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
@@ -77,6 +77,12 @@ Here $`q_k = p_{k+2}` and $`d_k = b_{k+2}`. For $`n \ge 1` we have
 $`a_n = A362583(n+1)` because the OEIS sequence has offset $`2`.
 The empty prefix $`a_0 = 0` extends the sequence.
 :::
+
+*Illustration.* Append the digit for $`q_n = p_{n+2}` to a prefix of length $`n`.
+The old digits shift one place to the left in the integer,
+so $`a_{n+1} = 2a_n + d_n`. In the fraction this gives
+$$`\frac{a_{n+1}}{2^{n+1}} = \frac{a_n}{2^n} + \frac{d_n}{2^{n+1}}.`
+Thus the new digit has index $`n`, weight $`2^{-(n+1)}` and OEIS prefix index $`n+2`.
 
 :::theorem "tendsto_oeis" (lean := "Real.tendsto_oeisA362583_div_two_pow") (uses := "oeis, rokicki_constant")
 (Rokicki's observation.) $`a_n / 2^n \to \rho` as $`n \to \infty`.

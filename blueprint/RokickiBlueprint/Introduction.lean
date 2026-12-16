@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Eric Vergo. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
@@ -22,10 +22,16 @@ $`p_k \equiv 1 \pmod 4`. Reading $`b_2 b_3 \cdots b_n` as a binary integer gives
 A362583 of the On-Line Encyclopedia of Integer Sequences: $`1, 2, 5, 11, 22, 44, 89, 179, \ldots`
 Tom Rokicki observed that $`A362583(n) / 2^{n-1}` converges. The limit is the binary fraction
 $`0.b_2 b_3 b_4 \cdots`,
-$$`\rho = \sum_{k \geq 2} \frac{b_k}{2^{k-1}} = 0.70040013796579773\ldots,`
-which we call *Rokicki's constant*. This blueprint describes a complete formal proof, in Lean 4
-and Mathlib, that $`\rho` is irrational. The decimal digits of $`\rho` are not part of it: they come
-from a numerical computation with exact rational arithmetic,
+$$`\rho = \sum_{k \geq 2} \frac{b_k}{2^{k-1}},`
+which we call *Rokicki's constant*.
+
+*Proved in Lean.* The normalized prefixes converge to $`\rho`. Both
+{ref "chapter-main-theorem"}[the Euler product proof] and
+{ref "chapter-prime-number-theorem"}[the proof with the prime number theorem]
+establish that $`\rho` is irrational.
+
+*Computed digits.* The decimal prefix $`0.70040013796579773\ldots` plays no role in either proof.
+It comes from exact rational arithmetic in
 {repoFile "scripts/rho.py"}[`scripts/rho.py`].
 
 # Strategy
@@ -35,7 +41,7 @@ This is the direction of the periodicity criterion that we prove. So it suffices
 $`4` is not eventually periodic. Let $`\chi = \chi_4` be the nontrivial Dirichlet character
 modulo $`4`, so that $`\chi(p_k) = 1 - 2 b_k` for odd $`p_k`, and let
 $`S(n) = \sum_{k < n} \chi(p_{k+2})` be its partial sums over the odd primes. If the digits were
-eventually periodic with period $`P`, then $`S(n) = c\, n + O(1)` where $`c` is the average
+eventually periodic with period $`P > 0`, then $`S(n) = c\, n + O(1)` where $`c` is the average
 of $`\chi` over one period. We rule out both $`c \neq 0` and $`c = 0` using only the Euler
 product of the Dirichlet $`L`-function,
 $$`L(s, \chi) = \exp\Big( \sum_p \chi(p)\, p^{-s} + \sum_p \sum_{m \geq 2} \frac{\chi(p)^m p^{-ms}}{m} \Big), \qquad \operatorname{Re} s > 1,`
@@ -74,8 +80,8 @@ eventually periodic sequences, summation by parts, and the Abel series.
 {ref "chapter-character-sums"}[Chapter 6] draws the two contradictions, and
 {ref "chapter-main-theorem"}[Chapter 7] assembles the main theorem.
 {ref "chapter-prime-number-theorem"}[Chapter 8] is the second proof, by the prime number theorem
-in arithmetic progressions. Every statement is formalized;
-the dependency graph at the end records which results each proof uses.
+in arithmetic progressions. The theorem and lemma blocks identify the Lean declarations.
+The illustrations and the discussion at the end of Chapter 8 are informal.
 
 # The formal statement
 
