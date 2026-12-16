@@ -25,10 +25,16 @@ fi
 
 # Keep the generator output outside the physical source tree.
 project=$(pwd -P)
-temporary=$(CDPATH= cd -- "${TMPDIR:-/tmp}" && pwd -P)
-case "$temporary/" in
-  "$project/"*) echo "Publication requires TMPDIR outside the project" >&2; exit 1 ;;
-esac
+temporary=$(CDPATH= cd -P -- "${TMPDIR:-/tmp}" && pwd -P)
+python3 -I -B - "$temporary" <<'PYTHON'
+from pathlib import Path
+import sys
+
+temporary = Path(sys.argv[1]).resolve(strict=True)
+project = Path.cwd()
+if any(project.samefile(directory) for directory in (temporary, *temporary.parents)):
+    sys.exit("Publication requires TMPDIR outside the project")
+PYTHON
 
 # Use the same installation selected by the workflow, independently of the site.
 version=4.36.0

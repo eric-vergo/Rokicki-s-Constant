@@ -32,6 +32,7 @@ publish() {
     mkdir -p _out/site/html-multi
     printf preview > _out/site/html-multi/index.html
   fi
+  local temp=${TMPDIR:-/tmp}
   case $1 in
     outerLink|innerLink|redirectBuild|redirectCheck)
       mkdir "$work/$1-sibling"
@@ -44,11 +45,25 @@ publish() {
     localTemp)
       mkdir local
       ln -s "$PWD/local" "$work/linked-temp"
-      TMPDIR=$work/linked-temp CASE=$1 "$root/scripts/ci-pages.sh" > log 2>&1
-      return
+      temp=$work/linked-temp
+      ;;
+    parentTemp)
+      mkdir local
+      ln -s "$PWD/local" "$work/child-link"
+      temp=$work/child-link/..
+      ;;
+    projectTemp) temp=$PWD ;;
+    Cased)
+      mkdir local
+      temp=$work/cased/local
+      ;;
+    externalTemp)
+      mkdir "$work/external"
+      ln -s "$work/external" "$work/external-link"
+      temp=$work/external-link
       ;;
   esac
-  CASE=$1 "$root/scripts/ci-pages.sh" > log 2>&1
+  TMPDIR=$temp CASE=$1 "$root/scripts/ci-pages.sh" > log 2>&1
 }
 
 unset VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD
@@ -79,7 +94,16 @@ reject() {
   fi
 }
 
+publish externalTemp || { cat log; exit 1; }
+test -f _out/site/html-multi/replay-evidence.json
+reject projectTemp 'Publication requires TMPDIR outside the project'
+reject parentTemp 'Publication requires TMPDIR outside the project'
 reject localTemp 'Publication requires TMPDIR outside the project'
+# Exercise an alternate spelling only where it refers to the same directory.
+mkdir "$work/Cased"
+if [[ $work/Cased -ef $work/cased ]]; then
+  reject Cased 'Publication requires TMPDIR outside the project'
+fi
 for fault in outerLink innerLink redirectBuild redirectCheck; do
   reject "$fault" 'Publication requires real directories'
   test -z "$(ls -A "$work/$fault-sibling")"
