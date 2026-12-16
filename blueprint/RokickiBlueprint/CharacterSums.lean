@@ -5,12 +5,15 @@ Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import PILeanVerso
+import RokickiBlueprint.Domains
 import RokickiBlueprint.Illustration
 import RokickiConstant.CharacterSums
 
 open Verso.Genre
 open Verso.Genre.Manual
 open Informal
+open PILeanVerso
 
 #doc (Manual) "The character sums are neither bounded nor linear" =>
 
@@ -84,8 +87,10 @@ If $`S` is bounded, then $`\exp\big( A(s) + H(s) \big) = L(s, \chi)` for all $`\
 :::
 
 ::::proof "continuation" (uses := "abel_chi4_holomorphic, abel_series_eq, euler_product, prime_power_part_holomorphic, chi4_basic")
-*Illustration.* Under the boundedness hypothesis, read the domains from left to right.
-Each inclusion narrows the region.
+:::figure Pictures.domains (inline := true) (alt := "The real part of s exceeds 0 for A, 1/2 for A and H together, and 1 for the initial Euler product.")
+*Illustration.* Under the boundedness hypothesis, each successive row narrows the range of real parts.
+The open circles mark the excluded endpoints.
+:::
 
 :::RokickiBlueprint.illustration
 $$`\{\operatorname{Re}s>0\} \supset
