@@ -162,11 +162,23 @@ bounded-sums contradiction.
 
 *Informal explanation.* The prime number theorem in arithmetic
 progressions says that $`\pi(x; 4, 1) - \pi(x; 4, 3) = o(\pi(x))`, which is what a bounded $`S`
-predicts, so this estimate is consistent with boundedness. Under the hypothesis that $`S` is bounded,
-summation by parts gives $`\sum_{p \leq x} \chi(p) \log p = O(\log x)`, and then
-$$`\sum_{n \leq x} \chi(n) \Lambda(n) = \sum_{2 < p \leq \sqrt{x}} \log p + O(x^{1/3}) \sim \sqrt{x},`
-because $`\chi(p^2) = 1` for every odd prime. The term of size $`\sqrt{x}` fits within
-an error of size
-$`o(x)`. In {ref "chapter-character-sums"}[Chapter 6] the prime squares instead contribute
+predicts. To see what this estimate misses, suppose $`S` is bounded and group the terms
+of $`\sum_{n \leq x} \chi(n) \Lambda(n)` by exponent. Only prime powers contribute,
+with $`\Lambda(p^m) = \log p` for $`m \geq 1`.
+
+For the primes themselves, summation by parts gives
+$`\sum_{p \leq x} \chi(p) \log p = O(\log x)`. For the squares,
+$`\chi(p^2) = 1` for every odd prime and $`\chi(4) = 0`. Their contribution
+for $`x \geq 4` is $`\theta(\sqrt{x}) - \log 2`, where
+$`\theta(y) = \sum_{p \leq y} \log p`. The ordinary prime number theorem gives
+$`\theta(y) \sim y`.
+
+The cubes contribute at most $`\theta(x^{1/3}) = O(x^{1/3})` in absolute value.
+For each $`m \geq 4` we bound the absolute contribution by
+$`\theta(x^{1/m}) \leq \theta(x^{1/4})`. Since $`2^m \leq p^m \leq x`, there are at most
+$`\log_2 x` such exponents. Together they contribute $`O(x^{1/4} \log x) = o(x^{1/3})`. Thus
+$$`\sum_{n \le x} \chi(n)\Lambda(n) = \sum_{2 < p \le \sqrt{x}} \log p + O(x^{1/3}) \sim \sqrt{x}.`
+The term of size $`\sqrt{x}` fits within an error of size $`o(x)`.
+In {ref "chapter-character-sums"}[Chapter 6] the prime squares instead contribute
 to the exponent in the continued identity. Their sum diverges as $`\sigma \to 1/2^+`,
 where the Abel series has a finite limit. That is where boundedness leads to a contradiction.
