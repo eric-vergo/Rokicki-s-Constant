@@ -6,7 +6,7 @@ Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 import VersoManual
 import VersoBlueprint
 import PILeanVerso
-import RokickiBlueprint.Domains
+import RokickiBlueprint.Figures
 import RokickiBlueprint.Illustration
 import RokickiConstant.CharacterSums
 

@@ -18,7 +18,7 @@ open Verso.Genre Manual
 
 /-- Render the registered illustrations and build the blueprint with preview data. -/
 def main (args : List String) : IO UInt32 :=
-  PILeanVerso.withFigures (%doc RokickiBlueprint) site_figures% args fun doc args =>
+  PILeanVerso.withFigures (%doc RokickiBlueprint) Pictures.table args fun doc args =>
     Informal.PreviewManifest.blueprintMainWithPreviewData doc args
       (extensionImpls := by exact extension_impls%)
       (sideBySide := true)
