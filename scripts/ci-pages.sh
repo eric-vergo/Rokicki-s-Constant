@@ -58,9 +58,15 @@ ron=$(checker_digest con-ron)
 # The layout of the Comparator challenges (Comparator/<Name>/), checked from the files alone.
 "$lake" exe vbp comparator-check
 
-verifier=.lake/packages/VersoBlueprint/scripts/check_replay_evidence.py
+tools=$project/.lake/packages/VersoBlueprint/scripts
+verifier=$tools/check_replay_evidence.py
+promoter=$tools/promote_site.py
 if [[ ! -f $verifier ]]; then
   echo "Publication requires a Verso Blueprint revision with replay evidence" >&2
+  exit 1
+fi
+if [[ ! -f $promoter ]]; then
+  echo "Publication requires a Verso Blueprint revision with exclusive site promotion" >&2
   exit 1
 fi
 
@@ -101,6 +107,8 @@ mkdir -p _out/site
 stage=$(mktemp -d "$project/_out/site/.publication.XXXXXXXX")
 site=$stage/html-multi
 mv "$generated" "$site"
+identity=$(python3 -I -B "$promoter" "$stage" "$project/$destination" --identify)
+test -n "$identity"
 
 # Require both a successful process and one unambiguous JSON report.
 "$lake" exe vbp check --site "$site" | tee "$work/check.json"
@@ -148,14 +156,6 @@ python3 -I -B "$verifier" "$site" --project "$PWD" --build "$build" --sha256 "$d
   --expect PrimeSeries Comparator.PrimeSeries.Challenge Comparator.PrimeSeries.Solution \
     RokickiConstant.PNT.irrational_prime_series
 
-# Never nest the generated directory inside a preview that appeared during the build.
+# Require the directories identified before verification and exclude late previews atomically.
 check_parents
-python3 -I -B - "$site" "$destination" <<'PYTHON'
-import os
-import sys
-
-source, destination = sys.argv[1:]
-if os.path.lexists(destination):
-    sys.exit(f"Publication destination already exists: {destination}")
-os.rename(source, destination)
-PYTHON
+python3 -I -B "$promoter" "$stage" "$project/$destination" --expect "$identity"

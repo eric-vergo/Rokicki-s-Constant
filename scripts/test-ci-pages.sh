@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Released under Apache 2.0 license as described in the file LICENSE.
 # Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
-# Run the publication command with a synthetic toolchain and the dependency's real verifier.
+# Run the publication command with a synthetic toolchain and the real verifier and promotion tool.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd -P)
-verifier=$root/.lake/packages/VersoBlueprint/scripts/check_replay_evidence.py
-test -f "$verifier"
+tools=$root/.lake/packages/VersoBlueprint/scripts
+test -f "$tools/check_replay_evidence.py"
+test -f "$tools/promote_site.py"
 work=$(mktemp -d "${TMPDIR:-/tmp}/publication.XXXXXXXX")
 work=$(cd "$work" && pwd -P)
 trap 'rm -rf "$work"' EXIT
@@ -26,7 +27,10 @@ publish() {
   cd "$work/$1"
   cp "$root/lean-toolchain" .
   if [[ $1 != noVerifier ]]; then
-    ln -s "$verifier" .lake/packages/VersoBlueprint/scripts/
+    ln -s "$tools/check_replay_evidence.py" .lake/packages/VersoBlueprint/scripts/
+  fi
+  if [[ $1 != noPromoter ]]; then
+    ln -s "$tools/promote_site.py" .lake/packages/VersoBlueprint/scripts/
   fi
   if [[ $1 == existing ]]; then
     mkdir -p _out/site/html-multi
@@ -88,6 +92,9 @@ reject() {
   if [[ $1 == existing || $1 == preview ]]; then
     test "$(cat "$destination/index.html")" = preview
     test ! -e "$destination/html-multi"
+  elif [[ $1 == emptyPreview ]]; then
+    test -d "$destination"
+    test -z "$(ls -A "$destination")"
   elif [[ -e $destination || -L $destination ]]; then
     echo "Rejected site left in $destination for $1" >&2
     exit 1
@@ -109,6 +116,8 @@ for fault in outerLink innerLink redirectBuild redirectCheck; do
   test -z "$(ls -A "$work/$fault-sibling")"
 done
 reject stageChange 'Replay evidence rejected'
+reject noPromoter 'exclusive site promotion'
+reject changedDirectory 'Publication directories changed'
 reject noVerifier 'Publication requires a Verso Blueprint revision'
 for fault in absent duplicate conflicting malformed; do
   reject "$fault" 'Expected one replay evidence digest'
@@ -126,5 +135,6 @@ for fault in duplicateKey multiple truncated nonfinite; do
 done
 reject checkFailure 'fixture check failure'
 reject existing 'Publication requires a fresh checkout'
-reject preview 'Publication destination already exists'
+reject preview 'Cannot promote site'
+reject emptyPreview 'Cannot promote site'
 reject buildFailure 'fixture build failure'

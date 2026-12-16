@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 
 
@@ -109,6 +110,12 @@ def main(args, fault):
         assert not destination.exists()
         if fault == "preview":
             write(destination / "index.html", b"preview")
+        if fault == "emptyPreview":
+            destination.mkdir()
+        if fault == "changedDirectory":
+            # Keep the receipt and every page identical in a different directory.
+            original = site.rename(site.with_name("original"))
+            shutil.copytree(original, site)
         if fault == "layoutError":
             print('{"ok":false,"errors":["Comparator layout: missing challenge"]}')
             sys.exit(1)

@@ -202,8 +202,8 @@ declarations. Local previews can reuse an earlier acceptance of the same export.
 
 Run `./scripts/ci-pages.sh` from a clean checkout with the project's Lean toolchain installed
 by elan and no existing `_out/site/html-multi`. Publication requires a generator revision with
-`scripts/check_replay_evidence.py` and evidence for the Comparator index. The script fails
-if the pinned package lacks this support.
+`scripts/check_replay_evidence.py`, `scripts/promote_site.py` and evidence for the Comparator
+index. The script fails if the pinned package lacks this support.
 
 The script disables acceptance record reuse, sets a fresh build identifier and requires
 exactly one SHA-256 digest from the successful generator process. Generation uses a fresh
@@ -213,9 +213,11 @@ link. Keep those directories stable during publication. The script runs `vbp che
 the staged site and requires a successful exit and a single JSON report with top-level
 `"ok": true` and an empty `errors` array. It checks the receipt against that digest, the
 build identifier and the two checker programs in the installed Lean toolchain. Only after
-all checks pass does it rename the staged site to `_out/site/html-multi`. This relies on
-the trusted build process, toolchain and dependencies. A copy of the receipt alone
-cannot establish those facts.
+all checks pass does it confirm that the staging and output directories retain their
+identities and rename the site to `_out/site/html-multi`. This requires exclusive rename
+support on macOS or Linux. Even an empty preview created during verification prevents
+promotion. These checks rely on the trusted build process, toolchain and dependencies.
+A copy of the receipt alone cannot establish those facts.
 
 The verifier requires both `RhoIrrational` (`rho_irrational`) and `PrimeSeries`
 (`RokickiConstant.PNT.irrational_prime_series`) to have matching statements, the three
