@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Released under Apache 2.0 license as described in the file LICENSE.
+# Authors: Eric Vergo, Claude (Anthropic), GPT-6.3 Astra (OpenAI)
 # Build the project and its Verso blueprint site for GitHub Pages
 # (used by .github/workflows/blueprint.yml). Run from the repository root; the site is
 # written to _out/site/html-multi/. Any failed step fails the script.
@@ -12,8 +14,9 @@ lake build ComparatorChallenge RokickiConstantPNT PrimeSeriesChallenge PrimeSeri
 # The layout of the Comparator challenges (Comparator/<Name>/), checked from the files alone.
 lake exe vbp comparator-check
 
-# The site, with the kernel replay of the compiled modules by con-leche and con-ron.
-lake exe vbp build
+# Ask con-leche and con-ron to replay the eligible named declarations and their dependencies.
+# An empty record path disables reading and writing earlier acceptances for this build.
+VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD='' lake exe vbp build
 
 # The consistency check of the generated site prints a JSON report with "ok": true or false.
 report=$(lake exe vbp check | tail -n 1)

@@ -218,13 +218,21 @@ checkers, and its Project Stats page says that an identical export was accepted 
 Among their changes, the later commits refuse to reuse or record an acceptance when a checker's
 program file cannot be read, compute the export's key again from the file the checkers read, give
 each checker a read-only copy of the export, and hash the checker programs again after they ran;
-`cc82fb88` does not do these. The GitHub Actions workflow keeps no such record between runs (it
-caches only `.lake`), so the published site's replay ran both checkers.
+`cc82fb88` does not do these. For the publication build, `scripts/ci-pages.sh` sets
+`VERSO_BLUEPRINT_KERNEL_REPLAY_RECORD` to the empty string. This disables reading and writing
+the acceptance record for that command. Local previews keep the generator's default behavior
+unless you set the variable yourself.
 The details are in the fork's manual at the pinned commit
 ([Kernel replay](https://github.com/eric-vergo/verso-blueprint/blob/cc82fb88974659b6890997a1975d21f7cd4d280c/doc/MANUAL.md#kernel-replay)).
 
 The site compares both solutions with their challenges in the environment of the compiled
-modules that the replay loads. `scripts/ci-pages.sh` does not run `lake comparator`, which rebuilds
+modules that the replay loads. The publication script checks that the Project Stats page
+contains at least one proved verdict and an accepted replay badge. These checks cannot show
+that both named theorems received proved verdicts or that both checkers ran for a particular
+published site. Run `bash scripts/test-ci-pages.sh` to test the record setting with a stand-in
+for Lake.
+
+The publication script does not run `lake comparator`, which rebuilds
 each challenge and its solution in a sandbox. Run each comparison separately with the commands
 in the [Comparator section](#comparator).
 
