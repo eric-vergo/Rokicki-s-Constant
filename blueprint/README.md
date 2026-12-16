@@ -90,3 +90,13 @@ between them. The status colours of the graph are computed from the linked Lean 
 (complete, contains `sorry`, missing); there is no manual `\leanok`. See the
 [manual](https://github.com/eric-vergo/verso-blueprint/blob/v4.36.0/doc/MANUAL.md) for the full
 syntax.
+
+Statements, proofs and captions have the text face of the chapter prose, and nodes lie on the
+page without a surface of their own. A display equation is centred, in the text colour. Two kinds
+of illustration interrupt the text:
+
+* `:::illustration` (`blueprint/RokickiBlueprint/Illustration.lean`) takes a display equation and
+  one paragraph, and sets the paragraph below the equation in the reading column.
+* `:::figure` shows a picture drawn by PILean, at the full width of its column, with the caption
+  and the source line below it, aligned to the left. `Pictures.domains`
+  (`blueprint/RokickiBlueprint/Domains.lean`) is the one picture of the site. Its labels are LaTeX.

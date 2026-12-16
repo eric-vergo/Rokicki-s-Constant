@@ -184,7 +184,8 @@ The blueprint is published at **<https://eric-vergo.github.io/Rokicki-s-Constant
 It is a [Verso blueprint](blueprint/README.md): an introduction, one chapter per file of the
 development, a chapter for the second proof, a dependency graph covering both proofs whose nodes
 are linked to the Lean declarations and coloured by the status of their Lean code, and a Project
-Stats page. Each statement is shown beside the Lean source of its declarations. The generator is the fork
+Stats page. Each statement is shown beside the Lean source of its declarations, and figures and
+equations stand above the text that explains them. The generator is the fork
 [eric-vergo/verso-blueprint](https://github.com/eric-vergo/verso-blueprint). See the
 `VersoBlueprint` entry in `lakefile.toml` for the exact revision.
 
