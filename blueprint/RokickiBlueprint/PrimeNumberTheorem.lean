@@ -5,6 +5,7 @@ Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import RokickiBlueprint.Illustration
 import RokickiConstantPNT.MainTheorem
 
 open Verso.Genre
@@ -136,12 +137,16 @@ $`B(m) / q_m \to (1 - c)/2 - (1 + c)/2 = -c`, and $`c = 0`.
 comparable. Here $`B(m)=\sum_{k<m}(\chi(q_k)-c)\log q_k`.
 The strict inequality in $`\vartheta` includes exactly the odd primes with
 index below $`m` in the two classes together.
+
+:::RokickiBlueprint.illustration
 $$`\begin{array}{ccc}
  |B(m)|\le 2C\log q_m & \Longrightarrow & B(m)/q_m \to 0 \\
  \vartheta(q_m;4,a)/q_m \to 1/2 \ (a=1,3) & \Longrightarrow & B(m)/q_m \to -c
 \end{array}`
+
 The first row uses {bpref "by_parts_monotone"}[]. The second uses
 {bpref "theta_ap_pnt"}[] and {bpref "theta_ap_odd_prime"}[]. When $`c=0` the limits agree.
+:::
 
 # The main theorem again
 

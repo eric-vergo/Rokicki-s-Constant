@@ -5,6 +5,7 @@ Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import RokickiBlueprint.Illustration
 import RokickiConstant.PartialSums
 
 open Verso.Genre
@@ -47,13 +48,17 @@ $`n \mapsto S(n) - c\,n` is itself eventually periodic with period $`p`, hence b
 *Illustration of {bpref "periodic_partial_sums"}[].* Suppose a block $`u,v` repeats after
 a prefix of length $`N`. The block mean is $`c=(u+v)/2`. Write $`S(n)=\sum_{k<n}a_k`,
 $`R(n)=S(n)-cn` and $`r=R(N)`.
+
+:::RokickiBlueprint.illustration
 $$`\begin{array}{c|ccc}
  n & N & N+1 & N+2 \\
  S(n) & S(N) & S(N)+u & S(N)+u+v \\
  R(n) & r & r+u-c & r
 \end{array}`
+
 Each complete block adds $`u+v-2c=0` to the remainder. A bound need only cover the
 two values in the last row and the finitely many earlier values.
+:::
 
 # Summation by parts
 

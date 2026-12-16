@@ -5,6 +5,7 @@ Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import RokickiBlueprint.Illustration
 import RokickiConstant.Chi4
 import RokickiConstant.EulerProduct
 
@@ -160,14 +161,18 @@ Take $`M = 2 \sum_k q_k^{-2}`.
 
 *Illustration.* Why does the boundary occur at $`1/2`? For one odd prime $`p`,
 put $`t=p^{-\sigma}` with real $`\sigma>1/2`. The two possible logarithms begin
+
+:::RokickiBlueprint.illustration
 $$`\begin{array}{rl}
 -\log(1-t) &= t + t^2/2 + O(t^3), \\
 -\log(1+t) &= -t + t^2/2 + O(t^3).
 \end{array}`
+
 Removing the linear term leaves the same positive square for either sign.
 As $`\sigma` decreases to $`1/2`, that square term approaches $`1/(2p)`.
 We need a uniform error bound to sum over all odd primes. The next lemma uses
 {bpref "log_tail_bounds"}[] to supply it.
+:::
 
 :::lemma_ "prime_power_part_lower" (lean := "RokickiConstant.le_re_primePowerPart") (uses := "prime_power_part")
 For real $`\sigma > 1/2`,

@@ -5,6 +5,7 @@ Authors: Eric Vergo, GPT-6.3 Astra (OpenAI)
 -/
 import VersoManual
 import VersoBlueprint
+import RokickiBlueprint.Illustration
 import RokickiConstant.CharacterSums
 
 open Verso.Genre
@@ -82,20 +83,24 @@ Apply the general theorem of {ref "chapter-partial-sums"}[Chapter 4].
 If $`S` is bounded, then $`\exp\big( A(s) + H(s) \big) = L(s, \chi)` for all $`\operatorname{Re} s > 1/2`.
 :::
 
-:::proof "continuation" (uses := "abel_chi4_holomorphic, abel_series_eq, euler_product, prime_power_part_holomorphic, chi4_basic")
+::::proof "continuation" (uses := "abel_chi4_holomorphic, abel_series_eq, euler_product, prime_power_part_holomorphic, chi4_basic")
 *Illustration.* Under the boundedness hypothesis, read the domains from left to right.
 Each inclusion narrows the region.
+
+:::RokickiBlueprint.illustration
 $$`\{\operatorname{Re}s>0\} \supset
 \{\operatorname{Re}s>1/2\} \supset \{\operatorname{Re}s>1\}.`
+
 The Abel series $`A` is holomorphic on the largest region by
 {bpref "abel_chi4_holomorphic"}[]. The middle region also admits $`H` by
 {bpref "prime_power_part_holomorphic"}[]. Only the smallest region is needed to
 establish the initial equality.
+:::
 
 Both sides are holomorphic on the connected open half-plane $`\operatorname{Re} s > 1/2`, the right
 side because $`L(\cdot, \chi)` is entire. They agree on $`\operatorname{Re} s > 1`, where $`A = G` and
 the Euler product applies. The identity theorem gives equality on the whole half-plane.
-:::
+::::
 
 :::theorem "not_bounded" (lean := "RokickiConstant.not_exists_abs_sum_chi4_le") (uses := "chi4, odd_prime")
 There is no $`C` with $`|S(n)| \leq C` for all $`n`.
