@@ -72,16 +72,49 @@ fi
 
 # Ask both checkers to replay the eligible named declarations and their dependencies.
 # Keep the expected build identity and the trusted process log outside the site.
-work=$(mktemp -d "$temporary/publication.XXXXXXXX")
-stage=
+# Record a private directory's identity, or remove it only if that identity still matches.
+private_directory() {
+  python3 -I -B - "$@" <<'PYTHON'
+import os
+import shutil
+import stat
+import sys
 
-# Remove only private directories, without following a redirected output parent.
-cleanup() {
-  rm -rf "$work"
-  if [[ -n $stage && ! -L _out && ! -L _out/site ]]; then
-    rm -rf "$stage"
-  fi
+path, *expected = sys.argv[1:]
+try:
+    info = os.lstat(path)
+except FileNotFoundError:
+    if expected:
+        sys.exit(f"Skipping cleanup of missing directory: {path}")
+    raise
+identity = f"{info.st_dev}:{info.st_ino}"
+if not stat.S_ISDIR(info.st_mode) or (expected and expected != [identity]):
+    sys.exit(f"Skipping cleanup of changed directory: {path}")
+if expected:
+    shutil.rmtree(path)
+else:
+    print(identity)
+PYTHON
 }
+
+# Check each private directory independently, even if the other one has changed.
+cleanup() {
+  local status=$?
+  private_directory "$work" "$work_id" || status=1
+  if [[ -n $stage ]]; then
+    if [[ -L _out || -L _out/site ]]; then
+      echo "Skipping cleanup of redirected stage: $stage" >&2
+      status=1
+    else
+      private_directory "$stage" "$stage_id" || status=1
+    fi
+  fi
+  exit "$status"
+}
+stage=
+stage_id=
+work=$(mktemp -d "$temporary/publication.XXXXXXXX")
+work_id=$(private_directory "$work")
 trap cleanup EXIT
 mkdir "$work/site"
 build=$(python3 -I -B -c 'import secrets; print(secrets.token_hex(32))')
@@ -105,6 +138,7 @@ test ! -L "$generated"
 check_parents
 mkdir -p _out/site
 stage=$(mktemp -d "$project/_out/site/.publication.XXXXXXXX")
+stage_id=$(private_directory "$stage")
 site=$stage/html-multi
 mv "$generated" "$site"
 identity=$(python3 -I -B "$promoter" "$stage" "$project/$destination" --identify)

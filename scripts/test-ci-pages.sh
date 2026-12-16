@@ -56,6 +56,10 @@ publish() {
       ln -s "$PWD/local" "$work/child-link"
       temp=$work/child-link/..
       ;;
+    replaceWork|replaceStage)
+      temp=$work/$1-temp
+      mkdir "$temp"
+      ;;
     projectTemp) temp=$PWD ;;
     Cased)
       mkdir local
@@ -115,6 +119,18 @@ for fault in outerLink innerLink redirectBuild redirectCheck; do
   reject "$fault" 'Publication requires real directories'
   test -z "$(ls -A "$work/$fault-sibling")"
 done
+# Cleanup must leave a replacement intact and identify its path in the diagnostic.
+reject_replacement() {
+  reject "$1" "$2"
+  local replacement
+  replacement=$(cat replacement)
+  grep -Fq "Skipping cleanup of changed directory: $replacement" log
+  test "$(cat "$replacement/other")" = preserve
+}
+
+reject_replacement replaceStage 'Publication directories changed'
+test -z "$(ls -A "$work/replaceStage-temp")"
+reject_replacement replaceWork 'fixture work failure'
 reject stageChange 'Replay evidence rejected'
 reject noPromoter 'exclusive site promotion'
 reject changedDirectory 'Publication directories changed'

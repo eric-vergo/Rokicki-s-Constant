@@ -92,6 +92,14 @@ def fixture(site, build, fault):
     return json.dumps(data).encode()
 
 
+def replace_directory(directory):
+    """Put unrelated data beside identical contents at the same path."""
+    original = directory.rename(directory.with_name(directory.name + "-original"))
+    shutil.copytree(original, directory)
+    write(directory / "other", b"preserve")
+    Path("replacement").write_text(str(directory))
+
+
 def main(args, fault):
     """Emulate the publication commands and print the generator's digest on stderr."""
     if args[0] == "build" or args == ["exe", "vbp", "comparator-check"]:
@@ -116,6 +124,8 @@ def main(args, fault):
             # Keep the receipt and every page identical in a different directory.
             original = site.rename(site.with_name("original"))
             shutil.copytree(original, site)
+        if fault == "replaceStage":
+            replace_directory(site.parent)
         if fault == "layoutError":
             print('{"ok":false,"errors":["Comparator layout: missing challenge"]}')
             sys.exit(1)
@@ -144,6 +154,9 @@ def main(args, fault):
     assert out.is_absolute() and not list(out.iterdir())
     site = out / "html-multi"
     assert out.resolve() == out and Path.cwd() not in out.parents
+    if fault == "replaceWork":
+        replace_directory(out.parent)
+        sys.exit("fixture work failure")
     if fault == "redirectBuild":
         Path("_out").symlink_to(Path.cwd().parent / f"{fault}-sibling")
     write(site / "index.html", b"")
