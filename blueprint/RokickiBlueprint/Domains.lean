@@ -18,11 +18,11 @@ def Pictures.domains : Diagram where
   width := 360
   narrowWidth := some 280
   marks := [
-    { part := .note 0, shape := .text "A" (0, 100) .center },
+    { part := .note 0, shape := .text "$A$" (0, 100) .center },
     { part := .note 1, shape := .circle (80, 100) 5 },
     { part := .note 2, shape := .arrow (85, 100) (300, 100) },
     { part := .note 3, shape := .text "0" (80, 79) .center },
-    { part := .note 4, shape := .text "A and H" (0, 50) .center },
+    { part := .note 4, shape := .text "$A$ and $H$" (0, 50) .center },
     { part := .note 5, shape := .circle (150, 50) 5 },
     { part := .note 6, shape := .arrow (155, 50) (300, 50) },
     { part := .note 7, shape := .text "1/2" (150, 29) .center },
