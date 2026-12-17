@@ -84,6 +84,7 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `Comparator/PrimeSeries/` | the direct series challenge and its solution via the prime number theorem in arithmetic progressions |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
 | `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
+| `scripts/check-search.py` | checks in Chromium and WebKit that the built site's search finds a page and opens it |
 | `scripts/test_rho.py` | checks printed prime indices and values, binary digits, terms, partial sums, bounds and the quoted prefixes listed below |
 
 The files of `RokickiConstant/` and `Comparator/RhoIrrational/` are Lean
