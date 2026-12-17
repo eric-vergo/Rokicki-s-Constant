@@ -27,7 +27,7 @@ rev = "9d7378959389dd1c2b5af27c95ba552feba8c36d"
 [[require]]
 name = "VersoBlueprint"
 git = "https://github.com/eric-vergo/verso-blueprint"
-rev = "64883f4b36524513c71f903dfe117dab21ba7974"
+rev = "26359f4874a98115deb831e179ecd8e9d65b3e1e"
 
 [[require]]
 name = "pilean"

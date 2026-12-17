@@ -76,7 +76,7 @@ default targets, `RokickiConstantPNT`, `ComparatorChallenge`, `PrimeSeriesChalle
 build fails, `lake exe vbp check` reports a problem with the generated site, or the Project Stats
 page does not show the judged theorem as proved with both kernel checkers accepting the replay.
 The workflow then checks with `scripts/check-search.py` that the site's search works in Chromium
-and in WebKit, the engine of Safari.
+and in WebKit, the engine of Safari, with its result list inside the window.
 
 ## Writing
 
