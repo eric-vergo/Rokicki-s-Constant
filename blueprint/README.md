@@ -75,6 +75,8 @@ default targets, `RokickiConstantPNT`, `ComparatorChallenge`, `PrimeSeriesChalle
 `PrimeSeriesSolution`, checks the layout of the Comparator challenges (`lake exe vbp comparator-check`), then builds the site, and fails when a
 build fails, `lake exe vbp check` reports a problem with the generated site, or the Project Stats
 page does not show the judged theorem as proved with both kernel checkers accepting the replay.
+The workflow then checks with `scripts/check-search.py` that the site's search works in Chromium
+and in WebKit, the engine of Safari.
 
 ## Writing
 
