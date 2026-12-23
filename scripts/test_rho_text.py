@@ -61,7 +61,7 @@ class TestText(unittest.TestCase):
             if name.startswith("Comparator/"):
                 text = "**Rokicki's constant** is sample ≈ 0.888888888888…"
             else:
-                text = "$$`\\rho = sample = 0.88888888888888888\\ldots,"
+                text = "*Computed digits.* The decimal prefix $`0.88888888888888888\\ldots` "
             with self.subTest(file=name):
                 self.assertEqual(len(references(text, contexts)), 1)
                 for malformed in ("", text + "\n" + text, text.replace(".", ".x")):

@@ -56,8 +56,8 @@ theorem RokickiConstant.PNT.rho_irrational : Irrational rho
 
 in `RokickiConstantPNT/MainTheorem.lean` proves the same statement with the case `c ≠ 0` handled
 by the prime number theorem in arithmetic progressions, `WeakPNT_AP` of the
-[PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd) project. If `Σ_{k<n} χ₄(p_{k+2}) = c·n + O(1)`, summation by parts against the weights
-`log p` gives `(1 - c)·ϑ(x; 4, 1) - (1 + c)·ϑ(x; 4, 3) = O(log x)` along the primes `x`, where
+[PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd) project. If
+`Σ_{k<n} χ₄(p_{k+2}) = c·n + O(1)`, summation by parts against the weights `log p` gives `(1 - c)·ϑ(x; 4, 1) - (1 + c)·ϑ(x; 4, 3) = O(log x)` along the primes `x`, where
 `ϑ(x; 4, a) = Σ_{p < x, p ≡ a (mod 4)} log p`. The prime number theorem gives
 `ϑ(x; 4, a) = x/2 + o(x)` for `a = 1, 3`, so the left side is `-c·x + o(x)` and `c = 0`.
 
@@ -83,8 +83,11 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `Comparator/RhoIrrational/Solution.lean` | the Euler product proof, identifying `rho` with `Real.rokickiConstant` |
 | `Comparator/PrimeSeries/` | the direct series challenge and its solution via the prime number theorem in arithmetic progressions |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
+| `scripts/ci-pages.sh` | builds the libraries and the site and checks them before publication; tested by `scripts/test-ci-pages.sh` |
 | `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
 | `scripts/check-search.py` | checks in Chromium and WebKit that the built site's search finds a page and opens it |
+| `scripts/check-figure-table.lean` | checks that the generator finds the data of the site's diagram |
+| `scripts/test-illustrations.js` | checks the layout of the illustrations, run in the browser console on a chapter page |
 | `scripts/test_rho.py` | checks printed prime indices and values, binary digits, terms, partial sums, bounds and the quoted prefixes listed below |
 
 The files of `RokickiConstant/` and `Comparator/RhoIrrational/` are Lean
@@ -182,8 +185,8 @@ python3 -m venv .venv
 
 The blueprint is published at **<https://eric-vergo.github.io/Rokicki-s-Constant/>**.
 
-It is a [Verso blueprint](blueprint/README.md): an introduction, one chapter per file of the
-development, a chapter for the second proof, a dependency graph covering both proofs whose nodes
+It is a [Verso blueprint](blueprint/README.md): an introduction, chapters that follow the files of
+the development, a chapter for the second proof, a dependency graph covering both proofs whose nodes
 are linked to the Lean declarations and coloured by the status of their Lean code, and a Project
 Stats page. Each statement is shown beside the Lean source of its declarations, and figures and
 equations stand above the text that explains them. The generator is the fork
@@ -226,7 +229,8 @@ The verifier requires both `RhoIrrational` (`rho_irrational`) and `PrimeSeries`
 permitted axioms, proved verdicts and coverage by the same freshly accepted export. It checks
 the challenge, solution and configuration files and the bytes of Project Stats, the Comparator
 index and both challenge pages. Run `bash scripts/test-ci-pages.sh` to exercise the verifier
-and publication script with synthetic inputs and a stand-in for Lake.
+and publication script with synthetic inputs and a stand-in for Lake; it needs the packages that
+`lake exe cache get` fetches.
 
 The site compares both solutions with their challenges in the compiled environment.
 The publication script does not run `lake comparator`, which rebuilds
