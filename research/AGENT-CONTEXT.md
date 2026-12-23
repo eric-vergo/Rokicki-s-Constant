@@ -215,26 +215,28 @@ short notes after verification. Route paper results below to Lean.
   partition of its reduced classes satisfy [the cost bound](external/PrimeClassPacketTargets.lean)
   with exponent $2A+6$ for natural $A$. Only the lead needs centering.
   [Finite energy and variance](PrimeClassFiniteCheck.lean) independently
-  passed at `2f4ea61`. The standalone [Chebyshev assembly](check-prime-class-words.sh)
-  at `cf70e4e` passed direct elaboration and the 286-path comparison.
-  Stock replay and independent joint verification are pending.
-  **Next, open.** [Weighted costs](PrimeClassWeightTargets.lean) at
-  `916e19e` ask for uniformity over all $|w|≤1$ with one class
-  $|w(u)|≥1/d$. [Rational slopes](PrimeClassSlopeTargets.lean) use
+  passed at `2f4ea61`. Independent Lean 4.33 stock replay of the standalone
+  [Chebyshev assembly](check-prime-class-words.sh) at `cf70e4e` passed
+  all 59 modules and 53 standard axiom reports, including Legendre digits.
+  **Unequal class sizes.** [Weighted costs](external/PrimeClassWeightCost.lean)
+  and the [rational slope inputs](external/PrimeClassWeighted.lean)
+  passed direct Lean checks through `6b83958`. Joint replay is pending.
+  The weight may vanish except at a single class. Frequent word counts
+  at unequal densities remain open. The [rational slope](PrimeClassSlopeTargets.lean) uses
   $0<a<m$ and $m\#\{u:w(u)=1\}=a\varphi(q)$. For $h_i$ the floor of
   $\sum_{j<i}(a-mz_j)/m$, adjacent heights differ by at most one.
   In the [return argument](PrimeBinaryHeight.lean) $h_x=h_i<h_j=h_y$
   suffices for strictly opposite raw sums on $[x,j)$ and $[y,i)$.
   Allow one extra unit for the discrepancy of the rounded height.
   See [the multicolor direction](verified-program.md#prime-class-inputs)
-  for the case $d=1$ and the [uniform lead target](PrimeClassUniformTargets.lean).
+  for the case $d=1$ and the [uniform lead](external/PrimeClassVariation.lean).
 * **Balanced binary readings.** [Transfer and indexing](verified-program.md#binary-readings-of-reduced-classes)
   at `641f5dd`, `50f7cf8` and `9881acc` passed direct 4.33 checks
   through [floor decoding](PrimeClassDecoding.lean). The [word law](PrimeBinaryWordTargets.lean)
   uses one threshold for omitted starts and multiplicity. Both reduced
   and full prime streams are covered, including imprimitive quadratic
   readings. The [final application](external/PrimeClassWords.lean)
-  uses the closed [inputs](external/PrimeClassInput.lean).
+  and the [inputs](external/PrimeClassInput.lean) passed independent stock replay at `cf70e4e`.
   **Next multiplicity target, open.** For every fixed $A≥0$, try
   $\min\{\exp(c\sqrt{\log n}), n/(2^k(\log n)^B)\}$ for every
   $1≤k≤(\log n)^A$, allowing $B$ to depend on $A$. Keep omitted

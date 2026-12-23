@@ -1265,19 +1265,48 @@ compiled imports. The author compiled all 59 fresh modules at `755d885`.
 The original report check rejected line wrapping after compilation.
 The corrected launcher at `cf70e4e` checks 53 ordered axiom triples,
 including a wrapped positive fixture and a fourth-axiom rejection.
-The corrected checks passed on the preserved output, including the
-comparison of all 286 compiled paths. Stock and independent joint
-checks remain pending.
+Author session `91099` exited zero on all 59 preserved objects after the
+report correction. Independent session `17521` at `cf70e4e` exited zero
+with 62 inputs matching before and after, 59 fresh builds and 59 stock
+replays, 53 standard-only reports in order and all 286 actual import
+paths verified. The Lean sources match `755d885`. No diagnostics.
+The SHA-256 of the independent log is
+`26ba0b488e5c5172e1c8383d5da328d05d43c03b0fc18f9f4fdaea0d34f3b6ca`.
+The two read-only snapshots agree byte for byte. The
+[receipt guard](check-prime-class-base.sh) pins the source map to
+`f8a12f495ffd531c11938dd819d81e530ac7d5ac6cffe9afcdcbf617a0adaa47`
+and the object map to
+`91b8a63b19e47a91f253dd9d53ce192a5b947f1ca7207a340044b06dea1b9a74`.
 
-**Open.** For $q≤(\log n)^D$, make the height cutoff uniform, enlarge the
-progression range for $q\ell$ and absorb $q$ into the exponential error.
-The [weight](PrimeClassWeightTargets.lean) and
-[slope](PrimeClassSlopeTargets.lean) statements at `916e19e` are staged,
-unchecked. With $|w|≤1$ and $|w(u)|≥1/d$ at one unit, try using
-$n/(2q)$ hits there and testing at width $\lfloor H/(2qd^2)\rfloor$.
-For one-density $a/m$ with $0<a<m$, use $(a-mz)/m$ and round its prefix
-sums down to apply the [opposite-return test](PrimeWordSlopeTargets.lean).
-The strict threshold is $m(t+1)^2<4(k+t)$.
+The independent finite check used $n=369$, $H=3$, $S=\{29,31,37\}$.
+The quadratic character modulo five and its lift to 20 retained,
+respectively, $3261143/3452733$ and $3138703/3452733$ of the diagonal.
+These examples pass the projection inequality directly. The measured
+errors fail $qE≤n/\ell^2$ here. That estimate is eventual.
+
+**Arbitrary real weights and unequal binary classes.** Direct Lean 4.33
+checks at `6b83958` give [uniform leads](external/PrimeClassVariation.lean)
+after fixing $q$ but before choosing any centered $|w|≤1$. At fixed
+positive $d$, [one class](external/PrimeClassDiagonal.lean) with
+$|w(u)|≥1/d$ suffices for [the cost](external/PrimeClassWeightCost.lean),
+even for noncentered weights. The factor 1200 becomes
+$1200(2qd^2)^2$ with the same log exponent $2A+6$. The
+[width](external/PrimeClassWeightWidth.lean) uses power $2A+4$ for the
+test and $2A+5$ when choosing auxiliary primes. For one-density $a/m$
+with $0<a<m$, [both inputs](external/PrimeClassWeighted.lean) hold for
+$(a-mz)/m$. The [modulo-five controls](external/PrimeClassWeightControls.lean)
+read two and eleven at eligible ranks 0 and 3. They give $1/4,-3/4$
+for the singleton partition and $0,1$ for the sparse weight. Run
+`bash research/check-prime-class-weighted.sh .lake/moments63/lag433/prime-class-cf70e4e`
+or use the independent base
+`.lake/sol-prime-class-words.UIAcJ6XQ/prime-class-cf70e4e`.
+Stock replay and independent verification of this extension are pending.
+
+**Open.** For unequal classes, round the normalized prefix sums down to
+apply the [return bound](#rational-return-slopes) under
+$m\lfloor(t+1)^2/4\rfloor<k+t$. For $q≤(\log n)^D$, make the height
+cutoff uniform, enlarge the progression range for $q\ell$ and absorb
+$q$ into the exponential error.
 
 **Multicolor direction, open.** For a surjective reading with $r≥2$
 symbols seek $(r-1)k+1$ frequent words. At a prefix length $j<k$ with
@@ -1293,9 +1322,8 @@ potential range by $2V$. Consecutive good starts use genuine edges.
 On each run charge $|d_C|$ per start, costing at most twice the uniform
 lead bound plus $O(V)$ by telescoping. Charge missing starts and run
 boundaries separately. This avoids needing any lower bound on nonzero
-drifts. The [uniform lead target](PrimeClassUniformTargets.lean) at
-`58480a7` is staged, unchecked. Try bounding total absolute class-count
-error before choosing the weight.
+drifts. The [uniform lead](external/PrimeClassVariation.lean) bounds
+total absolute class-count error before choosing the weight.
 
 ### Binary readings of reduced classes
 
@@ -1344,8 +1372,8 @@ that character to modulus 20, so both 2 and 5 now have character zero.
 The first eight are `01010110` (86), or `11011010` (218) omitting both.
 These examples check indexing. No frequency limit follows.
 
-The [final application](external/PrimeClassWords.lean) passed direct
-author Lean 4.33 checks, including `legendre_five_digits`, with the
+The [final application](external/PrimeClassWords.lean) passed independent
+Lean 4.33 stock replay, including `legendre_five_digits`, with the
 three standard axioms. See [prime class inputs](#prime-class-inputs)
 for the scope of the combined check.
 
