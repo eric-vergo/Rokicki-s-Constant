@@ -64,7 +64,8 @@ Mathlib's and keeps `lake exe cache get` working. `subverso` and `verso` are req
 tool to a newer commit, change the `rev` of `VersoBlueprint` (and, if its own `lake-manifest.json`
 asks for them, those of `verso` and `subverso`), run `lake update VersoBlueprint verso subverso`,
 and check afterwards that the Mathlib, ProofWidgets and Plausible entries of `lake-manifest.json`
-did not change.
+did not change. `pilean` and `pilean-verso` are two packages of one repository: give both the same
+`rev`, and run `lake update pilean pilean-verso`.
 
 ## Publishing
 

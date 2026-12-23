@@ -41,7 +41,9 @@ REFERENCES = {
         BINARY,
         (r"^/-- \*\*Rokicki's constant\*\* `ρ = ", 17, "…`"),
     ],
-    "blueprint/RokickiBlueprint/Introduction.lean": [SERIES],
+    "blueprint/RokickiBlueprint/Introduction.lean": [
+        (r"^\*Computed digits\.\* The decimal prefix \$`", 17, r"\\ldots` "),
+    ],
     "Comparator/RhoIrrational/Challenge.lean": COMPARATOR,
     "Comparator/RhoIrrational/Solution.lean": COMPARATOR,
 }
