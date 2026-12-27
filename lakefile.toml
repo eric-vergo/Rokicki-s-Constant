@@ -10,6 +10,9 @@ relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 weak.linter.mathlibStandardSet = true
 weak.linter.style.longLine = true
+# This linter requires a copyright line, which the headers of this project do not have. Their form
+# and the module docstrings are checked by `scripts/check-sources.lean`.
+weak.linter.style.header = false
 doc.verso = true
 weak.doc.verso.suggestions = false
 
