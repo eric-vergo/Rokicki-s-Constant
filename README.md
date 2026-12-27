@@ -38,7 +38,12 @@ theorem rho_irrational : Irrational rho
 ```
 
 stated in `Comparator/RhoIrrational/Challenge.lean` and proved in
-`Comparator/RhoIrrational/Solution.lean`.
+`Comparator/RhoIrrational/Solution.lean`. The library states it for its own constant, which is the
+same number: `import RokickiConstant` gives
+
+```lean
+theorem Real.irrational_rokickiConstant : Irrational Real.rokickiConstant
+```
 
 The proof does not use the prime number theorem. If `ρ` were rational its binary digits would be
 eventually periodic, so the partial sums `Σ_{k<n} χ₄(p_{k+2})` of the nontrivial Dirichlet
@@ -74,21 +79,28 @@ gives `π(x; 4, 1) - π(x; 4, 3) = o(π(x))`, which is what bounded partial sums
 | `RokickiConstant/Chi4.lean` | the character `chi4` at the odd primes; sums over the primes; divergence of `Σ_p p^(-σ)` as `σ → 1⁺` |
 | `RokickiConstant/EulerProduct.lean` | Euler product of `L(s, χ₄)` as `exp (primePart + primePowerPart)`; analytic properties of the prime-power part |
 | `RokickiConstant/CharacterSums.lean` | the partial sums of `χ₄` over the odd primes are neither bounded nor linear |
+| `RokickiConstant/Irrational.lean` | `Real.irrational_rokickiConstant`, and the reduction of irrationality to the linear case of the character sums, which both proofs use |
 | `RokickiConstantPNT/CharacterSums.lean` | second proof that the partial sums of `χ₄` over the odd primes are not linear, by the prime number theorem in arithmetic progressions |
-| `RokickiConstantPNT/Irrational.lean` | the progression argument for `Real.rokickiConstant`, sharing the Euler product proof for bounded sums |
+| `RokickiConstantPNT/Irrational.lean` | the irrationality of `Real.rokickiConstant` from the reduction and the progression argument |
 | `RokickiConstantPNT/MainTheorem.lean` | `RokickiConstant.PNT.rho_irrational`, the second proof of the main theorem |
 | `vendor/PrimeNumberTheoremAnd/` | vendored part of PrimeNumberTheoremAnd proving `WeakPNT_AP`; generated, do not edit |
 | `scripts/vendor-pnt.py` | regenerates `vendor/PrimeNumberTheoremAnd/` from the pinned upstream commit |
 | `Comparator/RhoIrrational/Challenge.lean` | the comparator as a challenge: `rho` defined directly from the specification and `theorem rho_irrational : Irrational rho := by sorry` |
-| `Comparator/RhoIrrational/Solution.lean` | the Euler product proof, identifying `rho` with `Real.rokickiConstant` |
+| `Comparator/RhoIrrational/Solution.lean` | identifies `rho` with `Real.rokickiConstant` and cites the library theorem |
 | `Comparator/PrimeSeries/` | the direct series challenge and its solution via the prime number theorem in arithmetic progressions |
 | `blueprint/` | the Verso blueprint: introduction, chapters, dependency graph |
-| `scripts/ci-pages.sh` | builds the libraries and the site and checks them before publication; tested by `scripts/test-ci-pages.sh` |
+| `scripts/ci-pages.sh` | builds the libraries and the site and checks them before publication |
+| `scripts/test-ci-pages.sh` | tests `scripts/ci-pages.sh` with synthetic inputs and a stand-in for Lake |
 | `scripts/rho.py` | numerical enclosure of `ρ` with exact rational arithmetic, independent of the Lean development |
+| `scripts/site_fixture.py` | stands in for Lake in `scripts/test-ci-pages.sh` |
+| `scripts/check-sources.lean` | checks that every Lean signature shows all its hypotheses, that the libraries keep to their namespaces, and that the headers and these tables are complete |
+| `scripts/check-site.py` | checks on the built site the displayed hypotheses, the edges at the digits and at `ρ`, the figure page's commands and the third-party notices |
 | `scripts/check-search.py` | checks in Chromium and WebKit that the built site's search finds a page and opens it |
 | `scripts/check-figure-table.lean` | checks that the generator finds the data of the site's diagram |
 | `scripts/test-illustrations.js` | checks the layout of the illustrations, run in the browser console on a chapter page |
 | `scripts/test_rho.py` | checks printed prime indices and values, binary digits, terms, partial sums, bounds and the quoted prefixes listed below |
+| `scripts/rho_text.py` | reads the output of `scripts/rho.py` and the prefixes of `ρ` quoted in the files, for `scripts/test_rho.py` |
+| `scripts/test_rho_text.py` | tests `scripts/rho_text.py` on synthetic text, without SymPy |
 
 The files of `RokickiConstant/` and `Comparator/RhoIrrational/` are Lean
 [modules](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/#module-scopes), as
@@ -100,14 +112,16 @@ unfold in downstream proofs. The blueprint chapters are not modules; see `bluepr
 
 `Comparator/RhoIrrational/Challenge.lean` states the problem in the most direct terms, with no
 reference to the development: `rho` as the specified series over `Nat.nth Nat.Prime`, and
-`Irrational rho` left as `sorry`. `Comparator/RhoIrrational/Solution.lean` proves this statement.
-The equality `rho_eq_rokickiConstant` identifies the two definitions, so the result also
-gives `Real.irrational_rokickiConstant`.
+`Irrational rho` left as `sorry`. `Comparator/RhoIrrational/Solution.lean` proves this statement:
+the equality `rho_eq_rokickiConstant` identifies the two definitions, and the rest is the library
+theorem `Real.irrational_rokickiConstant`.
 
 The second challenge, `Comparator/PrimeSeries/Challenge.lean`, writes the series directly
 in the statement of `RokickiConstant.PNT.irrational_prime_series`. Its solution uses
 `Real.primeSeries_eq_rokickiConstant` and `RokickiConstant.PNT.irrational_rokickiConstant`.
-This argument shares the bounded-sums contradiction with the first proof. It imports
+This argument shares the reduction
+`RokickiConstant.irrational_rokickiConstant_of_not_linear` with the first proof, and with it the
+bounded-sums contradiction. It imports
 neither the first solution nor the wrapper `RokickiConstant.PNT.rho_irrational`, which
 uses the first solution's definition of `rho`.
 
@@ -243,6 +257,10 @@ The status marks and counts on the site are about the Lean code only: they say w
 Lean declarations, and what they use, are free of `sorry`, as read from the build the site was
 generated from. No tool checks that an informal statement says the same as its Lean statement.
 
+The site shows a declaration by its source text, in which the hypotheses of a `variable` command
+would be missing. The libraries therefore write every hypothesis in the signature, which
+`scripts/check-sources.lean` checks against the compiled declarations.
+
 To build and serve it locally, from the repository root:
 
 ```bash
@@ -275,7 +293,12 @@ lake build                      # the development and the RhoIrrational solution
 lake build RokickiConstantPNT   # the second proof, with the vendored PrimeNumberTheoremAnd files
 lake build ComparatorChallenge PrimeSeriesChallenge  # one intentional `sorry` per challenge
 lake build PrimeSeriesSolution  # the direct series statement via the second proof
+lake env lean --run scripts/check-sources.lean  # after these builds: signatures, names, headers
 ```
+
+## Authors
+
+Eric Vergo, GPT-6.3 Astra (OpenAI) and Claude (Anthropic). The header of each file names its authors.
 
 ## Licence
 
@@ -283,4 +306,5 @@ The project is released under the [Apache License 2.0](LICENSE). The vendored fi
 `vendor/PrimeNumberTheoremAnd/` come from
 [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), also under the
 Apache License 2.0; their licence is in
-[`vendor/LICENSE.PrimeNumberTheoremAnd`](vendor/LICENSE.PrimeNumberTheoremAnd).
+[`vendor/LICENSE.PrimeNumberTheoremAnd`](vendor/LICENSE.PrimeNumberTheoremAnd). The site lists the
+licences of the scripts and fonts that it ships on its page "Third-party notices".

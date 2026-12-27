@@ -18,7 +18,11 @@ The dependency graph is laid out and drawn while the site is built, by the Lean 
 |---|---|
 | `BlueprintMain.lean` (repository root) | generator entry point; `lake exe vbp build` finds it there. It turns on the side-by-side layout and adds a link to this repository to the sidebar |
 | `blueprint/RokickiBlueprint.lean` | top-level document: title, chapter list, dependency graph, progress summary |
-| `blueprint/RokickiBlueprint/*.lean` | one module per chapter |
+| `blueprint/RokickiBlueprint/*.lean` | one module per chapter, and the modules of the next rows |
+| `Domains.lean`, `Figures.lean` | the diagram of the continuation argument and the table of figures for the generator |
+| `Illustration.lean` | the `:::illustration` directive |
+| `Recipe.lean` | the commands on the page of a figure, for this project |
+| `Notices.lean` | the notices of KaTeX's fonts and of the components under the Apache License, for the page "Third-party notices" (`ThirdParty.lean`) |
 
 The blueprint is the Lake library `RokickiBlueprint` (`srcDir = "blueprint"`). It is not a default
 target, so `lake build` does not build it.
@@ -75,8 +79,10 @@ when started by hand from the Actions tab) and publishes the site with GitHub Pa
 default targets, `RokickiConstantPNT`, `ComparatorChallenge`, `PrimeSeriesChallenge` and
 `PrimeSeriesSolution`, checks the layout of the Comparator challenges (`lake exe vbp comparator-check`), then builds the site, and fails when a
 build fails, `lake exe vbp check` reports a problem with the generated site, or the Project Stats
-page does not show the judged theorem as proved with both kernel checkers accepting the replay.
-The workflow then checks with `scripts/check-search.py` that the site's search works in Chromium
+page does not show both judged theorems, `rho_irrational` and
+`RokickiConstant.PNT.irrational_prime_series`, as proved with both kernel checkers accepting the
+replay. The workflow then checks the Lean sources with `scripts/check-sources.lean` and the site
+with `scripts/check-site.py`, and with `scripts/check-search.py` that the site's search works in Chromium
 and in WebKit, the engine of Safari, with its result list inside the window.
 
 ## Writing

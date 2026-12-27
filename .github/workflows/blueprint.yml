@@ -57,6 +57,11 @@ jobs:
       - name: Build the project and the blueprint site
         run: ./scripts/ci-pages.sh
 
+      - name: Check the Lean sources and the site against them
+        run: |
+          lake env lean --run scripts/check-sources.lean
+          python3 -I scripts/check-site.py _out/site/html-multi
+
       - name: Check the site's search in Chromium and WebKit
         run: |
           python3 -m venv "$RUNNER_TEMP/browser"
