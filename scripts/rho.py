@@ -107,8 +107,11 @@ def bounds(n, places):
 
 
 def main(argv):
-    n = int(argv[1]) if len(argv) > 1 else 400
-    places = int(argv[2]) if len(argv) > 2 else 60
+    try:
+        n = int(argv[1]) if len(argv) > 1 else 400
+        places = int(argv[2]) if len(argv) > 2 else 60
+    except ValueError:
+        n = places = -1
     if n < 2 or places < 0:
         sys.exit("usage: rho.py [number_of_primes >= 2] [decimal_places >= 0]")
     # to compare with the data of OEIS A362583

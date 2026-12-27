@@ -160,6 +160,12 @@ class TestRho(unittest.TestCase):
                     exact = Fraction(int(bits, 2), 2 ** (k - 1))
                     self.assertEqual(Fraction(digits), exact, f"a({k})/2^{k - 1} = {digits}")
 
+    def test_usage(self):
+        for args in (("x",), ("70", "x"), ("1",), ("70", "-1"), ("7.5",)):
+            with self.subTest(args=args), self.assertRaises(SystemExit) as stop:
+                run_main(*args)
+            self.assertTrue(str(stop.exception.code).startswith("usage: rho.py"))
+
     def test_exact_partial_sums(self):
         for k in (10, 20, 30, 40):
             self.assertEqual(Fraction(rho.exact_decimal(rho.rho_partial(k))), rho.rho_partial(k))

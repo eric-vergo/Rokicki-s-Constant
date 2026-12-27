@@ -6,11 +6,23 @@ set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 tools=$root/.lake/packages/VersoBlueprint/scripts
-test -f "$tools/check_replay_evidence.py"
-test -f "$tools/promote_site.py"
+for tool in check_replay_evidence.py promote_site.py; do
+  if [[ ! -f $tools/$tool ]]; then
+    echo "Missing $tools/$tool: run \"lake exe cache get\" first" >&2
+    exit 1
+  fi
+done
 work=$(mktemp -d "${TMPDIR:-/tmp}/publication.XXXXXXXX")
 work=$(cd "$work" && pwd -P)
 trap 'rm -rf "$work"' EXIT
+# Without the packages this script must say what is missing.
+mkdir -p "$work/bare/scripts"
+cp "$root/scripts/test-ci-pages.sh" "$work/bare/scripts/"
+if bash "$work/bare/scripts/test-ci-pages.sh" 2> "$work/bare/log" ||
+   ! grep -Fq 'run "lake exe cache get" first' "$work/bare/log"; then
+  echo "Expected a message about the missing packages" >&2
+  exit 1
+fi
 export ELAN_HOME=$work/elan
 bin=$ELAN_HOME/toolchains/leanprover--lean4---v4.36.0/bin
 mkdir -p "$bin"
