@@ -35,7 +35,7 @@ Tom Rokicki observed that `A362583(m) / 2 ^ (m - 1)` converges, and `ρ` is its 
 * `RokickiConstant.χ₄_oddPrime`: the `k`-th digit is encoded by the value of the nontrivial
   Dirichlet character modulo `4` at the corresponding odd prime, `χ₄ pₖ₊₂ = 1 - 2 · rokickiDigit k`.
 
-The irrationality of `ρ` is proved in `Comparator/RhoIrrational/Solution.lean`.
+The irrationality of `ρ` is proved in `RokickiConstant.Irrational`.
 
 ## References
 

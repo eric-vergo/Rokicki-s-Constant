@@ -42,7 +42,7 @@ $`q_k \neq 2` because `Nat.nth` is injective and $`p_1 = 2`; an odd number is $`
 modulo $`4`.
 :::
 
-:::definition "digit" (lean := "Real.rokickiDigit")
+:::definition "digit" (lean := "Real.rokickiDigit") (uses := "odd_prime")
 The $`k`-th binary digit of Rokicki's constant is $`d_k = 1` if $`q_k \equiv 3 \pmod 4` and
 $`d_k = 0` otherwise.
 :::

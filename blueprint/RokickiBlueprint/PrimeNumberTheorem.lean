@@ -50,7 +50,8 @@ $`\operatorname{Re} s = 1`.
 For natural numbers $`q \ge 1`, $`0 \le a < q` and $`N`, the Chebyshev function of the progression is
 $$`\vartheta(N; q, a) = \sum_{\substack{p < N \\ p \equiv a \ (\mathrm{mod}\ q)}} \log p,`
 the sum running over primes $`p`. Lean tests equality of the remainder to $`a`.
-The restriction $`a < q` makes this equivalent to congruence.
+The restriction $`a < q` makes this equivalent to congruence
+(`RokickiConstant.PNT.thetaAP_eq_sum_modEq`).
 :::
 
 :::lemma_ "prime_powers_negligible" (lean := "RokickiConstant.PNT.sum_vonMangoldt_sub_thetaAP_mem_Icc, RokickiConstant.PNT.tendsto_psi_sub_theta_div") (uses := "theta_ap")
@@ -149,13 +150,21 @@ The first row uses {bpref "by_parts_monotone"}[]. The second uses
 
 # The main theorem again
 
+:::theorem "constant_irrational_pnt" (lean := "RokickiConstant.PNT.irrational_rokickiConstant") (uses := "rokicki_constant")
+The library constant $`\sum_k d_k / 2^{k+1}` is irrational.
+:::
+
+:::proof "constant_irrational_pnt" (uses := "irrational_of_not_linear, not_linear_pnt")
+As in {ref "chapter-main-theorem"}[the previous chapter], with {bpref "not_linear_pnt"}[] in
+place of {bpref "not_linear"}[].
+:::
+
 :::theorem "main_pnt" (lean := "RokickiConstant.PNT.rho_irrational") (uses := "rho")
 Rokicki's constant $`\rho` is irrational.
 :::
 
-:::proof "main_pnt" (uses := "rokicki_constant, digit_le_one, irrational_of_not_periodic, chi4_odd_prime_int, periodic_partial_sums, not_bounded, not_linear_pnt")
-As in {ref "chapter-main-theorem"}[the previous chapter], with {bpref "not_linear_pnt"}[] in
-place of {bpref "not_linear"}[].
+:::proof "main_pnt" (uses := "rho_eq, constant_irrational_pnt")
+By {bpref "rho_eq"}[] this is {bpref "constant_irrational_pnt"}[].
 :::
 
 # What the prime number theorem does not give

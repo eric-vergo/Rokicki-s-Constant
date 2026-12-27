@@ -15,7 +15,7 @@ whose binary digits record, odd prime by odd prime, whether `p ≡ 3 (mod 4)`. P
 irrational.
 
 `Comparator/RhoIrrational/Solution.lean` defines the same `rho` and proves `rho_irrational`.
-It also identifies `rho` with `Real.rokickiConstant` and proves the library constant irrational.
+It identifies `rho` with the library constant `Real.rokickiConstant`.
 -/
 
 @[expose] public section
