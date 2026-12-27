@@ -1,6 +1,6 @@
 /-
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Eric Vergo
+Authors: Eric Vergo, GPT-6.3 Astra (OpenAI), Claude (Anthropic)
 -/
 import Verso
 import VersoManual
@@ -15,6 +15,7 @@ import RokickiBlueprint.EulerProduct
 import RokickiBlueprint.CharacterSums
 import RokickiBlueprint.MainTheorem
 import RokickiBlueprint.PrimeNumberTheorem
+import RokickiBlueprint.ThirdParty
 
 open Verso.Genre
 open Verso.Genre.Manual
@@ -23,7 +24,7 @@ open Informal
 #doc (Manual) "Rokicki's constant is irrational" =>
 
 %%%
-authors := ["Eric Vergo"]
+authors := ["Eric Vergo", "GPT-6.3 Astra (OpenAI)", "Claude (Anthropic)"]
 %%%
 
 {include 0 RokickiBlueprint.Introduction}
@@ -38,3 +39,5 @@ authors := ["Eric Vergo"]
 {blueprint_graph}
 
 {blueprint_summary}
+
+{include 0 RokickiBlueprint.ThirdParty}
