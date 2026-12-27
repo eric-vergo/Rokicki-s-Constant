@@ -61,10 +61,12 @@ and $`\sum_p 1/p` diverges.
   $`L(\cdot, \chi)` at $`1/2`.
 
 Both cases of this Euler product proof avoid the prime number theorem and Dirichlet's theorem
-on primes in arithmetic progressions. The bounded-sums argument shows that $`\sum_{p \leq x} \chi_4(p)`
-is unbounded, a weak form of the Chebyshev bias phenomenon, with elementary tools.
+on primes in arithmetic progressions. The second case shows that $`\sum_{p \leq x} \chi_4(p)` is an
+unbounded function of $`x`. It says nothing about the sign of the sum. The squares of the primes,
+which drive the argument, are also the source of the Chebyshev bias, the tendency of the primes
+$`3` modulo $`4` to be ahead of the primes $`1` modulo $`4`. That bias is not proved here.
 
-{ref "chapter-prime-number-theorem"}[The last chapter] gives a second proof, in which the case
+{ref "chapter-prime-number-theorem"}[Chapter 8] gives a second proof, in which the case
 $`c \neq 0` is ruled out by the prime number theorem in arithmetic progressions instead: the
 primes are equidistributed between the classes $`1` and $`3` modulo $`4`, which forces $`c = 0`.
 Both proofs use the same Euler product argument to exclude bounded sums ($`c = 0`).

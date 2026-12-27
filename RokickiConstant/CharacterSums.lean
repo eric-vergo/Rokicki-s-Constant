@@ -47,7 +47,7 @@ arithmetic progressions.
 
 ## Tags
 
-Dirichlet character, L-function, Euler product, Chebyshev bias
+Dirichlet character, L-function, Euler product, character sums over primes
 -/
 
 public section
