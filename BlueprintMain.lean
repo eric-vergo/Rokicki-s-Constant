@@ -6,6 +6,7 @@ import VersoManual
 import VersoBlueprint.PreviewManifest
 import PILeanVerso
 import RokickiBlueprint
+import RokickiBlueprint.Recipe
 
 /-!
 Generator entry point for the Verso blueprint. `lake exe vbp build` discovers this file and runs it;
@@ -19,7 +20,7 @@ open Verso.Genre Manual
 def main (args : List String) : IO UInt32 :=
   PILeanVerso.withFigures (%doc RokickiBlueprint) Pictures.table args fun doc args =>
     Informal.PreviewManifest.blueprintMainWithPreviewData doc args
-      (extensionImpls := by exact extension_impls%)
+      (extensionImpls := RokickiBlueprint.Recipe.withRecipe extension_impls%)
       (sideBySide := true)
       (sidebar? := some { links := #[
         { label := "GitHub", href := "https://github.com/eric-vergo/Rokicki-s-Constant" }] })
