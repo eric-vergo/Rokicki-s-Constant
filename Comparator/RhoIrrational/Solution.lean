@@ -19,7 +19,7 @@ irrational.
 
 The definition and goal agree with `Comparator/RhoIrrational/Challenge.lean`.
 If `ρ` were rational its binary digits would be eventually
-periodic (`eventuallyPeriodic_of_tsum_div_two_pow_mem_range_ratCast`), hence so would the values
+periodic (`RokickiConstant.eventuallyPeriodic_of_tsum_div_two_pow_mem_range_ratCast`), hence so would the values
 `χ₄ pₖ₊₂ = 1 - 2 · [pₖ₊₂ ≡ 3 (mod 4)]` of the nontrivial Dirichlet character modulo `4`, and the
 partial sums of `χ₄` over the odd primes would be `c · n + O(1)`
 (`Function.EventuallyPeriodic.exists_abs_sum_sub_mul_le`). But those partial sums are neither
@@ -41,7 +41,7 @@ theorem rho_eq_rokickiConstant : rho = Real.rokickiConstant :=
 /-- Rokicki's constant is irrational. -/
 theorem rho_irrational : Irrational rho := by
   rw [rho_eq_rokickiConstant]
-  refine irrational_tsum_div_two_pow Real.rokickiDigit_le_one fun p hp hd ↦ ?_
+  refine RokickiConstant.irrational_tsum_div_two_pow Real.rokickiDigit_le_one fun p hp hd ↦ ?_
   have ha : Function.EventuallyPeriodic (fun k ↦ ZMod.χ₄ (RokickiConstant.oddPrime k)) p :=
     hd.mono fun n hn ↦ by simp only [RokickiConstant.χ₄_oddPrime, hn]
   obtain ⟨c, C, hC⟩ := ha.exists_abs_sum_sub_mul_le hp

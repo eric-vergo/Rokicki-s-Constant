@@ -29,15 +29,16 @@ This file collects the elementary real-variable input to the irrationality of Ro
 
 ## Main definitions
 
-* `abelSeries a q s`: the series `∑ₖ (∑_{j ≤ k} a j) · (q k ^ (-s) - q (k + 1) ^ (-s))`.
+* `RokickiConstant.abelSeries a q s`: the series
+  `∑ₖ (∑_{j ≤ k} a j) · (q k ^ (-s) - q (k + 1) ^ (-s))`.
 
 ## Main statements
 
 * `Function.EventuallyPeriodic.exists_abs_sum_sub_mul_le`: partial sums of an eventually
   periodic integer sequence are `c · n + O(1)`.
-* `abs_tsum_mul_le_of_abs_sum_le`: the summation by parts bound.
-* `differentiableOn_abelSeries`: `abelSeries a q` is holomorphic on `0 < re s`.
-* `abelSeries_eq_tsum`: `abelSeries a q s = ∑ₖ a k · q k ^ (-s)` for `1 < re s`.
+* `RokickiConstant.abs_tsum_mul_le_of_abs_sum_le`: the summation by parts bound.
+* `RokickiConstant.differentiableOn_abelSeries`: `abelSeries a q` is holomorphic on `0 < re s`.
+* `RokickiConstant.abelSeries_eq_tsum`: `abelSeries a q s = ∑ₖ a k · q k ^ (-s)` for `1 < re s`.
 
 ## Tags
 
@@ -94,6 +95,8 @@ theorem exists_abs_sum_sub_mul_le {a : ℕ → ℤ} {p : ℕ} (hp : 0 < p) (ha :
 
 end Function.EventuallyPeriodic
 
+namespace RokickiConstant
+
 section SummationByParts
 
 /-- **Summation by parts**: `∑ k ∈ range (n + 1), a k * w k` equals the boundary term
@@ -139,16 +142,12 @@ end SummationByParts
 
 section AbelSeries
 
-variable (a : ℕ → ℂ) (q : ℕ → ℕ)
-
 /-- The **Abel series** `∑ₖ (∑_{j ≤ k} a j) · (q k ^ (-s) - q (k + 1) ^ (-s))` obtained from the
 Dirichlet series `∑ₖ a k · q k ^ (-s)` by summation by parts. When the partial sums of `a` are
 bounded and `q` is strictly increasing, it converges absolutely for `0 < re s` and continues the
 Dirichlet series analytically from `1 < re s`. -/
-noncomputable def abelSeries (s : ℂ) : ℂ :=
+noncomputable def abelSeries (a : ℕ → ℂ) (q : ℕ → ℕ) (s : ℂ) : ℂ :=
   ∑' k : ℕ, (∑ j ∈ range (k + 1), a j) * ((q k : ℂ) ^ (-s) - (q (k + 1) : ℂ) ^ (-s))
-
-variable {a q}
 
 /-- For real `1 ≤ x ≤ y` and `0 < δ ≤ re s`,
 `‖x ^ (-s) - y ^ (-s)‖ ≤ ‖s‖ / δ · (x ^ (-δ) - y ^ (-δ))`. The proof writes both differences as
@@ -186,7 +185,8 @@ theorem norm_ofReal_cpow_neg_sub_cpow_neg_le {x y δ : ℝ} (hx : 1 ≤ x) (hxy 
 
 /-- For a strictly increasing sequence `q` of positive integers and `0 ≤ δ`, the sequence
 `q k ^ (-δ)` is antitone. -/
-theorem antitone_natCast_rpow_neg (hq₀ : 0 < q 0) (hq : StrictMono q) {δ : ℝ} (hδ : 0 ≤ δ) :
+theorem antitone_natCast_rpow_neg {q : ℕ → ℕ} (hq₀ : 0 < q 0) (hq : StrictMono q)
+    {δ : ℝ} (hδ : 0 ≤ δ) :
     Antitone fun k ↦ (q k : ℝ) ^ (-δ) := fun _ _ hkl ↦
   Real.rpow_le_rpow_of_nonpos (by exact_mod_cast hq₀.trans_le (hq.monotone (Nat.zero_le _)))
     (by exact_mod_cast hq.monotone hkl) (by linarith)
@@ -199,8 +199,9 @@ theorem summable_sub_of_antitone {u : ℕ → ℝ} (hu : Antitone u) (h0 : ∀ k
     linarith [h0 n]
 
 /-- Termwise bound for the Abel series, with any exponent `0 < δ ≤ re s`. -/
-theorem norm_abelSeries_term_le {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0)
-    (hq : StrictMono q) {s : ℂ} {δ : ℝ} (hδ : 0 < δ) (hδs : δ ≤ s.re) (k : ℕ) :
+theorem norm_abelSeries_term_le {a : ℕ → ℂ} {q : ℕ → ℕ} {C : ℝ}
+    (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0) (hq : StrictMono q)
+    {s : ℂ} {δ : ℝ} (hδ : 0 < δ) (hδs : δ ≤ s.re) (k : ℕ) :
     ‖(∑ j ∈ range (k + 1), a j) * ((q k : ℂ) ^ (-s) - (q (k + 1) : ℂ) ^ (-s))‖ ≤
       C * (‖s‖ / δ) * ((q k : ℝ) ^ (-δ) - (q (k + 1) : ℝ) ^ (-δ)) := by
   have hqk : (1 : ℝ) ≤ q k := Nat.one_le_cast.2 (hq₀.trans_le (hq.monotone (Nat.zero_le k)))
@@ -211,8 +212,9 @@ theorem norm_abelSeries_term_le {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n, a j
 
 /-- For bounded partial sums of `a` and `0 < re s`, the series defining `abelSeries a q s`
 converges. -/
-theorem summable_abelSeries {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0)
-    (hq : StrictMono q) {s : ℂ} (hs : 0 < s.re) :
+theorem summable_abelSeries {a : ℕ → ℂ} {q : ℕ → ℕ} {C : ℝ}
+    (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0) (hq : StrictMono q)
+    {s : ℂ} (hs : 0 < s.re) :
     Summable fun k : ℕ ↦
       (∑ j ∈ range (k + 1), a j) * ((q k : ℂ) ^ (-s) - (q (k + 1) : ℂ) ^ (-s)) :=
   Summable.of_norm_bounded ((summable_sub_of_antitone (antitone_natCast_rpow_neg hq₀ hq hs.le)
@@ -221,8 +223,9 @@ theorem summable_abelSeries {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n, a j‖ 
 
 /-- For bounded partial sums of `a`, the Abel series is holomorphic on the half-plane
 `0 < re s`. -/
-theorem differentiableOn_abelSeries {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0)
-    (hq : StrictMono q) : DifferentiableOn ℂ (abelSeries a q) {s : ℂ | 0 < s.re} := by
+theorem differentiableOn_abelSeries {a : ℕ → ℂ} {q : ℕ → ℕ} {C : ℝ}
+    (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0) (hq : StrictMono q) :
+    DifferentiableOn ℂ (abelSeries a q) {s : ℂ | 0 < s.re} := by
   intro s₀ hs₀
   have hs₀' : 0 < s₀.re := hs₀
   have hδ : 0 < s₀.re / 2 := by linarith
@@ -250,7 +253,8 @@ theorem differentiableOn_abelSeries {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n,
 
 /-- For a strictly increasing sequence `q` of positive integers, `∑ₖ q k ^ r` converges for
 `r < -1`. -/
-theorem summable_natCast_rpow (hq₀ : 0 < q 0) (hq : StrictMono q) {r : ℝ} (hr : r < -1) :
+theorem summable_natCast_rpow {q : ℕ → ℕ} (hq₀ : 0 < q 0) (hq : StrictMono q) {r : ℝ}
+    (hr : r < -1) :
     Summable fun k ↦ (q k : ℝ) ^ r := by
   refine .of_nonneg_of_le (fun _ ↦ by positivity) (fun k ↦ Real.rpow_le_rpow_of_nonpos
     (by positivity) (by exact_mod_cast (hq.add_le_nat k 0).trans' (by omega)) (by linarith))
@@ -258,8 +262,9 @@ theorem summable_natCast_rpow (hq₀ : 0 < q 0) (hq : StrictMono q) {r : ℝ} (h
 
 /-- A Dirichlet series `∑ₖ a k · q k ^ (-s)` with bounded coefficients over a strictly increasing
 sequence of positive integers converges absolutely for `1 < re s`. -/
-theorem summable_mul_cpow_neg {C : ℝ} (ha : ∀ k, ‖a k‖ ≤ C) (hq₀ : 0 < q 0) (hq : StrictMono q)
-    {s : ℂ} (hs : 1 < s.re) : Summable fun k : ℕ ↦ a k * (q k : ℂ) ^ (-s) := by
+theorem summable_mul_cpow_neg {a : ℕ → ℂ} {q : ℕ → ℕ} {C : ℝ} (ha : ∀ k, ‖a k‖ ≤ C)
+    (hq₀ : 0 < q 0) (hq : StrictMono q) {s : ℂ} (hs : 1 < s.re) :
+    Summable fun k : ℕ ↦ a k * (q k : ℂ) ^ (-s) := by
   refine .of_norm_bounded ((summable_natCast_rpow hq₀ hq (r := -s.re) (by linarith)).mul_left C)
     fun k ↦ ?_
   rw [norm_mul, Complex.norm_natCast_cpow_of_pos (hq₀.trans_le (hq.monotone k.zero_le)),
@@ -267,8 +272,9 @@ theorem summable_mul_cpow_neg {C : ℝ} (ha : ∀ k, ‖a k‖ ≤ C) (hq₀ : 0
   exact mul_le_mul_of_nonneg_right (ha k) (by positivity)
 
 /-- For `1 < re s` the Abel series agrees with the Dirichlet series it came from. -/
-theorem abelSeries_eq_tsum {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0)
-    (hq : StrictMono q) {s : ℂ} (hs : 1 < s.re) :
+theorem abelSeries_eq_tsum {a : ℕ → ℂ} {q : ℕ → ℕ} {C : ℝ}
+    (ha : ∀ n, ‖∑ j ∈ range n, a j‖ ≤ C) (hq₀ : 0 < q 0) (hq : StrictMono q)
+    {s : ℂ} (hs : 1 < s.re) :
     abelSeries a q s = ∑' k : ℕ, a k * (q k : ℂ) ^ (-s) := by
   have hσ : 0 < s.re := by linarith
   have ha' : ∀ k, ‖a k‖ ≤ 2 * C := fun k ↦ by
@@ -292,3 +298,5 @@ theorem abelSeries_eq_tsum {C : ℝ} (ha : ∀ n, ‖∑ j ∈ range n, a j‖ �
   exact (sum_range_succ_mul_eq_sum_mul_sub a (fun k ↦ (q k : ℂ) ^ (-s)) n).symm
 
 end AbelSeries
+
+end RokickiConstant

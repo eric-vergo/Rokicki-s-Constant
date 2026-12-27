@@ -26,14 +26,14 @@ tail equal to `1` means all later digits are `1`. Hence `d i = d j`, and inducti
 ## Main definitions
 
 * `Function.EventuallyPeriodic f p`: `f (n + p) = f n` for all sufficiently large `n`.
-* `binaryTail d n`: the tail `∑ₖ d (n + k) / 2 ^ (k + 1)` of a binary expansion.
+* `RokickiConstant.binaryTail d n`: the tail `∑ₖ d (n + k) / 2 ^ (k + 1)` of a binary expansion.
 
 ## Main statements
 
-* `eventuallyPeriodic_of_tsum_div_two_pow_mem_range_ratCast`: a binary digit sequence with
-  rational value is eventually periodic.
-* `irrational_tsum_div_two_pow`: a binary digit sequence that is not eventually periodic (with
-  any positive period) has irrational value.
+* `RokickiConstant.eventuallyPeriodic_of_tsum_div_two_pow_mem_range_ratCast`: a binary digit
+  sequence with rational value is eventually periodic.
+* `RokickiConstant.irrational_tsum_div_two_pow`: a binary digit sequence that is not eventually
+  periodic (with any positive period) has irrational value.
 
 ## Tags
 
@@ -62,35 +62,34 @@ theorem EventuallyPeriodic.exists_forall_le {α : Type*} {f : ℕ → α} {p : �
 
 end Function
 
+namespace RokickiConstant
+
 section BinaryTail
 
-variable (d : ℕ → ℕ)
-
 /-- The tail `∑ₖ d (n + k) / 2 ^ (k + 1)` of the binary expansion with digits `d`. -/
-noncomputable def binaryTail (n : ℕ) : ℝ := ∑' k : ℕ, (d (n + k) : ℝ) / 2 ^ (k + 1)
-
-variable {d}
+noncomputable def binaryTail (d : ℕ → ℕ) (n : ℕ) : ℝ := ∑' k : ℕ, (d (n + k) : ℝ) / 2 ^ (k + 1)
 
 /-- Each term `d n / 2 ^ (k + 1)` of a binary expansion is at most the term `1 / 2 / 2 ^ k` of
 the geometric series `hasSum_geometric_two' 1`. -/
-private theorem div_two_pow_le (hd : ∀ k, d k ≤ 1) (n k : ℕ) :
+private theorem div_two_pow_le {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) (n k : ℕ) :
     (d n : ℝ) / 2 ^ (k + 1) ≤ 1 / 2 / 2 ^ k := by
   rw [div_div, ← pow_succ']
   gcongr
   exact_mod_cast hd n
 
 /-- The series defining `binaryTail d n` converges. -/
-theorem summable_binaryTail (hd : ∀ k, d k ≤ 1) (n : ℕ) :
+theorem summable_binaryTail {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) (n : ℕ) :
     Summable fun k : ℕ ↦ (d (n + k) : ℝ) / 2 ^ (k + 1) :=
   .of_nonneg_of_le (fun _ ↦ by positivity) (fun k ↦ div_two_pow_le hd (n + k) k)
     (hasSum_geometric_two' 1).summable
 
 /-- The tail at `0` is the value of the whole binary expansion. -/
-theorem binaryTail_zero : binaryTail d 0 = ∑' k : ℕ, (d k : ℝ) / 2 ^ (k + 1) := by
+theorem binaryTail_zero {d : ℕ → ℕ} :
+    binaryTail d 0 = ∑' k : ℕ, (d k : ℝ) / 2 ^ (k + 1) := by
   simp only [binaryTail, zero_add]
 
 /-- Shifting a binary expansion by one digit: `T (n + 1) = 2 T n - d n`. -/
-theorem binaryTail_succ (hd : ∀ k, d k ≤ 1) (n : ℕ) :
+theorem binaryTail_succ {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) (n : ℕ) :
     binaryTail d (n + 1) = 2 * binaryTail d n - d n := by
   have h : binaryTail d n = d n / 2 + binaryTail d (n + 1) / 2 := by
     simp only [binaryTail]
@@ -103,13 +102,14 @@ theorem binaryTail_succ (hd : ∀ k, d k ≤ 1) (n : ℕ) :
   linarith
 
 /-- Every tail of a binary expansion lies in `[0, 1]`. -/
-theorem binaryTail_mem_Icc (hd : ∀ k, d k ≤ 1) (n : ℕ) : binaryTail d n ∈ Set.Icc (0 : ℝ) 1 :=
+theorem binaryTail_mem_Icc {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) (n : ℕ) :
+    binaryTail d n ∈ Set.Icc (0 : ℝ) 1 :=
   ⟨tsum_nonneg fun _ ↦ by positivity, ((summable_binaryTail hd n).tsum_le_tsum
     (fun k ↦ div_two_pow_le hd (n + k) k) (hasSum_geometric_two' 1).summable).trans_eq
     (tsum_geometric_two' 1)⟩
 
 /-- A tail equals `1` if and only if all of its digits are `1`. -/
-theorem binaryTail_eq_one_iff (hd : ∀ k, d k ≤ 1) {n : ℕ} :
+theorem binaryTail_eq_one_iff {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) {n : ℕ} :
     binaryTail d n = 1 ↔ ∀ k, d (n + k) = 1 := by
   refine ⟨fun h k ↦ ?_, fun h ↦ ?_⟩
   · by_contra hk
@@ -121,7 +121,7 @@ theorem binaryTail_eq_one_iff (hd : ∀ k, d k ≤ 1) {n : ℕ} :
   · simpa only [binaryTail, h, Nat.cast_one, pow_succ', div_div] using tsum_geometric_two' 1
 
 /-- A tail equals `0` if and only if all of its digits are `0`. -/
-theorem binaryTail_eq_zero_iff (hd : ∀ k, d k ≤ 1) {n : ℕ} :
+theorem binaryTail_eq_zero_iff {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) {n : ℕ} :
     binaryTail d n = 0 ↔ ∀ k, d (n + k) = 0 := by
   refine ⟨fun h k ↦ ?_, fun h ↦ by simp [binaryTail, h]⟩
   by_contra hk
@@ -131,7 +131,7 @@ theorem binaryTail_eq_zero_iff (hd : ∀ k, d k ≤ 1) {n : ℕ} :
   positivity
 
 /-- Two tails starting at different positions that are equal must start with the same digit. -/
-theorem apply_eq_of_binaryTail_eq (hd : ∀ k, d k ≤ 1) {i j : ℕ} (hij : i < j)
+theorem apply_eq_of_binaryTail_eq {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) {i j : ℕ} (hij : i < j)
     (h : binaryTail d i = binaryTail d j) : d i = d j := by
   have hi := binaryTail_succ hd i
   have hj := binaryTail_succ hd j
@@ -158,12 +158,13 @@ theorem apply_eq_of_binaryTail_eq (hd : ∀ k, d k ≤ 1) {i j : ℕ} (hij : i <
     exact zero_ne_one e1
 
 /-- Two tails starting at different positions that are equal stay equal when shifted. -/
-theorem binaryTail_succ_eq_of_binaryTail_eq (hd : ∀ k, d k ≤ 1) {i j : ℕ} (hij : i < j)
-    (h : binaryTail d i = binaryTail d j) : binaryTail d (i + 1) = binaryTail d (j + 1) := by
+theorem binaryTail_succ_eq_of_binaryTail_eq {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) {i j : ℕ}
+    (hij : i < j) (h : binaryTail d i = binaryTail d j) :
+    binaryTail d (i + 1) = binaryTail d (j + 1) := by
   rw [binaryTail_succ hd, binaryTail_succ hd, h, apply_eq_of_binaryTail_eq hd hij h]
 
 /-- `2 ^ n · x - T n` is the integer with binary digits `d 0, …, d (n - 1)`. -/
-theorem two_pow_mul_tsum_sub_binaryTail (hd : ∀ k, d k ≤ 1) (n : ℕ) :
+theorem two_pow_mul_tsum_sub_binaryTail {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1) (n : ℕ) :
     2 ^ n * (∑' k : ℕ, (d k : ℝ) / 2 ^ (k + 1)) - binaryTail d n =
       ∑ k ∈ Finset.range n, (d k : ℝ) * 2 ^ (n - 1 - k) := by
   induction n with
@@ -182,7 +183,7 @@ theorem two_pow_mul_tsum_sub_binaryTail (hd : ∀ k, d k ≤ 1) (n : ℕ) :
     ring
 
 /-- If the value of a binary expansion is rational, its tails take only finitely many values. -/
-theorem finite_range_binaryTail (hd : ∀ k, d k ≤ 1)
+theorem finite_range_binaryTail {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1)
     (hq : (∑' k : ℕ, (d k : ℝ) / 2 ^ (k + 1)) ∈ Set.range ((↑) : ℚ → ℝ)) :
     (Set.range (binaryTail d)).Finite := by
   obtain ⟨q, hq⟩ := hq
@@ -228,3 +229,5 @@ theorem irrational_tsum_div_two_pow {d : ℕ → ℕ} (hd : ∀ k, d k ≤ 1)
     Irrational (∑' k : ℕ, (d k : ℝ) / 2 ^ (k + 1)) := fun hq ↦ by
   obtain ⟨p, hp, hper⟩ := eventuallyPeriodic_of_tsum_div_two_pow_mem_range_ratCast hd hq
   exact h p hp hper
+
+end RokickiConstant

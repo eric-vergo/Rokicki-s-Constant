@@ -126,12 +126,11 @@ end Linear
 
 section Bounded
 
-variable {C : ℝ} (hC : ∀ n, |∑ k ∈ range n, (ZMod.χ₄ (oddPrime k) : ℝ)| ≤ C)
-include hC
-
 /-- Under bounded partial sums of `χ₄` over the odd primes, the complex partial sums of `chi4`
 over the odd primes are bounded by the same constant. -/
-theorem norm_sum_chi4_le (n : ℕ) : ‖∑ j ∈ range n, chi4 (oddPrime j)‖ ≤ C := by
+theorem norm_sum_chi4_le {C : ℝ}
+    (hC : ∀ n, |∑ k ∈ range n, (ZMod.χ₄ (oddPrime k) : ℝ)| ≤ C) (n : ℕ) :
+    ‖∑ j ∈ range n, chi4 (oddPrime j)‖ ≤ C := by
   have : ∑ j ∈ range n, chi4 (oddPrime j) =
       ((∑ j ∈ range n, (ZMod.χ₄ (oddPrime j) : ℝ) : ℝ) : ℂ) := by
     push_cast [chi4_natCast]
@@ -141,14 +140,17 @@ theorem norm_sum_chi4_le (n : ℕ) : ‖∑ j ∈ range n, chi4 (oddPrime j)‖ 
 
 /-- Under bounded partial sums, the Abel series of `χ₄` over the odd primes is holomorphic on
 `0 < re s`. -/
-theorem differentiableOn_abelSeries_chi4 :
+theorem differentiableOn_abelSeries_chi4 {C : ℝ}
+    (hC : ∀ n, |∑ k ∈ range n, (ZMod.χ₄ (oddPrime k) : ℝ)| ≤ C) :
     DifferentiableOn ℂ (abelSeries (fun k ↦ chi4 (oddPrime k)) oddPrime) {s : ℂ | 0 < s.re} :=
   differentiableOn_abelSeries (norm_sum_chi4_le hC) (oddPrime_pos 0)
     oddPrime_strictMono
 
 /-- **Analytic continuation of the Euler product.** Under bounded partial sums,
 `L(s, χ₄) = exp (abelSeries s + primePowerPart s)` for all `1 / 2 < re s`. -/
-theorem exp_abelSeries_add_primePowerPart {s : ℂ} (hs : 1 / 2 < s.re) :
+theorem exp_abelSeries_add_primePowerPart {C : ℝ}
+    (hC : ∀ n, |∑ k ∈ range n, (ZMod.χ₄ (oddPrime k) : ℝ)| ≤ C)
+    {s : ℂ} (hs : 1 / 2 < s.re) :
     exp (abelSeries (fun k ↦ chi4 (oddPrime k)) oddPrime s + primePowerPart s) =
       DirichletCharacter.LFunction chi4 s := by
   have hU : IsOpen {s : ℂ | 1 / 2 < s.re} := isOpen_lt continuous_const Complex.continuous_re

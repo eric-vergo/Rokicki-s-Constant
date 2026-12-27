@@ -51,7 +51,7 @@ Rokicki's constant, primes modulo 4, binary expansion, irrational
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-open Filter Topology
+open Filter Topology RokickiConstant
 
 namespace Real
 
@@ -73,7 +73,6 @@ theorem primeSeries_eq_rokickiConstant :
   congr 1
   funext k
   split_ifs <;> simp
-
 
 @[inherit_doc] scoped[RokickiConstant] notation "ρ" => Real.rokickiConstant
 

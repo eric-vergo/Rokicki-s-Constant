@@ -61,7 +61,7 @@ two values in the last row and the finitely many earlier values.
 
 # Summation by parts
 
-:::lemma_ "by_parts_identity" (lean := "sum_range_succ_mul_eq_sum_mul_sub")
+:::lemma_ "by_parts_identity" (lean := "RokickiConstant.sum_range_succ_mul_eq_sum_mul_sub")
 For sequences $`a` and $`w` in a commutative ring, with $`S(n) = \sum_{j<n} a_j`,
 $$`\sum_{k \leq n} a_k w_k = S(n+1)\, w_n + \sum_{k < n} S(k+1)\, (w_k - w_{k+1}).`
 :::
@@ -70,7 +70,7 @@ $$`\sum_{k \leq n} a_k w_k = S(n+1)\, w_n + \sum_{k < n} S(k+1)\, (w_k - w_{k+1}
 Abel summation; in Mathlib, `Finset.sum_range_by_parts'`.
 :::
 
-:::theorem "by_parts_bound" (lean := "abs_sum_range_mul_le_of_abs_sum_le, abs_tsum_mul_le_of_abs_sum_le")
+:::theorem "by_parts_bound" (lean := "RokickiConstant.abs_sum_range_mul_le_of_abs_sum_le, RokickiConstant.abs_tsum_mul_le_of_abs_sum_le")
 Let $`e : \mathbb{N} \to \mathbb{R}` have partial sums bounded by $`C`, and let
 $`f : \mathbb{N} \to \mathbb{R}` be nonnegative and antitone. Then every partial sum of
 $`\sum_k e_k f_k` is bounded by $`2 C f_0`, and so is the sum of the series whenever it converges.
@@ -83,13 +83,13 @@ the differences $`f_k - f_{k+1}` are nonnegative and telescope. For the series, 
 
 # The Abel series
 
-:::definition "abel_series" (lean := "abelSeries")
+:::definition "abel_series" (lean := "RokickiConstant.abelSeries")
 For $`a : \mathbb{N} \to \mathbb{C}` and $`q : \mathbb{N} \to \mathbb{N}`, with
 $`S(n) = \sum_{j<n} a_j`, the *Abel series* is
 $$`A(s) = \sum_{k \geq 0} S(k+1)\, \big( q_k^{-s} - q_{k+1}^{-s} \big).`
 :::
 
-:::lemma_ "cpow_difference" (lean := "norm_ofReal_cpow_neg_sub_cpow_neg_le")
+:::lemma_ "cpow_difference" (lean := "RokickiConstant.norm_ofReal_cpow_neg_sub_cpow_neg_le")
 For real $`1 \leq x \leq y` and $`0 < \delta \leq \operatorname{Re} s`,
 $$`\big| x^{-s} - y^{-s} \big| \leq \frac{|s|}{\delta}\, \big( x^{-\delta} - y^{-\delta} \big).`
 :::
@@ -99,7 +99,7 @@ $`y^{-s} - x^{-s} = -s \int_x^y t^{-s-1}\, dt`, and
 $`|t^{-s-1}| = t^{-\operatorname{Re} s - 1} \leq t^{-\delta - 1}` for $`t \geq 1`.
 :::
 
-:::lemma_ "abel_series_term" (lean := "antitone_natCast_rpow_neg, summable_sub_of_antitone, norm_abelSeries_term_le") (uses := "abel_series")
+:::lemma_ "abel_series_term" (lean := "RokickiConstant.antitone_natCast_rpow_neg, RokickiConstant.summable_sub_of_antitone, RokickiConstant.norm_abelSeries_term_le") (uses := "abel_series")
 Let $`q` be strictly increasing with $`q_0 > 0` and suppose $`|S(n)| \leq C` for all $`n`. For
 $`0 < \delta \leq \operatorname{Re} s`, the $`k`-th term of the Abel series has norm at most
 $`C \frac{|s|}{\delta} (q_k^{-\delta} - q_{k+1}^{-\delta})`, and these bounds are summable.
@@ -110,7 +110,7 @@ The bound is the previous lemma. The sequence $`q_k^{-\delta}` is antitone and n
 differences telescope to a sum at most $`q_0^{-\delta}`.
 :::
 
-:::theorem "abel_series_summable" (lean := "summable_abelSeries") (uses := "abel_series")
+:::theorem "abel_series_summable" (lean := "RokickiConstant.summable_abelSeries") (uses := "abel_series")
 Under the hypotheses of the previous lemma, the Abel series converges absolutely for every
 $`s` with $`\operatorname{Re} s > 0`.
 :::
@@ -119,7 +119,7 @@ $`s` with $`\operatorname{Re} s > 0`.
 Take $`\delta = \operatorname{Re} s`.
 :::
 
-:::theorem "abel_series_holomorphic" (lean := "differentiableOn_abelSeries") (uses := "abel_series")
+:::theorem "abel_series_holomorphic" (lean := "RokickiConstant.differentiableOn_abelSeries") (uses := "abel_series")
 Under the same hypotheses, $`A` is holomorphic on $`\operatorname{Re} s > 0`.
 :::
 
@@ -129,7 +129,7 @@ neighbourhood on which $`|s| \leq |s_0| + 1`. The term bounds are then uniform, 
 holomorphic functions converges locally uniformly and its sum is holomorphic.
 :::
 
-:::lemma_ "dirichlet_summable" (lean := "summable_natCast_rpow, summable_mul_cpow_neg")
+:::lemma_ "dirichlet_summable" (lean := "RokickiConstant.summable_natCast_rpow, RokickiConstant.summable_mul_cpow_neg")
 If $`q` is strictly increasing with $`q_0 > 0`, then $`\sum_k q_k^{\,r}` converges for $`r < -1`,
 and $`\sum_k a_k q_k^{-s}` converges absolutely for bounded $`a` and $`\operatorname{Re} s > 1`.
 :::
@@ -138,7 +138,7 @@ and $`\sum_k a_k q_k^{-s}` converges absolutely for bounded $`a` and $`\operator
 $`q_k \geq k + 1`, and $`\sum_k (k+1)^r` converges for $`r < -1`.
 :::
 
-:::theorem "abel_series_eq" (lean := "abelSeries_eq_tsum") (uses := "abel_series")
+:::theorem "abel_series_eq" (lean := "RokickiConstant.abelSeries_eq_tsum") (uses := "abel_series")
 If the partial sums of $`a` are bounded and $`q` is strictly increasing with $`q_0 > 0`, then
 $`A(s) = \sum_k a_k q_k^{-s}` for $`\operatorname{Re} s > 1`.
 :::

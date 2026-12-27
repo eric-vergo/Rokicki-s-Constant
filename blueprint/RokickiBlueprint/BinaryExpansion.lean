@@ -41,12 +41,12 @@ $`n \geq N`.
 This is the definition of "for all sufficiently large $`n`".
 :::
 
-:::definition "binary_tail" (lean := "binaryTail")
+:::definition "binary_tail" (lean := "RokickiConstant.binaryTail")
 The *tail* of the expansion at position $`n` is
 $$`T_d(n) = \sum_{k \geq 0} \frac{d_{n+k}}{2^{k+1}}.`
 :::
 
-:::lemma_ "binary_tail_basic" (lean := "summable_binaryTail, binaryTail_zero, binaryTail_succ, binaryTail_mem_Icc") (uses := "binary_tail")
+:::lemma_ "binary_tail_basic" (lean := "RokickiConstant.summable_binaryTail, RokickiConstant.binaryTail_zero, RokickiConstant.binaryTail_succ, RokickiConstant.binaryTail_mem_Icc") (uses := "binary_tail")
 For digits $`d_k \leq 1`: the tail series converges, $`T_d(0) = x`, $`T_d(n+1) = 2\,T_d(n) - d_n`,
 and $`0 \leq T_d(n) \leq 1`.
 :::
@@ -56,7 +56,7 @@ Comparison with the geometric series $`\sum_k 2^{-(k+1)} = 1`; the recursion com
 off the first term of the tail.
 :::
 
-:::lemma_ "binary_tail_extreme" (lean := "binaryTail_eq_one_iff, binaryTail_eq_zero_iff") (uses := "binary_tail")
+:::lemma_ "binary_tail_extreme" (lean := "RokickiConstant.binaryTail_eq_one_iff, RokickiConstant.binaryTail_eq_zero_iff") (uses := "binary_tail")
 $`T_d(n) = 1` if and only if $`d_{n+k} = 1` for all $`k`, and $`T_d(n) = 0` if and only if
 $`d_{n+k} = 0` for all $`k`.
 :::
@@ -67,7 +67,7 @@ $`d_{n+k_0} = 0`, then comparing termwise with the all-ones series gives
 $`T_d(n) \leq 1 - 2^{-(k_0+1)} < 1`.
 :::
 
-:::lemma_ "binary_tail_eq" (lean := "apply_eq_of_binaryTail_eq, binaryTail_succ_eq_of_binaryTail_eq") (uses := "binary_tail")
+:::lemma_ "binary_tail_eq" (lean := "RokickiConstant.apply_eq_of_binaryTail_eq, RokickiConstant.binaryTail_succ_eq_of_binaryTail_eq") (uses := "binary_tail")
 If $`i < j` and $`T_d(i) = T_d(j)`, then $`d_i = d_j` and $`T_d(i+1) = T_d(j+1)`.
 :::
 
@@ -82,7 +82,7 @@ which is absurd at index $`j+1`. Hence $`d_i = d_j`, and the recursion gives
 $`T_d(i+1) = T_d(j+1)`.
 :::
 
-:::lemma_ "two_pow_mul_tsum" (lean := "two_pow_mul_tsum_sub_binaryTail") (uses := "binary_tail")
+:::lemma_ "two_pow_mul_tsum" (lean := "RokickiConstant.two_pow_mul_tsum_sub_binaryTail") (uses := "binary_tail")
 $`2^n x - T_d(n) = \sum_{k < n} d_k\, 2^{\,n-1-k}`, an integer.
 :::
 
@@ -90,7 +90,7 @@ $`2^n x - T_d(n) = \sum_{k < n} d_k\, 2^{\,n-1-k}`, an integer.
 Induction on $`n` using the recursion $`T_d(n+1) = 2\,T_d(n) - d_n`.
 :::
 
-:::lemma_ "finite_range_tail" (lean := "finite_range_binaryTail") (uses := "binary_tail")
+:::lemma_ "finite_range_tail" (lean := "RokickiConstant.finite_range_binaryTail") (uses := "binary_tail")
 If $`x` is rational, the tails $`T_d(n)` take only finitely many values.
 :::
 
@@ -99,7 +99,7 @@ Write $`x = a / b` with $`b \geq 1`. Then $`b\, T_d(n) = 2^n a - b \sum_{k<n} d_
 integer in $`[0, b]`, so $`T_d(n) \in \{0, 1/b, \ldots, 1\}`.
 :::
 
-:::theorem "eventually_periodic_of_rational" (lean := "eventuallyPeriodic_of_tsum_div_two_pow_mem_range_ratCast") (uses := "eventually_periodic")
+:::theorem "eventually_periodic_of_rational" (lean := "RokickiConstant.eventuallyPeriodic_of_tsum_div_two_pow_mem_range_ratCast") (uses := "eventually_periodic")
 If $`x = \sum_k d_k / 2^{k+1}` is rational, then $`d` is eventually periodic with some period
 $`p > 0`.
 :::
@@ -123,7 +123,7 @@ So $`d` has period $`p = j - i` from index $`i` on.
 :::
 ::::
 
-:::theorem "irrational_of_not_periodic" (lean := "irrational_tsum_div_two_pow") (uses := "eventually_periodic")
+:::theorem "irrational_of_not_periodic" (lean := "RokickiConstant.irrational_tsum_div_two_pow") (uses := "eventually_periodic")
 If $`d` is not eventually periodic for any period $`p > 0`, then $`\sum_k d_k / 2^{k+1}` is
 irrational.
 :::
