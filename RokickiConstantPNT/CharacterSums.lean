@@ -28,11 +28,14 @@ still handled by `RokickiConstant.not_exists_abs_sum_chi4_le`.
 ## Main definitions
 
 * `RokickiConstant.PNT.thetaAP q a N`: the Chebyshev function
-  `ϑ(N; q, a) = ∑_{p < N, p ≡ a (mod q)} log p`.
+  `ϑ(N; q, a) = ∑_{p < N, p ≡ a (mod q)} log p` for `a < q`. The definition compares the remainder
+  of `p` modulo `q` with `a`, so it is `0` for `0 < q ≤ a`.
 
 ## Main statements
 
-* `RokickiConstant.PNT.tendsto_thetaAP_div`: `ϑ(N; q, a) / N → 1 / φ(q)` for `a` coprime to `q`.
+* `RokickiConstant.PNT.thetaAP_eq_sum_modEq`: for `a < q` the sum runs over `p ≡ a (mod q)`.
+* `RokickiConstant.PNT.tendsto_thetaAP_div`: `ϑ(N; q, a) / N → 1 / φ(q)` for `a < q` coprime
+  to `q`.
 * `RokickiConstant.PNT.not_exists_abs_sum_chi4_sub_mul_le`: the partial sums of `χ₄` over the odd
   primes are not `c · n + O(1)` with `c ≠ 0`.
 
@@ -102,12 +105,25 @@ end Enumeration
 
 section ThetaAP
 
-/-- The Chebyshev function of an arithmetic progression,
-`ϑ(N; q, a) = ∑_{p < N, p ≡ a (mod q)} log p`, the sum running over primes `p`. -/
+/-- The Chebyshev function of an arithmetic progression, `ϑ(N; q, a) = ∑ log p` over the primes
+`p < N` whose remainder modulo `q` is `a`. For `a < q` this condition is `p ≡ a (mod q)`
+(`thetaAP_eq_sum_modEq`); for `0 < q ≤ a` no remainder is `a` and the sum is empty
+(`thetaAP_eq_zero`). -/
 noncomputable def thetaAP (q a N : ℕ) : ℝ := ∑ n ∈ range N with n.Prime ∧ n % q = a, Real.log n
 
-/-- The proper prime powers below `N` in a residue class contribute at most `ψ N - θ N` to the
-sum of the von Mangoldt function: `0 ≤ ∑_{n < N, n ≡ a (mod q)} Λ n - ϑ(N; q, a) ≤ ψ N - θ N`. -/
+/-- For `a < q`, the sum defining `thetaAP q a N` runs over the primes `p < N` with
+`p ≡ a (mod q)`. -/
+theorem thetaAP_eq_sum_modEq {q a : ℕ} (ha : a < q) (N : ℕ) :
+    thetaAP q a N = ∑ n ∈ range N with n.Prime ∧ n ≡ a [MOD q], Real.log n := by
+  simp only [thetaAP, Nat.ModEq, Nat.mod_eq_of_lt ha]
+
+/-- No remainder modulo `q` is `a` if `0 < q ≤ a`, so `thetaAP q a N` is `0`. -/
+theorem thetaAP_eq_zero {q a : ℕ} (hq : 0 < q) (ha : q ≤ a) (N : ℕ) : thetaAP q a N = 0 := by
+  rw [thetaAP, filter_false_of_mem fun n _ h ↦ ((Nat.mod_lt n hq).trans_le ha).ne h.2, sum_empty]
+
+/-- The proper prime powers below `N` with remainder `a` modulo `q` contribute at most `ψ N - θ N`
+to the sum of the von Mangoldt function:
+`0 ≤ ∑_{n < N, n % q = a} Λ n - ϑ(N; q, a) ≤ ψ N - θ N`. -/
 theorem sum_vonMangoldt_sub_thetaAP_mem_Icc (q a N : ℕ) :
     (∑ n ∈ range N, if n % q = a then vonMangoldt n else 0) - thetaAP q a N ∈
       Set.Icc 0 (Chebyshev.psi N - Chebyshev.theta N) := by
