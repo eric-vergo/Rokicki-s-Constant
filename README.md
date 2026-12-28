@@ -133,6 +133,21 @@ lake comparator --config Comparator/RhoIrrational/comparator.json
 lake comparator --config Comparator/PrimeSeries/comparator.json
 ```
 
+The sandbox is [bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`). It must be
+installed, and it needs either unprivileged user namespaces or to be installed setuid root. Ubuntu
+24.04 restricts such namespaces by default (`kernel.apparmor_restrict_unprivileged_userns = 1`),
+and both commands then stop with
+
+```text
+bwrap: setting up uid map: Permission denied
+error: Child exited with 1
+```
+
+This message is about the system, not about the proofs: nothing has been compared yet.
+`bwrap --ro-bind / / --unshare-all true` tries bubblewrap alone, with separate namespaces as Lake
+uses them. Where they are refused it stops with an error, on Ubuntu 24.04
+`bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`.
+
 ## Status
 
 Complete: `lake build` (the development and the RhoIrrational solution) succeeds with no `sorry` and
@@ -169,11 +184,24 @@ off after as many places as the two bounds determine (all of them when the upper
 lower by one unit in the last place), which is the decimal expansion of `ρ` cut off after its last
 digit; it is left out when the bounds determine no decimal place.
 
+The numerical scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
+[mpmath](https://mpmath.org/). They were tested with Python 3.12.0, SymPy 1.14.0 and mpmath 1.3.0.
+Without SymPy they stop with `ModuleNotFoundError: No module named 'sympy'`; only
+`scripts/test_rho_text.py` runs without it. To install SymPy in a virtual environment in the
+repository (ignored by git):
+
 ```bash
-python3 scripts/rho.py            # p_2..p_400, 60 decimal places
-python3 scripts/rho.py 70 5       # p_2..p_70, 5 decimal places
-python3 scripts/test_rho.py       # the numerical checks
-python3 scripts/test_rho_text.py  # synthetic text tests only
+python3 -m venv .venv
+.venv/bin/pip install sympy==1.14.0
+```
+
+Then:
+
+```bash
+.venv/bin/python scripts/rho.py       # p_2..p_400, 60 decimal places
+.venv/bin/python scripts/rho.py 70 5  # p_2..p_70, 5 decimal places
+.venv/bin/python scripts/test_rho.py  # the numerical checks
+python3 scripts/test_rho_text.py      # synthetic text tests only
 ```
 
 `scripts/test_rho.py` encloses `ρ` again with the primes up to `p_3000`, found by its own sieve,
@@ -183,17 +211,6 @@ blueprint) and `0.700400137965…` (the RhoIrrational files) are truncations of 
 Each quoted prefix has a required context and length. The sieve also supplies the expected
 prime, the binary line and the binary prefix in `RokickiConstant/Defs.lean`.
 The synthetic tests check the output format and rejection of malformed text without SymPy.
-
-The numerical scripts need Python 3 and [SymPy](https://www.sympy.org/) (for the primes), which installs
-[mpmath](https://mpmath.org/). They were tested with Python 3.12.0, SymPy 1.14.0 and mpmath 1.3.0.
-To install them in a virtual environment in the repository (ignored by git):
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install sympy==1.14.0
-.venv/bin/python scripts/rho.py
-.venv/bin/python scripts/test_rho.py
-```
 
 ## Blueprint
 
@@ -269,9 +286,12 @@ lake build                    # the development and the RhoIrrational solution
 lake exe vbp build --serve    # the site, served at http://localhost:8000
 ```
 
-The first site build also compiles Verso and Verso Blueprint. The site is
-written to `_out/site/html-multi/`. GitHub Actions (`.github/workflows/blueprint.yml`) rebuilds and
-publishes it on every push to `main`.
+The first site build takes much longer than `lake build`: Mathlib's prebuilt files do not cover the
+site's generator, so it also compiles Verso, Verso Blueprint, SubVerso, LeAnTeX, PILean, Illuminate
+and VersoSlides. Lake shows its progress in a terminal, for example
+`[2079/2687] Running PILean.Video.H264.Read (+ 3 more)`. Later builds reuse the compiled files. The
+site is written to `_out/site/html-multi/`. GitHub Actions (`.github/workflows/blueprint.yml`)
+rebuilds and publishes it on every push to `main`.
 
 ## Building
 
