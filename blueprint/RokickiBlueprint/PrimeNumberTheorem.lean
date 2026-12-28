@@ -39,9 +39,9 @@ $$`\frac{1}{N} \sum_{\substack{n < N \\ n \equiv a \ (\mathrm{mod}\ q)}} \Lambda
 :::
 
 :::proof "pnt_ap"
-This is the prime number theorem in arithmetic progressions, proved in PrimeNumberTheoremAnd
-from the Wiener–Ikehara theorem and the nonvanishing of Dirichlet $`L`-functions on the line
-$`\operatorname{Re} s = 1`.
+PrimeNumberTheoremAnd proves this result by the Wiener–Ikehara theorem. On the line
+$`\operatorname{Re} s = 1`, the principal character's $`L`-function has a simple pole at
+$`s = 1`. Apart from this pole, all Dirichlet $`L`-functions are finite and nonzero on the line.
 :::
 
 # From prime powers to primes
@@ -73,7 +73,10 @@ $`\vartheta(N; q, a) / N \to 1 / \varphi(q)`.
 :::
 
 :::proof "theta_ap_pnt" (uses := "pnt_ap, prime_powers_negligible")
-Subtract the two limits.
+By {bpref "prime_powers_negligible"}[], the contribution of proper prime powers in the
+progression, divided by $`N > 0`, lies between $`0` and $`(\psi(N) - \theta(N))/N \to 0`.
+Subtracting this vanishing contribution from the quotient in {bpref "pnt_ap"}[] gives
+$`\vartheta(N; q, a)/N` with the same limit $`1/\varphi(q)`.
 :::
 
 # Sums over the odd primes
@@ -85,8 +88,8 @@ the left sum running over primes $`p`.
 :::
 
 :::proof "prime_enumeration" (uses := "odd_prime_basic")
-By induction on $`m`: the primes below the $`(m+1)`-st prime are those below the $`m`-th prime,
-together with the $`m`-th prime.
+The only prime below $`q_0 = 3` is $`2`. Raising the cutoff from $`q_m` to $`q_{m+1}` adds
+just $`q_m` to the primes in the sum, so the formula follows by induction.
 :::
 
 :::lemma_ "theta_ap_odd_prime" (lean := "RokickiConstant.PNT.thetaAP_four_oddPrime") (uses := "theta_ap, odd_prime")
@@ -101,15 +104,17 @@ vanishes.
 
 :::lemma_ "by_parts_monotone" (lean := "RokickiConstant.PNT.abs_sum_range_mul_le_of_abs_sum_le_of_monotone")
 Let $`e, w : \mathbb{N} \to \mathbb{R}` with $`\big| \sum_{k<n} e_k \big| \leq C` for all $`n`,
-and $`w` monotone with $`w_0 \geq 0`. Then for all $`n`,
+and let $`w` be nondecreasing with $`w_0 \geq 0`. Then for all $`n`,
 $$`\Big| \sum_{k < n} e_k\, w_k \Big| \leq 2 C\, w_n.`
 :::
 
 :::proof "by_parts_monotone" (uses := "by_parts_identity")
-By the summation by parts identity the sum over $`k \leq n` is the boundary term
-$`E_{n+1} w_n` plus $`\sum_{k<n} E_{k+1} (w_k - w_{k+1})`, where $`E_k` are the partial sums of
-$`e`. The first is at most $`C w_n` in absolute value, and the second at most
-$`C \sum_{k<n} (w_{k+1} - w_k) = C (w_n - w_0)`.
+The empty sum gives $`C \geq 0`, so the claim holds for $`n = 0`. For $`n+1` terms,
+summation by parts gives the boundary term $`E_{n+1} w_n` plus
+$`\sum_{k<n} E_{k+1} (w_k - w_{k+1})`, where $`E_k = \sum_{j<k} e_j`.
+The first term has absolute value at most $`C w_n` and the second at most
+$`C \sum_{k<n} (w_{k+1} - w_k) = C (w_n - w_0)`. Together these bounds give
+$`C w_n + C (w_n - w_0) \leq 2 C w_n \leq 2 C w_{n+1}`.
 :::
 
 # The linear case

@@ -67,8 +67,8 @@ The series defining $`\rho` converges, and $`0 \leq \rho \leq 1`.
 :::
 
 :::proof "rokicki_constant_mem_Icc" (uses := "digit_le_one, binary_tail_basic")
-Compare with the geometric series $`\sum_k 2^{-(k+1)} = 1`. In the development this is the tail
-$`T_d(0)` of {ref "chapter-binary-expansion"}[the next chapter].
+Compare with the geometric series $`\sum_k 2^{-(k+1)} = 1`. In the notation of
+{ref "chapter-binary-expansion"}[the next chapter], $`\rho = T_d(0)`.
 :::
 
 :::definition "oeis" (lean := "Real.oeisA362583") (uses := "digit")

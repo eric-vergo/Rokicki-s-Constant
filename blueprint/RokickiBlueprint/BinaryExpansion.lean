@@ -64,7 +64,8 @@ $`d_{n+k} = 0` for all $`k`.
 :::proof "binary_tail_extreme" (uses := "binary_tail_basic")
 A convergent sum of nonnegative terms vanishes if and only if every term vanishes. If some
 $`d_{n+k_0} = 0`, then comparing termwise with the all-ones series gives
-$`T_d(n) \leq 1 - 2^{-(k_0+1)} < 1`.
+$`T_d(n) \leq 1 - 2^{-(k_0+1)} < 1`. Conversely, if $`d_{n+k} = 1` for every $`k`, then
+$`T_d(n) = \sum_k 2^{-(k+1)} = 1`.
 :::
 
 :::lemma_ "binary_tail_eq" (lean := "RokickiConstant.apply_eq_of_binaryTail_eq, RokickiConstant.binaryTail_succ_eq_of_binaryTail_eq") (uses := "binary_tail")

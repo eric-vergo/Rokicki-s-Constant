@@ -92,9 +92,10 @@ $`|{-\log(1-z)} - z - z^2/2| \leq 2|z|^3`.
 :::
 
 :::proof "log_tail_bounds"
-Mathlib bounds the remainder of the Taylor series of $`\log((1-z)^{-1})`:
-$`\big| \log((1-z)^{-1}) - \sum_{1 \leq j \leq n} z^j/j \big| \leq |z|^{n+1} (1-|z|)^{-1} / (n+1)`, and
-$`(1 - |z|)^{-1} \leq 4`.
+Since $`\operatorname{Re}(1-z) \geq 1 - |z| \geq 1/4`, $`1-z` lies in the slit plane and
+$`\log((1-z)^{-1}) = -\log(1-z)`. Mathlib gives the Taylor remainder bound
+$$`\Big| \log((1-z)^{-1}) - \sum_{1 \leq j \leq n} z^j/j \Big| \leq |z|^{n+1} (1-|z|)^{-1} / (n+1).`
+Take $`n = 1` and $`n = 2` and use $`(1 - |z|)^{-1} \leq 4`.
 :::
 
 :::definition "prime_part" (lean := "RokickiConstant.primePart") (uses := "prime_term")
@@ -103,8 +104,10 @@ The *prime part* $`G(s) = \sum_k z_k(s) = \sum_k \chi(q_k)\, q_k^{-s}`.
 
 :::definition "prime_power_part" (lean := "RokickiConstant.primePowerPart") (uses := "prime_term")
 The *prime-power part* $`H(s) = \sum_k \big( -\log(1 - z_k(s)) - z_k(s) \big)`. For
-$`\operatorname{Re} s > 0` the $`k`-th term equals $`\sum_{m \geq 2} \chi(q_k)^m q_k^{-ms} / m`, the
-contribution of the powers of $`q_k` to the logarithm of the Euler product.
+$`\operatorname{Re} s > 0` we have $`|z_k(s)| = q_k^{-\operatorname{Re} s} < 1` for each $`k`.
+The logarithm series therefore gives the $`k`-th term as
+$`\sum_{m \geq 2} \chi(q_k)^m q_k^{-ms} / m`, the contribution of the powers of $`q_k` to the
+logarithm of the Euler product.
 :::
 
 :::lemma_ "prime_power_part_term" (lean := "RokickiConstant.norm_primePowerPart_term_le") (uses := "prime_power_part")
